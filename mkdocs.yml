@@ -1,0 +1,23 @@
+site_name: Concepteur Développeur d'Applications
+site_url: https://mydomain.org/mysite
+
+nav:
+ - Home: index.html
+ - Python : 
+    - bases: ./Python_bases/Volet_1/1_bases.md
+    - Les structures de contrôle: ./Python_bases/Volet_1/2_structures.md
+    - Les structures de données: 
+      - Les listes: ./Python_bases/Volet_1/3_liste.md
+      - les tuples: ./Python_bases/Volet_1/4_tuples.md
+      - les set: ./Python_bases/Volet_1/5_set.md
+      - les dictionnaires: ./Python_bases/Volet_1/6_dictionnaire.md
+    - Le slicing: ./Python_bases/Volet_1/7_slicing.md
+    - Les string: 
+      - Bases: ./Python_bases/Volet_1/8_string.md
+      - Formatages: ./Python_bases/Volet_1/9_formatage_string.md
+    - Les dataclasses: ./Python_bases/Volet_1/10_dataclasses.md
+    - Les enums: ./Python_bases/Volet_1/11_enums.md
+ - About: about.md
+
+theme: 
+  name: material
