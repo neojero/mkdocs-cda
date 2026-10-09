@@ -1,5 +1,7 @@
 # Apprendre Python
 
+![logo python](../../img.png)
+
 ## Par où commencer pour apprendre Python ?
 
 Apprendre Python efficacement suit une **progression** : on assimile d'abord la syntaxe et les types de base, puis on structure son code, et enfin on l'organise en projets réutilisables.
