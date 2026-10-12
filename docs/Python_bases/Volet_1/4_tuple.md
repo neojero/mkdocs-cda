@@ -1,6 +1,6 @@
 # Tuple : c'est quoi, créer et différence avec une liste
 
-**Un tuple en [Python](/docs/developper/programmation/python/) est une collection ordonnée et immuable de valeurs, créée avec des parenthèses : `point = (48.85, 2.35)`.** Une fois créé, un **tuple** ne peut plus être modifié, ce qui le distingue de la [liste](/docs/developper/programmation/python/liste/) et le rend idéal pour des **données fixes** : coordonnées, valeurs de retour d'une fonction, ou clés de dictionnaire.
+**Un tuple en Python est une collection ordonnée et immuable de valeurs, créée avec des parenthèses : `point = (48.85, 2.35)`.** Une fois créé, un **tuple** ne peut plus être modifié, ce qui le distingue de la liste et le rend idéal pour des **données fixes** : coordonnées, valeurs de retour d'une fonction, ou clés de dictionnaire.
 
 ## Ce que vous allez apprendre
 
@@ -12,6 +12,7 @@
 * **Retourner plusieurs valeurs** d'une fonction avec un tuple et les déballer
 
 ## Qu'est-ce qu'un tuple en Python ?
+
 Un **tuple** en Python est une **collection ordonnée et immuable** de valeurs. Il ressemble à une **liste**, mais ses éléments **ne peuvent pas être modifiés** une fois le tuple créé. Cette **immuabilité** est sa caractéristique centrale : elle garantit que les données restent constantes et permet d'utiliser un tuple comme **clé de dictionnaire**, ce qu'une liste ne permet pas.
 
 ## Pourquoi utiliser des tuples ?

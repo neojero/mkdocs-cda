@@ -1,0 +1,1347 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Adaptez les design patterns GoF à Python : Singleton, Factory, Strategy, Observer en version pythonique avec fonctions et modules. Exemples testés.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_3_Metaprogrammation/3_design_pattern/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Design patterns en Python : les versions pythoniques - Concepteur Développeur d'Applications</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#design-patterns-en-python-les-versions-pythoniques" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-header__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Concepteur Développeur d'Applications
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Design patterns en Python : les versions pythoniques
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-nav__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Concepteur Développeur d'Applications
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Python_bases/Volet_1/1_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Python_bases/Volet_1/2_structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Python_bases/Volet_1/3_liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Python_bases/Volet_1/4_tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Python_bases/Volet_1/5_set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Python_bases/Volet_1/6_dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Python_bases/Volet_1/7_slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Python_bases/Volet_1/8_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Python_bases/Volet_1/9_formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Python_bases/Volet_1/10_dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Python_bases/Volet_1/11_enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-python-change-la-donne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi Python change la donne
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-singleton-un-module-suffit-presque-toujours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le Singleton : un module suffit presque toujours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-fabrique-un-dictionnaire-de-constructeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La fabrique : un dictionnaire de constructeurs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-strategy-passez-une-fonction-pas-une-hierarchie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La Strategy : passez une fonction, pas une hiérarchie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lobserver-une-liste-dabonnes-et-des-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'Observer : une liste d'abonnés et des callbacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adapter-et-decorator-deja-natifs-dans-functools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adapter et Decorator : déjà natifs dans functools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ne-plaquez-pas-les-patterns-java-sur-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ne plaquez pas les patterns Java sur Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="design-patterns-en-python-les-versions-pythoniques">Design patterns en Python : les versions pythoniques</h1>
+<p><img alt="Photo de Stéphane Robert" src="/stephane-robert-avatar.png" /></p>
+<p><a href="/docs/equipe/">Stéphane Robert </a>DevOps Engineer</p>
+<p>Mis à jour le 29 juillet 2026 Publié le 17 juillet 2026</p>
+<p>Glossaire : activé</p>
+<p>35 min de lecture</p>
+<p><img alt="logo python" src="/_astro/logo-python.BBifYTul_ZTiPsy.webp" /></p>
+<p><strong>En <a href="/docs/developper/programmation/python/">Python</a>, la plupart des design patterns du Gang of Four se réduisent à une fonction, un dictionnaire ou un module.</strong> Les <strong>fonctions de première classe</strong>, le <strong>duck typing</strong> et les <strong>modules importables une seule fois</strong> couvrent nativement ce que Java résout avec des hiérarchies de classes. Ce guide reprend six patrons classiques : <strong>Singleton</strong>, <strong>Factory</strong>, <strong>Strategy</strong> et <strong>Observer</strong>, plus <strong>Adapter</strong> et <strong>Decorator</strong>, et montre leur forme réellement <strong>pythonique</strong>. L'objectif n'est pas de réciter le catalogue GoF, mais de savoir quand un patron devient <strong>inutile</strong> parce que le langage fait déjà le travail. Les exemples ont été exécutés avec <strong>Python 3.12</strong>.</p>
+<p>Ce guide s'adresse aux développeuses et développeurs qui <strong>connaissent déjà</strong> la programmation orientée objet et veulent écrire du code idiomatique. Avant d'attaquer, ces briques du langage sont mobilisées en permanence.</p>
+<p><a href="/docs/developper/programmation/python/decorateur/">Décorateurs </a>La syntaxe @ et functools.wraps</p>
+<p><a href="/docs/developper/programmation/python/fonctions/">Fonctions </a>Objets de première classe, passés en argument</p>
+<p><a href="/docs/developper/programmation/python/poo-avance/">POO avancée </a>dataclass, abc et MRO</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li>Implémenter un <strong>Singleton</strong> avec un module ou <code>__new__</code>, et connaître ses <strong>réserves</strong>.</li>
+<li>Remplacer une <strong>fabrique</strong> par une fonction ou un <strong>dictionnaire de constructeurs</strong>.</li>
+<li>Écrire une <strong>Strategy</strong> en passant une <strong>fonction</strong> plutôt qu'une hiérarchie de classes.</li>
+<li>Construire un <strong>Observer</strong> avec une <strong>liste d'abonnés</strong> et des <strong>callbacks</strong>.</li>
+<li>Reconnaître que <strong>Adapter</strong> et <strong>Decorator</strong> sont déjà couverts par <code>functools</code>.</li>
+<li>Éviter de <strong>plaquer les patterns Java</strong> sur un langage qui n'en a pas besoin.</li>
+</ul>
+<h2 id="pourquoi-python-change-la-donne">Pourquoi Python change la donne</h2>
+<p>Section intitulée « Pourquoi Python change la donne »</p>
+<p>Le catalogue du <strong>Gang of Four</strong> (le livre <em>Design Patterns</em> de 1994) a été pensé pour des langages à <strong>typage statique</strong> et <strong>sans fonctions de première classe</strong>, comme le C++ et le Java de l'époque. Beaucoup de patrons y compensent une <strong>rigidité du langage</strong> : pour passer un comportement en paramètre, il fallait créer une <strong>interface</strong>, puis une <strong>classe concrète</strong> qui l'implémente, puis instancier cette classe. Trois artefacts pour transporter un simple bout de logique.</p>
+<p>Python n'a pas cette contrainte. Une <strong>fonction est un objet</strong> que l'on stocke dans une variable, place dans une liste ou passe en argument. Le <strong>duck typing</strong> accepte n'importe quel objet qui expose les bonnes méthodes, sans héritage déclaré. Un <strong>module</strong> n'est chargé qu'une fois et se comporte comme un objet global partagé. Résultat : certains patrons deviennent <strong>triviaux</strong>, d'autres carrément <strong>superflus</strong>. Peter Norvig l'a résumé dès 1996 : 16 des 23 patrons GoF sont <strong>invisibles ou simplifiés</strong> dans un langage dynamique.</p>
+<h2 id="le-singleton-un-module-suffit-presque-toujours">Le Singleton : un module suffit presque toujours</h2>
+<p>Section intitulée « Le Singleton : un module suffit presque toujours »</p>
+<p>Le <strong>Singleton</strong> garantit qu'une classe n'a <strong>qu'une seule instance</strong>, partagée par tout le programme. C'est utile pour une <strong>configuration globale</strong>, un <strong>pool de connexions</strong> ou un <strong>cache</strong>. En Java, on le construit avec un constructeur privé et une méthode statique. En Python, le besoin réel - un <strong>état global unique</strong> - est déjà satisfait par un <strong>module</strong>, puisque l'interpréteur ne l'importe qu'une fois et met le résultat en cache dans <code>sys.modules</code>.</p>
+<p>Voici un module <code>reglages.py</code> qui joue le rôle de configuration partagée. N'importe où dans le programme, <code>import reglages</code> renvoie le <strong>même objet en mémoire</strong>.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a># reglages.py : un module est un singleton naturel en Python
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>region = "eu-west-2"
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>niveau_log = "INFO"
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>def resumer():
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    return f"region={region} niveau_log={niveau_log}"
+</span></code></pre></div>
+<p>On modifie l'état à un endroit, on le relit ailleurs, et les deux références <strong>pointent vers le même objet</strong>. Aucune classe, aucun verrou, aucune méthode statique.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>import reglages
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>import reglages as autre_reference
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>reglages.niveau_log = "DEBUG"
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>print("valeur lue ailleurs :", autre_reference.niveau_log)
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>print("meme objet en memoire :", reglages is autre_reference)
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>print(reglages.resumer())
+</span></code></pre></div>
+<p>L'exécution confirme que les deux noms désignent le <strong>même module partagé</strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>valeur lue ailleurs : DEBUG
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>meme objet en memoire : True
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>region=eu-west-2 niveau_log=DEBUG
+</span></code></pre></div>
+<p>Si vous tenez absolument à une <strong>classe</strong> avec unicité d'instance, la surcharge de <code>__new__</code> fait le travail. La méthode <code>__new__</code> construit l'objet avant <code>__init__</code> : on y renvoie toujours la <strong>même instance</strong> stockée sur la classe.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>class ConnexionBase:
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    _instance = None
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    def __new__(cls):
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        if cls._instance is None:
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>            cls._instance = super().__new__(cls)
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        return cls._instance
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    def __init__(self):
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        # attention : __init__ est rappele a chaque appel
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        self.uri = "postgresql://localhost/prod"
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>a = ConnexionBase()
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>b = ConnexionBase()
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>print("meme instance :", a is b)
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>print("uri :", a.uri)
+</span></code></pre></div>
+<p>Le résultat prouve l'unicité, mais révèle aussi le <strong>piège documenté</strong> en commentaire :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>meme instance : True
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>uri : postgresql://localhost/prod
+</span></code></pre></div>
+<h2 id="la-fabrique-un-dictionnaire-de-constructeurs">La fabrique : un dictionnaire de constructeurs</h2>
+<p>Section intitulée « La fabrique : un dictionnaire de constructeurs »</p>
+<p>La <strong>Factory</strong> centralise la <strong>création d'objets</strong> pour que le code appelant n'ait pas à connaître la <strong>classe concrète</strong> à instancier. En Java, cela passe par une classe abstraite <code>Factory</code> et des sous-classes. En Python, une <strong>fonction</strong> suffit dans les cas simples, et un <strong>dictionnaire qui associe une clé à un constructeur</strong> remplace élégamment toute la hiérarchie dès qu'il y a plusieurs variantes.</p>
+<p>L'exemple choisit un <strong>algorithme de compression</strong> d'après une chaîne. Les fonctions de la bibliothèque standard (<code>gzip.compress</code>, <code>bz2.compress</code>, <code>lzma.compress</code>) sont des <strong>objets</strong> : on les range directement dans un dictionnaire, sans wrapper.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>import gzip
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>import bz2
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>import lzma
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a># Un dictionnaire de constructeurs remplace une hierarchie de fabriques
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>COMPRESSEURS = {
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    "gz": gzip.compress,
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    "bz2": bz2.compress,
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    "xz": lzma.compress,
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>}
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>def compresser(donnees: bytes, algo: str) -&gt; bytes:
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    try:
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>        fonction = COMPRESSEURS[algo]
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    except KeyError:
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>        raise ValueError(f"algorithme inconnu : {algo}")
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    return fonction(donnees)
+</span></code></pre></div>
+<p>Le point clé : ajouter un algorithme, c'est ajouter <strong>une ligne</strong> au dictionnaire, sans toucher à <code>compresser</code>. C'est le <strong>principe ouvert/fermé</strong> obtenu sans une seule classe. La gestion d'une clé absente lève une <strong>erreur explicite</strong> au lieu d'un <code>KeyError</code> brut.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>texte = b"journal applicatif " * 50
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>for algo in ("gz", "bz2", "xz"):
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    resultat = compresser(texte, algo)
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    print(f"{algo:&gt;3} : {len(texte)} octets -&gt; {len(resultat)} octets")
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>try:
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    compresser(texte, "rar")
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>except ValueError as erreur:
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    print("erreur attendue :", erreur)
+</span></code></pre></div>
+<p>Chaque algorithme comprime réellement les données, et la clé inconnue déclenche le <strong>message dédié</strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a> gz : 950 octets -&gt; 48 octets
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>bz2 : 950 octets -&gt; 75 octets
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a> xz : 950 octets -&gt; 96 octets
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>erreur attendue : algorithme inconnu : rar
+</span></code></pre></div>
+<h2 id="la-strategy-passez-une-fonction-pas-une-hierarchie">La Strategy : passez une fonction, pas une hiérarchie</h2>
+<p>Section intitulée « La Strategy : passez une fonction, pas une hiérarchie »</p>
+<p>Le patron <strong>Strategy</strong> rend un <strong>algorithme interchangeable</strong> à l'exécution. Le cas d'école GoF crée une interface <code>Strategy</code> et une classe par variante, puis injecte l'objet stratégie dans le contexte. En Python, comme une <strong>fonction est un objet transportable</strong>, on passe <strong>directement la fonction</strong> en argument. Toute la mécanique de classes disparaît.</p>
+<p>Cet exemple calcule le <strong>prix d'une commande</strong> selon une <strong>règle de remise</strong> variable. Chaque stratégie est une fonction qui reçoit la commande et renvoie un montant de remise.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>from dataclasses import dataclass
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>from collections.abc import Callable
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>@dataclass
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>class Commande:
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    montant: float
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    lignes: int
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a># Chaque strategie est une simple fonction, pas une classe
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>def remise_zero(c: Commande) -&gt; float:
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    return 0.0
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>def remise_fidelite(c: Commande) -&gt; float:
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    return c.montant * 0.05
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>def remise_volume(c: Commande) -&gt; float:
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    return 10.0 if c.lignes &gt;= 10 else 0.0
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>def prix_final(c: Commande, remise: Callable[[Commande], float]) -&gt; float:
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>    return c.montant - remise(c)
+</span></code></pre></div>
+<p>Le type <code>Callable[[Commande], float]</code> <strong>documente le contrat</strong> de la stratégie : une fonction qui prend une commande et rend un flottant. La fonction <code>prix_final</code> ne connaît <strong>aucune classe de remise</strong>, elle appelle juste l'objet reçu. On peut même fournir une <strong>lambda</strong> créée sur place pour une promotion ponctuelle.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>commande = Commande(montant=200.0, lignes=12)
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>print("sans remise   :", prix_final(commande, remise_zero))
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>print("fidelite      :", prix_final(commande, remise_fidelite))
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>print("volume        :", prix_final(commande, remise_volume))
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a># On peut aussi passer une lambda a la volee
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>print("promo lambda  :", prix_final(commande, lambda c: c.montant * 0.20))
+</span></code></pre></div>
+<p>Chaque règle produit un <strong>prix distinct</strong> sans qu'on ait écrit la moindre sous-classe :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sans remise   : 200.0
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>fidelite      : 190.0
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>volume        : 190.0
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>promo lambda  : 160.0
+</span></code></pre></div>
+<p>C'est l'un des cas où le patron GoF <strong>s'évapore</strong> presque entièrement. La « hiérarchie de stratégies » se résume à un <strong>paramètre de type fonction</strong>. Ajouter une politique de remise, c'est écrire une <strong>nouvelle fonction</strong>, jamais une classe et son interface.</p>
+<h2 id="lobserver-une-liste-dabonnes-et-des-callbacks">L'Observer : une liste d'abonnés et des callbacks</h2>
+<p>Section intitulée « L'Observer : une liste d'abonnés et des callbacks »</p>
+<p>Le patron <strong>Observer</strong> notifie plusieurs objets quand un <strong>sujet change d'état</strong> : c'est le cœur des systèmes <strong>événementiels</strong>. La version GoF impose une interface <code>Observer</code> avec une méthode <code>update</code>, et chaque abonné est une classe. En Python, un <strong>abonné est simplement une fonction</strong> (un <strong>callback</strong>), et le sujet garde une <strong>liste de fonctions</strong> à rappeler. Le duck typing rend l'interface implicite : tout objet <strong>appelable</strong> convient.</p>
+<p>Ici, un <strong>capteur de température</strong> notifie ses abonnés à chaque mesure. Les abonnés sont deux fonctions aux rôles distincts : journaliser et alerter.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>from collections.abc import Callable
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>class Capteur:
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    def __init__(self) -&gt; None:
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>        self._abonnes: list[Callable[[float], None]] = []
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    def abonner(self, rappel: Callable[[float], None]) -&gt; None:
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>        self._abonnes.append(rappel)
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    def mesurer(self, temperature: float) -&gt; None:
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>        for rappel in self._abonnes:
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>            rappel(temperature)
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>def journaliser(temp: float) -&gt; None:
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>    print(f"[journal] temperature = {temp} C")
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>def alerter(temp: float) -&gt; None:
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>    if temp &gt; 30:
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>        print(f"[alerte] seuil depasse : {temp} C")
+</span></code></pre></div>
+<p>La méthode <code>abonner</code> empile un <strong>callback</strong> dans la liste, et <code>mesurer</code> les <strong>rappelle tous</strong> dans l'ordre. Aucun abonné n'hérite d'une classe de base : ce sont des fonctions ordinaires, ce qui les rend <strong>triviales à tester</strong> isolément.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>capteur = Capteur()
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>capteur.abonner(journaliser)
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>capteur.abonner(alerter)
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>capteur.mesurer(22.5)
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>capteur.mesurer(34.0)
+</span></code></pre></div>
+<p>Les deux abonnés réagissent, mais <code>alerter</code> ne parle qu'au-dessus du <strong>seuil</strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>[journal] temperature = 22.5 C
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>[journal] temperature = 34.0 C
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>[alerte] seuil depasse : 34.0 C
+</span></code></pre></div>
+<h2 id="adapter-et-decorator-deja-natifs-dans-functools">Adapter et Decorator : déjà natifs dans functools</h2>
+<p>Section intitulée « Adapter et Decorator : déjà natifs dans functools »</p>
+<p>Deux patrons GoF sont si bien intégrés au langage qu'on les écrit <strong>sans y penser</strong>. L'<strong>Adapter</strong> convertit une interface vers celle attendue par le code appelant. Le <strong>Decorator</strong> ajoute un comportement autour d'un objet existant sans le modifier. Python fournit une <strong>syntaxe dédiée</strong> pour le second (<code>@</code>) et le module <code>functools</code> pour les deux.</p>
+<p>Un <strong>adaptateur</strong> se réduit souvent à une <strong>fonction de conversion</strong> ou à <code>functools.partial</code>, qui <strong>fige des arguments</strong> d'une fonction existante pour lui donner une nouvelle signature. Voici un adaptateur qui normalise des lignes brutes d'une API tierce vers des flottants exploitables.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>from collections.abc import Iterator
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a># Une API tierce renvoie des lignes brutes
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>def lire_capteur_externe() -&gt; list[str]:
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    return ["21.4;ok", "29.8;ok", "35.1;alerte"]
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a># L'adaptateur convertit vers le format attendu par notre code
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>def temperatures(source) -&gt; Iterator[float]:
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>    for ligne in source():
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>        valeur, _statut = ligne.split(";")
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>        yield float(valeur)
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>import functools
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>def envoyer(canal: str, message: str) -&gt; str:
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>    return f"[{canal}] {message}"
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>envoyer_slack = functools.partial(envoyer, "slack")
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>for valeur in temperatures(lire_capteur_externe):
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>    print(f"temperature normalisee : {valeur}")
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>print(envoyer_slack("deploiement termine"))
+</span></code></pre></div>
+<p>La fonction <code>temperatures</code> <strong>adapte</strong> un format <code>texte;statut</code> vers un flux de nombres, et <code>partial</code> <strong>adapte la signature</strong> de <code>envoyer</code> en une fonction à un seul argument. Le résultat parle de lui-même :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>temperature normalisee : 21.4
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>temperature normalisee : 29.8
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>temperature normalisee : 35.1
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>[slack] deploiement termine
+</span></code></pre></div>
+<p>Le <strong>Decorator</strong>, lui, a carrément donné son nom à une <strong>syntaxe du langage</strong>. Un décorateur enveloppe une fonction pour lui ajouter un comportement transverse - <strong>chronométrage</strong>, <strong>cache</strong>, <strong>journalisation</strong> - sans toucher son code. La bonne pratique impose <code>functools.wraps</code>, qui <strong>préserve le nom et la docstring</strong> de la fonction d'origine.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>import functools
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>import time
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>def chronometrer(fonction):
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    @functools.wraps(fonction)
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    def enveloppe(*args, **kwargs):
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>        debut = time.perf_counter()
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>        resultat = fonction(*args, **kwargs)
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        duree = time.perf_counter() - debut
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>        print(f"{fonction.__name__} a pris {duree:.4f} s")
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>        return resultat
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>    return enveloppe
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>@chronometrer
+</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>def somme_carres(n: int) -&gt; int:
+</span><span id="__span-16-16"><a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>    """Additionne les carres de 0 a n-1."""
+</span><span id="__span-16-17"><a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>    return sum(i * i for i in range(n))
+</span><span id="__span-16-18"><a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>
+</span><span id="__span-16-19"><a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>print("resultat :", somme_carres(1_000_000))
+</span><span id="__span-16-20"><a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>print("nom conserve :", somme_carres.__name__)
+</span><span id="__span-16-21"><a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>print("docstring conservee :", somme_carres.__doc__)
+</span></code></pre></div>
+<p>La sortie montre le comportement ajouté <strong>et</strong> l'identité préservée grâce à <code>wraps</code> (la durée varie selon la machine) :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>somme_carres a pris 0.0347 s
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>resultat : 333332833333500000
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>nom conserve : somme_carres
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>docstring conservee : Additionne les carres de 0 a n-1.
+</span></code></pre></div>
+<p>Autrement dit, quand vous écrivez <code>@functools.lru_cache</code> ou <code>@functools.wraps</code>, vous utilisez le <strong>patron Decorator</strong> industrialisé par la bibliothèque standard. Inutile de réimplémenter le catalogue : le langage l'a <strong>absorbé</strong>.</p>
+<h2 id="ne-plaquez-pas-les-patterns-java-sur-python">Ne plaquez pas les patterns Java sur Python</h2>
+<p>Section intitulée « Ne plaquez pas les patterns Java sur Python »</p>
+<p>La leçon transverse de ce guide tient en une phrase : <strong>un design pattern est une réponse à une contrainte de langage</strong>, pas une vérité universelle. Quand la contrainte disparaît, le patron <strong>disparaît avec elle</strong>. Vouloir reproduire en Python la structure de classes d'un exemple Java aboutit à du code <strong>verbeux</strong>, <strong>plus lent</strong> et paradoxalement <strong>moins lisible</strong> pour un Pythoniste.</p>
+<p>Le tableau suivant résume la <strong>traduction pythonique</strong> de chaque patron abordé. La colonne de droite est presque toujours <strong>plus courte</strong> et plus directe.</p>
+<table>
+<thead>
+<tr>
+<th>Patron GoF</th>
+<th>Réflexe Java</th>
+<th>Version pythonique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Singleton</td>
+<td>Constructeur privé, méthode statique</td>
+<td>Un <strong>module</strong> importable</td>
+</tr>
+<tr>
+<td>Factory</td>
+<td>Classe abstraite + sous-classes</td>
+<td><strong>Dict</strong> de constructeurs ou fonction</td>
+</tr>
+<tr>
+<td>Strategy</td>
+<td>Interface + une classe par variante</td>
+<td><strong>Fonction</strong> passée en argument</td>
+</tr>
+<tr>
+<td>Observer</td>
+<td>Interface <code>Observer</code> par abonné</td>
+<td><strong>Liste</strong> de callbacks</td>
+</tr>
+<tr>
+<td>Adapter</td>
+<td>Classe d'adaptation dédiée</td>
+<td>Fonction ou <code>functools.partial</code></td>
+</tr>
+<tr>
+<td>Decorator</td>
+<td>Classe wrapper implémentant l'interface</td>
+<td>Syntaxe <code>@</code> + <code>functools.wraps</code></td>
+</tr>
+</tbody>
+</table>
+<p>Cela ne veut pas dire que les <strong>classes sont mauvaises</strong>. Elles restent le bon outil quand vous manipulez un <strong>état riche</strong>, un <strong>invariant à protéger</strong> ou une <strong>famille d'objets</strong> aux comportements proches. Le message est de <strong>partir du besoin</strong>, pas du catalogue : écrivez la solution la plus simple qui marche, et laissez le patron <strong>émerger</strong> seulement s'il clarifie l'intention.</p>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li>Un <strong>design pattern</strong> compense une contrainte de langage ; Python en supprime beaucoup avec les <strong>fonctions de première classe</strong> et les <strong>modules</strong>.</li>
+<li>Le <strong>Singleton</strong> se fait le plus proprement avec un <strong>module</strong> ; la version <code>__new__</code> rejoue <code>__init__</code> et crée un <strong>état global</strong> difficile à tester.</li>
+<li>La <strong>Factory</strong> devient un <strong>dictionnaire de constructeurs</strong> : ajouter une variante, c'est ajouter une ligne, pas une classe.</li>
+<li>La <strong>Strategy</strong> se réduit à <strong>passer une fonction</strong> (ou une lambda) en argument, typée <code>Callable</code>.</li>
+<li>L'<strong>Observer</strong> est une <strong>liste de callbacks</strong> rappelés en boucle ; c'est le socle des signaux Django et Flask.</li>
+<li><strong>Adapter</strong> et <strong>Decorator</strong> sont couverts par <code>functools.partial</code>, <code>functools.wraps</code> et la syntaxe <code>@</code>.</li>
+<li>Ne <strong>plaquez pas</strong> une hiérarchie de classes Java sur Python : partez du besoin, laissez le patron émerger.</li>
+</ul>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/cython/">Cython</a> : compiler en C les portions dont la conception est stabilisée, une fois les patrons en place.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

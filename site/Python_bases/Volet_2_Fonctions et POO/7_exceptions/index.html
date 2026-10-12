@@ -1,0 +1,1430 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gérez les erreurs en Python : try/except, lever une exception avec raise, else et finally, exceptions personnalisées et bonnes pratiques de production.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/Python_bases/Volet_2_Fonctions%20et%20POO/7_exceptions/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Exceptions Python : try, except, raise et finally - Concepteur Développeur d'Applications</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#exceptions-python-try-except-raise-et-finally" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-header__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Concepteur Développeur d'Applications
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Exceptions Python : try, except, raise et finally
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-nav__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Concepteur Développeur d'Applications
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/1_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/2_structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/3_liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/4_tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/5_set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/6_dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/7_slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/8_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/9_formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/10_dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/11_enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-gerer-les-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi gérer les exceptions ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprendre-les-types-dexceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprendre les types d'exceptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#utiliser-try-et-except" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser try et except
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capturer-plusieurs-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capturer plusieurs exceptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#utiliser-else-avec-tryexcept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser else avec try...except
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-bloc-finally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le bloc finally
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lever-des-exceptions-avec-raise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lever des exceptions avec raise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creer-ses-propres-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer ses propres exceptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-assertions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les assertions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gestion-des-exceptions-imbriquees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestion des exceptions imbriquées
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonnes-pratiques-en-gestion-dexceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonnes pratiques en gestion d'exceptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depuis-python-311-notes-et-groupes-dexceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Depuis Python 3.11 : notes et groupes d'exceptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-production-journaliser-et-chainer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En production : journaliser et chaîner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-les-exceptions-en-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ : les exceptions en Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="exceptions-python-try-except-raise-et-finally">Exceptions Python : try, except, raise et finally</h1>
+<p>Mis à jour le 1 juillet 2026 Publié le 19 octobre 2024</p>
+<p>Glossaire : activé</p>
+<p>60 min de lecture</p>
+<p><img alt="logo python" src="../../img.png" /></p>
+<p>La <strong>gestion des exceptions</strong> en <a href="/docs/developper/programmation/python/">Python</a> permet de traiter les <strong>erreurs</strong> sans que le programme ne s'arrête brutalement. Le principe : le code risqué va dans un bloc <strong><code>try</code></strong>, la réaction à l'erreur dans un bloc <strong><code>except</code></strong>. Ce guide couvre tout le mécanisme : capturer une ou plusieurs exceptions, les blocs <strong><code>else</code></strong> et <strong><code>finally</code></strong>, <strong>lever</strong> une erreur avec <strong><code>raise</code></strong>, créer ses <strong>exceptions personnalisées</strong> et adopter les bons réflexes en production (journaliser, chaîner, ne pas masquer).</p>
+<p>Il s'adresse aux débutants qui veulent des <strong>scripts robustes</strong> et à celles et ceux qui automatisent des tâches où une erreur non gérée casse tout un traitement. Chaque notion est illustrée par un <strong>exemple</strong> exécutable. Le code a été testé avec <strong>Python 3.12</strong>.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Capturer</strong> une ou plusieurs erreurs avec <code>try</code> / <code>except</code>.</li>
+<li>Utiliser <strong><code>else</code></strong> et <strong><code>finally</code></strong> pour le succès et le nettoyage.</li>
+<li><strong>Lever</strong> vos propres erreurs avec <code>raise</code>, et les <strong>chaîner</strong> avec <code>raise ... from</code>.</li>
+<li>Créer des <strong>exceptions personnalisées</strong> adaptées à votre domaine.</li>
+<li><strong>Journaliser</strong> les erreurs proprement plutôt que de les masquer.</li>
+</ul>
+<h2 id="pourquoi-gerer-les-exceptions">Pourquoi gérer les exceptions ?</h2>
+<p>Section intitulée « Pourquoi gérer les exceptions ? »</p>
+<p>Gérer les <strong>exceptions</strong> permet d'<strong>anticiper les erreurs</strong> potentielles et d'éviter que le programme ne se termine brutalement. Sans gestion des exceptions, une erreur non traitée provoque l'<strong>arrêt immédiat</strong> du programme, souvent avec un message d'erreur peu compréhensible pour l'utilisateur final. En <strong>capturant</strong> et en traitant les exceptions, il est possible de :</p>
+<ul>
+<li>Prévenir les plantages du programme.</li>
+<li>Fournir des messages d'erreur clairs et utiles.</li>
+<li>Libérer proprement les ressources (fichiers, connexions réseau, etc.).</li>
+<li>Maintenir le flux normal du programme en cas d'erreurs mineures.</li>
+</ul>
+<h2 id="comprendre-les-types-dexceptions">Comprendre les types d'exceptions</h2>
+<p>Section intitulée « Comprendre les types d'exceptions »</p>
+<p><strong>Python</strong> dispose de nombreux types d'<strong>exceptions</strong> <strong>intégrées</strong>, chacune correspondant à une <strong>erreur spécifique</strong>. Voici quelques-unes des plus courantes :</p>
+<ul>
+<li><strong>ZeroDivisionError</strong> : Tentative de division par zéro.</li>
+<li><strong>TypeError</strong> : Opération sur un objet d'un type inapproprié.</li>
+<li><strong>ValueError</strong> : Valeur ayant le bon type mais une valeur inappropriée.</li>
+<li><strong>IndexError</strong> : Indice de séquence hors de portée.</li>
+<li><strong>KeyError</strong> : Clé non trouvée dans un dictionnaire.</li>
+<li><strong>AttributeError</strong> : Tentative d'accès à un attribut inexistant d'un objet.</li>
+<li><strong>ImportError</strong> : Échec d'importation d'un module.</li>
+</ul>
+<p><strong>Exemples :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a># ZeroDivisionError
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>print(10 / 0)  # Provoque une ZeroDivisionError
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a># TypeError
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>print('5' + 3)  # Provoque une TypeError
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a># ValueError
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>int('abc')  # Provoque une ValueError
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a># IndexError
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>liste = [1, 2, 3]
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>print(liste[5])  # Provoque une IndexError
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a># KeyError
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>dictionnaire = {'a': 1, 'b': 2}
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>print(dictionnaire['c'])  # Provoque une KeyError
+</span></code></pre></div>
+<p>Comprendre ces exceptions permet de les <strong>anticiper</strong> et de les <strong>gérer correctement</strong> dans le code.</p>
+<h2 id="utiliser-try-et-except">Utiliser try et except</h2>
+<p>Section intitulée « Utiliser try et except »</p>
+<p>Le bloc <code>try...except</code> permet de <strong>capturer</strong> les <strong>exceptions</strong> et de définir une <strong>réponse appropriée</strong>. Le code susceptible de provoquer une exception est placé dans le bloc <code>try</code> et le <strong>traitement de l'erreur</strong> dans le bloc <code>except</code>.</p>
+<p><strong>Syntaxe de base :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>try:
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    ...  # Code susceptible de provoquer une exception
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>except NomDeLException:
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    ...  # Code à exécuter en cas d'exception
+</span></code></pre></div>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>try:
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    num = int(input("Entrez un nombre : "))
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    resultat = 10 / num
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    print(f"Résultat : {resultat}")
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>except ZeroDivisionError:
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    print("Erreur : division par zéro.")
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>except ValueError:
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    print("Erreur : veuillez entrer un nombre valide.")
+</span></code></pre></div>
+<p>Dans cet exemple :</p>
+<ul>
+<li>Si l'utilisateur entre zéro, une <strong>ZeroDivisionError</strong> est levée et gérée.</li>
+<li>Si l'utilisateur entre une valeur non numérique, une <strong>ValueError</strong> est levée et gérée.</li>
+<li>Dans les deux cas, le programme affiche un message d'erreur clair au lieu de se terminer brutalement.</li>
+</ul>
+<h2 id="capturer-plusieurs-exceptions">Capturer plusieurs exceptions</h2>
+<p>Section intitulée « Capturer plusieurs exceptions »</p>
+<p>Il est possible de gérer plusieurs <strong>exceptions</strong> dans un même bloc <code>except</code> en les <strong>regroupant dans un tuple</strong>. Cela permet de traiter de la <strong>même manière</strong> plusieurs types d'exceptions.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>try:
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    num = int(input("Entrez un nombre : "))
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    resultat = 10 / num
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>except (ZeroDivisionError, ValueError) as e:
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    print(f"Erreur : {e}")
+</span></code></pre></div>
+<p>Ici, si une <strong>ZeroDivisionError</strong> ou une <strong>ValueError</strong> est levée, le même bloc <code>except</code> les gère et le <strong>message d'erreur</strong> associé est affiché.</p>
+<h2 id="utiliser-else-avec-tryexcept">Utiliser else avec try...except</h2>
+<p>Section intitulée « Utiliser else avec try...except »</p>
+<p>Le bloc <code>else</code> s'exécute si aucune <strong>exception</strong> n'est levée dans le bloc <code>try</code>. Il est utile pour exécuter du code qui doit seulement s'exécuter si <strong>tout s'est bien passé</strong> dans le <code>try</code>.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>try:
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    num = int(input("Entrez un nombre : "))
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>except ValueError:
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    print("Erreur : veuillez entrer un nombre valide.")
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>else:
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    print(f"Vous avez entré le nombre {num}.")
+</span></code></pre></div>
+<p>Dans cet exemple, le <strong>message de confirmation</strong> n'est affiché que si la <strong>conversion en entier</strong> s'est déroulée <strong>sans erreur</strong>.</p>
+<h2 id="le-bloc-finally">Le bloc finally</h2>
+<p>Section intitulée « Le bloc finally »</p>
+<p>Le bloc <code>finally</code> est exécuté qu'une <strong>exception</strong> ait été levée ou non. Il est utile pour effectuer des <strong>opérations de nettoyage</strong> ou <strong>libérer des ressources</strong>, comme fermer un <strong>fichier</strong> ou une connexion.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>try:
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    num = int(input("Entrez un nombre : "))
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    resultat = 10 / num
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>except ZeroDivisionError:
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    print("Erreur : division par zéro.")
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>except ValueError:
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    print("Erreur : veuillez entrer un nombre valide.")
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>finally:
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    print("Fin de l'opération.")
+</span></code></pre></div>
+<p>Ici, le message "Fin de l'opération." est <strong>toujours affiché</strong>, que le programme ait rencontré une <strong>exception</strong> ou non.</p>
+<h2 id="lever-des-exceptions-avec-raise">Lever des exceptions avec raise</h2>
+<p>Section intitulée « Lever des exceptions avec raise »</p>
+<p>Il est possible de <strong>lever explicitement</strong> une <strong>exception</strong> en utilisant le mot-clé <code>raise</code>. Cela permet de signaler qu'une <strong>condition anormale</strong> s'est produite et de <strong>transférer le contrôle</strong> au bloc <code>except</code> approprié.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>def verifier_age(age):
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    if age &lt; 0:
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        raise ValueError("L'âge ne peut pas être négatif.")
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    elif age &lt; 18:
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        print("Vous êtes mineur.")
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    else:
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        print("Vous êtes majeur.")
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>try:
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    verifier_age(-5)
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>except ValueError as e:
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    print(f"Erreur : {e}")
+</span></code></pre></div>
+<p>Dans cet exemple, la fonction <code>verifier_age</code> lève une <strong>ValueError</strong> si l'<strong>âge est négatif</strong> et le bloc <code>try...except</code> <strong>capture</strong> cette exception pour afficher un message d'erreur.</p>
+<h2 id="creer-ses-propres-exceptions">Créer ses propres exceptions</h2>
+<p>Section intitulée « Créer ses propres exceptions »</p>
+<p>Il est possible de définir des <strong>exceptions personnalisées</strong> en créant des <strong>classes</strong> qui <strong>héritent</strong> de la classe <code>Exception</code>. Cela permet de créer des <strong>erreurs spécifiques</strong> à l'application ou au domaine.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>class TemperatureError(Exception):
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    """Exception levée lorsque la température est invalide."""
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    pass
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>def verifier_temperature(temp):
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    if temp &lt; -273.15:
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>        raise TemperatureError("La température ne peut pas être inférieure au zéro absolu.")
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>try:
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    verifier_temperature(-300)
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>except TemperatureError as e:
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    print(f"Erreur : {e}")
+</span></code></pre></div>
+<p>Dans cet exemple, une <strong>exception personnalisée</strong> <code>TemperatureError</code> est créée pour gérer des erreurs liées à la <strong>température</strong>.</p>
+<h2 id="les-assertions">Les assertions</h2>
+<p>Section intitulée « Les assertions »</p>
+<p>Les <strong>assertions</strong> permettent de vérifier qu'une <strong>condition est vraie</strong> pendant l'exécution du programme. Si la condition est fausse, une <strong>AssertionError</strong> est levée. Elles sont principalement utilisées pendant le <strong>développement</strong> pour détecter des <strong>erreurs de logique</strong>.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>def calculer_factorielle(n):
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    assert n &gt;= 0, "Le nombre doit être positif ou nul."
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    if n == 0:
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        return 1
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    else:
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        return n * calculer_factorielle(n - 1)
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>print(calculer_factorielle(5))  # Affiche 120
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>print(calculer_factorielle(-3))  # Provoque une AssertionError
+</span></code></pre></div>
+<p><strong>Attention</strong> : les assertions peuvent être <strong>désactivées</strong> lors de l'exécution du programme avec l'option <code>-O</code>, il ne faut donc pas les utiliser pour la <strong>gestion des erreurs en production</strong>.</p>
+<h2 id="gestion-des-exceptions-imbriquees">Gestion des exceptions imbriquées</h2>
+<p>Section intitulée « Gestion des exceptions imbriquées »</p>
+<p>Il est possible d'imbriquer des blocs <code>try...except</code> pour gérer des exceptions à différents niveaux.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>try:
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    try:
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>        num = int(input("Entrez un nombre : "))
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        resultat = 10 / num
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    except ZeroDivisionError:
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        print("Erreur : division par zéro.")
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    else:
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        print(f"Résultat : {resultat}")
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>except ValueError:
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    print("Erreur : veuillez entrer un nombre valide.")
+</span></code></pre></div>
+<h2 id="exercice">Exercice</h2>
+<p>Section intitulée « Exercice »</p>
+<p>Cet exercice vous aidera à comprendre comment utiliser les <strong>exceptions</strong> en Python pour gérer des erreurs qui pourraient survenir lors de l'exécution d'un programme. L'idée est de prévoir ces erreurs et d'agir en conséquence pour éviter que le programme ne plante.</p>
+<ul>
+<li>Enoncé</li>
+<li>Réponse</li>
+</ul>
+<p>Vous devez écrire une fonction qui permet de <strong>diviser deux nombres</strong> et de gérer les erreurs possibles lors de cette division. Le but est de comprendre comment utiliser le bloc <code>try/except</code> pour attraper des exceptions courantes, comme la division par zéro ou une entrée non valide.</p>
+<p><strong>Détails de la fonction :</strong></p>
+<ul>
+<li>
+<p>La fonction s'appellera <code>diviser</code>.</p>
+</li>
+<li>
+<p>Elle prendra deux arguments : <code>numérateur</code> et <code>dénominateur</code>.</p>
+</li>
+<li>
+<p>La fonction doit gérer les erreurs suivantes :</p>
+</li>
+<li>
+<p><strong>Division par zéro</strong> : Si le dénominateur est égal à 0, la fonction doit afficher un message d'erreur approprié : "Erreur : Division par zéro non permise."</p>
+</li>
+<li><strong>Entrée non numérique</strong> : Si l'un des deux arguments n'est pas un nombre (par exemple une chaîne de caractères), la fonction doit afficher un message d'erreur : "Erreur : Les deux valeurs doivent être des nombres."</li>
+</ul>
+<h2 id="bonnes-pratiques-en-gestion-dexceptions">Bonnes pratiques en gestion d'exceptions</h2>
+<p>Section intitulée « Bonnes pratiques en gestion d'exceptions »</p>
+<ul>
+<li><strong>Spécifier les exceptions</strong> : Capturer des exceptions spécifiques permet de mieux comprendre et gérer les erreurs. Éviter d'utiliser un <code>except</code> sans préciser le type d'exception.</li>
+<li><strong>Fournir des messages clairs</strong> : Les messages d'erreur doivent être compréhensibles pour l'utilisateur, indiquant ce qui s'est mal passé et, si possible, comment y remédier.</li>
+<li><strong>Ne pas masquer les erreurs</strong> : Éviter de capturer toutes les exceptions sans traitement approprié, car cela peut rendre le débogage difficile.</li>
+<li><strong>Utiliser le bloc finally pour le nettoyage</strong> : S'assurer que les ressources sont correctement libérées, même en cas d'erreur.</li>
+<li><strong>Lever des exceptions au lieu de retourner des codes d'erreur</strong> : Cela rend le code plus clair et facilite la gestion des erreurs.</li>
+<li><strong>Ne pas abuser des exceptions</strong> : Les exceptions doivent être utilisées pour des conditions exceptionnelles, pas pour le contrôle de flux normal du programme.</li>
+</ul>
+<p><strong>Exemple de mauvaise pratique :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>try:
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    traiter_donnees()
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>except Exception:
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    pass  # Mauvaise pratique, toutes les exceptions sont masquées
+</span></code></pre></div>
+<p><strong>Exemple de bonne pratique :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>try:
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    traiter_donnees()
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>except FileNotFoundError as e:
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    # Traitement approprié de l'exception
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    print(f"Erreur : {e}")
+</span></code></pre></div>
+<h2 id="depuis-python-311-notes-et-groupes-dexceptions">Depuis Python 3.11 : notes et groupes d'exceptions</h2>
+<p>Section intitulée « Depuis Python 3.11 : notes et groupes d'exceptions »</p>
+<p>Python <strong>3.11</strong> a modernisé les exceptions sur trois points utiles à connaître.</p>
+<p>Le plus simple et le plus quotidien : <strong><code>add_note()</code></strong> (PEP 678) attache un <strong>contexte</strong> à une exception existante sans la remplacer. La note apparaît ensuite dans la trace :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>try:
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    age = int(valeur)
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>except ValueError as e:
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    e.add_note("Champ 'age' du fichier config.json")
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    raise
+</span></code></pre></div>
+<p>Pour les programmes <strong>concurrents</strong> (asyncio, traitements parallèles), les <strong>groupes d'exceptions</strong> (PEP 654) permettent de lever <strong>plusieurs erreurs à la fois</strong> et de les trier avec la syntaxe <strong><code>except*</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>try:
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    raise ExceptionGroup("plusieurs échecs", [
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>        ValueError("valeur invalide"),
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>        KeyError("clé absente"),
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    ])
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>except* ValueError as groupe:
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    print("valeurs :", [str(e) for e in groupe.exceptions])
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>except* KeyError as groupe:
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    print("clés :", [str(e) for e in groupe.exceptions])
+</span></code></pre></div>
+<p>Enfin, les <strong>messages d'erreur</strong> sont devenus plus précis : la trace <strong>souligne l'expression exacte</strong> qui a échoué (PEP 657), pas seulement le numéro de ligne, ce qui accélère le débogage sans rien changer à votre code.</p>
+<h2 id="en-production-journaliser-et-chainer">En production : journaliser et chaîner</h2>
+<p>Section intitulée « En production : journaliser et chaîner »</p>
+<p>Dans un script d'exemple, <code>print()</code> suffit pour afficher une erreur. Dans un vrai programme, il faut <strong>journaliser</strong> : le module <strong><code>logging</code></strong> enregistre l'erreur avec sa <strong>pile d'appels complète</strong>, horodatée, sans polluer la sortie standard. La fonction <strong><code>logging.exception()</code></strong> est faite pour ça, à appeler dans un bloc <code>except</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>import logging
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>try:
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    resultat = 10 / diviseur
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>except ZeroDivisionError:
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    logging.exception("Échec du calcul")   # message + traceback complet
+</span></code></pre></div>
+<p>Quand vous relancez une erreur sous une forme plus parlante, <strong>chaînez</strong> avec <strong><code>raise ... from</code></strong> : la cause d'origine est conservée, ce qui rend le débogage bien plus simple.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>def charger_config(chemin):
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    try:
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>        with open(chemin, encoding="utf-8") as f:
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>            return f.read()
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    except FileNotFoundError as e:
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>        raise RuntimeError(f"Configuration illisible : {chemin}") from e
+</span></code></pre></div>
+<p>Enfin, quand une erreur précise est <strong>attendue et sans conséquence</strong>, <code>contextlib.suppress</code> exprime l'intention plus clairement qu'un <code>try/except/pass</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>from contextlib import suppress
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>with suppress(FileNotFoundError):
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    os.remove("cache.tmp")   # si le fichier n'existe pas, on ignore
+</span></code></pre></div>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li>Le code risqué va dans <strong><code>try</code></strong>, la réaction dans <strong><code>except</code></strong> : le programme ne s'arrête plus brutalement.</li>
+<li><strong>Ciblez le type précis</strong> (<code>ValueError</code>, <code>KeyError</code>) plutôt qu'un <code>except</code> générique qui masque tout.</li>
+<li><strong><code>else</code></strong> s'exécute si aucune erreur, <strong><code>finally</code></strong> dans tous les cas (nettoyage, libération de ressources).</li>
+<li><strong><code>raise</code></strong> lève une erreur ; <strong><code>raise ... from</code></strong> conserve la cause d'origine pour le débogage.</li>
+<li>Une <strong>exception personnalisée</strong> (classe héritant de <code>Exception</code>) clarifie les erreurs métier.</li>
+<li>Les <strong>assertions</strong> servent au développement, pas à la gestion d'erreurs en production (désactivables avec <code>-O</code>).</li>
+<li>En production, <strong>journalisez</strong> avec <code>logging.exception()</code> au lieu de <code>print()</code>, et <strong>n'avalez jamais</strong> une erreur en silence.</li>
+<li>Depuis <strong>Python 3.11</strong>, <strong><code>add_note()</code></strong> enrichit une erreur de contexte et <strong><code>except*</code></strong> trie les <strong>groupes d'exceptions</strong> (utile en asyncio).</li>
+</ul>
+<h2 id="faq-les-exceptions-en-python">FAQ : les exceptions en Python</h2>
+<p>Section intitulée « FAQ : les exceptions en Python »</p>
+<p>Comment gérer une erreur avec try except en Python ?</p>
+<p>Placez le code risqué dans un bloc try et le traitement de l'erreur dans un bloc except ciblant le type d'exception attendu. Le programme n'est plus interrompu : il exécute le except puis continue. Visez toujours une exception précise (ValueError, KeyError) plutôt qu'un except générique.</p>
+<p>Comment lever une exception avec raise en Python ?</p>
+<p>Utilisez le mot-clé raise suivi d'une exception, par exemple raise ValueError("message"). Cela interrompt la fonction et signale une condition anormale, que l'appelant peut capturer avec try/except. Pour conserver l'erreur d'origine, chaînez avec raise NouvelleErreur(...) from erreur_source.</p>
+<p>Quelle différence entre except, else et finally ?</p>
+<p>except s'exécute quand une exception est levée dans le try. else s'exécute seulement si aucune exception n'a eu lieu. finally s'exécute dans tous les cas, avec ou sans erreur, et sert au nettoyage : fermer un fichier, libérer une connexion. Les trois blocs sont optionnels et complémentaires.</p>
+<p>Comment récupérer le message d'une exception en Python ?</p>
+<p>Capturez l'exception dans une variable avec except TypeErreur as e, puis utilisez str(e) ou une f-string pour afficher le message. Pour journaliser l'erreur complète avec sa pile d'appels, préférez logging.exception("...") à un simple print dans un vrai programme.</p>
+<p>Comment créer une exception personnalisée en Python ?</p>
+<p>Définissez une classe qui hérite de Exception, avec un nom explicite terminant par Error. Vous pouvez la lever avec raise et la capturer comme n'importe quelle exception. Cela rend les erreurs métier claires et permet à l'appelant de traiter spécifiquement vos cas d'erreur.</p>
+<p>Pourquoi éviter except Exception ou un except nu en Python ?</p>
+<p>Un except nu ou except Exception capture tout, y compris des erreurs imprévues, et un pass silencieux les masque : le programme continue dans un état incohérent et le débogage devient très difficile. Capturez le type précis attendu, et si vous attrapez large, journalisez au minimum l'erreur.</p>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/fichiers/">Lire et écrire des fichiers</a> : ouvrir des fichiers en gérant proprement les erreurs d'accès.</li>
+<li><a href="/docs/developper/programmation/python/logging/">Journaliser avec logging</a> : produire des logs exploitables plutôt que des print() éparpillés.</li>
+<li><a href="/docs/developper/programmation/python/requests/">Appeler une API avec requests</a> : gérer les erreurs HTTP, de connexion et de timeout.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

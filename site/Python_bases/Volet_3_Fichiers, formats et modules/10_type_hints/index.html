@@ -1,0 +1,1215 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apprenez les type hints Python : annoter fonctions et variables, typer list/dict, unions X | None, alias, TypedDict et vérifier avec mypy. Guide moderne testé.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/10_type_hints/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Type hints en Python : annoter et vérifier son code (typing) - Concepteur Développeur d'Applications</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#type-hints-en-python-annoter-et-verifier-son-code-typing" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-header__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Concepteur Développeur d'Applications
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Type hints en Python : annoter et vérifier son code (typing)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-nav__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Concepteur Développeur d'Applications
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/1_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/2_structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/3_liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/4_tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/5_set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/6_dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/7_slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/8_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/9_formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/10_dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/11_enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quest-ce-quun-type-hint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qu'est-ce qu'un type hint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annoter-fonctions-et-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annoter fonctions et variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typer-les-collections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typer les collections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#valeurs-optionnelles-et-unions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valeurs optionnelles et unions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alias-de-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alias de type
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifier-son-code-avec-mypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier son code avec mypy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aller-plus-loin-typeddict-protocol-et-generiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aller plus loin : TypedDict, Protocol et génériques
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-annoter-son-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi annoter son code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-les-type-hints-en-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ : les type hints en Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="type-hints-en-python-annoter-et-verifier-son-code-typing">Type hints en Python : annoter et vérifier son code (typing)</h1>
+<p>Publié le 1 juillet 2026</p>
+<p>Glossaire : activé</p>
+<p>30 min de lecture</p>
+<p><img alt="logo python" src="../../img.png" /></p>
+<p><strong>Un type hint est une annotation qui indique le type attendu d'une variable, d'un paramètre ou d'une valeur de retour.</strong> <a href="/docs/developper/programmation/python/">Python</a> reste un langage à <strong>typage dynamique</strong> : ces annotations ne sont <strong>pas vérifiées à l'exécution</strong>, mais elles documentent le code, alimentent l'autocomplétion de l'éditeur et permettent à un outil comme <strong>mypy</strong> d'attraper des bugs <strong>avant</strong> de lancer le programme. Ce guide couvre l'<strong>annotation</strong> des fonctions et variables, le typage des <strong>collections</strong> (<code>list</code>, <code>dict</code>), les <strong>unions</strong> (<code>X | None</code>), les <strong>alias</strong>, et la vérification avec <strong>mypy</strong>.</p>
+<p>Il s'adresse aux développeurs qui veulent un code plus <strong>sûr</strong> et plus <strong>lisible</strong>, et à celles et ceux qui utilisent des outils modernes comme <strong>Pydantic</strong>, <strong>FastAPI</strong>, les <strong>dataclasses</strong> ou <a href="/docs/developper/programmation/python/sqlachemy-1/">SQLAlchemy 2.0</a>, tous bâtis sur les annotations de type. Les exemples ont été exécutés avec <strong>Python 3.12</strong> et vérifiés avec <strong>mypy</strong>.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Annoter</strong> paramètres, valeurs de retour et variables.</li>
+<li><strong>Typer</strong> les collections avec <code>list[int]</code>, <code>dict[str, float]</code>.</li>
+<li>Exprimer une valeur <strong>optionnelle</strong> ou une <strong>union</strong> avec <code>X | None</code>.</li>
+<li>Créer des <strong>alias</strong> de type pour clarifier les signatures.</li>
+<li><strong>Vérifier</strong> votre code avec mypy et comprendre ses limites.</li>
+</ul>
+<h2 id="quest-ce-quun-type-hint">Qu'est-ce qu'un type hint</h2>
+<p>Section intitulée « Qu'est-ce qu'un type hint »</p>
+<p>Un <strong>type hint</strong> (indice de type) est une <strong>annotation</strong> ajoutée au code pour préciser le type attendu. La syntaxe repose sur deux-points pour les variables et paramètres, et sur <code>-&gt;</code> pour la valeur de retour d'une fonction.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>def saluer(nom: str) -&gt; str:
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    return f"Bonjour {nom}"
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>age: int = 30
+</span></code></pre></div>
+<p>Point essentiel : <strong>Python ignore ces annotations à l'exécution</strong>. Elles ne convertissent ni ne valident les valeurs. Un appel avec un mauvais type <strong>s'exécute quand même</strong>.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>def double(x: int) -&gt; int:
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    return x * 2
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>double("oups")   # aucune erreur : renvoie 'oupsoups'
+</span></code></pre></div>
+<p>Les annotations sont donc un <strong>contrat</strong>, pas une contrainte : ce sont des <strong>outils externes</strong> (mypy, l'éditeur) qui les font respecter. C'est ce qui distingue le type hinting d'un vrai typage statique comme en Java.</p>
+<h2 id="annoter-fonctions-et-variables">Annoter fonctions et variables</h2>
+<p>Section intitulée « Annoter fonctions et variables »</p>
+<p>L'usage le plus courant est d'annoter les <strong>paramètres</strong> et la <strong>valeur de retour</strong> d'une fonction. C'est là que les annotations rendent le plus service : elles décrivent le contrat de la fonction d'un coup d'œil.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>def moyenne(notes: list[float]) -&gt; float:
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    return sum(notes) / len(notes)
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>def est_majeur(age: int) -&gt; bool:
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    return age &gt;= 18
+</span></code></pre></div>
+<p>Une fonction qui ne renvoie rien s'annote avec <strong><code>None</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>def afficher(message: str) -&gt; None:
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    print(message)
+</span></code></pre></div>
+<h2 id="typer-les-collections">Typer les collections</h2>
+<p>Section intitulée « Typer les collections »</p>
+<p>Depuis <strong>Python 3.9</strong> (PEP 585), on annote les collections avec les <strong>types natifs</strong> directement suivis de crochets, sans rien importer :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>notes: list[float] = [12.0, 15.5]
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ages: dict[str, int] = {"Alice": 30, "Bob": 25}
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>coord: tuple[int, int] = (10, 20)
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>tags: set[str] = {"prod", "web"}
+</span></code></pre></div>
+<p>Les crochets précisent le <strong>type des éléments</strong> : <code>list[float]</code> est une liste de flottants, <code>dict[str, int]</code> associe des clés <code>str</code> à des valeurs <code>int</code>.</p>
+<h2 id="valeurs-optionnelles-et-unions">Valeurs optionnelles et unions</h2>
+<p>Section intitulée « Valeurs optionnelles et unions »</p>
+<p>Une valeur qui peut être <strong>absente</strong> (<code>None</code>) est très fréquente. Depuis <strong>Python 3.10</strong> (PEP 604), on l'exprime avec l'opérateur <strong><code>|</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>def chercher_utilisateur(nom: str) -&gt; str | None:
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    # renvoie l'email, ou None si l'utilisateur n'existe pas
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    ...
+</span></code></pre></div>
+<p>Le <code>|</code> sert plus largement à décrire une <strong>union</strong> de plusieurs types :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>def normaliser(valeur: int | str) -&gt; str:
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    return str(valeur)
+</span></code></pre></div>
+<h2 id="alias-de-type">Alias de type</h2>
+<p>Section intitulée « Alias de type »</p>
+<p>Quand un type devient long ou revient souvent, un <strong>alias</strong> clarifie les signatures. Depuis <strong>Python 3.12</strong> (PEP 695), on le déclare avec le mot-clé <strong><code>type</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>type Vecteur = list[float]
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>type Coordonnees = dict[str, tuple[float, float]]
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>def norme(v: Vecteur) -&gt; float:
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    return sum(x * x for x in v) ** 0.5
+</span></code></pre></div>
+<p>Sur une version antérieure à 3.12, un simple assignement fait aussi l'affaire : <code>Vecteur = list[float]</code>.</p>
+<h2 id="verifier-son-code-avec-mypy">Vérifier son code avec mypy</h2>
+<p>Section intitulée « Vérifier son code avec mypy »</p>
+<p>Les annotations ne servent vraiment que si un outil les <strong>contrôle</strong>. <strong>mypy</strong> est le vérificateur de type de référence : il analyse le code <strong>sans l'exécuter</strong> et signale les incompatibilités.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>pip install mypy
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>mypy mon_projet/
+</span></code></pre></div>
+<p>Sur un fichier où une variable reçoit le mauvais type, mypy le détecte <strong>avant</strong> l'exécution :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>def double(x: int) -&gt; int:
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    return x * 2
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>resultat: str = double(21)   # bug : double renvoie un int
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>error: Incompatible types in assignment
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>(expression has type "int", variable has type "str")  [assignment]
+</span></code></pre></div>
+<p>C'est tout l'intérêt : attraper une classe entière de bugs <strong>avant</strong> qu'ils n'atteignent la production. On intègre mypy en <a href="/docs/outils/qualite-code/pre-commit/">pre-commit</a> et en <strong>CI/CD</strong> pour qu'il tourne à chaque commit. <strong>pyright</strong> est une alternative rapide, intégrée à <a href="/docs/developper/autres-outils/ide/visual-studio-code/">Visual Studio Code</a>.</p>
+<h2 id="aller-plus-loin-typeddict-protocol-et-generiques">Aller plus loin : TypedDict, Protocol et génériques</h2>
+<p>Section intitulée « Aller plus loin : TypedDict, Protocol et génériques »</p>
+<p>Pour des besoins plus précis, le module <code>typing</code> fournit des outils avancés.</p>
+<p>Un <strong><code>TypedDict</code></strong> décrit la <strong>forme</strong> attendue d'un dictionnaire, pratique pour une réponse JSON ou une configuration :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>from typing import TypedDict
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>class Utilisateur(TypedDict):
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    nom: str
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    age: int
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>u: Utilisateur = {"nom": "Alice", "age": 30}
+</span></code></pre></div>
+<p>Un <strong><code>Protocol</code></strong> définit un <strong>typage structurel</strong> : n'importe quel objet possédant les bonnes méthodes est accepté, sans héritage explicite. C'est le <em>duck typing</em>, mais vérifié.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>from typing import Protocol
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>class Fermable(Protocol):
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    def close(self) -&gt; None: ...
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>def liberer(ressource: Fermable) -&gt; None:
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    ressource.close()   # tout objet avec close() convient
+</span></code></pre></div>
+<p>Enfin, on écrit des <strong>fonctions génériques</strong> avec la syntaxe <strong>PEP 695</strong> (Python 3.12), sans déclarer de <code>TypeVar</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>def premier[T](elements: list[T]) -&gt; T:
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    return elements[0]
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>premier([1, 2, 3])        # mypy sait que le résultat est un int
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>premier(["a", "b"])       # ... et ici un str
+</span></code></pre></div>
+<h2 id="pourquoi-annoter-son-code">Pourquoi annoter son code</h2>
+<p>Section intitulée « Pourquoi annoter son code »</p>
+<p>Adopter les type hints demande un petit effort, vite rentabilisé :</p>
+<ul>
+<li><strong>Moins de bugs</strong> : mypy attrape les erreurs de type avant l'exécution.</li>
+<li><strong>Meilleure autocomplétion</strong> : l'éditeur connaît les types et propose les bonnes méthodes.</li>
+<li><strong>Documentation vivante</strong> : la signature dit exactement ce que la fonction attend et renvoie.</li>
+<li><strong>Écosystème moderne</strong> : <strong>Pydantic</strong>, <strong>FastAPI</strong>, les <strong>dataclasses</strong> et <a href="/docs/developper/programmation/python/sqlachemy-1/">SQLAlchemy 2.0</a> s'appuient sur les annotations pour valider, sérialiser ou générer du code.</li>
+</ul>
+<p>Inutile de tout annoter d'un coup : commencez par les <strong>signatures de fonctions</strong> publiques, là où le contrat compte le plus.</p>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li>Un <strong>type hint</strong> annote le type attendu (<code>x: int</code>, <code>-&gt; str</code>) sans être vérifié à l'exécution.</li>
+<li>La vérification se fait avec un <strong>outil externe</strong> (mypy, pyright), jamais par l'interpréteur.</li>
+<li>Depuis Python 3.9, on type les collections en natif : <strong><code>list[int]</code></strong>, <strong><code>dict[str, float]</code></strong>.</li>
+<li>Depuis Python 3.10, une valeur optionnelle s'écrit <strong><code>X | None</code></strong> (au lieu de <code>Optional[X]</code>).</li>
+<li>Le mot-clé <strong><code>type</code></strong> (3.12) crée des <strong>alias</strong> lisibles.</li>
+<li><strong>mypy</strong> attrape les erreurs de type avant l'exécution ; on l'intègre en pre-commit et en CI.</li>
+<li><strong><code>TypedDict</code></strong> et <strong><code>Protocol</code></strong> affinent le typage des structures et des interfaces.</li>
+<li>Les annotations sont la <strong>base</strong> de Pydantic, FastAPI, des dataclasses et de SQLAlchemy 2.0.</li>
+</ul>
+<h2 id="faq-les-type-hints-en-python">FAQ : les type hints en Python</h2>
+<p>Section intitulée « FAQ : les type hints en Python »</p>
+<p>Qu'est-ce que le type hinting en Python ?</p>
+<p>Le type hinting consiste à annoter le code avec les types attendus, par exemple def f(x: int) -&gt; str. Ces annotations documentent le code, alimentent l'autocomplétion et permettent à mypy de détecter des erreurs avant l'exécution. Elles n'ont aucun effet sur le programme.</p>
+<p>Les annotations de type sont-elles vérifiées à l'exécution en Python ?</p>
+<p>Non. Python ignore les annotations au runtime : elles ne convertissent ni ne valident les valeurs. Un code annoté qui reçoit un mauvais type s'exécute quand même. La vérification se fait en amont avec un outil externe comme mypy ou pyright, ou dans l'éditeur, jamais automatiquement à l'exécution.</p>
+<p>Comment typer une liste ou un dictionnaire en Python ?</p>
+<p>Depuis Python 3.9, on utilise les types natifs entre crochets : list[int] pour une liste d'entiers, dict[str, float] pour un dictionnaire de chaînes vers des flottants, tuple[int, str] ou set[str]. Avant 3.9, il fallait importer List et Dict depuis le module typing, aujourd'hui inutile.</p>
+<p>Comment indiquer qu'une valeur peut être None en Python ?</p>
+<p>Depuis Python 3.10, on écrit le type suivi de | None, par exemple str | None pour une valeur qui est soit une chaîne, soit None. Cette syntaxe remplace Optional[str] du module typing. Le | sert aussi aux unions générales, comme int | str pour une valeur qui accepte deux types.</p>
+<p>Comment vérifier les types d'un projet Python avec mypy ?</p>
+<p>Installez mypy avec pip, puis lancez mypy sur votre fichier ou dossier. Il analyse les annotations et signale les incompatibilités, par exemple une chaîne passée là où un entier est attendu, sans exécuter le code. On l'intègre ensuite en pre-commit et en CI pour vérifier les types à chaque commit.</p>
+<p>À quoi servent TypedDict et Protocol en Python ?</p>
+<p>TypedDict décrit la forme attendue d'un dictionnaire, utile pour du JSON ou une config. Protocol définit un typage structurel : tout objet qui possède les bonnes méthodes est accepté, sans héritage. Les deux affinent les annotations pour des structures et des interfaces précises.</p>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<p>Les annotations prennent tout leur sens avec les outils qui s'en servent.</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/linting/">Analyser son code Python</a> : brancher mypy à côté de <a href="/docs/developper/programmation/python/uv/">Ruff</a> pour un contrôle qualité complet.</li>
+<li><a href="/docs/developper/programmation/python/sqlachemy-1/">SQLAlchemy : modèles typés</a> : un cas concret où les annotations définissent les colonnes.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

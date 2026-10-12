@@ -1,0 +1,1320 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Manipulez fichiers et dossiers avec pathlib : Path, opérateur /, exists, mkdir, read_text, glob, rglob, name/stem/suffix et pourquoi préférer pathlib à os.path. Exemples testés.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/2_pathlib/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Manipuler les chemins en Python avec pathlib (Path) - Concepteur Développeur d'Applications</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#manipuler-les-chemins-en-python-avec-pathlib-path" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-header__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Concepteur Développeur d'Applications
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Manipuler les chemins en Python avec pathlib (Path)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-nav__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Concepteur Développeur d'Applications
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/1_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/2_structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/3_liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/4_tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/5_set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/6_dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/7_slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/8_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/9_formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/10_dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/11_enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creer-un-chemin-avec-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un chemin avec Path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#se-reperer-avec-cwd-et-home" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Se repérer avec cwd et home
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tester-un-chemin-avant-dagir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tester un chemin avant d'agir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creer-des-dossiers-avec-mkdir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer des dossiers avec mkdir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lire-et-ecrire-du-texte-en-une-ligne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lire et écrire du texte en une ligne
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parcourir-une-arborescence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir une arborescence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decomposer-un-chemin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Décomposer un chemin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#normaliser-avec-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Normaliser avec resolve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#renommer-et-supprimer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Renommer et supprimer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-preferer-pathlib-a-ospath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi préférer pathlib à os.path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="manipuler-les-chemins-en-python-avec-pathlib-path">Manipuler les chemins en Python avec pathlib (Path)</h1>
+<p>Publié le 17 juillet 2026</p>
+<p>Glossaire : activé</p>
+<p>30 min de lecture</p>
+<p><img alt="logo python" src="../../img.png" /></p>
+<p><strong>Le module <code>pathlib</code> représente un chemin de fichier comme un objet <code>Path</code>, avec des méthodes lisibles pour tester, composer, lire et parcourir l'arborescence.</strong> Fini d'empiler les appels <code>os.path.join</code>, <code>os.path.exists</code> et <code>os.path.splitext</code> : une seule classe <strong><code>Path</code></strong> remplace une dizaine de fonctions dispersées, avec l'opérateur <strong><code>/</code></strong> pour assembler les chemins comme on lirait une phrase. Ce guide couvre la <strong>composition</strong> de chemins, les <strong>tests</strong> (<code>exists</code>, <code>is_file</code>), la <strong>création</strong> de dossiers, la <strong>lecture-écriture</strong> de texte, le <strong>parcours</strong> avec <code>glob</code> et <code>rglob</code>, et le <strong>comparatif</strong> avec l'ancien <code>os.path</code>.</p>
+<p>Il s'adresse aux développeurs qui écrivent des <strong>scripts <a href="/docs/devops/fondamentaux/">DevOps</a></strong>, manipulent des fichiers de configuration ou traitent des logs, et veulent un code plus <strong>court</strong> et plus <strong>portable</strong> entre <a href="/docs/admin-serveurs/linux/">Linux</a>, macOS et Windows. Les exemples ont été exécutés avec <strong><a href="/docs/developper/programmation/python/">Python</a> 3.12</strong>.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Composer</strong> un chemin avec <code>Path</code> et l'opérateur <code>/</code>.</li>
+<li><strong>Tester</strong> l'existence et la nature d'un chemin (<code>exists</code>, <code>is_file</code>, <code>is_dir</code>).</li>
+<li><strong>Créer</strong> des dossiers et <strong>lire-écrire</strong> du texte en une ligne.</li>
+<li><strong>Parcourir</strong> une arborescence avec <code>iterdir</code>, <code>glob</code> et <code>rglob</code>.</li>
+<li><strong>Extraire</strong> les composants d'un chemin (<code>name</code>, <code>stem</code>, <code>suffix</code>, <code>parent</code>).</li>
+<li>Comprendre <strong>pourquoi préférer pathlib</strong> à <code>os.path</code>.</li>
+</ul>
+<h2 id="creer-un-chemin-avec-path">Créer un chemin avec Path</h2>
+<p>Section intitulée « Créer un chemin avec Path »</p>
+<p>Tout commence par la classe <strong><code>Path</code></strong>, importée depuis le module <code>pathlib</code> de la bibliothèque standard. On lui passe un chemin sous forme de texte, et elle renvoie un <strong>objet chemin</strong> que l'on manipule ensuite par méthodes. Sur Linux et macOS, l'objet concret est une <strong><code>PosixPath</code></strong> ; le code, lui, reste identique quelle que soit la plateforme.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>from pathlib import Path
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>base = Path("projet")
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>print(base)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>print(type(base).__name__)
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>projet
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>PosixPath
+</span></code></pre></div>
+<p>L'atout central de pathlib est l'<strong>opérateur <code>/</code></strong>, détourné pour <strong>assembler des chemins</strong>. Chaque <code>/</code> ajoute un segment, sans se soucier du séparateur de dossier propre au système d'exploitation. Le résultat se lit comme le chemin réel, ce qui rend le code immédiatement compréhensible.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>config = Path("projet") / "config" / "app.toml"
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>print(config)
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>projet/config/app.toml
+</span></code></pre></div>
+<h2 id="se-reperer-avec-cwd-et-home">Se repérer avec cwd et home</h2>
+<p>Section intitulée « Se repérer avec cwd et home »</p>
+<p>Deux méthodes de classe donnent des <strong>points d'ancrage</strong> courants. <strong><code>Path.cwd()</code></strong> renvoie le <strong>répertoire de travail</strong> courant, c'est-à-dire le dossier depuis lequel le script a été lancé. <strong><code>Path.home()</code></strong> renvoie le <strong>dossier personnel</strong> de l'utilisateur, l'équivalent de <code>~</code> sur un terminal. Ces deux points de départ évitent de coder en dur un chemin absolu qui casserait sur une autre machine.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>from pathlib import Path
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>print("Répertoire courant :", Path.cwd().is_dir())
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>print("Dossier personnel :", Path.home().is_dir())
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Répertoire courant : True
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Dossier personnel : True
+</span></code></pre></div>
+<p>À partir de ces ancres, on <strong>compose</strong> vers la cible : <code>Path.home() / ".config" / "monoutil"</code> pointe vers le dossier de configuration de l'utilisateur, sur n'importe quel système Unix.</p>
+<h2 id="tester-un-chemin-avant-dagir">Tester un chemin avant d'agir</h2>
+<p>Section intitulée « Tester un chemin avant d'agir »</p>
+<p>Avant de lire ou d'écrire, on vérifie <strong>ce qui existe vraiment</strong>. Trois méthodes couvrent l'essentiel : <strong><code>.exists()</code></strong> dit si le chemin correspond à quelque chose, <strong><code>.is_file()</code></strong> confirme qu'il s'agit d'un fichier, et <strong><code>.is_dir()</code></strong> qu'il s'agit d'un dossier. Ces tests ne lèvent <strong>jamais d'exception</strong> si le chemin est absent : ils renvoient simplement <code>False</code>.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>from pathlib import Path
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>notes = Path("projet/notes.txt")
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>print("existe :", notes.exists())
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>print("est un fichier :", notes.is_file())
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>print("est un dossier :", notes.is_dir())
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>print("projet est un dossier :", Path("projet").is_dir())
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>existe : True
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>est un fichier : True
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>est un dossier : False
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>projet est un dossier : True
+</span></code></pre></div>
+<p>Ces vérifications servent de <strong>garde-fous</strong> dans un script : tester <code>is_file()</code> avant d'ouvrir un fichier évite un plantage brutal quand le fichier attendu n'a pas été généré.</p>
+<h2 id="creer-des-dossiers-avec-mkdir">Créer des dossiers avec mkdir</h2>
+<p>Section intitulée « Créer des dossiers avec mkdir »</p>
+<p>Pour créer un dossier, <strong><code>.mkdir()</code></strong> suffit, mais ses deux options changent tout dans un script robuste. <strong><code>parents=True</code></strong> crée au passage tous les <strong>dossiers parents</strong> manquants, comme <code>mkdir -p</code> en shell. <strong><code>exist_ok=True</code></strong> évite l'erreur <code>FileExistsError</code> si le dossier est <strong>déjà là</strong>, ce qui rend le script <strong>rejouable</strong> sans planter au second lancement.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>from pathlib import Path
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>logs = Path("projet/data/logs")
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>logs.mkdir(parents=True, exist_ok=True)
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>print("dossier créé :", logs.is_dir())
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a># Rejouer la même ligne ne lève aucune erreur
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>logs.mkdir(parents=True, exist_ok=True)
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>print("rejeu sans erreur : OK")
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>dossier créé : True
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>rejeu sans erreur : OK
+</span></code></pre></div>
+<h2 id="lire-et-ecrire-du-texte-en-une-ligne">Lire et écrire du texte en une ligne</h2>
+<p>Section intitulée « Lire et écrire du texte en une ligne »</p>
+<p>pathlib intègre deux raccourcis qui remplacent l'ouverture manuelle d'un fichier. <strong><code>.write_text()</code></strong> écrit une chaîne complète dans le fichier, en le créant ou en l'écrasant. <strong><code>.read_text()</code></strong> renvoie tout le contenu du fichier sous forme de chaîne. Les deux gèrent l'<strong>ouverture et la fermeture</strong> du fichier pour vous. Précisez toujours <strong><code>encoding="utf-8"</code></strong> pour un comportement identique sur toutes les plateformes.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>from pathlib import Path
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>notes = Path("projet/notes.txt")
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>notes.write_text("première ligne\nseconde ligne\n", encoding="utf-8")
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>contenu = notes.read_text(encoding="utf-8")
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>print(repr(contenu))
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>'première ligne\nseconde ligne\n'
+</span></code></pre></div>
+<p>Ces méthodes sont parfaites pour des <strong>fichiers courts</strong> : une configuration, un petit rapport, un marqueur d'état. Pour un <strong>gros fichier</strong> que l'on traite ligne par ligne, ou pour un accès en flux, l'approche classique avec <code>open()</code> reste préférable, détaillée dans le guide <a href="/docs/developper/programmation/python/fichiers/">lire et écrire un fichier</a>.</p>
+<h2 id="parcourir-une-arborescence">Parcourir une arborescence</h2>
+<p>Section intitulée « Parcourir une arborescence »</p>
+<p>Trois méthodes explorent le contenu d'un dossier, du plus simple au plus puissant. <strong><code>.iterdir()</code></strong> liste le <strong>contenu direct</strong> d'un dossier, fichiers et sous-dossiers confondus, sans descendre plus bas.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>from pathlib import Path
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>base = Path("projet")
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>for entree in sorted(base.iterdir()):
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    nature = "dossier" if entree.is_dir() else "fichier"
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    print(entree, "-&gt;", nature)
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>projet/config -&gt; dossier
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>projet/data -&gt; dossier
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>projet/notes.txt -&gt; fichier
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>projet/rapport.md -&gt; fichier
+</span></code></pre></div>
+<p><strong><code>.glob()</code></strong> filtre par <strong>motif</strong> dans le dossier courant : <code>*.txt</code> ne retient que les fichiers texte. L'astérisque remplace n'importe quelle suite de caractères, mais <strong>ne traverse pas</strong> les sous-dossiers.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>for fichier in sorted(base.glob("*.txt")):
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    print(fichier)
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>projet/notes.txt
+</span></code></pre></div>
+<p><strong><code>.rglob()</code></strong> applique le même motif de façon <strong>récursive</strong>, en descendant dans toute l'arborescence. C'est l'outil idéal pour retrouver tous les fichiers d'un type donné, où qu'ils se trouvent.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>for fichier in sorted(base.rglob("*.csv")):
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    print(fichier)
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>projet/data/mesures.csv
+</span></code></pre></div>
+<h2 id="decomposer-un-chemin">Décomposer un chemin</h2>
+<p>Section intitulée « Décomposer un chemin »</p>
+<p>Un objet <code>Path</code> expose ses <strong>parties</strong> sous forme d'attributs, sans manipulation de chaîne. <strong><code>.name</code></strong> est le nom du fichier complet, <strong><code>.stem</code></strong> le nom sans extension, <strong><code>.suffix</code></strong> l'extension, <strong><code>.parent</code></strong> le dossier contenant, et <strong><code>.parts</code></strong> l'ensemble des segments sous forme de tuple.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>from pathlib import Path
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>p = Path("projet/config/app.toml")
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>print("name   :", p.name)
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>print("stem   :", p.stem)
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>print("suffix :", p.suffix)
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>print("parent :", p.parent)
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>print("parts  :", p.parts)
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>name   : app.toml
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>stem   : app
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>suffix : .toml
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>parent : projet/config
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>parts  : ('projet', 'config', 'app.toml')
+</span></code></pre></div>
+<p>Ces attributs simplifient énormément le <strong>traitement par lot</strong> : renommer une série de fichiers en changeant l'extension, regrouper des logs par dossier parent, ou trier des documents par nom de base devient trivial.</p>
+<h2 id="normaliser-avec-resolve">Normaliser avec resolve</h2>
+<p>Section intitulée « Normaliser avec resolve »</p>
+<p>Un chemin relatif comme <code>projet/../projet/notes.txt</code> contient des <strong>détours</strong> inutiles. <strong><code>.resolve()</code></strong> le transforme en <strong>chemin absolu normalisé</strong> : elle supprime les <code>..</code>, résout les liens symboliques et préfixe le répertoire courant. C'est indispensable pour <strong>comparer deux chemins</strong> de façon fiable ou pour journaliser un emplacement sans ambiguïté.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>from pathlib import Path
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>rel = Path("projet/../projet/notes.txt")
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>absolu = rel.resolve()
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>print("nom :", absolu.name)
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>print("est absolu :", absolu.is_absolute())
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>nom : notes.txt
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>est absolu : True
+</span></code></pre></div>
+<h2 id="renommer-et-supprimer">Renommer et supprimer</h2>
+<p>Section intitulée « Renommer et supprimer »</p>
+<p>Deux méthodes gèrent le <strong>cycle de vie</strong> d'un fichier. <strong><code>.rename()</code></strong> déplace ou renomme un chemin vers une nouvelle cible. <strong><code>.unlink()</code></strong> supprime un fichier ; son option <strong><code>missing_ok=True</code></strong> évite l'erreur si le fichier a déjà disparu, ce qui sécurise un nettoyage rejouable.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>from pathlib import Path
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>base = Path("projet")
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>ancien = base / "rapport.md"
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>nouveau = base / "rapport-2026.md"
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>ancien.rename(nouveau)
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>print("ancien existe :", ancien.exists())
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>print("nouveau existe :", nouveau.exists())
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>
+</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>temp = base / "temporaire.log"
+</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>temp.write_text("jetable", encoding="utf-8")
+</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>temp.unlink()
+</span><span id="__span-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>print("après suppression :", temp.exists())
+</span><span id="__span-22-14"><a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>temp.unlink(missing_ok=True)  # ne lève rien, le fichier est déjà parti
+</span><span id="__span-22-15"><a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>print("nettoyage idempotent : OK")
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>ancien existe : False
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>nouveau existe : True
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>après suppression : False
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>nettoyage idempotent : OK
+</span></code></pre></div>
+<h2 id="pourquoi-preferer-pathlib-a-ospath">Pourquoi préférer pathlib à os.path</h2>
+<p>Section intitulée « Pourquoi préférer pathlib à os.path »</p>
+<p>L'ancienne façon de faire reposait sur le module <strong><code>os.path</code></strong>, une collection de <strong>fonctions</strong> qui prennent des chaînes et en renvoient. Le code s'y lit de l'intérieur vers l'extérieur, en imbriquant les appels, ce qui devient vite illisible. pathlib remplace tout cela par des <strong>méthodes</strong> chaînées sur un objet, dans l'ordre naturel de lecture.</p>
+<p>Le tableau suivant met les deux approches côte à côte sur les opérations les plus courantes. La colonne de droite se lit sans effort, et un seul import suffit là où <code>os.path</code> en demandait plusieurs.</p>
+<table>
+<thead>
+<tr>
+<th>Opération</th>
+<th><code>os.path</code> (ancien)</th>
+<th><code>pathlib</code> (moderne)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Composer</td>
+<td><code>os.path.join("projet", "app.toml")</code></td>
+<td><code>Path("projet") / "app.toml"</code></td>
+</tr>
+<tr>
+<td>Extension</td>
+<td><code>os.path.splitext(chemin)[1]</code></td>
+<td><code>chemin.suffix</code></td>
+</tr>
+<tr>
+<td>Nom du fichier</td>
+<td><code>os.path.basename(chemin)</code></td>
+<td><code>chemin.name</code></td>
+</tr>
+<tr>
+<td>Dossier parent</td>
+<td><code>os.path.dirname(chemin)</code></td>
+<td><code>chemin.parent</code></td>
+</tr>
+<tr>
+<td>Existe</td>
+<td><code>os.path.exists(chemin)</code></td>
+<td><code>chemin.exists()</code></td>
+</tr>
+<tr>
+<td>Chemin absolu</td>
+<td><code>os.path.abspath(chemin)</code></td>
+<td><code>chemin.resolve()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ce même traitement, exécuté dans les deux styles, produit un résultat identique. La différence n'est pas dans la sortie, mais dans la <strong>lisibilité</strong> et la <strong>maintenabilité</strong> du code.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>import os.path
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>from pathlib import Path
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>chemin_os = os.path.join("projet", "config", "app.toml")
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>print("os.path :", os.path.basename(chemin_os), os.path.splitext(chemin_os)[1])
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>chemin = Path("projet") / "config" / "app.toml"
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>print("pathlib :", chemin.name, chemin.suffix)
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>os.path : app.toml .toml
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>pathlib : app.toml .toml
+</span></code></pre></div>
+<p>Depuis Python 3.6, la plupart des fonctions de la bibliothèque standard qui attendent un chemin <strong>acceptent directement un objet <code>Path</code></strong>. Il n'y a donc aucune raison de rester sur <code>os.path</code> pour du code neuf : pathlib est la <strong>recommandation officielle</strong>, plus sûr entre systèmes et nettement plus agréable à relire.</p>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li><strong><code>Path</code></strong> représente un chemin comme un objet muni de méthodes, un seul import remplace tout <code>os.path</code>.</li>
+<li>L'<strong>opérateur <code>/</code></strong> compose les chemins dans l'ordre de lecture, sans se soucier du séparateur système.</li>
+<li><strong><code>Path.cwd()</code></strong> et <strong><code>Path.home()</code></strong> donnent des ancres portables pour construire les chemins.</li>
+<li><strong><code>.exists()</code></strong>, <strong><code>.is_file()</code></strong> et <strong><code>.is_dir()</code></strong> testent un chemin sans lever d'exception.</li>
+<li><strong><code>.mkdir(parents=True, exist_ok=True)</code></strong> crée une arborescence de façon rejouable.</li>
+<li><strong><code>.read_text()</code></strong> et <strong><code>.write_text()</code></strong> lisent et écrivent un fichier court en une ligne.</li>
+<li><strong><code>.iterdir()</code></strong>, <strong><code>.glob()</code></strong> et <strong><code>.rglob()</code></strong> parcourent un dossier, avec motif et récursion.</li>
+<li><strong><code>.name</code></strong>, <strong><code>.stem</code></strong>, <strong><code>.suffix</code></strong>, <strong><code>.parent</code></strong> et <strong><code>.parts</code></strong> décomposent un chemin sans manipuler de chaîne.</li>
+<li>pathlib est la <strong>façon moderne</strong> recommandée, préférable à <code>os.path</code> sur tout code neuf.</li>
+</ul>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<p>pathlib gère les chemins ; ces guides couvrent le contenu des fichiers et l'automatisation qui va avec.</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/json/">Manipuler du JSON</a> : sérialiser et charger des données structurées depuis un fichier.</li>
+<li><a href="/docs/developper/programmation/python/click/">Créer une CLI avec Click</a> : transformer un script qui manipule des fichiers en outil en ligne de commande.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

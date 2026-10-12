@@ -1,38 +1,10 @@
----
-title: "Ensembles Python (set) : créer, opérations et frozenset"
-description: "Maîtrisez les ensembles (set) en Python : créer, ajouter, supprimer les doublons, union et intersection, appartenance rapide, set compréhension et frozenset."
-url: https://blog.stephane-robert.info/docs/developper/programmation/python/set/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.1.4
-author: Stéphane Robert
-publish_date: 2026-07-01T00:00:00.000Z
----
+# Ensembles (set) : créer, opérations et frozenset
 
-Aller au contenu
-
-Développement medium
-
-# Ensembles Python (set) : créer, opérations et frozenset
-
- 
-
-  
-
-Publié le 1 juillet 2026
-
-Glossaire : activé
-
-30 min de lecture
-
-![logo python](../../img.png)
-
-**Un ensemble (`set`) est une collection non ordonnée d'éléments uniques : il supprime automatiquement les doublons.** C'est le quatrième type de collection natif de [Python](/docs/developper/programmation/python/), aux côtés des [listes](/docs/developper/programmation/python/liste/), [tuples](/docs/developper/programmation/python/tuple/) et [dictionnaires](/docs/developper/programmation/python/dictionnaire/). Ce guide couvre la **création** d'un set, l'**ajout** et la **suppression** d'éléments, les **opérations d'ensemble** (union, intersection, différence), le test d'**appartenance** ultra-rapide, les **set comprehensions** et le **frozenset**.
+**Un ensemble (`set`) est une collection non ordonnée d'éléments uniques : il supprime automatiquement les doublons.** C'est le quatrième type de collection natif de Python, aux côtés des listes, tuples et dictionnaires. Ce guide couvre la **création** d'un set, l'**ajout** et la **suppression** d'éléments, les **opérations d'ensemble** (union, intersection, différence), le test d'**appartenance** ultra-rapide, les **set comprehensions** et le **frozenset**.
 
 Il s'adresse aux débutants qui veulent **dédoublonner** des données ou comparer des collections, et à celles et ceux qui cherchent des recherches **performantes**. Un set brille dès qu'on a besoin d'**unicité** ou de tester si une valeur est présente. Tous les exemples ont été exécutés avec **Python 3.12**.
 
 ## Ce que vous allez apprendre
-
-Section intitulée « Ce que vous allez apprendre »
 
 * **Créer** un ensemble et éviter le piège du set vide.
 * **Ajouter** et **supprimer** des éléments proprement.
@@ -42,11 +14,9 @@ Section intitulée « Ce que vous allez apprendre »
 
 ## Qu'est-ce qu'un ensemble
 
-Section intitulée « Qu'est-ce qu'un ensemble »
-
 Un **ensemble** est une collection qui repose sur deux règles simples : ses éléments sont **uniques** (pas de doublon possible) et **non ordonnés** (aucune position, donc pas d'accès par index). Si vous ajoutez deux fois la même valeur, elle n'apparaît qu'une fois.
 
-```
+```py
 s = {1, 2, 3, 2, 1}
 print(s)          # {1, 2, 3}  → les doublons ont disparu
 ```
@@ -59,7 +29,7 @@ Section intitulée « Créer un ensemble »
 
 On crée un set avec des **accolades** `{}` ou avec la fonction **`set()`**. Attention à un piège classique : des accolades **vides** créent un dictionnaire, pas un ensemble.
 
-```
+```py
 fruits = {"pomme", "banane", "cerise"}   # set littéral
 vide = set()                             # ensemble vide
 
@@ -69,7 +39,7 @@ print(type(faux_set))                    # <class 'dict'>
 
 On crée souvent un set **à partir d'une liste**, ce qui la dédoublonne au passage :
 
-```
+```py
 notes = [12, 15, 12, 18, 15]
 uniques = set(notes)
 print(uniques)          # {18, 12, 15}
@@ -77,11 +47,9 @@ print(uniques)          # {18, 12, 15}
 
 ## Ajouter et supprimer des éléments
 
-Section intitulée « Ajouter et supprimer des éléments »
-
 Un set est **modifiable**. On ajoute avec **`add()`** et on retire avec **`discard()`** ou **`remove()`**. La différence entre les deux compte :
 
-```
+```py
 couleurs = {"rouge", "vert"}
 
 couleurs.add("bleu")        # {'rouge', 'vert', 'bleu'}
@@ -96,11 +64,9 @@ couleurs.remove("vert")     # présent : retiré
 
 ## Les opérations d'ensemble
 
-Section intitulée « Les opérations d'ensemble »
-
 C'est la vraie force des sets : combiner deux collections avec les **opérateurs mathématiques**. Chaque opérateur a une **méthode** équivalente, plus lisible pour les débutants.
 
-```
+```py
 a = {1, 2, 3, 4}
 b = {3, 4, 5, 6}
 
@@ -121,18 +87,16 @@ Voici comment lire chaque opération :
 
 On compare aussi deux ensembles avec **`<=`** (sous-ensemble) et **`>=`** (surensemble) :
 
-```
+```py
 print({1, 2} <= a)         # True : {1, 2} est inclus dans a
 print(a.isdisjoint({9}))   # True : aucun élément commun
 ```
 
-### Cas concret : comparer deux listes
-
-Section intitulée « Cas concret : comparer deux listes »
+### Cas concret : comparer deux listes*
 
 Ces opérations répondent à une question fréquente : **qu'est-ce qui a changé** entre deux collections ?
 
-```
+```py
 serveurs_avant = {"web-1", "web-2", "db-1"}
 serveurs_apres = {"web-1", "web-3", "db-1", "db-2"}
 
@@ -145,11 +109,9 @@ En trois lignes, on obtient ce qui a été **ajouté**, **supprimé** et **conse
 
 ## Appartenance : le vrai atout des sets
 
-Section intitulée « Appartenance : le vrai atout des sets »
-
 Tester si une valeur est présente avec **`in`** est **extrêmement rapide** sur un set : le temps est en moyenne **constant** (noté O(1)), quel que soit le nombre d'éléments. Sur une **liste**, la même opération parcourt les éléments un par un (O(n)).
 
-```
+```py
 import timeit
 
 gros_set   = set(range(100_000))
@@ -166,11 +128,9 @@ Sur cet exemple, chercher dans un set est plus de **10 000 fois plus rapide** qu
 
 ## Les set comprehensions
 
-Section intitulée « Les set comprehensions »
-
 Comme les listes et les dictionnaires, les ensembles ont leur **compréhension** : la même syntaxe, mais entre **accolades**, avec dédoublonnage automatique.
 
-```
+```py
 mots = ["chat", "chien", "chat", "oiseau"]
 initiales = {mot[0] for mot in mots}
 print(initiales)      # {'c', 'o'}  → une seule fois chaque initiale
@@ -180,11 +140,9 @@ L'expression `{expression for element in iterable}` construit un set en appliqua
 
 ## frozenset : l'ensemble immuable
 
-Section intitulée « frozenset : l'ensemble immuable »
-
 Le **`frozenset`** est la version **immuable** du set : une fois créé, on ne peut plus le modifier. En échange, il devient **hashable**, ce qui permet de l'utiliser comme **clé de dictionnaire** ou comme **élément d'un autre set**, chose impossible avec un set normal.
 
-```
+```py
 fs = frozenset([1, 2, 3])
 # fs.add(4)   -> AttributeError : frozenset est figé
 
@@ -194,33 +152,6 @@ print(resultats[frozenset(["b", "a"])])   # 'paire AB'
 ```
 
 C'est utile pour représenter des **combinaisons figées** (un couple de tags, un ensemble de permissions) que l'on veut indexer ou stocker.
-
-## Contrôle de connaissances
-
-Section intitulée « Contrôle de connaissances »
-
-Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.
-
-### Contrôle de connaissances
-
-Validez vos connaissances avec ce quiz interactif
-
-**6** questions
-
-**6** min.
-
-**70%** requis
-
-#### Informations
-
-* Le chronomètre démarre au clic sur *Démarrer*
-* Questions à choix multiples, vrai/faux et réponses courtes
-* Vous pouvez naviguer entre les questions
-* Les résultats détaillés sont affichés à la fin
-
-Démarrer le quiz
-
-Lance le quiz et démarre le chronomètre
 
 ## À retenir
 
@@ -234,43 +165,3 @@ Section intitulée « À retenir »
 * La **set compréhension** `{x for x in ...}` construit un set en dédoublonnant.
 * Le **`frozenset`** est immuable et **hashable** : utilisable comme clé de dict ou élément de set.
 * Les éléments d'un set doivent être **hashables** : ni liste, ni dict à l'intérieur.
-
-## FAQ : les ensembles en Python
-
-Section intitulée « FAQ : les ensembles en Python »
-
-Qu'est-ce qu'un set (ensemble) en Python ?
-
-Un set est une collection non ordonnée d'éléments uniques : il supprime automatiquement les doublons. On le crée avec des accolades ou avec set(). Ses éléments doivent être hashables, et l'ordre n'est pas garanti. Il sert au dédoublonnage et aux opérations d'ensemble.
-
-Comment créer un set vide en Python ?
-
-Utilisez set(), pas {}. Les accolades vides créent un dictionnaire vide, pas un ensemble : c'est un piège classique. set() crée un ensemble vide, que l'on remplit ensuite avec add(). Pour créer un set à partir d'une liste, passez la liste à set(), par exemple set(\[1, 2, 2]).
-
-Comment supprimer les doublons d'une liste en Python ?
-
-Convertissez la liste en set, qui élimine les doublons, puis reconvertissez en liste : list(set(ma\_liste)). Cette méthode est la plus rapide, mais elle ne conserve pas l'ordre. Pour garder l'ordre d'apparition, utilisez list(dict.fromkeys(ma\_liste)), qui déduplique tout en préservant la séquence.
-
-Quelles sont les opérations sur les ensembles en Python ?
-
-Les quatre opérations principales sont l'union (a | b), l'intersection (a & b), la différence (a - b) et la différence symétrique (a ^ b). Chacune a une méthode équivalente : union, intersection, difference, symmetric\_difference. On compare aussi avec <= (sous-ensemble) et >= (surensemble).
-
-Quelle différence entre set et frozenset en Python ?
-
-Un set est modifiable : on peut y ajouter ou retirer des éléments. Un frozenset est sa version immuable : une fois créé, on ne peut plus le changer. Comme il est immuable, il est hashable, ce qui permet de l'utiliser comme clé de dictionnaire ou élément d'un autre set.
-
-Quand utiliser un set plutôt qu'une liste en Python ?
-
-Choisissez un set quand les éléments doivent être uniques, quand vous testez souvent l'appartenance (in), ou pour des opérations d'ensemble. Le test in est en moyenne en temps constant sur un set, contre un parcours complet sur une liste. Gardez la liste si l'ordre ou les doublons comptent.
-
-## Pour aller plus loin
-
-Section intitulée « Pour aller plus loin »
-
-* [Le slicing](/docs/developper/programmation/python/slicing/) : découper et transformer vos collections efficacement.
-
-Soutenez-moi !
-
----
-
-Powered by [curl.md](https://curl.md)

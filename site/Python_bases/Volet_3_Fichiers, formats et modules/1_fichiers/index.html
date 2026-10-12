@@ -1,0 +1,1525 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Lire et écrire un fichier en Python avec open() et le bloc with : modes d'accès, encodage UTF-8, CSV/JSON, gestion des exceptions et bonnes pratiques. Exemples testés.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/1_fichiers/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Lire et écrire un fichier en Python (open, with, modes) - Concepteur Développeur d'Applications</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lire-et-ecrire-un-fichier-en-python-open-with-modes" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-header__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Concepteur Développeur d'Applications
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lire et écrire un fichier en Python (open, with, modes)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-nav__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Concepteur Développeur d'Applications
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/1_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/2_structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/3_liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/4_tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/5_set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/6_dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/7_slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/8_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/9_formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/10_dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/11_enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-gerer-les-fichiers-en-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi gérer les fichiers en Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ouvrir-et-fermer-des-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ouvrir et fermer des fichiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lire-des-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lire des fichiers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lire des fichiers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lire-tout-le-contenu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lire tout le contenu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lire-ligne-par-ligne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lire ligne par ligne
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lire-toutes-les-lignes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lire toutes les lignes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iterer-sur-le-fichier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Itérer sur le fichier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ecrire-dans-des-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Écrire dans des fichiers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Écrire dans des fichiers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ecrire-du-texte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Écrire du texte
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ecrire-plusieurs-lignes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Écrire plusieurs lignes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-du-contenu-a-un-fichier-existant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter du contenu à un fichier existant
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modes-douverture-des-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modes d'ouverture des fichiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#utiliser-le-bloc-with" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser le bloc 'with'
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#travailler-avec-differents-formats-de-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Travailler avec différents formats de fichiers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Travailler avec différents formats de fichiers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fichiers-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fichiers CSV
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fichiers-json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fichiers JSON
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-exceptions-liees-aux-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les exceptions liées aux fichiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonnes-pratiques-pour-la-gestion-des-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonnes pratiques pour la gestion des fichiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-questions-frequentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ : questions fréquentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="lire-et-ecrire-un-fichier-en-python-open-with-modes">Lire et écrire un fichier en Python (open, with, modes)</h1>
+<p>Mis à jour le 29 juillet 2026 Publié le 19 octobre 2024</p>
+<p>Glossaire : activé</p>
+<p>65 min de lecture</p>
+<p><img alt="logo python" src="../../img.png" /></p>
+<p>La <strong>gestion des fichiers</strong> est une compétence essentielle en <a href="/docs/developper/programmation/python/">Python</a>. Elle permet de lire, écrire et manipuler des données stockées sur le disque : fichiers texte, <strong>CSV</strong>, <strong>JSON</strong> ou binaires. Ce guide, pour développeurs débutants et intermédiaires, couvre l'ouverture avec <code>open()</code>, la méthode moderne <code>with</code>, les <strong>modes</strong> d'accès, la gestion des <strong>exceptions</strong> et les bonnes pratiques (encodage, <code>pathlib</code>).</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Ouvrir et fermer</strong> un fichier proprement avec <code>open()</code> et le bloc <code>with</code></li>
+<li><strong>Lire</strong> un fichier en entier, ligne par ligne ou dans une liste</li>
+<li><strong>Écrire et ajouter</strong> du contenu avec les modes <code>w</code> et <code>a</code></li>
+<li><strong>Choisir le bon mode</strong> d'ouverture (<code>r</code>, <code>w</code>, <code>a</code>, <code>+</code>, <code>b</code>)</li>
+<li><strong>Manipuler CSV et JSON</strong> avec les modules dédiés</li>
+<li><strong>Gérer les exceptions</strong> (<code>FileNotFoundError</code>, <code>PermissionError</code>) et l'encodage UTF-8</li>
+</ul>
+<h2 id="pourquoi-gerer-les-fichiers-en-python">Pourquoi gérer les fichiers en Python</h2>
+<p>Section intitulée « Pourquoi gérer les fichiers en Python »</p>
+<p>Les fichiers sont un moyen courant de stocker et d'échanger des données. En <strong>Python</strong>, la <strong>gestion des fichiers</strong> permet de :</p>
+<ul>
+<li><strong>Lire</strong> des données depuis des fichiers pour les traiter ou les analyser.</li>
+<li><strong>Écrire</strong> des données dans des fichiers pour les sauvegarder ou les partager.</li>
+<li><strong>Manipuler</strong> différents types de fichiers, tels que les fichiers texte, CSV, JSON, etc.</li>
+<li><strong>Automatiser</strong> des tâches liées au traitement de données, comme la génération de rapports ou la transformation de données.</li>
+</ul>
+<p>Comprendre comment <strong>interagir avec les fichiers</strong> permet de développer des <strong>applications</strong> plus complètes, capables de <strong>persister</strong> leurs données.</p>
+<h2 id="ouvrir-et-fermer-des-fichiers">Ouvrir et fermer des fichiers</h2>
+<p>Section intitulée « Ouvrir et fermer des fichiers »</p>
+<p>Pour travailler avec un fichier en <strong>Python</strong>, il faut d'abord l'<strong>ouvrir</strong> en utilisant la fonction intégrée <code>open()</code>. Cette fonction retourne un <strong>objet fichier</strong> qui peut être utilisé pour lire ou écrire dans le fichier. Une fois les opérations terminées, il est important de <strong>fermer</strong> le fichier en appelant la méthode <code>close()</code> pour <strong>libérer les ressources</strong>.</p>
+<p><strong>Syntaxe de base :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>fichier = open('chemin/vers/fichier.txt', mode)
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a># Opérations sur le fichier
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>fichier.close()
+</span></code></pre></div>
+<p>Le paramètre <code>mode</code> spécifie le mode d'ouverture du fichier, comme lecture ou écriture.</p>
+<p><strong>Exemple d'ouverture en lecture :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>fichier = open('donnees.txt', 'r')
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a># Lecture du fichier
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>fichier.close()
+</span></code></pre></div>
+<p><strong>Exemple d'ouverture en écriture :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>fichier = open('resultats.txt', 'w')
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a># Écriture dans le fichier
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>fichier.close()
+</span></code></pre></div>
+<p>Il est essentiel de fermer le fichier après utilisation pour éviter les <strong>fuites de ressources</strong> et les problèmes de <strong>corruption de données</strong>.</p>
+<h2 id="lire-des-fichiers">Lire des fichiers</h2>
+<p>Section intitulée « Lire des fichiers »</p>
+<p>Une fois le fichier ouvert en <strong>mode lecture</strong>, plusieurs méthodes permettent de lire son contenu : <code>read()</code>, <code>readline()</code>, <code>readlines()</code> ou l'<strong>itération</strong> directe.</p>
+<h3 id="lire-tout-le-contenu">Lire tout le contenu</h3>
+<p>Section intitulée « Lire tout le contenu »</p>
+<p>La méthode <code>read()</code> lit <strong>tout le contenu</strong> du fichier et le retourne sous forme de <strong>chaîne de caractères</strong>.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>fichier = open('donnees.txt', 'r')
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>contenu = fichier.read()
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>print(contenu)
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>fichier.close()
+</span></code></pre></div>
+<h3 id="lire-ligne-par-ligne">Lire ligne par ligne</h3>
+<p>Section intitulée « Lire ligne par ligne »</p>
+<p>La méthode <code>readline()</code> lit une <strong>seule ligne</strong> à la fois, pratique pour un traitement <strong>incrémental</strong>.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>fichier = open('donnees.txt', 'r')
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ligne = fichier.readline()
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>while ligne:
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    print(ligne.strip())
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    ligne = fichier.readline()
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>fichier.close()
+</span></code></pre></div>
+<h3 id="lire-toutes-les-lignes">Lire toutes les lignes</h3>
+<p>Section intitulée « Lire toutes les lignes »</p>
+<p>La méthode <code>readlines()</code> retourne une <strong>liste</strong> contenant <strong>toutes les lignes</strong> du fichier, chargée entièrement en <strong>mémoire</strong>.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>fichier = open('donnees.txt', 'r')
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>lignes = fichier.readlines()
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>for ligne in lignes:
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    print(ligne.strip())
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>fichier.close()
+</span></code></pre></div>
+<h3 id="iterer-sur-le-fichier">Itérer sur le fichier</h3>
+<p>Section intitulée « Itérer sur le fichier »</p>
+<p>Il est également possible d'itérer directement sur l'objet fichier.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>fichier = open('donnees.txt', 'r')
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>for ligne in fichier:
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    print(ligne.strip())
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>fichier.close()
+</span></code></pre></div>
+<p>Cette méthode est <strong>efficace</strong> pour les <strong>fichiers volumineux</strong> car elle lit une ligne à la fois, sans tout charger en <strong>mémoire</strong>.</p>
+<h2 id="ecrire-dans-des-fichiers">Écrire dans des fichiers</h2>
+<p>Section intitulée « Écrire dans des fichiers »</p>
+<p>Pour écrire dans un fichier, il faut l'ouvrir en <strong>mode écriture</strong> (<code>'w'</code>), <strong>ajout</strong> (<code>'a'</code>) ou <strong>lecture-écriture</strong> (<code>'r+'</code>).</p>
+<h3 id="ecrire-du-texte">Écrire du texte</h3>
+<p>Section intitulée « Écrire du texte »</p>
+<p>La méthode <code>write()</code> permet d'écrire une <strong>chaîne de caractères</strong> dans le fichier, sans <strong>saut de ligne</strong> automatique.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>fichier = open('resultats.txt', 'w')
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>fichier.write('Ceci est un test.\n')
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>fichier.write('Écriture dans un fichier en Python.\n')
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>fichier.close()
+</span></code></pre></div>
+<h3 id="ecrire-plusieurs-lignes">Écrire plusieurs lignes</h3>
+<p>Section intitulée « Écrire plusieurs lignes »</p>
+<p>Il est possible d'écrire une <strong>liste de lignes</strong> en une fois avec la méthode <code>writelines()</code>.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>lignes = ['Ligne 1\n', 'Ligne 2\n', 'Ligne 3\n']
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>fichier = open('resultats.txt', 'w')
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>fichier.writelines(lignes)
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>fichier.close()
+</span></code></pre></div>
+<h3 id="ajouter-du-contenu-a-un-fichier-existant">Ajouter du contenu à un fichier existant</h3>
+<p>Section intitulée « Ajouter du contenu à un fichier existant »</p>
+<p>En ouvrant le fichier en <strong>mode ajout</strong> (<code>'a'</code>), le nouveau contenu est ajouté à la <strong>fin du fichier</strong> sans <strong>effacer le contenu existant</strong>.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>fichier = open('resultats.txt', 'a')
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>fichier.write('Nouvelle ligne ajoutée.\n')
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>fichier.close()
+</span></code></pre></div>
+<h2 id="modes-douverture-des-fichiers">Modes d'ouverture des fichiers</h2>
+<p>Section intitulée « Modes d'ouverture des fichiers »</p>
+<p>Le paramètre <code>mode</code> de la fonction <code>open()</code> détermine comment le fichier est ouvert : <strong>lecture</strong>, <strong>écriture</strong>, <strong>ajout</strong> ou <strong>binaire</strong>.</p>
+<ul>
+<li><code>'r'</code> : Lecture seule. Le fichier doit exister.</li>
+<li><code>'w'</code> : Écriture seule. Crée un nouveau fichier ou écrase le fichier existant.</li>
+<li><code>'a'</code> : Ajout. Écrit à la fin du fichier s'il existe, sinon le crée.</li>
+<li><code>'r+'</code> : Lecture et écriture. Le fichier doit exister.</li>
+<li><code>'w+'</code> : Lecture et écriture. Crée un nouveau fichier ou écrase le fichier existant.</li>
+<li><code>'a+'</code> : Lecture et ajout. Lit et ajoute à la fin du fichier.</li>
+</ul>
+<p>On peut ajouter <code>'b'</code> pour le <strong>mode binaire</strong> (par exemple, <code>'rb'</code> pour lire une <strong>image</strong> ou tout <strong>fichier non texte</strong>).</p>
+<p><strong>Exemple d'ouverture en mode binaire :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>fichier = open('image.png', 'rb')
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>contenu = fichier.read()
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>fichier.close()
+</span></code></pre></div>
+<h2 id="utiliser-le-bloc-with">Utiliser le bloc 'with'</h2>
+<p>Section intitulée « Utiliser le bloc 'with' »</p>
+<p>L'utilisation du mot-clé <code>with</code> permet de gérer automatiquement l'ouverture et la <strong>fermeture du fichier</strong>, même en cas d'<strong>exception</strong>. Cela rend le code plus <strong>sûr</strong> et plus <strong>lisible</strong>.</p>
+<p><strong>Syntaxe :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>with open('chemin/vers/fichier.txt', mode) as fichier:
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    ...  # Opérations sur le fichier
+</span></code></pre></div>
+<p>Le fichier est automatiquement fermé à la fin du bloc <code>with</code>.</p>
+<p><strong>Exemple :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>with open('donnees.txt', 'r') as fichier:
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    for ligne in fichier:
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>        print(ligne.strip())
+</span></code></pre></div>
+<h2 id="travailler-avec-differents-formats-de-fichiers">Travailler avec différents formats de fichiers</h2>
+<p>Section intitulée « Travailler avec différents formats de fichiers »</p>
+<h3 id="fichiers-csv">Fichiers CSV</h3>
+<p>Section intitulée « Fichiers CSV »</p>
+<p>Les fichiers <strong>CSV</strong> (Comma-Separated Values) sont couramment utilisés pour stocker des <strong>données tabulaires</strong>, comme un export de <strong>tableur</strong>.</p>
+<p><strong>Lecture d'un fichier CSV :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>import csv
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>with open('donnees.csv', 'r') as fichier_csv:
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    lecteur = csv.reader(fichier_csv)
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    for ligne in lecteur:
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>        print(ligne)
+</span></code></pre></div>
+<p><strong>Écriture dans un fichier CSV :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>import csv
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>donnees = [['Nom', 'Age'], ['Alice', '30'], ['Bob', '25']]
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>with open('resultats.csv', 'w', newline='') as fichier_csv:
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    ecrivain = csv.writer(fichier_csv)
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    ecrivain.writerows(donnees)
+</span></code></pre></div>
+<h3 id="fichiers-json">Fichiers JSON</h3>
+<p>Section intitulée « Fichiers JSON »</p>
+<p>Les fichiers <strong>JSON</strong> (JavaScript Object Notation) sont utilisés pour stocker des <strong>données structurées</strong> de manière <strong>hiérarchique</strong>, idéales pour les échanges d'API.</p>
+<p><strong>Lecture d'un fichier JSON :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>import json
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>with open('donnees.json', 'r') as fichier_json:
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    donnees = json.load(fichier_json)
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    print(donnees)
+</span></code></pre></div>
+<p><strong>Écriture dans un fichier JSON :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>import json
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>donnees = {'nom': 'Alice', 'age': 30, 'ville': 'Paris'}
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>with open('resultats.json', 'w') as fichier_json:
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    json.dump(donnees, fichier_json)
+</span></code></pre></div>
+<h2 id="les-exceptions-liees-aux-fichiers">Les exceptions liées aux fichiers</h2>
+<p>Section intitulée « Les exceptions liées aux fichiers »</p>
+<p>Lors de la <strong>gestion des fichiers</strong>, plusieurs <strong>exceptions</strong> peuvent survenir, comme <code>FileNotFoundError</code>, <code>PermissionError</code> ou <code>IOError</code>. Il est important de gérer ces exceptions pour rendre le programme plus <strong>robuste</strong> et éviter un <strong>plantage</strong>.</p>
+<p><strong>Exemple de gestion d'exception :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>try:
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    with open('inexistant.txt', 'r') as fichier:
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>        contenu = fichier.read()
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>except FileNotFoundError:
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    print("Erreur : le fichier n'a pas été trouvé.")
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>except PermissionError:
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    print("Erreur : permissions insuffisantes pour ouvrir le fichier.")
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>except Exception as e:
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>    print(f"Erreur inattendue : {e}")
+</span></code></pre></div>
+<h2 id="exercice">Exercice</h2>
+<p>Section intitulée « Exercice »</p>
+<ul>
+<li>Enoncé</li>
+<li>Réponse</li>
+</ul>
+<p>L'objectif de ce programme est de <strong>lire un fichier texte</strong> contenant des informations sur des utilisateurs, <strong>traiter ces informations</strong> et les <strong>afficher de manière formatée</strong>. Le programme est conçu pour gérer les erreurs courantes, comme l'absence du fichier ou un mauvais formatage des données dans le fichier.</p>
+<p><strong>Ce que doit contenir le programme :</strong></p>
+<ol>
+<li>
+<p><strong>Une fonction pour lire le fichier</strong> : Le programme lit un fichier texte contenant des informations utilisateur. Le fichier contient plusieurs lignes, chaque ligne ayant le format : <code>nom,age,ville</code>.</p>
+</li>
+<li>
+<p><strong>Une fonction pour traiter les lignes</strong> : Le programme doit analyser chaque ligne, en extraire les informations et les traiter.</p>
+</li>
+<li>
+<p><strong>Une fonction pour afficher les informations</strong> : Le programme doit afficher les informations extraites (nom, âge, ville) de manière lisible.</p>
+</li>
+<li>
+<p><strong>Gestion des erreurs</strong> :</p>
+</li>
+<li>
+<p>Gérer les erreurs lorsque le fichier est absent (afficher un message approprié).</p>
+</li>
+<li>
+<p>Gérer les erreurs lorsque certaines lignes sont mal formatées (afficher un message indiquant la ligne problématique).</p>
+</li>
+<li>
+<p><strong>Une fonction principale</strong> : C'est le point d'entrée du programme qui gère l'exécution des différentes étapes.</p>
+</li>
+</ol>
+<p><strong>Fonctionnement du programme :</strong></p>
+<ol>
+<li>
+<p><strong>Lecture du fichier texte</strong> :</p>
+</li>
+<li>
+<p>Le programme commence par lire un fichier texte contenant des informations d'utilisateurs.</p>
+</li>
+<li>
+<p>Le fichier à lire s'appelle <code>utilisateurs.txt</code> et doit être placé dans le même répertoire que le programme.</p>
+</li>
+<li>
+<p>Chaque ligne du fichier doit être formatée comme ceci : <code>nom,âge,ville</code>. Par exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>Alice,30,Paris
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>Bob,25,Lyon
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Gestion des erreurs lors de la lecture</strong> :</p>
+</li>
+<li>
+<p>Si le fichier n'existe pas, le programme affiche un message d'erreur : <code>Erreur : Le fichier 'utilisateurs.txt' n'a pas été trouvé.</code></p>
+</li>
+<li>
+<p>Si le fichier est trouvé, il lit toutes les lignes et les renvoie pour être traitées.</p>
+</li>
+<li>
+<p><strong>Traitement des lignes</strong> :</p>
+</li>
+<li>
+<p>Le programme analyse chaque ligne lue à partir du fichier.</p>
+</li>
+<li>Il s'attend à ce que chaque ligne soit correctement formatée avec trois éléments séparés par des virgules : <code>nom, âge, ville</code>.</li>
+<li>
+<p>Si une ligne n'est pas correctement formatée, le programme affiche un message d'erreur spécifique à cette ligne : <code>Erreur de format : 'ligne' ne contient pas les informations attendues.</code></p>
+</li>
+<li>
+<p><strong>Affichage des informations</strong> :</p>
+</li>
+<li>
+<p>Pour chaque ligne correctement formatée, le programme affiche les informations de l'utilisateur de manière claire : <code>Nom: Alice, Âge: 30, Ville: Paris</code></p>
+</li>
+<li>
+<p><strong>Exécution du programme</strong> :</p>
+</li>
+<li>Lorsque le programme est lancé, il exécute la fonction principale, qui lit le fichier, traite les lignes et affiche les résultats.</li>
+</ol>
+<h2 id="bonnes-pratiques-pour-la-gestion-des-fichiers">Bonnes pratiques pour la gestion des fichiers</h2>
+<p>Section intitulée « Bonnes pratiques pour la gestion des fichiers »</p>
+<ul>
+<li><strong>Utiliser le bloc <code>with</code></strong> pour assurer la fermeture automatique des fichiers.</li>
+<li><strong>Gérer les exceptions</strong> pour informer l'utilisateur en cas d'erreur.</li>
+<li><strong>Spécifier le bon encodage</strong> lors de l'ouverture des fichiers texte (par défaut <code>'utf-8'</code>).</li>
+</ul>
+<p><strong>Exemple avec encodage :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>with open('donnees.txt', 'r', encoding='utf-8') as fichier:
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    contenu = fichier.read()
+</span></code></pre></div>
+<ul>
+<li><strong>Éviter d'utiliser des chemins de fichiers en dur</strong>. Utiliser le module <code>os</code> ou <code>pathlib</code> pour construire des chemins indépendants du système d'exploitation.</li>
+</ul>
+<p><strong>Exemple avec <code>pathlib</code> :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>from pathlib import Path
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>chemin = Path('dossier') / 'fichier.txt'
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>with open(chemin, 'r') as fichier:
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    contenu = fichier.read()
+</span></code></pre></div>
+<ul>
+<li><strong>Ne pas oublier de fermer les fichiers</strong> si le bloc <code>with</code> n'est pas utilisé.</li>
+</ul>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li><strong><code>with open(chemin, mode, encoding='utf-8') as f:</code></strong> est la façon moderne d'ouvrir un fichier : il se ferme tout seul.</li>
+<li><strong>Modes</strong> : <code>'r'</code> lecture, <code>'w'</code> écriture (écrase), <code>'a'</code> ajout, <code>'b'</code> binaire, <code>'+'</code> lecture-écriture.</li>
+<li><strong>Lire</strong> : <code>read()</code> tout le contenu, <code>readlines()</code> une liste de lignes, ou <strong>itérer</strong> sur le fichier (le plus économe en mémoire).</li>
+<li><strong>Toujours préciser <code>encoding='utf-8'</code></strong> pour éviter les <code>UnicodeDecodeError</code> selon la plateforme.</li>
+<li><strong>CSV et JSON</strong> ont leurs modules dédiés (<code>csv</code>, <code>json</code>) plutôt qu'un parsing manuel.</li>
+<li><strong>Gérer les exceptions</strong> <code>FileNotFoundError</code> et <code>PermissionError</code>, et construire les chemins avec <strong><code>pathlib</code></strong>.</li>
+</ul>
+<h2 id="faq-questions-frequentes">FAQ : questions fréquentes</h2>
+<p>Section intitulée « FAQ : questions fréquentes »</p>
+<p>Comment lire un fichier en Python ?</p>
+<p>Ouvrez le fichier avec open() dans un bloc with, puis lisez-le : read() pour tout le contenu, readlines() pour une liste de lignes, ou itérez directement sur l'objet fichier ligne par ligne. Le bloc with referme le fichier automatiquement.</p>
+<p>Pourquoi utiliser with open() en Python ?</p>
+<p>Le bloc with ferme automatiquement le fichier à la fin, même si une exception survient. Cela évite les fuites de ressources et les fichiers laissés ouverts, contrairement à open()/close() manuel où un oubli ou une erreur laisse le fichier ouvert.</p>
+<p>Quels sont les modes d'ouverture de fichier en Python ?</p>
+<p>'r' lecture (le fichier doit exister), 'w' écriture (crée ou écrase), 'a' ajout en fin de fichier. Ajoutez '+' pour lecture-écriture (r+, w+, a+) et 'b' pour le mode binaire (rb, wb). Le mode par défaut est 'r'.</p>
+<p>Comment éviter les erreurs d'encodage en lisant un fichier ?</p>
+<p>Précisez toujours encoding='utf-8' dans open() : open('f.txt', 'r', encoding='utf-8'). Sans cela, Python utilise l'encodage par défaut du système, ce qui provoque des UnicodeDecodeError ou des caractères accentués corrompus selon la plateforme.</p>
+<p>Comment lire un gros fichier sans saturer la mémoire ?</p>
+<p>Itérez ligne par ligne sur l'objet fichier au lieu de read() ou readlines() qui chargent tout en mémoire. La boucle for ligne in fichier ne garde qu'une ligne à la fois, ce qui permet de traiter des fichiers de plusieurs Go.</p>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/modules/">Les modules et packages</a> : Ranger vos fonctions de lecture et d'écriture dans des fichiers réutilisables.</li>
+<li><a href="/docs/developper/programmation/python/json/">Manipuler du JSON</a> : Lire et écrire des données structurées plutôt que du texte brut.</li>
+<li><a href="/docs/developper/programmation/python/yaml/">Manipuler du YAML</a> : Le format des fichiers de configuration, avec les mêmes mécanismes d'ouverture.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

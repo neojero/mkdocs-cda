@@ -1,0 +1,1868 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Appeler une API REST en Python avec requests : méthodes HTTP GET/POST/PUT/DELETE, gestion des erreurs, timeout, authentification et vérification TLS. Exemples testés.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/12_api_request/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Appeler une API REST en Python avec requests (GET, POST) - Concepteur Développeur d'Applications</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#appeler-une-api-rest-en-python-avec-requests-get-post" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-header__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Concepteur Développeur d'Applications
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Appeler une API REST en Python avec requests (GET, POST)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-nav__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Concepteur Développeur d'Applications
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/1_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/2_structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/3_liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/4_tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/5_set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/6_dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/7_slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/8_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/9_formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/10_dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/11_enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprendre-les-bases-dune-api-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprendre les bases d’une API REST
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comprendre les bases d’une API REST">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ressources-et-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ressources et endpoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methodes-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthodes HTTP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structure-json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure JSON
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codes-de-retour-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codes de retour HTTP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authentification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preparer-son-environnement-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Préparer son environnement Python
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Préparer son environnement Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creer-un-environnement-virtuel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un environnement virtuel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installer-la-bibliotheque-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer la bibliothèque requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creer-une-structure-de-script-claire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer une structure de script claire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utiliser-un-fichier-env-pour-les-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser un fichier .env pour les secrets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#utiliser-la-bibliotheque-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser la bibliothèque requests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Utiliser la bibliothèque requests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lire-une-ressource-avec-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lire une ressource avec GET
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creer-une-tache-avec-post" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer une tâche avec POST
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifier-une-tache-avec-put" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier une tâche avec PUT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mise-a-jour-partielle-avec-patch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mise à jour partielle avec PATCH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-une-tache-avec-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer une tâche avec DELETE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gerer-les-erreurs-et-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gérer les erreurs et exceptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gérer les erreurs et exceptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verifier-les-codes-de-statut-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier les codes de statut HTTP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lever-automatiquement-les-erreurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lever automatiquement les erreurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capturer-les-erreurs-reseau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capturer les erreurs réseau
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-des-delais-dattente-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter des délais d'attente (timeout)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#journaux-derreur-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Journaux d’erreur (logging)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#travailler-avec-des-api-securisees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Travailler avec des API sécurisées
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Travailler avec des API sécurisées">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentification-http-basic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentification HTTP Basic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authentification-par-cle-api-api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentification par clé API (API Key)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authentification par clé API (API Key)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dans-les-en-tetes-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dans les en-têtes HTTP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#en-parametre-de-requete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En paramètre de requête
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jeton-bearer-oauth2-jwt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jeton Bearer (OAuth2, JWT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oauth2-jeton-via-identifiants-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OAuth2, Jeton via identifiants client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sessions-persistantes-avec-requestssession" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessions persistantes avec requests.Session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonnes-pratiques-pour-securiser-lauthentification-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonnes pratiques pour sécuriser l’authentification API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bonnes pratiques pour sécuriser l’authentification API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ne-jamais-coder-en-dur-une-cle-ou-un-mot-de-passe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ne jamais coder en dur une clé ou un mot de passe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utiliser-un-fichier-env-pour-stocker-les-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser un fichier .env pour stocker les secrets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chiffrer-les-echanges-https-obligatoire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chiffrer les échanges (HTTPS obligatoire)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ne-jamais-desactiver-la-verification-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ne jamais désactiver la vérification TLS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stocker-les-logs-derreurs-sans-exposer-les-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stocker les logs d’erreurs sans exposer les secrets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#revoir-et-securiser-les-depots-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revoir et sécuriser les dépôts Git
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-questions-frequentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ : questions fréquentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="appeler-une-api-rest-en-python-avec-requests-get-post">Appeler une API REST en Python avec requests (GET, POST)</h1>
+<p>Mis à jour le 29 juillet 2026 Publié le 3 novembre 2024</p>
+<p>Glossaire : activé</p>
+<p>60 min de lecture</p>
+<p><img alt="logo python" src="../../img.png" /></p>
+<p>Les <strong>API REST</strong> sont aujourd'hui omniprésentes : services de géolocalisation, paiements en ligne, données météorologiques, réseaux sociaux... La capacité à communiquer avec ces interfaces depuis <a href="/docs/developper/programmation/python/">Python</a> est devenue essentielle pour tout développeur. Qu'il s'agisse d'automatiser des processus métier, de récupérer des données externes ou d'intégrer des services tiers dans vos applications, les API REST constituent le pont qui relie votre code au monde extérieur. La bibliothèque <strong><code>requests</code></strong> de Python transforme cette communication en une tâche intuitive et élégante, permettant d'effectuer des <strong>requêtes HTTP</strong> complexes avec seulement quelques lignes de code.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Comprendre une API REST</strong> : ressources, endpoints, méthodes HTTP, codes de statut</li>
+<li><strong>Installer <code>requests</code></strong> et lire vos secrets depuis un fichier <code>.env</code></li>
+<li><strong>Appeler une API</strong> avec <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code> et <code>DELETE</code></li>
+<li><strong>Gérer les erreurs</strong> avec <code>raise_for_status()</code> et un <strong>timeout</strong> systématique</li>
+<li><strong>Authentifier</strong> vos appels (Basic, clé API, jeton Bearer, OAuth2, <code>Session</code>)</li>
+<li><strong>Sécuriser</strong> : ne jamais coder un secret en dur, exiger HTTPS et <strong>ne jamais désactiver la vérification TLS</strong></li>
+</ul>
+<h2 id="comprendre-les-bases-dune-api-rest">Comprendre les bases d’une API REST</h2>
+<p>Section intitulée « Comprendre les bases d’une API REST »</p>
+<p>Avant d’écrire la moindre ligne de code, il est essentiel de bien comprendre <strong>comment fonctionne une API REST</strong>. Ces interfaces permettent à des programmes d’<strong>échanger des données</strong> en s'appuyant sur le <strong>protocole HTTP</strong>, celui-là même qui fait fonctionner le <strong>web</strong>.</p>
+<h3 id="ressources-et-endpoints">Ressources et endpoints</h3>
+<p>Section intitulée « Ressources et endpoints »</p>
+<p>Une API REST expose des <strong>ressources</strong> (utilisateurs, machines, services…) accessibles via des <strong>endpoints</strong> (URL). Par exemple, l’URL suivante :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>https://api.mon-cloud.fr/v1/servers
+</span></code></pre></div>
+<p>peut renvoyer la liste des machines virtuelles disponibles sur une plateforme.</p>
+<h3 id="methodes-http">Méthodes HTTP</h3>
+<p>Section intitulée « Méthodes HTTP »</p>
+<p>Chaque opération est liée à une <strong>méthode HTTP</strong> spécifique, qui décrit l'<strong>intention</strong> de l'appel :</p>
+<ul>
+<li><strong>GET</strong> : lire des données</li>
+<li><strong>POST</strong> : créer une ressource</li>
+<li><strong>PUT</strong> : remplacer une ressource existante</li>
+<li><strong>PATCH</strong> : modifier partiellement une ressource</li>
+<li><strong>DELETE</strong> : supprimer une ressource</li>
+</ul>
+<p>Ces méthodes sont utilisées pour décrire l’intention de l’appel.</p>
+<h3 id="structure-json">Structure JSON</h3>
+<p>Section intitulée « Structure JSON »</p>
+<p>La majorité des API REST échangent des données au format <strong>JSON</strong>, <strong>lisible</strong> et <strong>léger</strong>. Exemple de réponse :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>{
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  "id": 42,
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  "name": "webserver-prod",
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  "status": "running"
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>}
+</span></code></pre></div>
+<h3 id="codes-de-retour-http">Codes de retour HTTP</h3>
+<p>Section intitulée « Codes de retour HTTP »</p>
+<p>À chaque appel, l’API renvoie un <strong>code de statut</strong> qui indique le résultat :</p>
+<ul>
+<li><code>200 OK</code> : requête réussie</li>
+<li><code>201 Created</code> : ressource créée</li>
+<li><code>204 No Content</code> : suppression réussie, sans contenu</li>
+<li><code>400 Bad Request</code> : syntaxe incorrecte</li>
+<li><code>401 Unauthorized</code> : clé ou jeton manquant/invalide</li>
+<li><code>404 Not Found</code> : ressource introuvable</li>
+<li><code>500 Internal Server Error</code> : erreur côté serveur</li>
+</ul>
+<h3 id="authentification">Authentification</h3>
+<p>Section intitulée « Authentification »</p>
+<p>Pour des raisons de sécurité, la majorité des API nécessitent une <strong>clé d’API</strong> ou un <strong>jeton Bearer</strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Authorization: Bearer eyJhbGciOiJIUzI1...
+</span></code></pre></div>
+<p>Ces éléments doivent être transmis dans les <strong>headers HTTP</strong>, et ne jamais être <strong>codés en dur</strong> dans les scripts.</p>
+<p>Plus d'informations sur <a href="/docs/developper/api-rest/">les API REST</a></p>
+<h2 id="preparer-son-environnement-python">Préparer son environnement Python</h2>
+<p>Section intitulée « Préparer son environnement Python »</p>
+<p>Avant de consommer des <strong>API REST</strong> en <strong>Python</strong>, il faut configurer un environnement propre, <strong>sécurisé</strong> et prêt pour l'<strong>automatisation</strong>. Voici les étapes à suivre.</p>
+<h3 id="creer-un-environnement-virtuel">Créer un environnement virtuel</h3>
+<p>Section intitulée « Créer un environnement virtuel »</p>
+<p>Créez un <strong>environnement virtuel</strong> avec <strong><code>venv</code></strong> pour isoler vos <strong>dépendances</strong> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python -m venv venv
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>source venv/bin/activate
+</span></code></pre></div>
+<h3 id="installer-la-bibliotheque-requests">Installer la bibliothèque <code>requests</code></h3>
+<p>Section intitulée « Installer la bibliothèque requests »</p>
+<p>Le module <strong><code>requests</code></strong> est la bibliothèque la plus simple et la plus utilisée pour faire des <strong>appels HTTP</strong> en Python. Pour l’installer :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pip install requests
+</span></code></pre></div>
+<p>Ce module gère les <strong>méthodes HTTP</strong>, les <strong>entêtes</strong>, les erreurs, l’<strong>encodage JSON</strong>, etc.</p>
+<h3 id="creer-une-structure-de-script-claire">Créer une structure de script claire</h3>
+<p>Section intitulée « Créer une structure de script claire »</p>
+<p>Organisez vos scripts avec une <strong>structure modulaire</strong>, séparant le <strong>point d'entrée</strong> des fonctions réutilisables :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>mon_script_api/
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>├── main.py
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>├── api_utils.py
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>└── .env
+</span></code></pre></div>
+<ul>
+<li><code>main.py</code> : point d’entrée du script</li>
+<li><code>api_utils.py</code> : fonctions réutilisables (authentification, requêtes)</li>
+<li><code>.env</code> : fichier contenant les <strong>clés d’API</strong> ou les jetons d’accès</li>
+</ul>
+<h3 id="utiliser-un-fichier-env-pour-les-secrets">Utiliser un fichier <code>.env</code> pour les secrets</h3>
+<p>Section intitulée « Utiliser un fichier .env pour les secrets »</p>
+<p>Pour éviter de stocker des <strong>identifiants</strong> directement dans le code, placez-les dans un fichier <strong><code>.env</code></strong> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>API_KEY=sk_test_abc123
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>BASE_URL=https://api.mon-cloud.fr
+</span></code></pre></div>
+<p>Et lisez-les dans votre script avec la bibliothèque <code>python-dotenv</code> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pip install python-dotenv
+</span></code></pre></div>
+<p>Dans le script :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>from dotenv import load_dotenv
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>import os
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>load_dotenv()
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>api_key = os.getenv("API_KEY")
+</span></code></pre></div>
+<p>Pour éviter de <strong>commettre</strong> ce fichier dans <strong><a href="/docs/developper/version/git/">Git</a></strong>, ajoutez <code>.env</code> à votre <strong><code>.gitignore</code></strong>.</p>
+<h2 id="utiliser-la-bibliotheque-requests">Utiliser la bibliothèque <code>requests</code></h2>
+<p>Section intitulée « Utiliser la bibliothèque requests »</p>
+<p>La bibliothèque <code>requests</code> simplifie les <strong>appels HTTP</strong> en Python. Voici comment l'utiliser pour interagir avec une <strong>API REST</strong>.</p>
+<p>Pour apprendre à l'utiliser, nous allons utiliser <strong>JSONPlaceholder</strong>. C’est une <strong>API REST</strong> factice gratuite qui simule des endpoints courants.</p>
+<h3 id="lire-une-ressource-avec-get">Lire une ressource avec GET</h3>
+<p>Section intitulée « Lire une ressource avec GET »</p>
+<p>Pour récupérer une ressource, utilisez la méthode <code>GET</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>import requests
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>url = "https://jsonplaceholder.typicode.com/todos/1"
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>response = requests.get(url)
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>print(response.json())
+</span></code></pre></div>
+<p>Résultat attendu :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>{
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  "userId": 1,
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>  "id": 1,
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>  "title": "delectus aut autem",
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>  "completed": false
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>}
+</span></code></pre></div>
+<h3 id="creer-une-tache-avec-post">Créer une tâche avec POST</h3>
+<p>Section intitulée « Créer une tâche avec POST »</p>
+<p>Pour créer une nouvelle ressource, utilisez la méthode <code>POST</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>payload = {
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    "userId": 1,
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    "title": "Créer un playbook Ansible",
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    "completed": False
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>}
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>response = requests.post("https://jsonplaceholder.typicode.com/todos", json=payload)
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>print(response.json())
+</span></code></pre></div>
+<p>Même si la création est fictive, l’API renvoie un <strong>objet JSON</strong> contenant un <strong>ID simulé</strong>.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>{
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  "userId": 1,
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>  "title": "Créer un playbook Ansible",
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>  "completed": false,
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>  "id": 201
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>}
+</span></code></pre></div>
+<h3 id="modifier-une-tache-avec-put">Modifier une tâche avec PUT</h3>
+<p>Section intitulée « Modifier une tâche avec PUT »</p>
+<p>Pour remplacer une ressource existante, utilisez la méthode <code>PUT</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>update = {
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    "userId": 1,
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    "title": "Tâche mise à jour",
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    "completed": True
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>}
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>response = requests.put("https://jsonplaceholder.typicode.com/todos/1", json=update)
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>print(response.json())
+</span></code></pre></div>
+<p>Vous devriez obtenir une réponse similaire à celle-ci :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>{
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>  "userId": 1,
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  "id": 1,
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>  "title": "Tâche mise à jour",
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>  "completed": true
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>}
+</span></code></pre></div>
+<h3 id="mise-a-jour-partielle-avec-patch">Mise à jour partielle avec PATCH</h3>
+<p>Section intitulée « Mise à jour partielle avec PATCH »</p>
+<p>Pour modifier partiellement une ressource, utilisez la méthode <code>PATCH</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>partial = {"completed": False}
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>response = requests.patch("https://jsonplaceholder.typicode.com/todos/1", json=partial)
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>print(response.json())
+</span></code></pre></div>
+<p>La réponse contiendra uniquement les champs modifiés :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>{
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>  "userId": 1,
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>  "id": 1,
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>  "title": "delectus aut autem",
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>  "completed": false
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>}
+</span></code></pre></div>
+<h3 id="supprimer-une-tache-avec-delete">Supprimer une tâche avec DELETE</h3>
+<p>Section intitulée « Supprimer une tâche avec DELETE »</p>
+<p>Pour supprimer une ressource, utilisez la méthode <code>DELETE</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>response = requests.delete("https://jsonplaceholder.typicode.com/todos/1")
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>print(f"Code de statut : {response.status_code}")
+</span></code></pre></div>
+<p>En général, l’API renvoie un <strong>204 No Content</strong> ou <strong>200 OK</strong> sans contenu.</p>
+<h2 id="gerer-les-erreurs-et-exceptions">Gérer les erreurs et exceptions</h2>
+<p>Section intitulée « Gérer les erreurs et exceptions »</p>
+<p>Lorsque vous consommez des API, il est essentiel de <strong>gérer les erreurs</strong> pour rendre vos scripts <strong>robustes</strong>, surtout dans un environnement d’<strong>infrastructure automatisé</strong>. Cela évite que des <strong>appels échoués</strong> passent inaperçus ou génèrent des comportements inattendus.</p>
+<h3 id="verifier-les-codes-de-statut-http">Vérifier les codes de statut HTTP</h3>
+<p>Section intitulée « Vérifier les codes de statut HTTP »</p>
+<p>Chaque réponse d’API contient un <strong>code de statut HTTP</strong>. Utilisez-le pour <strong>détecter les erreurs</strong> avant de traiter la réponse :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>response = requests.get("https://jsonplaceholder.typicode.com/todos/1")
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>if response.status_code == 200:
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    print("Succès :", response.json())
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>elif response.status_code == 404:
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    print("Ressource non trouvée.")
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>else:
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    print(f"Erreur : {response.status_code}")
+</span></code></pre></div>
+<p>Ou utilisez directement :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>if response.ok:                 # True si le code est dans la plage 2xx
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    donnees = response.json()
+</span></code></pre></div>
+<p><code>response.ok</code> vaut <code>True</code> si le code de statut est dans la plage 2xx.</p>
+<h3 id="lever-automatiquement-les-erreurs">Lever automatiquement les erreurs</h3>
+<p>Section intitulée « Lever automatiquement les erreurs »</p>
+<p>Pour simplifier la détection, utilisez <code>raise_for_status()</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>try:
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    response = requests.get("https://api.mon-cloud.fr/data")
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    response.raise_for_status()
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    print(response.json())
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>except requests.exceptions.HTTPError as e:
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    print(f"Erreur HTTP : {e}")
+</span></code></pre></div>
+<p>Cette méthode déclenche une <strong>exception</strong> si le code HTTP n'est pas dans la <strong>plage 2xx</strong>.</p>
+<p>Ici, le code lève une exception <strong><code>HTTPError</code></strong> si la requête échoue, ce qui permet de capturer les <strong>erreurs réseau</strong> ou de statut HTTP sans avoir à vérifier manuellement le code de statut.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>Erreur HTTP : 410 Client Error: Gone for url: https://api.mon-cloud.fr/data
+</span></code></pre></div>
+<h3 id="capturer-les-erreurs-reseau">Capturer les erreurs réseau</h3>
+<p>Section intitulée « Capturer les erreurs réseau »</p>
+<p>Les problèmes de <strong>réseau</strong> ou d’<strong>URL incorrectes</strong> doivent être capturés avec <strong><code>RequestException</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>try:
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>    response = requests.get("https://mauvaise-url")
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>    response.raise_for_status()
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>except requests.exceptions.ConnectionError:
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>    print("Erreur de connexion")
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>except requests.exceptions.Timeout:
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>    print("Délai d’attente dépassé")
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>except requests.exceptions.RequestException as e:
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>    print(f"Erreur générale : {e}")
+</span></code></pre></div>
+<p>Ce code gère les <strong>erreurs de connexion</strong>, les <strong>délais d’attente</strong> et les autres <strong>exceptions</strong> liées aux requêtes.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Erreur de connexion
+</span></code></pre></div>
+<h3 id="ajouter-des-delais-dattente-timeout">Ajouter des délais d'attente (<code>timeout</code>)</h3>
+<p>Section intitulée « Ajouter des délais d'attente (timeout) »</p>
+<p>Pour éviter que votre script ne reste <strong>bloqué</strong> en cas d’<strong>API lente</strong>, imposez un <strong><code>timeout</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>requests.get("https://jsonplaceholder.typicode.com/todos/1", timeout=5)
+</span></code></pre></div>
+<p>Cela déclenche une exception après 5 secondes d'attente.</p>
+<h3 id="journaux-derreur-logging">Journaux d’erreur (logging)</h3>
+<p>Section intitulée « Journaux d’erreur (logging) »</p>
+<p>Dans un script d’<strong>automatisation</strong>, <strong>loguez les erreurs</strong> dans un fichier au lieu de simplement les afficher :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>import logging
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>logging.basicConfig(filename='api.log', level=logging.ERROR)
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>try:
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>    r = requests.get("https://api.mon-cloud.fr/data")
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>    r.raise_for_status()
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>except requests.exceptions.RequestException as e:
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>    logging.error(f"Appel échoué : {e}")
+</span></code></pre></div>
+<p>Plus d'informations sur <a href="/docs/developper/programmation/python/logging/">la gestion des erreurs</a>.</p>
+<h2 id="travailler-avec-des-api-securisees">Travailler avec des API sécurisées</h2>
+<p>Section intitulée « Travailler avec des API sécurisées »</p>
+<p>Lorsqu’on consomme des <strong>API REST</strong>, la gestion de l’<strong>authentification</strong> est primordiale. Elle garantit que seules les <strong>entités autorisées</strong> peuvent accéder aux <strong>ressources</strong>. Python, via <code>requests</code>, permet de gérer plusieurs types d’authentification. Voici les modèles les plus courants, du plus simple au plus avancé.</p>
+<h3 id="authentification-http-basic">Authentification HTTP Basic</h3>
+<p>Section intitulée « Authentification HTTP Basic »</p>
+<p>Le schéma <strong>Basic</strong> envoie un couple <code>utilisateur:motdepasse</code> encodé en <strong>Base64</strong> dans un <strong>entête HTTP</strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>Authorization: Basic base64(utilisateur:motdepasse)
+</span></code></pre></div>
+<p>Python gère automatiquement cette <strong>conversion Base64</strong> via le module <strong><code>requests.auth</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>from requests.auth import HTTPBasicAuth
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>import requests
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>auth = HTTPBasicAuth("admin", "motdepasse")
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>response = requests.get("https://api.mon-cloud.fr/serveurs", auth=auth)
+</span></code></pre></div>
+<p>Cela génère automatiquement le header :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>Authorization: Basic YWRtaW46bW90ZGVwYXNzZQ==
+</span></code></pre></div>
+<h3 id="authentification-par-cle-api-api-key">Authentification par clé API (API Key)</h3>
+<p>Section intitulée « Authentification par clé API (API Key) »</p>
+<p>De nombreuses APIs utilisent une <strong>clé d’authentification unique</strong>, transmise de deux façons :</p>
+<h4 id="dans-les-en-tetes-http">Dans les en-têtes HTTP</h4>
+<p>Section intitulée « Dans les en-têtes HTTP »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>headers = {
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>    "x-api-key": "sk_test_ABC123"
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>}
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>response = requests.get("https://api.mon-cloud.fr/instances", headers=headers)
+</span></code></pre></div>
+<h4 id="en-parametre-de-requete">En paramètre de requête</h4>
+<p>Section intitulée « En paramètre de requête »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>params = {
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>    "api_key": "sk_test_ABC123"
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>}
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>response = requests.get("https://api.mon-cloud.fr/instances", params=params)
+</span></code></pre></div>
+<blockquote>
+<p>Ce type d’authentification est simple mais sensible à l’exposition de la clé. Elle donne un accès complet aux endpoints autorisés.</p>
+</blockquote>
+<h3 id="jeton-bearer-oauth2-jwt">Jeton Bearer (OAuth2, JWT)</h3>
+<p>Section intitulée « Jeton Bearer (OAuth2, JWT) »</p>
+<p>La méthode <strong>Bearer</strong> consiste à transmettre un <strong>jeton d’accès temporaire</strong> dans l’en-tête HTTP :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+</span></code></pre></div>
+<p>En Python :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>headers = {
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>    "Authorization": "Bearer VOTRE_JETON",
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>    "Accept": "application/json"
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>}
+</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>response = requests.get("https://api.mon-cloud.fr/vms", headers=headers)
+</span></code></pre></div>
+<p>Ce jeton est souvent obtenu via un <strong>login initial</strong> ou une authentification <strong>OAuth2</strong>, et <strong>expire</strong> généralement après un certain temps.</p>
+<h3 id="oauth2-jeton-via-identifiants-client">OAuth2, Jeton via identifiants client</h3>
+<p>Section intitulée « OAuth2, Jeton via identifiants client »</p>
+<p>De nombreuses APIs (<a href="/docs/services/devops/gitlab/presentation/">GitLab</a>, <a href="/docs/cloud/azure/">Azure</a>, etc.) imposent un échange initial pour obtenir un <strong>jeton d’accès temporaire</strong>, en envoyant un <strong><code>client_id</code></strong> et un <strong><code>client_secret</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>url = "https://auth.mon-cloud.fr/oauth/token"
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>data = {
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>    "grant_type": "client_credentials",
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>    "client_id": "votre_id",
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>    "client_secret": "votre_secret"
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>}
+</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>
+</span><span id="__span-33-8"><a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a>response = requests.post(url, data=data)
+</span><span id="__span-33-9"><a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a>access_token = response.json()["access_token"]
+</span></code></pre></div>
+<p>Puis utilisation du jeton :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>headers = {"Authorization": f"Bearer {access_token}"}
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>requests.get("https://api.mon-cloud.fr/data", headers=headers)
+</span></code></pre></div>
+<h3 id="sessions-persistantes-avec-requestssession">Sessions persistantes avec <code>requests.Session</code></h3>
+<p>Section intitulée « Sessions persistantes avec requests.Session »</p>
+<p>Pour éviter de dupliquer les <strong>headers d’authentification</strong> sur plusieurs appels, réutilisez un objet <strong><code>Session</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>session = requests.Session()
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>session.headers.update({
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>    "Authorization": "Bearer VOTRE_JETON",
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>    "Accept": "application/json"
+</span><span id="__span-35-5"><a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a>})
+</span><span id="__span-35-6"><a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a>
+</span><span id="__span-35-7"><a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a>response = session.get("https://api.mon-cloud.fr/monitoring")
+</span></code></pre></div>
+<p>Cela améliore la <strong>lisibilité</strong> et la <strong>maintenabilité</strong> du code dans les scripts plus longs.</p>
+<h2 id="bonnes-pratiques-pour-securiser-lauthentification-api">Bonnes pratiques pour sécuriser l’authentification API</h2>
+<p>Section intitulée « Bonnes pratiques pour sécuriser l’authentification API »</p>
+<p>Utiliser une <strong>authentification sécurisée</strong> dans vos scripts Python ne suffit pas : il faut également adopter des <strong>bonnes pratiques</strong> pour éviter les <strong>fuites</strong> d’informations sensibles, protéger vos infrastructures, et garantir la <strong>maintenabilité</strong> de vos scripts d’automatisation.</p>
+<h3 id="ne-jamais-coder-en-dur-une-cle-ou-un-mot-de-passe">Ne jamais coder en dur une clé ou un mot de passe</h3>
+<p>Section intitulée « Ne jamais coder en dur une clé ou un mot de passe »</p>
+<p>Évitez d’insérer vos <strong>API keys</strong>, <strong>tokens</strong>, ou <strong>mots de passe</strong> directement dans le script. Exemple à <strong>éviter absolument</strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a># Mauvais exemple
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>headers = {"Authorization": "Bearer sk_live_tres_secret"}
+</span></code></pre></div>
+<p>En cas de <strong>fuite</strong> (GitHub, partage de fichier…), cela donne un <strong>accès direct</strong> à vos ressources.</p>
+<h3 id="utiliser-un-fichier-env-pour-stocker-les-secrets">Utiliser un fichier <code>.env</code> pour stocker les secrets</h3>
+<p>Section intitulée « Utiliser un fichier .env pour stocker les secrets »</p>
+<p>Créez un fichier <code>.env</code> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>API_KEY=sk_prod_xxxxxx
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>BEARER_TOKEN=eyJhbGciOiJIUzI1...
+</span></code></pre></div>
+<p>Ajoutez ensuite ce fichier à <code>.gitignore</code> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>.env
+</span></code></pre></div>
+<p>Dans votre script Python, chargez les variables avec <code>python-dotenv</code> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>pip install python-dotenv
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>import os
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>from dotenv import load_dotenv
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>load_dotenv()
+</span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>api_key = os.getenv("API_KEY")
+</span><span id="__span-40-6"><a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a>headers = {"x-api-key": api_key}
+</span></code></pre></div>
+<h3 id="chiffrer-les-echanges-https-obligatoire">Chiffrer les échanges (HTTPS obligatoire)</h3>
+<p>Section intitulée « Chiffrer les échanges (HTTPS obligatoire) »</p>
+<p>Tous les appels API doivent être faits sur des <strong>URLs HTTPS</strong>. Le <strong>chiffrement TLS</strong> :</p>
+<ul>
+<li>Protège les données en transit (auth, payload)</li>
+<li>Évite les attaques de type man-in-the-middle</li>
+</ul>
+<h3 id="ne-jamais-desactiver-la-verification-tls">Ne jamais désactiver la vérification TLS</h3>
+<p>Section intitulée « Ne jamais désactiver la vérification TLS »</p>
+<p>Par défaut, <code>requests</code> <strong>vérifie le certificat TLS</strong> du serveur : c'est ce qui garantit que vous parlez bien au vrai serveur et non à un attaquant. Désactiver cette vérification avec <strong><code>verify=False</code></strong> rouvre grand la porte aux attaques <strong>man-in-the-middle</strong>, même en HTTPS. À <strong>proscrire</strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a># À NE JAMAIS FAIRE en production
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>requests.get("https://api.mon-cloud.fr/data", verify=False)
+</span></code></pre></div>
+<p>Si vous devez joindre une API interne avec une <strong>autorité de certification (CA) d'entreprise</strong>, ne désactivez pas la vérification : pointez <code>requests</code> vers le <strong>certificat de la CA</strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>requests.get("https://api.interne/data", verify="/etc/ssl/certs/ca-entreprise.pem")
+</span></code></pre></div>
+<h3 id="stocker-les-logs-derreurs-sans-exposer-les-secrets">Stocker les logs d’erreurs sans exposer les secrets</h3>
+<p>Section intitulée « Stocker les logs d’erreurs sans exposer les secrets »</p>
+<p>Lorsque vous tracez des <strong>appels API échoués</strong>, <strong>n’incluez jamais les clés ou tokens</strong> dans les logs :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>import logging
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a>try:
+</span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a>    response = requests.get("https://api.mon-cloud.fr/infra")
+</span><span id="__span-43-5"><a id="__codelineno-43-5" name="__codelineno-43-5" href="#__codelineno-43-5"></a>    response.raise_for_status()
+</span><span id="__span-43-6"><a id="__codelineno-43-6" name="__codelineno-43-6" href="#__codelineno-43-6"></a>except requests.exceptions.RequestException as e:
+</span><span id="__span-43-7"><a id="__codelineno-43-7" name="__codelineno-43-7" href="#__codelineno-43-7"></a>    logging.error(f"Erreur API : {e}")
+</span></code></pre></div>
+<h3 id="revoir-et-securiser-les-depots-git">Revoir et sécuriser les dépôts Git</h3>
+<p>Section intitulée « Revoir et sécuriser les dépôts Git »</p>
+<ul>
+<li>Toujours ajouter <code>.env</code> à <code>.gitignore</code></li>
+<li>Scanner votre historique Git avec <a href="/docs/securiser/analyser-code/trufflehog/"><code>truffleHog</code></a> ou <a href="/docs/securiser/analyser-code/gitleaks/"><code>gitleaks</code></a> pour détecter les fuites</li>
+<li>Utiliser GitHub Secrets, <a href="/docs/pipeline-cicd/gitlab/">GitLab CI</a>/CD Variables ou <a href="/docs/securiser/secrets/hashicorp-vault/">Vault</a> pour injecter les valeurs dynamiquement</li>
+</ul>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>5</strong> min.</p>
+<p><strong>80%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li><strong><code>requests.get/post/put/patch/delete</code></strong> couvrent les cinq méthodes HTTP ; <code>response.json()</code> décode la réponse JSON.</li>
+<li><strong>Vérifiez toujours le résultat</strong> : <code>response.raise_for_status()</code> lève une exception sur un code d'erreur, à envelopper dans un <code>try/except</code>.</li>
+<li><strong>Un <code>timeout</code> sur chaque requête</strong> évite qu'un serveur lent ne bloque votre script indéfiniment.</li>
+<li><strong><code>requests.Session</code></strong> réutilise les en-têtes d'authentification sur plusieurs appels.</li>
+<li><strong>Secrets</strong> : jamais en dur, chargez-les depuis un <code>.env</code> (via <code>python-dotenv</code>) ajouté au <code>.gitignore</code>.</li>
+<li><strong>TLS</strong> : exigez HTTPS et <strong>ne désactivez jamais <code>verify</code></strong> (<code>verify=False</code> rouvre la porte au man-in-the-middle) ; pour une CA interne, <code>verify="/chemin/ca.pem"</code>.</li>
+</ul>
+<h2 id="faq-questions-frequentes">FAQ : questions fréquentes</h2>
+<p>Section intitulée « FAQ : questions fréquentes »</p>
+<p>Les réponses courtes ci-dessous couvrent les questions les plus recherchées sur <strong>requests</strong>. Chaque exemple est autonome et testé sur <strong>Python 3.12</strong>.</p>
+<p>Comment appeler une API REST en Python ?</p>
+<p>Installez requests (pip install requests), puis appelez requests.get(url) pour lire ou requests.post(url, json=data) pour créer. La réponse s'exploite avec response.json() pour les données et response.status_code pour le code HTTP. Ajoutez toujours un timeout.</p>
+<p>Quelle différence entre GET et POST avec requests ?</p>
+<p>requests.get(url) lit une ressource, sans corps de requête. requests.post(url, json=payload) crée une ressource en envoyant des données JSON dans le corps. On utilise get pour consulter, post pour créer ; put remplace, patch modifie partiellement et delete supprime.</p>
+<p>Comment gérer les erreurs avec requests ?</p>
+<p>Appelez response.raise_for_status() pour lever une exception sur un code d'erreur (4xx/5xx), le tout dans un try/except qui attrape requests.exceptions.RequestException. Cela couvre les erreurs HTTP, de connexion et de timeout, sans tester le code de statut à la main.</p>
+<p>Pourquoi ne faut-il pas utiliser verify=False avec requests ?</p>
+<p>Par défaut, requests vérifie le certificat TLS du serveur : vous parlez au vrai serveur. verify=False désactive ce contrôle et rouvre la porte au man-in-the-middle, même en HTTPS. Pour une CA interne, pointez verify vers le certificat de la CA au lieu de le désactiver.</p>
+<p>Comment ajouter un timeout à une requête en Python ?</p>
+<p>Passez le paramètre timeout (en secondes) à l'appel : requests.get(url, timeout=5). Sans timeout, une requête peut rester bloquée indéfiniment si le serveur ne répond pas. Passé le délai, requests lève une exception requests.exceptions.Timeout à attraper.</p>
+<p>Quelle différence entre requests et httpx ?</p>
+<p>requests est la bibliothèque HTTP historique, synchrone, simple et très répandue, en mode maintenance. httpx propose une API quasi identique mais ajoute le support asynchrone (async/await) et HTTP/2. Pour un script simple, requests suffit ; pour de l'async ou HTTP/2, httpx est préférable.</p>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/fastapi/">FastAPI : créer une API</a> : Passer de la consommation d'API REST à leur création.</li>
+<li><a href="/docs/developper/programmation/python/tests/mock/">Les mocks dans les tests</a> : Tester un code qui appelle une API sans dépendre du réseau.</li>
+<li><a href="/docs/developper/programmation/python/asyncio/">La programmation asynchrone</a> : Enchaîner des dizaines d'appels HTTP sans les attendre un par un.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

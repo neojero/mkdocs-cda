@@ -1,0 +1,2212 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Maîtrisez les regex en Python avec le module re : search, match, findall, sub, groupes nommés, lookarounds et validation. Guide complet avec exemples testés.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/8_expr_reguliere/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Expressions régulières en Python : le module re (regex) - Concepteur Développeur d'Applications</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#expressions-regulieres-en-python-le-module-re-regex" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-header__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Concepteur Développeur d'Applications
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Expressions régulières en Python : le module re (regex)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-nav__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Concepteur Développeur d'Applications
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/1_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/2_structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/3_liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/4_tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/5_set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/6_dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/7_slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/8_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/9_formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/10_dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Volet_1/11_enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#premier-pas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Premier pas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-bases-des-regex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les bases des regex
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classes-de-caracteres-et-metasymboles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes de caractères et métasymboles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Classes de caractères et métasymboles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-classes-de-caracteres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les classes de caractères
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-metasymboles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les métasymboles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#classes-de-caracteres-predefinies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes de caractères prédéfinies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-quantificateurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les quantificateurs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les quantificateurs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-principaux-quantificateurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les principaux quantificateurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantificateurs-gourmands-et-non-gourmands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantificateurs "gourmands" et "non-gourmands"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#combinaisons-pratiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combinaisons pratiques
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-fonctions-du-module-re" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les fonctions du module re
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les fonctions du module re">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fonction-rematch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonction re.match()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fonction-research" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonction re.search()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fonction-refullmatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonction re.fullmatch()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fonction-refindall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonction re.findall()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fonction-refinditer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonction re.finditer()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fonction-resub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonction re.sub()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fonction-resplit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonction re.split()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fonction-recompile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonction re.compile()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#travailler-avec-des-groupes-et-des-captures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Travailler avec des groupes et des captures
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Travailler avec des groupes et des captures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quest-ce-quun-groupe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qu’est-ce qu’un groupe ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numerotation-des-groupes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numérotation des groupes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nommage-des-groupes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nommage des groupes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recuperer-tous-les-groupes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Récupérer tous les groupes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#groupes-non-capturants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Groupes non capturants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captures-imbriquees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Captures imbriquées
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#groupes-alternatifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Groupes alternatifs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilisation-pratique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisation pratique
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expressions-regulieres-avancees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expressions régulières avancées
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Expressions régulières avancées">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assertions-les-ancres-de-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assertions : les ancres de position
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lookahead-et-lookbehind-les-lookarounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lookahead et Lookbehind : les lookarounds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifier-le-comportement-des-regex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier le comportement des regex
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#securite-attention-aux-attaques-redos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sécurité : attention aux attaques ReDoS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonnes-pratiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonnes pratiques
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#astuces-pour-le-debogage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Astuces pour le débogage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-les-expressions-regulieres-en-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ : les expressions régulières en Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="expressions-regulieres-en-python-le-module-re-regex">Expressions régulières en Python : le module re (regex)</h1>
+<p>Mis à jour le 29 juillet 2026 Publié le 3 novembre 2024</p>
+<p>Glossaire : activé</p>
+<p>70 min de lecture</p>
+<p><img alt="logo python" src="../../img.png" /></p>
+<p><strong>Une expression régulière (regex) est un motif qui décrit un ensemble de chaînes de caractères, pour rechercher, extraire ou remplacer du texte.</strong> En <a href="/docs/developper/programmation/python/">Python</a>, tout passe par le module <strong><code>re</code></strong>, intégré à la bibliothèque standard : on écrit un motif comme <code>r"\d+"</code> (un ou plusieurs chiffres) et on l'applique à un texte. Ce guide part de zéro et couvre les <strong>bases</strong> (symboles, classes de caractères, quantificateurs), les <strong>fonctions</strong> du module <code>re</code> (<code>search</code>, <code>match</code>, <code>findall</code>, <code>sub</code>...), les <strong>groupes</strong> et <strong>lookarounds</strong>, puis les points de sécurité comme les attaques <strong>ReDoS</strong>.</p>
+<p>Il s'adresse aux débutants qui découvrent les regex comme à celles et ceux qui veulent valider des formats ou extraire des données d'un texte. Chaque notion est illustrée par un <strong>exemple</strong> exécutable. Le code a été testé avec <strong>Python 3.12</strong>.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Lire et écrire</strong> un motif regex : symboles, classes de caractères, quantificateurs.</li>
+<li>Utiliser les <strong>fonctions</strong> du module <code>re</code> : <code>search</code>, <code>match</code>, <code>findall</code>, <code>sub</code>, <code>split</code>.</li>
+<li><strong>Capturer</strong> des sous-parties avec les groupes, y compris <strong>nommés</strong>.</li>
+<li>Valider et affiner avec les <strong>lookarounds</strong> et <strong><code>re.fullmatch</code></strong>.</li>
+<li>Éviter les pièges de <strong>lisibilité</strong> et de <strong>sécurité</strong> (ReDoS).</li>
+</ul>
+<h2 id="premier-pas">Premier pas</h2>
+<p>Section intitulée « Premier pas »</p>
+<p>Bonne nouvelle : vous n’avez rien à installer pour utiliser les <strong>expressions régulières</strong> en Python ! Le module <code>re</code> est intégré par défaut dans la bibliothèque standard de Python. En gros, il est prêt à l'emploi dès que vous installez Python.</p>
+<p>Avant toute chose, on importe simplement le module <code>re</code> dans notre script. Voici comment faire :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>import re
+</span></code></pre></div>
+<p>Et voilà, vous êtes prêt à travailler avec des regex ! Maintenant, passons à l’essentiel : écrire et tester des motifs.</p>
+<p>Une regex, c’est un peu comme un détective textuel. Par exemple, si vous voulez trouver le mot "Python" dans une phrase, vous pouvez utiliser cette expression régulière :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>import re
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a># La chaîne de texte où chercher
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>texte = "J'apprends Python avec passion."
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a># Rechercher le mot "Python"
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>resultat = re.search("Python", texte)
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>if resultat:
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    print("Mot trouvé !")
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>else:
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    print("Mot non trouvé.")
+</span></code></pre></div>
+<p>Quand vous exécutez ce script, il affichera <strong>"Mot trouvé !"</strong> si la chaîne contient "Python". Facile, non ?</p>
+<p>Si vous voulez que votre recherche ignore les majuscules et minuscules, ajoutez l'option <code>re.IGNORECASE</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>resultat = re.search("python", texte, re.IGNORECASE)
+</span></code></pre></div>
+<h2 id="les-bases-des-regex">Les bases des regex</h2>
+<p>Section intitulée « Les bases des regex »</p>
+<p>Pour vraiment comprendre les <strong>expressions régulières</strong>, il faut se familiariser avec les bases. Les regex utilisent des <strong>caractères spéciaux</strong> et des règles qui permettent de rechercher, capturer ou manipuler du texte. Pas d’inquiétude, je vais tout vous expliquer simplement !</p>
+<p>Les regex reposent sur des symboles qui ont des significations précises. Voici les principaux que vous rencontrerez souvent :</p>
+<ol>
+<li><strong>Le point (<code>.</code>)</strong> Correspond à <strong>n'importe quel caractère</strong> sauf une nouvelle ligne (<code>\n</code>). Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>import re
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>texte = "chat"
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>print(re.search("c.a.", texte))  # Renvoie None car "chat" ne correspond pas à "c.a."
+</span></code></pre></div>
+<ol>
+<li><strong>Le symbole d'ancrage début (<code>^</code>)</strong> Vérifie si un motif est <strong>au début</strong> de la chaîne. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>texte = "Python est génial"
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>print(re.match("^Python", texte))  # Motif trouvé au début
+</span></code></pre></div>
+<ol>
+<li><strong>Le symbole d'ancrage fin (<code>$</code>)</strong> Vérifie si un motif est <strong>à la fin</strong> de la chaîne. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>texte = "J'adore le Python"
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>print(re.search("Python$", texte))  # Motif trouvé à la fin
+</span></code></pre></div>
+<ol>
+<li><strong>Les crochets (<code>[]</code>)</strong> Spécifient un <strong>ensemble de caractères</strong> possibles. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>texte = "chat"
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>print(re.search("[aeiou]", texte))  # Trouve "a", une voyelle
+</span></code></pre></div>
+<ol>
+<li><strong>Le tiret dans les crochets (<code>[a-z]</code>)</strong> Définit une plage de caractères. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>texte = "Mon mot de passe est sûr123"
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>print(re.search("[0-9]", texte))  # Trouve un chiffre
+</span></code></pre></div>
+<ol>
+<li><strong>L'étoile (<code>*</code>)</strong> Correspond à <strong>zéro ou plusieurs occurrences</strong> du caractère précédent. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>texte = "baaa"
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>print(re.search("ba*", texte))  # Trouve "baaa"
+</span></code></pre></div>
+<ol>
+<li><strong>Le plus (<code>+</code>)</strong> Correspond à <strong>une ou plusieurs occurrences</strong> du caractère précédent. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>texte = "baaa"
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>print(re.search("ba+", texte))  # Trouve aussi "baaa"
+</span></code></pre></div>
+<ol>
+<li><strong>Le point d'interrogation (<code>?</code>)</strong> Correspond à <strong>zéro ou une occurrence</strong> du caractère précédent. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>texte = "color"
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>print(re.search("colou?r", texte))  # Trouve "color" ou "colour"
+</span></code></pre></div>
+<h2 id="classes-de-caracteres-et-metasymboles">Classes de caractères et métasymboles</h2>
+<p>Section intitulée « Classes de caractères et métasymboles »</p>
+<p>Les <strong>classes de caractères</strong> et les <strong>métasymboles</strong> permettent de créer des <strong>expressions régulières</strong> plus flexibles et précises. Ils définissent des ensembles de caractères ou des motifs spécifiques que vous pouvez utiliser dans vos recherches.</p>
+<h3 id="les-classes-de-caracteres">Les classes de caractères</h3>
+<p>Section intitulée « Les classes de caractères »</p>
+<p>Les classes de caractères permettent de définir un ensemble de caractères à matcher. Elles sont encadrées par des crochets <code>[]</code>.</p>
+<ol>
+<li><strong>Caractères individuels</strong> Correspondent à l’un des caractères définis dans les crochets. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>import re
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>texte = "chat"
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>motif = r"[abc]"
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>print(resultat.group())  # Trouve "c"
+</span></code></pre></div>
+<ol>
+<li><strong>Plages de caractères</strong> Utilisez un tiret <code>-</code> pour définir une plage. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>import re
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>texte = "abcd"
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>motif = r"[a-c]"
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>resultat = re.findall(motif, texte)
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>print(resultat)  # ['a', 'b', 'c']
+</span></code></pre></div>
+<ol>
+<li><strong>Exclusion avec <code>^</code></strong> Le <code>^</code> en début de crochets exclut les caractères spécifiés. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>import re
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>texte = "123abc"
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>motif = r"[^0-9]"
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>resultat = re.findall(motif, texte)
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>print(resultat)  # ['a', 'b', 'c']
+</span></code></pre></div>
+<ol>
+<li><strong>Combinaison de caractères et plages</strong> Vous pouvez combiner des plages et des caractères individuels. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>import re
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>texte = "a1b2c3"
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>motif = r"[a-z1-3]"
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>resultat = re.findall(motif, texte)
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>print(resultat)  # ['a', '1', 'b', '2', 'c', '3']
+</span></code></pre></div>
+<h3 id="les-metasymboles">Les métasymboles</h3>
+<p>Section intitulée « Les métasymboles »</p>
+<p>Les métasymboles représentent des motifs spécifiques.</p>
+<ol>
+<li><strong>Le point (<code>.</code>)</strong> Correspond à <strong>n'importe quel caractère</strong> sauf une nouvelle ligne. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>import re
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>texte = "abc\ndef"
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>motif = r"a.c"
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>print(resultat.group())  # "abc"
+</span></code></pre></div>
+<ol>
+<li><strong>Le backslash (<code>\</code>)</strong> Utilisé pour échapper un caractère spécial ou pour indiquer une classe prédéfinie. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>import re
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>texte = "Le coût est de 100$"
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>motif = r"100\$"
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>print(resultat.group())  # "100$"
+</span></code></pre></div>
+<ol>
+<li><strong>Le pipe (<code>|</code>)</strong> Correspond à une <strong>alternative</strong> (ou logique). Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>import re
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>texte = "J'aime les pommes ou les oranges"
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>motif = r"pommes|oranges"
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>print(resultat.group())  # "pommes"
+</span></code></pre></div>
+<h3 id="classes-de-caracteres-predefinies">Classes de caractères prédéfinies</h3>
+<p>Section intitulée « Classes de caractères prédéfinies »</p>
+<p>Ces classes simplifient les recherches courantes.</p>
+<ol>
+<li><strong><code>\d</code></strong> Correspond à un chiffre (0-9). Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>import re
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>texte = "Il y a 42 pommes"
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>motif = r"\d+"
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>print(resultat.group())  # "42"
+</span></code></pre></div>
+<ol>
+<li><strong><code>\D</code></strong> Correspond à tout sauf un chiffre. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>import re
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>texte = "42 pommes"
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>motif = r"\D+"
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>print(resultat.group())  # " pommes"
+</span></code></pre></div>
+<ol>
+<li><strong><code>\w</code></strong> Correspond à un caractère alphanumérique (a-z, A-Z, 0-9 et <code>_</code>). Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>import re
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>texte = "Python_3 est génial !"
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>motif = r"\w+"
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>resultat = re.findall(motif, texte)
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>print(resultat)  # ['Python_3', 'est', 'génial']
+</span></code></pre></div>
+<ol>
+<li><strong><code>\W</code></strong> Correspond à tout sauf un caractère alphanumérique. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>import re
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>texte = "Python_3 est génial !"
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>motif = r"\W+"
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>resultat = re.findall(motif, texte)
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>print(resultat)  # [' ', ' ', ' !']
+</span></code></pre></div>
+<ol>
+<li><strong><code>\s</code></strong> Correspond à un espace, une tabulation ou une nouvelle ligne. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>import re
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>texte = "Python est génial"
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>motif = r"\s"
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>resultat = re.findall(motif, texte)
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>print(resultat)  # [' ', ' ']
+</span></code></pre></div>
+<ol>
+<li><strong><code>\S</code></strong> Correspond à tout sauf un espace. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>import re
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>texte = "Python est génial"
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>motif = r"\S+"
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>resultat = re.findall(motif, texte)
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>print(resultat)  # ['Python', 'est', 'génial']
+</span></code></pre></div>
+<h2 id="les-quantificateurs">Les quantificateurs</h2>
+<p>Section intitulée « Les quantificateurs »</p>
+<p>Les <strong>quantificateurs</strong> sont des outils puissants des <strong>expressions régulières</strong> qui permettent de définir combien de fois un motif peut se répéter. Ils sont essentiels pour matcher des motifs variables, comme des séquences de chiffres ou des mots avec des longueurs différentes.</p>
+<h3 id="les-principaux-quantificateurs">Les principaux quantificateurs</h3>
+<p>Section intitulée « Les principaux quantificateurs »</p>
+<ol>
+<li><strong>L’astérisque (<code>*</code>)</strong> Correspond à <strong>zéro ou plusieurs</strong> occurrences du caractère ou du groupe précédent. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>import re
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>texte = "hellooo"
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>motif = r"lo*"
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>print(resultat.group())  # "loo"
+</span></code></pre></div>
+<p>Ici, le motif capture "l" suivi de zéro ou plusieurs "o".</p>
+<ol>
+<li><strong>Le plus (<code>+</code>)</strong> Correspond à <strong>une ou plusieurs</strong> occurrences du caractère ou du groupe précédent. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>import re
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>texte = "hellooo"
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>motif = r"lo+"
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>print(resultat.group())  # "looo"
+</span></code></pre></div>
+<p>Contrairement à <code>*</code>, le motif échoue si aucune occurrence n'est trouvée.</p>
+<ol>
+<li><strong>Le point d’interrogation (<code>?</code>)</strong> Correspond à <strong>zéro ou une</strong> occurrence du caractère ou du groupe précédent. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>import re
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>texte = "color"  # ou "colour"
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>motif = r"colou?r"
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a>print(resultat.group())  # "color" ou "colour"
+</span></code></pre></div>
+<ol>
+<li>
+<p><strong>Les accolades (<code>{n}</code> ou <code>{n,m}</code>)</strong> Correspondent à un nombre précis ou une plage d’occurrences.</p>
+</li>
+<li>
+<p><code>{n}</code> : exactement <code>n</code> occurrences.</p>
+</li>
+<li><code>{n,}</code> : au moins <code>n</code> occurrences.</li>
+<li><code>{n,m}</code> : entre <code>n</code> et <code>m</code> occurrences.</li>
+</ol>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>import re
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>texte = "aaaaa"
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>motif = r"a{2,4}"
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>print(resultat.group())  # "aaaa"
+</span></code></pre></div>
+<h3 id="quantificateurs-gourmands-et-non-gourmands">Quantificateurs "gourmands" et "non-gourmands"</h3>
+<p>Section intitulée « Quantificateurs "gourmands" et "non-gourmands" »</p>
+<p>Par défaut, les quantificateurs sont <strong>gourmands</strong>, c'est-à-dire qu'ils capturent autant de caractères que possible. Pour les rendre <strong>non-gourmands</strong>, ajoutez un point d'interrogation <code>?</code> juste après le quantificateur.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>import re
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>texte = "&lt;tag&gt;contenu&lt;/tag&gt;"
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>motif_gourmand = r"&lt;.*&gt;"
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>motif_non_gourmand = r"&lt;.*?&gt;"
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>resultat_gourmand = re.search(motif_gourmand, texte)
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>resultat_non_gourmand = re.search(motif_non_gourmand, texte)
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a>
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a>print("Gourmand :", resultat_gourmand.group())  # "&lt;tag&gt;contenu&lt;/tag&gt;"
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a>print("Non-gourmand :", resultat_non_gourmand.group())  # "&lt;tag&gt;"
+</span></code></pre></div>
+<h3 id="combinaisons-pratiques">Combinaisons pratiques</h3>
+<p>Section intitulée « Combinaisons pratiques »</p>
+<ol>
+<li><strong>Capturer une adresse IP</strong> : Une adresse IP se compose de 4 groupes de 1 à 3 chiffres séparés par des points.</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>import re
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>texte = "Mon IP est 192.168.1.1"
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>motif = r"(\d{1,3}\.){3}\d{1,3}"
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>if resultat:
+</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a>    print("IP trouvée :", resultat.group())
+</span></code></pre></div>
+<ol>
+<li><strong>Trouver des mots répétés</strong> :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>import re
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>texte = "Je suis très très content."
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>motif = r"\b(\w+)\s+\1\b"
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>
+</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>if resultat:
+</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>    print("Mot répété trouvé :", resultat.group())
+</span></code></pre></div>
+<ol>
+<li><strong>Valider un numéro de téléphone</strong> :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>import re
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>texte = "Mon numéro est 06-12-34-56-78"
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>motif = r"\d{2}(-\d{2}){4}"
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a>if resultat:
+</span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a>    print("Numéro trouvé :", resultat.group())
+</span></code></pre></div>
+<h2 id="les-fonctions-du-module-re">Les fonctions du module re</h2>
+<p>Section intitulée « Les fonctions du module re »</p>
+<p>Le module <code>re</code> de Python propose plusieurs fonctions très pratiques pour travailler avec les <strong>expressions régulières</strong>. Chaque fonction a un rôle précis et vous permet de rechercher, remplacer ou diviser des chaînes de caractères efficacement.</p>
+<h3 id="fonction-rematch">Fonction re.match()</h3>
+<p>Section intitulée « Fonction re.match() »</p>
+<p>La fonction <code>re.match()</code> vérifie si un motif apparaît <strong>au début</strong> d'une chaîne. Si ce n’est pas le cas, elle retourne <code>None</code>.</p>
+<p>Exemple simple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>import re
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>texte = "Python est génial"
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>motif = r"Python"
+</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>
+</span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a>resultat = re.match(motif, texte)
+</span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a>if resultat:
+</span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a>    print("Match trouvé :", resultat.group())
+</span><span id="__span-32-9"><a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a>else:
+</span><span id="__span-32-10"><a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a>    print("Aucun match trouvé")
+</span></code></pre></div>
+<p><strong>Limitation</strong> : Si le motif n’est pas au début de la chaîne, il ne sera pas trouvé.</p>
+<h3 id="fonction-research">Fonction re.search()</h3>
+<p>Section intitulée « Fonction re.search() »</p>
+<p>Contrairement à <code>re.match()</code>, la fonction <code>re.search()</code> recherche le motif <strong>n'importe où</strong> dans la chaîne.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>import re
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>texte = "J'adore le Python"
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>motif = r"Python"
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>if resultat:
+</span><span id="__span-33-8"><a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a>    print("Match trouvé :", resultat.group())
+</span><span id="__span-33-9"><a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a>else:
+</span><span id="__span-33-10"><a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a>    print("Aucun match trouvé")
+</span></code></pre></div>
+<p>Ici, le mot "Python" est trouvé même s’il n’est pas au début de la chaîne.</p>
+<h3 id="fonction-refullmatch">Fonction re.fullmatch()</h3>
+<p>Section intitulée « Fonction re.fullmatch() »</p>
+<p>Pour <strong>valider un format</strong>, <code>re.match</code> et <code>re.search</code> ne suffisent pas : ils acceptent une correspondance <strong>partielle</strong>. La fonction <code>re.fullmatch()</code> exige que le motif couvre <strong>toute</strong> la chaîne, du premier au dernier caractère.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>import re
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>bool(re.fullmatch(r"\d{5}", "75001"))    # True
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a>bool(re.fullmatch(r"\d{5}", "75001x"))   # False, un caractère en trop
+</span></code></pre></div>
+<p>C'est la bonne fonction pour vérifier un <strong>code postal</strong>, un <strong>identifiant</strong> ou tout format attendu. Avec <code>re.search</code>, <code>"75001x"</code> correspondrait quand même.</p>
+<h3 id="fonction-refindall">Fonction re.findall()</h3>
+<p>Section intitulée « Fonction re.findall() »</p>
+<p>La fonction <code>re.findall()</code> retourne une <strong>liste</strong> contenant toutes les occurrences correspondant au motif.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>import re
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>texte = "123 456 789"
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>motif = r"\d+"
+</span><span id="__span-35-5"><a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a>
+</span><span id="__span-35-6"><a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a>resultat = re.findall(motif, texte)
+</span><span id="__span-35-7"><a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a>print("Occurrences trouvées :", resultat)
+</span></code></pre></div>
+<p><strong>Sortie :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>Occurrences trouvées : ['123', '456', '789']
+</span></code></pre></div>
+<h3 id="fonction-refinditer">Fonction re.finditer()</h3>
+<p>Section intitulée « Fonction re.finditer() »</p>
+<p>C’est une variante de <code>re.findall()</code>, mais elle retourne un <strong>itérateur</strong> au lieu d'une liste. Cet itérateur contient des objets match que vous pouvez manipuler.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>import re
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>texte = "Bonjour Python, au revoir Python"
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a>motif = r"Python"
+</span><span id="__span-37-5"><a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a>
+</span><span id="__span-37-6"><a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a>resultats = re.finditer(motif, texte)
+</span><span id="__span-37-7"><a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a>for match in resultats:
+</span><span id="__span-37-8"><a id="__codelineno-37-8" name="__codelineno-37-8" href="#__codelineno-37-8"></a>    print("Match trouvé à la position :", match.start(), "-", match.end())
+</span></code></pre></div>
+<h3 id="fonction-resub">Fonction re.sub()</h3>
+<p>Section intitulée « Fonction re.sub() »</p>
+<p>La fonction <code>re.sub()</code> permet de <strong>remplacer</strong> un motif par une autre chaîne.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>import re
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>texte = "Python est génial, Python est puissant"
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>motif = r"Python"
+</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>remplacement = "Java"
+</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>
+</span><span id="__span-38-7"><a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a>resultat = re.sub(motif, remplacement, texte)
+</span><span id="__span-38-8"><a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a>print(resultat)
+</span></code></pre></div>
+<p><strong>Sortie :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>Java est génial, Java est puissant
+</span></code></pre></div>
+<h3 id="fonction-resplit">Fonction re.split()</h3>
+<p>Section intitulée « Fonction re.split() »</p>
+<p>La fonction <code>re.split()</code> découpe une chaîne en fonction d'un motif et retourne une liste des segments.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>import re
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>texte = "Un;deux;trois;quatre"
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>motif = r";"
+</span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>
+</span><span id="__span-40-6"><a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a>resultat = re.split(motif, texte)
+</span><span id="__span-40-7"><a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a>print(resultat)
+</span></code></pre></div>
+<p><strong>Sortie :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>['Un', 'deux', 'trois', 'quatre']
+</span></code></pre></div>
+<h3 id="fonction-recompile">Fonction re.compile()</h3>
+<p>Section intitulée « Fonction re.compile() »</p>
+<p>Vous pouvez "préparer" une regex pour la réutiliser plusieurs fois grâce à <code>re.compile()</code>. Cela peut aussi améliorer les performances.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>import re
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>texte = "Python est génial. Python est puissant."
+</span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a>motif = re.compile(r"Python")
+</span><span id="__span-42-5"><a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a>
+</span><span id="__span-42-6"><a id="__codelineno-42-6" name="__codelineno-42-6" href="#__codelineno-42-6"></a>resultats = motif.findall(texte)
+</span><span id="__span-42-7"><a id="__codelineno-42-7" name="__codelineno-42-7" href="#__codelineno-42-7"></a>print("Occurrences trouvées :", resultats)
+</span></code></pre></div>
+<h2 id="travailler-avec-des-groupes-et-des-captures">Travailler avec des groupes et des captures</h2>
+<p>Section intitulée « Travailler avec des groupes et des captures »</p>
+<p>Les <strong>groupes</strong> et les <strong>captures</strong> sont l’un des aspects les plus puissants des <strong>expressions régulières</strong> en Python. Ils permettent d’extraire des sous-parties précises d’un texte, comme un e-mail dans une phrase ou une date dans un journal.</p>
+<h3 id="quest-ce-quun-groupe">Qu’est-ce qu’un groupe ?</h3>
+<p>Section intitulée « Qu’est-ce qu’un groupe ? »</p>
+<p>Un groupe est une partie de l’expression régulière entourée de parenthèses <code>()</code>. Ces parenthèses permettent de capturer et de manipuler des sous-chaînes correspondant au motif.</p>
+<p>Exemple simple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>import re
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a>texte = "Mon numéro est 06-12-34-56-78"
+</span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a>motif = r"(\d{2})-(\d{2})-(\d{2})-(\d{2})-(\d{2})"
+</span><span id="__span-43-5"><a id="__codelineno-43-5" name="__codelineno-43-5" href="#__codelineno-43-5"></a>
+</span><span id="__span-43-6"><a id="__codelineno-43-6" name="__codelineno-43-6" href="#__codelineno-43-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-43-7"><a id="__codelineno-43-7" name="__codelineno-43-7" href="#__codelineno-43-7"></a>if resultat:
+</span><span id="__span-43-8"><a id="__codelineno-43-8" name="__codelineno-43-8" href="#__codelineno-43-8"></a>    print("Match complet :", resultat.group())  # Match complet
+</span><span id="__span-43-9"><a id="__codelineno-43-9" name="__codelineno-43-9" href="#__codelineno-43-9"></a>    print("Groupe 1 :", resultat.group(1))     # Premier groupe
+</span><span id="__span-43-10"><a id="__codelineno-43-10" name="__codelineno-43-10" href="#__codelineno-43-10"></a>    print("Groupe 2 :", resultat.group(2))     # Deuxième groupe
+</span></code></pre></div>
+<p><strong>Sortie :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>Match complet : 06-12-34-56-78
+</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>Groupe 1 : 06
+</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a>Groupe 2 : 12
+</span></code></pre></div>
+<h3 id="numerotation-des-groupes">Numérotation des groupes</h3>
+<p>Section intitulée « Numérotation des groupes »</p>
+<p>Les groupes capturés sont numérotés automatiquement de gauche à droite, à partir de 1 (le groupe 0 correspond au motif complet).</p>
+<p>Exemple avec plusieurs groupes :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>import re
+</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>
+</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a>texte = "Date : 2024-12-01"
+</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a>motif = r"(\d{4})-(\d{2})-(\d{2})"
+</span><span id="__span-45-5"><a id="__codelineno-45-5" name="__codelineno-45-5" href="#__codelineno-45-5"></a>
+</span><span id="__span-45-6"><a id="__codelineno-45-6" name="__codelineno-45-6" href="#__codelineno-45-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-45-7"><a id="__codelineno-45-7" name="__codelineno-45-7" href="#__codelineno-45-7"></a>if resultat:
+</span><span id="__span-45-8"><a id="__codelineno-45-8" name="__codelineno-45-8" href="#__codelineno-45-8"></a>    print("Année :", resultat.group(1))  # 2024
+</span><span id="__span-45-9"><a id="__codelineno-45-9" name="__codelineno-45-9" href="#__codelineno-45-9"></a>    print("Mois :", resultat.group(2))  # 12
+</span><span id="__span-45-10"><a id="__codelineno-45-10" name="__codelineno-45-10" href="#__codelineno-45-10"></a>    print("Jour :", resultat.group(3))  # 01
+</span></code></pre></div>
+<h3 id="nommage-des-groupes">Nommage des groupes</h3>
+<p>Section intitulée « Nommage des groupes »</p>
+<p>Pour rendre votre regex plus lisible, vous pouvez nommer vos groupes avec <code>(?P&lt;nom&gt;)</code>. Vous accéderez ensuite aux groupes avec leurs noms.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>import re
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a>
+</span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a>texte = "Date : 2024-12-01"
+</span><span id="__span-46-4"><a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a>motif = r"(?P&lt;annee&gt;\d{4})-(?P&lt;mois&gt;\d{2})-(?P&lt;jour&gt;\d{2})"
+</span><span id="__span-46-5"><a id="__codelineno-46-5" name="__codelineno-46-5" href="#__codelineno-46-5"></a>
+</span><span id="__span-46-6"><a id="__codelineno-46-6" name="__codelineno-46-6" href="#__codelineno-46-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-46-7"><a id="__codelineno-46-7" name="__codelineno-46-7" href="#__codelineno-46-7"></a>if resultat:
+</span><span id="__span-46-8"><a id="__codelineno-46-8" name="__codelineno-46-8" href="#__codelineno-46-8"></a>    print("Année :", resultat.group("annee"))  # 2024
+</span><span id="__span-46-9"><a id="__codelineno-46-9" name="__codelineno-46-9" href="#__codelineno-46-9"></a>    print("Mois :", resultat.group("mois"))    # 12
+</span><span id="__span-46-10"><a id="__codelineno-46-10" name="__codelineno-46-10" href="#__codelineno-46-10"></a>    print("Jour :", resultat.group("jour"))    # 01
+</span></code></pre></div>
+<h3 id="recuperer-tous-les-groupes">Récupérer tous les groupes</h3>
+<p>Section intitulée « Récupérer tous les groupes »</p>
+<p>Vous pouvez récupérer tous les groupes d’un match sous forme de tuple avec <code>groups()</code>.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>import re
+</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>
+</span><span id="__span-47-3"><a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a>texte = "Date : 2024-12-01"
+</span><span id="__span-47-4"><a id="__codelineno-47-4" name="__codelineno-47-4" href="#__codelineno-47-4"></a>motif = r"(\d{4})-(\d{2})-(\d{2})"
+</span><span id="__span-47-5"><a id="__codelineno-47-5" name="__codelineno-47-5" href="#__codelineno-47-5"></a>
+</span><span id="__span-47-6"><a id="__codelineno-47-6" name="__codelineno-47-6" href="#__codelineno-47-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-47-7"><a id="__codelineno-47-7" name="__codelineno-47-7" href="#__codelineno-47-7"></a>if resultat:
+</span><span id="__span-47-8"><a id="__codelineno-47-8" name="__codelineno-47-8" href="#__codelineno-47-8"></a>    print("Tous les groupes :", resultat.groups())  # ('2024', '12', '01')
+</span></code></pre></div>
+<h3 id="groupes-non-capturants">Groupes non capturants</h3>
+<p>Section intitulée « Groupes non capturants »</p>
+<p>Parfois, vous voulez grouper sans capturer, par exemple pour appliquer un quantificateur à un groupe sans l’enregistrer. Utilisez alors <code>(?:...)</code>.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>import re
+</span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a>
+</span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a>texte = "apple banana apple"
+</span><span id="__span-48-4"><a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a>motif = r"(?:apple|banana)"
+</span><span id="__span-48-5"><a id="__codelineno-48-5" name="__codelineno-48-5" href="#__codelineno-48-5"></a>
+</span><span id="__span-48-6"><a id="__codelineno-48-6" name="__codelineno-48-6" href="#__codelineno-48-6"></a>resultats = re.findall(motif, texte)
+</span><span id="__span-48-7"><a id="__codelineno-48-7" name="__codelineno-48-7" href="#__codelineno-48-7"></a>print("Occurrences trouvées :", resultats)  # ['apple', 'banana', 'apple']
+</span></code></pre></div>
+<h3 id="captures-imbriquees">Captures imbriquées</h3>
+<p>Section intitulée « Captures imbriquées »</p>
+<p>Vous pouvez imbriquer des groupes pour capturer des sous-parties plus précises.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>import re
+</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>
+</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>texte = "Coordonnées : (06) 12-34-56-78"
+</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a>motif = r"\((\d{2})\)\s(\d{2})-(\d{2})-(\d{2})-(\d{2})"
+</span><span id="__span-49-5"><a id="__codelineno-49-5" name="__codelineno-49-5" href="#__codelineno-49-5"></a>
+</span><span id="__span-49-6"><a id="__codelineno-49-6" name="__codelineno-49-6" href="#__codelineno-49-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-49-7"><a id="__codelineno-49-7" name="__codelineno-49-7" href="#__codelineno-49-7"></a>if resultat:
+</span><span id="__span-49-8"><a id="__codelineno-49-8" name="__codelineno-49-8" href="#__codelineno-49-8"></a>    print("Numéro complet :", resultat.group())  # Match complet
+</span><span id="__span-49-9"><a id="__codelineno-49-9" name="__codelineno-49-9" href="#__codelineno-49-9"></a>    print("Préfixe :", resultat.group(1))       # 06
+</span></code></pre></div>
+<h3 id="groupes-alternatifs">Groupes alternatifs</h3>
+<p>Section intitulée « Groupes alternatifs »</p>
+<p>Vous pouvez utiliser <code>|</code> pour spécifier des alternatives au sein d’un groupe.</p>
+<p>Exemple :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>import re
+</span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>
+</span><span id="__span-50-3"><a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>texte = "J'aime les pommes ou les oranges"
+</span><span id="__span-50-4"><a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a>motif = r"(pommes|oranges)"
+</span><span id="__span-50-5"><a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a>
+</span><span id="__span-50-6"><a id="__codelineno-50-6" name="__codelineno-50-6" href="#__codelineno-50-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-50-7"><a id="__codelineno-50-7" name="__codelineno-50-7" href="#__codelineno-50-7"></a>if resultat:
+</span><span id="__span-50-8"><a id="__codelineno-50-8" name="__codelineno-50-8" href="#__codelineno-50-8"></a>    print("Fruit trouvé :", resultat.group())  # pommes ou oranges
+</span></code></pre></div>
+<h3 id="utilisation-pratique">Utilisation pratique</h3>
+<p>Section intitulée « Utilisation pratique »</p>
+<ol>
+<li><strong>Extraire un e-mail :</strong></li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>import re
+</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>
+</span><span id="__span-51-3"><a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a>texte = "Contactez-nous à support@ma-boutique.fr"
+</span><span id="__span-51-4"><a id="__codelineno-51-4" name="__codelineno-51-4" href="#__codelineno-51-4"></a>motif = r"([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})"
+</span><span id="__span-51-5"><a id="__codelineno-51-5" name="__codelineno-51-5" href="#__codelineno-51-5"></a>
+</span><span id="__span-51-6"><a id="__codelineno-51-6" name="__codelineno-51-6" href="#__codelineno-51-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-51-7"><a id="__codelineno-51-7" name="__codelineno-51-7" href="#__codelineno-51-7"></a>if resultat:
+</span><span id="__span-51-8"><a id="__codelineno-51-8" name="__codelineno-51-8" href="#__codelineno-51-8"></a>    print("E-mail trouvé :", resultat.group())
+</span></code></pre></div>
+<ol>
+<li><strong>Extraire une URL :</strong></li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>import re
+</span><span id="__span-52-2"><a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a>
+</span><span id="__span-52-3"><a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a>texte = "Visitez https://www.ma-boutique.fr pour en savoir plus"
+</span><span id="__span-52-4"><a id="__codelineno-52-4" name="__codelineno-52-4" href="#__codelineno-52-4"></a>motif = r"https?://[a-zA-Z0-9.-]+"
+</span><span id="__span-52-5"><a id="__codelineno-52-5" name="__codelineno-52-5" href="#__codelineno-52-5"></a>
+</span><span id="__span-52-6"><a id="__codelineno-52-6" name="__codelineno-52-6" href="#__codelineno-52-6"></a>resultat = re.search(motif, texte)
+</span><span id="__span-52-7"><a id="__codelineno-52-7" name="__codelineno-52-7" href="#__codelineno-52-7"></a>if resultat:
+</span><span id="__span-52-8"><a id="__codelineno-52-8" name="__codelineno-52-8" href="#__codelineno-52-8"></a>    print("URL trouvée :", resultat.group())
+</span></code></pre></div>
+<h2 id="expressions-regulieres-avancees">Expressions régulières avancées</h2>
+<p>Section intitulée « Expressions régulières avancées »</p>
+<p>Maintenant que vous maîtrisez les bases des <strong>expressions régulières</strong>, il est temps de découvrir des fonctionnalités avancées qui rendent les regex encore plus puissantes. Dans ce chapitre, nous allons explorer les assertions, les lookarounds et les regex optimisées.</p>
+<h3 id="assertions-les-ancres-de-position">Assertions : les ancres de position</h3>
+<p>Section intitulée « Assertions : les ancres de position »</p>
+<p>Les assertions permettent de fixer des conditions sur la position d’un motif sans le capturer.</p>
+<ol>
+<li><strong>Mot entier (<code>\b</code>)</strong> Correspond à une limite de mot (début ou fin). Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>import re
+</span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>
+</span><span id="__span-53-3"><a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a>texte = "J'aime Python, pas Pythonesque"
+</span><span id="__span-53-4"><a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a>motif = r"\bPython\b"
+</span><span id="__span-53-5"><a id="__codelineno-53-5" name="__codelineno-53-5" href="#__codelineno-53-5"></a>
+</span><span id="__span-53-6"><a id="__codelineno-53-6" name="__codelineno-53-6" href="#__codelineno-53-6"></a>print(re.search(motif, texte))  # Trouve "Python"
+</span></code></pre></div>
+<ol>
+<li><strong>Non-mot entier (<code>\B</code>)</strong> Correspond à tout sauf une limite de mot. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>import re
+</span><span id="__span-54-2"><a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>
+</span><span id="__span-54-3"><a id="__codelineno-54-3" name="__codelineno-54-3" href="#__codelineno-54-3"></a>texte = "Pythonesque est complexe"
+</span><span id="__span-54-4"><a id="__codelineno-54-4" name="__codelineno-54-4" href="#__codelineno-54-4"></a>motif = r"Python\B"
+</span><span id="__span-54-5"><a id="__codelineno-54-5" name="__codelineno-54-5" href="#__codelineno-54-5"></a>
+</span><span id="__span-54-6"><a id="__codelineno-54-6" name="__codelineno-54-6" href="#__codelineno-54-6"></a>print(re.search(motif, texte))  # Trouve "Python" dans "Pythonesque"
+</span></code></pre></div>
+<h3 id="lookahead-et-lookbehind-les-lookarounds">Lookahead et Lookbehind : les lookarounds</h3>
+<p>Section intitulée « Lookahead et Lookbehind : les lookarounds »</p>
+<p>Les lookarounds permettent de vérifier des motifs <strong>avant ou après</strong> une position sans les capturer.</p>
+<ol>
+<li><strong>Lookahead positif (<code>(?=...)</code>)</strong> Vérifie qu’un motif suit la position actuelle. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>import re
+</span><span id="__span-55-2"><a id="__codelineno-55-2" name="__codelineno-55-2" href="#__codelineno-55-2"></a>
+</span><span id="__span-55-3"><a id="__codelineno-55-3" name="__codelineno-55-3" href="#__codelineno-55-3"></a>texte = "Python3 est génial"
+</span><span id="__span-55-4"><a id="__codelineno-55-4" name="__codelineno-55-4" href="#__codelineno-55-4"></a>motif = r"Python(?=\d)"
+</span><span id="__span-55-5"><a id="__codelineno-55-5" name="__codelineno-55-5" href="#__codelineno-55-5"></a>
+</span><span id="__span-55-6"><a id="__codelineno-55-6" name="__codelineno-55-6" href="#__codelineno-55-6"></a>print(re.search(motif, texte))  # Trouve "Python" suivi d'un chiffre
+</span></code></pre></div>
+<ol>
+<li><strong>Lookahead négatif (<code>(?!...)</code>)</strong> Vérifie qu’un motif <strong>ne suit pas</strong> la position actuelle. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a>import re
+</span><span id="__span-56-2"><a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a>
+</span><span id="__span-56-3"><a id="__codelineno-56-3" name="__codelineno-56-3" href="#__codelineno-56-3"></a>texte = "Python est génial"
+</span><span id="__span-56-4"><a id="__codelineno-56-4" name="__codelineno-56-4" href="#__codelineno-56-4"></a>motif = r"Python(?!\d)"
+</span><span id="__span-56-5"><a id="__codelineno-56-5" name="__codelineno-56-5" href="#__codelineno-56-5"></a>
+</span><span id="__span-56-6"><a id="__codelineno-56-6" name="__codelineno-56-6" href="#__codelineno-56-6"></a>print(re.search(motif, texte))  # Trouve "Python" non suivi d'un chiffre
+</span></code></pre></div>
+<ol>
+<li><strong>Lookbehind positif (<code>(?&lt;=...)</code>)</strong> Vérifie qu’un motif précède la position actuelle. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a>import re
+</span><span id="__span-57-2"><a id="__codelineno-57-2" name="__codelineno-57-2" href="#__codelineno-57-2"></a>
+</span><span id="__span-57-3"><a id="__codelineno-57-3" name="__codelineno-57-3" href="#__codelineno-57-3"></a>texte = "J'aime le Python"
+</span><span id="__span-57-4"><a id="__codelineno-57-4" name="__codelineno-57-4" href="#__codelineno-57-4"></a>motif = r"(?&lt;=le )Python"
+</span><span id="__span-57-5"><a id="__codelineno-57-5" name="__codelineno-57-5" href="#__codelineno-57-5"></a>
+</span><span id="__span-57-6"><a id="__codelineno-57-6" name="__codelineno-57-6" href="#__codelineno-57-6"></a>print(re.search(motif, texte))  # Trouve "Python" précédé de "le"
+</span></code></pre></div>
+<ol>
+<li><strong>Lookbehind négatif (<code>(?&lt;!...)</code>)</strong> Vérifie qu’un motif <strong>ne précède pas</strong> la position actuelle. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-58-1"><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a>import re
+</span><span id="__span-58-2"><a id="__codelineno-58-2" name="__codelineno-58-2" href="#__codelineno-58-2"></a>
+</span><span id="__span-58-3"><a id="__codelineno-58-3" name="__codelineno-58-3" href="#__codelineno-58-3"></a>texte = "J'aime Python, pas JavaPython"
+</span><span id="__span-58-4"><a id="__codelineno-58-4" name="__codelineno-58-4" href="#__codelineno-58-4"></a>motif = r"(?&lt;!Java)Python"
+</span><span id="__span-58-5"><a id="__codelineno-58-5" name="__codelineno-58-5" href="#__codelineno-58-5"></a>
+</span><span id="__span-58-6"><a id="__codelineno-58-6" name="__codelineno-58-6" href="#__codelineno-58-6"></a>print(re.search(motif, texte))  # Trouve "Python" non précédé de "Java"
+</span></code></pre></div>
+<h3 id="modifier-le-comportement-des-regex">Modifier le comportement des regex</h3>
+<p>Section intitulée « Modifier le comportement des regex »</p>
+<ol>
+<li><strong>Mode multi-lignes (<code>re.MULTILINE</code>)</strong> Le caractère <code>^</code> correspond au début de chaque ligne et <code>$</code> à la fin de chaque ligne. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a>import re
+</span><span id="__span-59-2"><a id="__codelineno-59-2" name="__codelineno-59-2" href="#__codelineno-59-2"></a>
+</span><span id="__span-59-3"><a id="__codelineno-59-3" name="__codelineno-59-3" href="#__codelineno-59-3"></a>texte = "Python\nJava\nC++"
+</span><span id="__span-59-4"><a id="__codelineno-59-4" name="__codelineno-59-4" href="#__codelineno-59-4"></a>motif = r"^Java"
+</span><span id="__span-59-5"><a id="__codelineno-59-5" name="__codelineno-59-5" href="#__codelineno-59-5"></a>
+</span><span id="__span-59-6"><a id="__codelineno-59-6" name="__codelineno-59-6" href="#__codelineno-59-6"></a>print(re.search(motif, texte, re.MULTILINE))  # Trouve "Java" en début de ligne
+</span></code></pre></div>
+<ol>
+<li><strong>Mode point étendu (<code>re.DOTALL</code>)</strong> Le point (<code>.</code>) correspond également aux sauts de ligne (<code>\n</code>). Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a>import re
+</span><span id="__span-60-2"><a id="__codelineno-60-2" name="__codelineno-60-2" href="#__codelineno-60-2"></a>
+</span><span id="__span-60-3"><a id="__codelineno-60-3" name="__codelineno-60-3" href="#__codelineno-60-3"></a>texte = "Bonjour.\nComment ça va ?"
+</span><span id="__span-60-4"><a id="__codelineno-60-4" name="__codelineno-60-4" href="#__codelineno-60-4"></a>motif = r".*"
+</span><span id="__span-60-5"><a id="__codelineno-60-5" name="__codelineno-60-5" href="#__codelineno-60-5"></a>
+</span><span id="__span-60-6"><a id="__codelineno-60-6" name="__codelineno-60-6" href="#__codelineno-60-6"></a>print(re.search(motif, texte, re.DOTALL).group())  # Capture tout, y compris les sauts de ligne
+</span></code></pre></div>
+<ol>
+<li><strong>Mode insensible à la casse (<code>re.IGNORECASE</code>)</strong> Les correspondances ignorent les majuscules et les minuscules. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a>import re
+</span><span id="__span-61-2"><a id="__codelineno-61-2" name="__codelineno-61-2" href="#__codelineno-61-2"></a>
+</span><span id="__span-61-3"><a id="__codelineno-61-3" name="__codelineno-61-3" href="#__codelineno-61-3"></a>texte = "PYTHON est génial"
+</span><span id="__span-61-4"><a id="__codelineno-61-4" name="__codelineno-61-4" href="#__codelineno-61-4"></a>motif = r"python"
+</span><span id="__span-61-5"><a id="__codelineno-61-5" name="__codelineno-61-5" href="#__codelineno-61-5"></a>
+</span><span id="__span-61-6"><a id="__codelineno-61-6" name="__codelineno-61-6" href="#__codelineno-61-6"></a>print(re.search(motif, texte, re.IGNORECASE))  # Trouve "PYTHON"
+</span></code></pre></div>
+<h2 id="securite-attention-aux-attaques-redos">Sécurité : attention aux attaques ReDoS</h2>
+<p>Section intitulée « Sécurité : attention aux attaques ReDoS »</p>
+<p>Une regex n'est pas seulement une question de lisibilité, c'est aussi un <strong>risque de sécurité</strong>. Un motif mal formé peut provoquer un <strong>backtracking catastrophique</strong> : sur une entrée piégée, le moteur explore un nombre exponentiel de combinaisons et le programme <strong>se bloque</strong> pendant des secondes, voire des minutes. C'est une attaque par déni de service appelée <strong>ReDoS</strong> (<em>Regular expression Denial of Service</em>).</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a>import re
+</span><span id="__span-62-2"><a id="__codelineno-62-2" name="__codelineno-62-2" href="#__codelineno-62-2"></a>
+</span><span id="__span-62-3"><a id="__codelineno-62-3" name="__codelineno-62-3" href="#__codelineno-62-3"></a># DANGEREUX sur une entrée non fiable : ce motif peut bloquer le programme
+</span><span id="__span-62-4"><a id="__codelineno-62-4" name="__codelineno-62-4" href="#__codelineno-62-4"></a>re.match(r"(a+)+$", "a" * 40 + "!")
+</span></code></pre></div>
+<p>Le motif <code>(a+)+</code> imbrique deux quantificateurs, ce qui multiplie les chemins à explorer quand le texte ne correspond pas. Sur une chaîne fournie par un utilisateur, c'est une porte ouverte au blocage.</p>
+<p>Trois réflexes pour s'en prémunir :</p>
+<ul>
+<li><strong>Simplifier</strong> le motif et éviter les <strong>quantificateurs imbriqués</strong> (<code>(a+)+</code>, <code>(.*)*</code>).</li>
+<li>Sur une entrée non fiable, préférer les <strong>quantificateurs possessifs</strong> (<code>a++</code>, <code>\d++</code>) ou les <strong>groupes atomiques</strong> (<code>(?&gt;...)</code>), ajoutés au module <code>re</code> en <strong>Python 3.11</strong>. Ils interdisent le retour en arrière et coupent court au backtracking.</li>
+</ul>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a>import re
+</span><span id="__span-63-2"><a id="__codelineno-63-2" name="__codelineno-63-2" href="#__codelineno-63-2"></a>
+</span><span id="__span-63-3"><a id="__codelineno-63-3" name="__codelineno-63-3" href="#__codelineno-63-3"></a># Possessif et groupe atomique : pas de backtracking, donc pas de ReDoS
+</span><span id="__span-63-4"><a id="__codelineno-63-4" name="__codelineno-63-4" href="#__codelineno-63-4"></a>re.match(r"a++b", "aaab")        # aaab
+</span><span id="__span-63-5"><a id="__codelineno-63-5" name="__codelineno-63-5" href="#__codelineno-63-5"></a>re.match(r"(?&gt;a+)b", "aaab")     # aaab
+</span></code></pre></div>
+<h2 id="bonnes-pratiques">Bonnes pratiques</h2>
+<p>Section intitulée « Bonnes pratiques »</p>
+<p>Les <strong>expressions régulières</strong> sont puissantes, mais elles peuvent vite devenir un casse-tête si on les utilise mal. Voici quelques <strong>bonnes pratiques</strong> pour écrire des regex efficaces et les erreurs courantes à éviter.</p>
+<ol>
+<li><strong>Privilégiez la simplicité</strong> Évitez les regex trop complexes. Une regex simple est plus facile à lire, à maintenir et à déboguer. Exemple :</li>
+</ol>
+<p>Mauvais :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a>([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})
+</span></code></pre></div>
+<p>Mieux :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a>\w+@\w+\.\w{2,}
+</span></code></pre></div>
+<ol>
+<li><strong>Ajoutez des commentaires</strong> Si votre regex devient trop complexe, utilisez le mode verbose (<code>re.VERBOSE</code>) pour ajouter des commentaires. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a>import re
+</span><span id="__span-66-2"><a id="__codelineno-66-2" name="__codelineno-66-2" href="#__codelineno-66-2"></a>
+</span><span id="__span-66-3"><a id="__codelineno-66-3" name="__codelineno-66-3" href="#__codelineno-66-3"></a>motif = re.compile(r"""
+</span><span id="__span-66-4"><a id="__codelineno-66-4" name="__codelineno-66-4" href="#__codelineno-66-4"></a>    \w+        # Partie avant l'@
+</span><span id="__span-66-5"><a id="__codelineno-66-5" name="__codelineno-66-5" href="#__codelineno-66-5"></a>    @          # Symbole @
+</span><span id="__span-66-6"><a id="__codelineno-66-6" name="__codelineno-66-6" href="#__codelineno-66-6"></a>    \w+\.\w+   # Domaine
+</span><span id="__span-66-7"><a id="__codelineno-66-7" name="__codelineno-66-7" href="#__codelineno-66-7"></a>""", re.VERBOSE)
+</span></code></pre></div>
+<ol>
+<li><strong>Évitez les regex inutiles</strong> Parfois, une fonction Python standard est suffisante. Exemple :</li>
+</ol>
+<p>Mauvais :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a>import re
+</span><span id="__span-67-2"><a id="__codelineno-67-2" name="__codelineno-67-2" href="#__codelineno-67-2"></a>
+</span><span id="__span-67-3"><a id="__codelineno-67-3" name="__codelineno-67-3" href="#__codelineno-67-3"></a>texte = "Python"
+</span><span id="__span-67-4"><a id="__codelineno-67-4" name="__codelineno-67-4" href="#__codelineno-67-4"></a>if re.match(r"Python", texte):
+</span><span id="__span-67-5"><a id="__codelineno-67-5" name="__codelineno-67-5" href="#__codelineno-67-5"></a>    print("Mot trouvé")
+</span></code></pre></div>
+<p>Mieux :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a>texte = "Python"
+</span><span id="__span-68-2"><a id="__codelineno-68-2" name="__codelineno-68-2" href="#__codelineno-68-2"></a>if "Python" in texte:
+</span><span id="__span-68-3"><a id="__codelineno-68-3" name="__codelineno-68-3" href="#__codelineno-68-3"></a>    print("Mot trouvé")
+</span></code></pre></div>
+<ol>
+<li>
+<p><strong>Utilisez des outils pour tester vos regex</strong> Des plateformes comme <a href="https://regex101.com/">Regex101</a> vous aident à visualiser et tester vos regex.</p>
+</li>
+<li>
+<p><strong>Échappez les caractères spéciaux</strong> Si vous recherchez des caractères spéciaux (comme <code>.</code> ou <code>*</code>), échappez-les avec <code>\</code>. Exemple :</p>
+</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a>import re
+</span><span id="__span-69-2"><a id="__codelineno-69-2" name="__codelineno-69-2" href="#__codelineno-69-2"></a>
+</span><span id="__span-69-3"><a id="__codelineno-69-3" name="__codelineno-69-3" href="#__codelineno-69-3"></a>texte = "Fichier.log"
+</span><span id="__span-69-4"><a id="__codelineno-69-4" name="__codelineno-69-4" href="#__codelineno-69-4"></a>motif = r"\."
+</span><span id="__span-69-5"><a id="__codelineno-69-5" name="__codelineno-69-5" href="#__codelineno-69-5"></a>
+</span><span id="__span-69-6"><a id="__codelineno-69-6" name="__codelineno-69-6" href="#__codelineno-69-6"></a>print(re.search(motif, texte))  # Trouve le point littéral
+</span></code></pre></div>
+<h2 id="astuces-pour-le-debogage">Astuces pour le débogage</h2>
+<p>Section intitulée « Astuces pour le débogage »</p>
+<ol>
+<li><strong>Utilisez <code>re.DEBUG</code></strong> pour afficher des informations sur la regex. Exemple :</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a>import re
+</span><span id="__span-70-2"><a id="__codelineno-70-2" name="__codelineno-70-2" href="#__codelineno-70-2"></a>
+</span><span id="__span-70-3"><a id="__codelineno-70-3" name="__codelineno-70-3" href="#__codelineno-70-3"></a>re.compile(r"\d+", re.DEBUG)
+</span></code></pre></div>
+<ol>
+<li>
+<p><strong>Découpez les regex complexes en sous-parties</strong> et testez-les indépendamment.</p>
+</li>
+<li>
+<p><strong>Visualisez les captures</strong> avec <code>resultat.groups()</code> ou <code>resultat.groupdict()</code> pour comprendre ce qui est extrait.</p>
+</li>
+</ol>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li>Les <strong>expressions régulières</strong> Python passent par le module <code>re</code> : <code>search</code>, <code>match</code>, <code>findall</code>, <code>sub</code> couvrent 95 % des cas.</li>
+<li>Les <strong>groupes nommés</strong> (<code>(?P&lt;nom&gt;...)</code>) et <code>groupdict()</code> donnent du sens aux captures et évitent les indices fragiles.</li>
+<li>Les <strong>lookarounds</strong> (<code>(?=...)</code>, <code>(?!...)</code>) permettent de matcher sans consommer, utile pour valider sans extraire.</li>
+<li>Le <strong>quantificateur non-gourmand</strong> (<code>*?</code>, <code>+?</code>) évite les matches trop larges sur du HTML/JSON imbriqué.</li>
+<li>Le piège principal reste la <strong>lisibilité</strong> : une regex simple + commentée <a href="/docs/outils/fichiers/bat/">bat</a> toujours une regex compacte non-relisable. Le mode <code>re.VERBOSE</code> formate la regex sur plusieurs lignes.</li>
+<li><a href="https://regex101.com/">Regex101</a> reste l'outil de référence pour prototyper, expliquer chaque token et exporter le résultat.</li>
+<li>Sur une entrée <strong>non fiable</strong>, méfiez-vous des <strong>ReDoS</strong> : motif simple, et quantificateurs <strong>possessifs</strong> (<code>a++</code>) si besoin (Python 3.11+).</li>
+</ul>
+<h2 id="faq-les-expressions-regulieres-en-python">FAQ : les expressions régulières en Python</h2>
+<p>Section intitulée « FAQ : les expressions régulières en Python »</p>
+<p>Comment utiliser les expressions régulières en Python ?</p>
+<p>Importez le module re, intégré à Python, puis appelez re.search(motif, texte) pour chercher un motif. Le motif s'écrit dans une chaîne brute préfixée par r. Le résultat est un objet match, ou None si rien ne correspond ; on récupère la valeur avec .group().</p>
+<p>Quelle différence entre re.match et re.search en Python ?</p>
+<p>re.match ne teste le motif qu'au tout début de la chaîne : si le motif n'est pas au début, elle renvoie None. re.search cherche le motif n'importe où dans la chaîne. Dans la plupart des cas on veut re.search ; re.match sert quand la correspondance doit obligatoirement commencer au premier caractère.</p>
+<p>Comment extraire toutes les occurrences d'un motif en Python ?</p>
+<p>re.findall renvoie la liste de toutes les correspondances d'un motif. re.finditer renvoie un itérateur d'objets match, utile pour connaître la position de chaque occurrence avec .start() et .end(). findall donne les valeurs, finditer les détails.</p>
+<p>Comment remplacer du texte avec une regex en Python ?</p>
+<p>re.sub(motif, remplacement, texte) remplace toutes les occurrences du motif. Le remplacement peut réutiliser les groupes capturés avec \1, \2 ou \g\<nom>. On peut aussi passer une fonction comme remplacement pour un traitement dynamique de chaque correspondance.</p>
+<p>Comment valider un format complet avec une regex en Python ?</p>
+<p>Utilisez re.fullmatch, qui n'accepte que si le motif couvre toute la chaîne, du premier au dernier caractère. C'est la bonne fonction pour valider un code postal, un identifiant ou un format attendu, là où re.search accepterait une correspondance partielle.</p>
+<p>Qu'est-ce qu'une attaque ReDoS et comment l'éviter ?</p>
+<p>Une ReDoS est un déni de service par regex : un motif mal formé, comme (a+)+$, provoque un backtracking catastrophique et bloque le programme. Évitez les quantificateurs imbriqués, préférez des motifs simples, et utilisez les possessifs ou groupes atomiques ajoutés en Python 3.11.</p>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/logging/">Journaliser avec logging</a> : Produire et filtrer des lignes de log, la matière première des regex au quotidien.</li>
+<li><a href="/docs/developper/programmation/python/requests/">Appeler des API avec requests</a> : Récupérer les réponses HTTP dans lesquelles vos motifs iront chercher l'information utile.</li>
+<li><a href="/docs/developper/programmation/python/type-hints/">Les annotations de type</a> : Décrire ce que renvoie une fonction de parsing pour que l'appelant ne se trompe pas.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

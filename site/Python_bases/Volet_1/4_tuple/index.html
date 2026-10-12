@@ -1,0 +1,2136 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/Python_bases/Volet_1/4_tuple/">
+      
+      
+        <link rel="prev" href="../3_liste/">
+      
+      
+        <link rel="next" href="../5_set/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Les tuples - Concepteur Développeur d'Applications</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tuple-cest-quoi-creer-et-difference-avec-une-liste" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-header__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Concepteur Développeur d'Applications
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Les tuples
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Concepteur Développeur d&#39;Applications" class="md-nav__button md-logo" aria-label="Concepteur Développeur d'Applications" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Concepteur Développeur d'Applications
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2_structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3_liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quest-ce-quun-tuple-en-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qu'est-ce qu'un tuple en Python ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-utiliser-des-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi utiliser des tuples ?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pourquoi utiliser des tuples ?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creer-un-tuple-en-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un tuple en Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceder-aux-elements-dun-tuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments d’un tuple
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Accéder aux éléments d’un tuple">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#acceder-aux-elements-par-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments par index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#indexation-negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indexation négative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extraction-de-sous-tuples-slicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extraction de sous-tuples (slicing)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceder-aux-elements-dans-un-tuple-imbrique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments dans un tuple imbriqué
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erreurs-courantes-dindexation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes d'indexation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-operations-de-base-sur-les-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les opérations de base sur les tuples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les opérations de base sur les tuples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concatenation-de-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concaténation de tuples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repetition-dun-tuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Répétition d’un tuple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-de-lappartenance-avec-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérification de l’appartenance avec in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilisation-des-fonctions-integrees-len-min-et-max" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisation des fonctions intégrées len(), min() et max()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compter-les-occurrences-dun-element-avec-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compter les occurrences d’un élément avec count()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trouver-lindex-dun-element-avec-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trouver l’index d’un élément avec index()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparaison-de-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparaison de tuples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conversion-dun-tuple-en-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conversion d’un tuple en liste
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-tuples-nommes-namedtuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les tuples nommés (namedtuples)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les tuples nommés (namedtuples)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creer-un-namedtuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un namedtuple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceder-aux-elements-dun-namedtuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments d’un namedtuple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilisation-pratique-des-namedtuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisation pratique des namedtuples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convertir-un-namedtuple-en-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convertir un namedtuple en dictionnaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remplacer-les-valeurs-dans-un-namedtuple-avec-_replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remplacer les valeurs dans un namedtuple avec _replace()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#utilisation-des-tuples-pour-le-retour-de-multiples-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisation des tuples pour le retour de multiples valeurs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Utilisation des tuples pour le retour de multiples valeurs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#retourner-plusieurs-valeurs-avec-un-tuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retourner plusieurs valeurs avec un tuple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deballer-les-valeurs-dun-tuple-lors-du-retour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Déballer les valeurs d’un tuple lors du retour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cas-dusage-des-tuples-pour-le-retour-de-valeurs-multiples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cas d’usage des tuples pour le retour de valeurs multiples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scénario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etapes-de-lexercice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étapes de l'exercice
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5_set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6_dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7_slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../8_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../9_formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10_dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11_enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quest-ce-quun-tuple-en-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qu'est-ce qu'un tuple en Python ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-utiliser-des-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi utiliser des tuples ?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pourquoi utiliser des tuples ?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creer-un-tuple-en-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un tuple en Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceder-aux-elements-dun-tuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments d’un tuple
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Accéder aux éléments d’un tuple">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#acceder-aux-elements-par-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments par index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#indexation-negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indexation négative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extraction-de-sous-tuples-slicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extraction de sous-tuples (slicing)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceder-aux-elements-dans-un-tuple-imbrique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments dans un tuple imbriqué
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erreurs-courantes-dindexation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes d'indexation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-operations-de-base-sur-les-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les opérations de base sur les tuples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les opérations de base sur les tuples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concatenation-de-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concaténation de tuples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repetition-dun-tuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Répétition d’un tuple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-de-lappartenance-avec-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérification de l’appartenance avec in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilisation-des-fonctions-integrees-len-min-et-max" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisation des fonctions intégrées len(), min() et max()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compter-les-occurrences-dun-element-avec-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compter les occurrences d’un élément avec count()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trouver-lindex-dun-element-avec-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trouver l’index d’un élément avec index()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparaison-de-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparaison de tuples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conversion-dun-tuple-en-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conversion d’un tuple en liste
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-tuples-nommes-namedtuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les tuples nommés (namedtuples)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les tuples nommés (namedtuples)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creer-un-namedtuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un namedtuple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceder-aux-elements-dun-namedtuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments d’un namedtuple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilisation-pratique-des-namedtuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisation pratique des namedtuples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convertir-un-namedtuple-en-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convertir un namedtuple en dictionnaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remplacer-les-valeurs-dans-un-namedtuple-avec-_replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remplacer les valeurs dans un namedtuple avec _replace()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#utilisation-des-tuples-pour-le-retour-de-multiples-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisation des tuples pour le retour de multiples valeurs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Utilisation des tuples pour le retour de multiples valeurs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#retourner-plusieurs-valeurs-avec-un-tuple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retourner plusieurs valeurs avec un tuple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deballer-les-valeurs-dun-tuple-lors-du-retour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Déballer les valeurs d’un tuple lors du retour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cas-dusage-des-tuples-pour-le-retour-de-valeurs-multiples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cas d’usage des tuples pour le retour de valeurs multiples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scénario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etapes-de-lexercice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étapes de l'exercice
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tuple-cest-quoi-creer-et-difference-avec-une-liste">Tuple : c'est quoi, créer et différence avec une liste</h1>
+<p><strong>Un tuple en Python est une collection ordonnée et immuable de valeurs, créée avec des parenthèses : <code>point = (48.85, 2.35)</code>.</strong> Une fois créé, un <strong>tuple</strong> ne peut plus être modifié, ce qui le distingue de la liste et le rend idéal pour des <strong>données fixes</strong> : coordonnées, valeurs de retour d'une fonction, ou clés de dictionnaire.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<ul>
+<li><strong>Créer un tuple</strong> et comprendre le cas piège du tuple à un seul élément</li>
+<li><strong>Accéder aux éléments</strong> par index, index négatif et slicing</li>
+<li><strong>Différencier tuple et liste</strong> : immuabilité, performance, cas d'usage</li>
+<li><strong>Utiliser les opérations de base</strong> : concaténation, <code>in</code>, <code>count()</code>, <code>index()</code></li>
+<li><strong>Employer les namedtuples</strong> pour nommer les champs d'un tuple</li>
+<li><strong>Retourner plusieurs valeurs</strong> d'une fonction avec un tuple et les déballer</li>
+</ul>
+<h2 id="quest-ce-quun-tuple-en-python">Qu'est-ce qu'un tuple en Python ?</h2>
+<p>Un <strong>tuple</strong> en Python est une <strong>collection ordonnée et immuable</strong> de valeurs. Il ressemble à une <strong>liste</strong>, mais ses éléments <strong>ne peuvent pas être modifiés</strong> une fois le tuple créé. Cette <strong>immuabilité</strong> est sa caractéristique centrale : elle garantit que les données restent constantes et permet d'utiliser un tuple comme <strong>clé de dictionnaire</strong>, ce qu'une liste ne permet pas.</p>
+<h2 id="pourquoi-utiliser-des-tuples">Pourquoi utiliser des tuples ?</h2>
+<p>Les <strong>tuples</strong> sont utiles dans de nombreux cas, notamment lorsque vous avez besoin d'une collection de valeurs qui ne doit pas être modifiée. Les <strong>tuples</strong> sont également plus rapides que les listes, car ils sont immuables et ne nécessitent pas de gestion de la mémoire supplémentaire.</p>
+<p>Python offre trois façons de fabriquer un tuple : les <strong>parenthèses</strong>, la <strong>virgule seule</strong> et la fonction <strong><code>tuple()</code></strong>. Les trois produisent le même objet, mais elles ne se valent pas à la lecture. Un cas mérite une attention particulière, celui du tuple à <strong>un seul élément</strong>, où oublier la virgule ne déclenche aucune erreur et donne simplement autre chose que ce que vous attendiez.</p>
+<h3 id="creer-un-tuple-en-python">Créer un tuple en Python</h3>
+<p>La création de <strong>tuples</strong> en Python est simple et repose sur l’utilisation de <strong>parenthèses et de virgules</strong> pour rassembler les éléments. Contrairement aux <strong>listes</strong>, les tuples sont <strong>immuables</strong>, ce qui signifie qu’ils ne peuvent pas être modifiés après leur création. Cette caractéristique en fait un excellent choix pour stocker des <strong>données fixes</strong> ou des éléments que vous ne voulez pas modifier accidentellement au cours du programme.</p>
+<p>Pour créer un tuple, il suffit de mettre les éléments entre parenthèses et de les séparer par des virgules. Voici quelques exemples simples de tuples en Python :</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Création d'un tuple de plusieurs éléments</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">mon_tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">)</span>  <span class="c1"># Output : (1, 2, 3, 4)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># Création d'un tuple contenant des types variés</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">tuple_mixte</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"Python"</span><span class="p">,</span> <span class="mf">3.14</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple_mixte</span><span class="p">)</span>  <span class="c1"># Output : (1, 'Python', 3.14, True)</span>
+</span></code></pre></div>
+<p>La <strong>syntaxe</strong> du tuple est très proche de celle de la liste, à la différence près que les tuples utilisent des <strong>parenthèses</strong> <code>()</code> alors que les listes utilisent des <strong>crochets</strong> <code>[]</code>.</p>
+<p>Python permet également de créer des tuples <strong>sans utiliser les parenthèses</strong>. Si vous écrivez une suite de <strong>valeurs séparées par des virgules</strong>, Python les interprétera <strong>automatiquement</strong> comme un tuple.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">tuple_sans_parentheses</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple_sans_parentheses</span><span class="p">)</span>  <span class="c1"># Output : (10, 20, 30)</span>
+</span></code></pre></div>
+<p>Cependant, pour des raisons de <strong>clarté</strong>, il est recommandé d’utiliser des <strong>parenthèses</strong>, surtout lorsque le tuple est plus complexe ou contient <strong>plusieurs types d’éléments</strong>.</p>
+<p>Pour un <strong>tuple</strong> contenant <strong>un seul élément</strong>, il est essentiel de mettre une <strong>virgule</strong> après cet élément, même si cela peut sembler contre-intuitif. Sans cette virgule, Python ne reconnaît pas la structure comme un tuple et interprète simplement l’élément comme son <strong>type de base</strong>.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Tuple avec un seul élément</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">tuple_seul_element</span> <span class="o">=</span> <span class="p">(</span><span class="mi">42</span><span class="p">,)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple_seul_element</span><span class="p">)</span>  <span class="c1"># Output : (42,)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Sans virgule, ce n'est pas un tuple</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">pas_un_tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">pas_un_tuple</span><span class="p">)</span>  <span class="c1"># Output : 42</span>
+</span></code></pre></div>
+<p>Cette particularité est importante pour éviter les <strong>erreurs</strong> lorsque vous créez des tuples à <strong>élément unique</strong>. La <strong>virgule</strong> informe Python que l'élément est dans un tuple et non isolé.</p>
+<p>Vous pouvez aussi utiliser la fonction <code>tuple()</code> pour créer un tuple à partir d’autres <strong>types itérables</strong>, comme une <strong>liste</strong> ou une <strong>chaîne de caractères</strong>. C’est particulièrement utile lorsque vous souhaitez convertir un <strong>type mutable</strong> en une <strong>structure immuable</strong> :</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Créer un tuple à partir d'une liste</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">liste_exemple</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">tuple_a_partir_liste</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">liste_exemple</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple_a_partir_liste</span><span class="p">)</span>  <span class="c1"># Output : (1, 2, 3, 4)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># Créer un tuple à partir d'une chaîne</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">chaine</span> <span class="o">=</span> <span class="s2">"Python"</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">tuple_a_partir_chaine</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">chaine</span><span class="p">)</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple_a_partir_chaine</span><span class="p">)</span>  <span class="c1"># Output : ('P', 'y', 't', 'h', 'o', 'n')</span>
+</span></code></pre></div>
+<h2 id="acceder-aux-elements-dun-tuple">Accéder aux éléments d’un tuple</h2>
+<p>Une fois qu’un <strong>tuple</strong> est créé, il est souvent nécessaire d’<strong>accéder aux éléments</strong> qu’il contient pour les manipuler ou les utiliser dans le code. Comme les tuples sont des <strong>séquences indexées</strong>, chaque élément possède une <strong>position unique</strong>, appelée <strong>index</strong>, qui permet d'y accéder facilement. Dans ce chapitre, nous verrons les différentes techniques pour accéder aux éléments d’un tuple en Python.</p>
+<h3 id="acceder-aux-elements-par-index">Accéder aux éléments par index</h3>
+<p>L’<strong>indexation</strong> est la méthode la plus courante pour accéder aux éléments d’un tuple. Chaque élément d’un tuple est repéré par un <strong>index</strong>, qui <strong>commence à 0</strong> pour le <strong>premier élément</strong> et augmente de un pour chaque élément suivant. L’utilisation de l’index est simple et directe :</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">mon_tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># Output : 10</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># Output : 30</span>
+</span></code></pre></div>
+<p>Dans cet exemple, <code>mon_tuple[0]</code> renvoie le <strong>premier élément</strong> (10) et <code>mon_tuple[2]</code> renvoie le <strong>troisième élément</strong> (30).</p>
+<h3 id="indexation-negative">Indexation négative</h3>
+<p>Python offre la possibilité d’utiliser des <strong>index négatifs</strong> pour accéder aux éléments <strong>en partant de la fin</strong> du tuple. L’index <code>-1</code> représente le <strong>dernier élément</strong>, <code>-2</code> l’<strong>avant-dernier</strong> et ainsi de suite. Cette méthode est pratique lorsque vous souhaitez accéder aux derniers éléments sans connaître la <strong>longueur exacte</strong> du tuple.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">mon_tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># Output : 50</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">])</span>  <span class="c1"># Output : 30</span>
+</span></code></pre></div>
+<p>Ici, <code>mon_tuple[-1]</code> renvoie le <strong>dernier élément</strong> (50) et <code>mon_tuple[-3]</code> renvoie le <strong>troisième élément</strong> en partant de la fin (30).</p>
+<h3 id="extraction-de-sous-tuples-slicing">Extraction de sous-tuples (slicing)</h3>
+<p>L’<strong>extraction de sous-tuples</strong> (ou <strong>slicing</strong>) permet de récupérer une portion spécifique d’un tuple en utilisant une syntaxe basée sur les indices. La syntaxe pour le slicing est <code>tuple[start:stop:step]</code> :</p>
+<ul>
+<li><code>start</code> est l’indice de début (inclus).</li>
+<li><code>stop</code> est l’indice de fin (exclu).</li>
+<li><code>step</code> est le pas entre chaque élément.</li>
+</ul>
+<p>Voici quelques exemples pour illustrer cette fonctionnalité :</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">mon_tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Extraire les trois premiers éléments</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">])</span>  <span class="c1"># Output : (10, 20, 30)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># Extraire du deuxième au quatrième élément</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>  <span class="c1"># Output : (20, 30, 40)</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="c1"># Extraire tous les éléments avec un pas de 2</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># Output : (10, 30, 50)</span>
+</span></code></pre></div>
+<p>Le slicing est très flexible et permet d’obtenir des sous-parties d’un tuple sans devoir le modifier. Notez que comme les tuples sont immuables, le slicing retourne toujours un nouveau tuple.</p>
+<h3 id="acceder-aux-elements-dans-un-tuple-imbrique">Accéder aux éléments dans un tuple imbriqué</h3>
+<p>Les <strong>tuples imbriqués</strong> sont des tuples qui contiennent d’autres tuples. Pour accéder à un élément spécifique dans un tuple imbriqué, il suffit de combiner plusieurs index pour naviguer dans les différentes couches de la structure :</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">tuple_imbrique</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="mi">8</span><span class="p">)</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Accéder à l'élément 3 dans le sous-tuple (3, 4, 5)</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple_imbrique</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># Output : 3</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1"># Accéder à l'élément 7 dans le sous-tuple (6, 7)</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple_imbrique</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># Output : 7</span>
+</span></code></pre></div>
+<p>Dans cet exemple, <code>tuple_imbrique[2][0]</code> accède au premier élément du sous-tuple <code>(3, 4, 5)</code>, tandis que <code>tuple_imbrique[3][1]</code> renvoie le deuxième élément du sous-tuple <code>(6, 7)</code>.</p>
+<h3 id="erreurs-courantes-dindexation">Erreurs courantes d'indexation</h3>
+<p>Étant donné que les tuples sont immuables, il est impossible de modifier un élément directement via son index. Toute tentative de modification d’un élément d’un tuple entraîne une erreur. Voici un exemple d’erreur courante liée à l’indexation :</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">mon_tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Essayer de modifier un élément</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">mon_tuple</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># Error : TypeError: 'tuple' object does not support item assignment</span>
+</span></code></pre></div>
+<p>Python renverra une <strong>TypeError</strong> pour indiquer que l'objet tuple ne peut pas être modifié. Si vous devez modifier des valeurs, vous devrez créer un nouveau tuple avec les valeurs souhaitées.</p>
+<h2 id="les-operations-de-base-sur-les-tuples">Les opérations de base sur les tuples</h2>
+<p>Les <strong>tuples</strong> en Python, bien qu’immutables, permettent d’effectuer plusieurs opérations pratiques pour manipuler et interroger leur contenu. Dans ce chapitre, nous explorerons les opérations courantes, les fonctions intégrées et les techniques pour utiliser efficacement les tuples dans vos programmes.</p>
+<h3 id="concatenation-de-tuples">Concaténation de tuples</h3>
+<p>La concaténation permet de <strong>combiner plusieurs tuples</strong> pour en former un nouveau. L’opérateur <code>+</code> est utilisé pour joindre deux tuples en un seul, sans modifier les tuples d'origine.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">tuple1</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">tuple2</span> <span class="o">=</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">tuple_concatenation</span> <span class="o">=</span> <span class="n">tuple1</span> <span class="o">+</span> <span class="n">tuple2</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple_concatenation</span><span class="p">)</span>  <span class="c1"># Output : (1, 2, 3, 4, 5, 6)</span>
+</span></code></pre></div>
+<p>Dans cet exemple, <code>tuple_concatenation</code> est un nouveau tuple contenant les éléments des deux tuples d'origine, <code>tuple1</code> et <code>tuple2</code>.</p>
+<h3 id="repetition-dun-tuple">Répétition d’un tuple</h3>
+<p>L’opérateur <code>*</code> permet de <strong>répéter</strong> un tuple plusieurs fois pour en créer un plus grand contenant des éléments identiques en série. Cette opération est utile pour créer des structures régulières ou des motifs répétitifs.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">tuple_repetition</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mi">3</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple_repetition</span><span class="p">)</span>  <span class="c1"># Output : (1, 2, 1, 2, 1, 2)</span>
+</span></code></pre></div>
+<p>Le tuple <code>(1, 2)</code> est répété trois fois pour former <code>tuple_repetition</code>, sans affecter le tuple original.</p>
+<h3 id="verification-de-lappartenance-avec-in">Vérification de l’appartenance avec <code>in</code></h3>
+<p>L’opérateur <code>in</code> est utilisé pour vérifier si un <strong>élément spécifique</strong> est présent dans un tuple. Cette opération renvoie <code>True</code> si l’élément est trouvé, sinon <code>False</code>.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">tuple_elements</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Vérifier si 3 est dans le tuple</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="nb">print</span><span class="p">(</span><span class="mi">3</span> <span class="ow">in</span> <span class="n">tuple_elements</span><span class="p">)</span>  <span class="c1"># Output : True</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="c1"># Vérifier si 6 est dans le tuple</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="nb">print</span><span class="p">(</span><span class="mi">6</span> <span class="ow">in</span> <span class="n">tuple_elements</span><span class="p">)</span>  <span class="c1"># Output : False</span>
+</span></code></pre></div>
+<p>L’opérateur <code>in</code> est pratique pour effectuer des vérifications rapides dans des structures de données immuables comme les tuples.</p>
+<h3 id="utilisation-des-fonctions-integrees-len-min-et-max">Utilisation des fonctions intégrées <code>len()</code>, <code>min()</code> et <code>max()</code></h3>
+<p>Python propose plusieurs fonctions intégrées pour travailler avec les tuples, notamment :</p>
+<ul>
+<li><strong><code>len()</code></strong> : renvoie le nombre d’éléments dans le tuple.</li>
+<li><strong><code>min()</code></strong> : renvoie la plus petite valeur présente dans le tuple.</li>
+<li><strong><code>max()</code></strong> : renvoie la plus grande valeur présente dans le tuple.</li>
+</ul>
+<p>Ces fonctions permettent d’obtenir des informations essentielles sur les tuples.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">mon_tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Nombre d'éléments dans le tuple</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">))</span>  <span class="c1"># Output : 4</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="c1"># Valeur minimale</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="nb">print</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">))</span>  <span class="c1"># Output : 10</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="c1"># Valeur maximale</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">))</span>  <span class="c1"># Output : 40</span>
+</span></code></pre></div>
+<p>Ces fonctions sont particulièrement utiles pour traiter des tuples numériques ou pour obtenir rapidement des valeurs clés.</p>
+<h3 id="compter-les-occurrences-dun-element-avec-count">Compter les occurrences d’un élément avec <code>count()</code></h3>
+<p>La méthode <code>count()</code> permet de <strong>compter le nombre de fois qu’un élément</strong> spécifique apparaît dans un tuple. C’est pratique pour analyser les données contenues dans un tuple sans avoir à écrire de boucle.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">tuple_compte</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Compter le nombre de fois que 2 apparaît</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple_compte</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>  <span class="c1"># Output : 3</span>
+</span></code></pre></div>
+<p>Dans cet exemple, <code>count()</code> montre que l’élément <code>2</code> apparaît trois fois dans <code>tuple_compte</code>.</p>
+<h3 id="trouver-lindex-dun-element-avec-index">Trouver l’index d’un élément avec <code>index()</code></h3>
+<p>La méthode <code>index()</code> permet de trouver la <strong>première occurrence d’un élément</strong> dans un tuple et retourne l’indice correspondant. Si l’élément n’est pas présent, elle déclenche une erreur <code>ValueError</code>.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">tuple_index</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Trouver l'index de l'élément 30</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple_index</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mi">30</span><span class="p">))</span>  <span class="c1"># Output : 2</span>
+</span></code></pre></div>
+<p>Ici, <code>index()</code> renvoie <code>2</code> car l’élément <code>30</code> se trouve à cet emplacement dans <code>tuple_index</code>. Attention, si l’élément est absent, il est conseillé de vérifier son existence avec <code>in</code> avant d’utiliser <code>index()</code> pour éviter des erreurs.</p>
+<h3 id="comparaison-de-tuples">Comparaison de tuples</h3>
+<p>Les tuples peuvent être comparés avec les opérateurs de <strong>comparaison standard</strong> (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>). Python compare les tuples en analysant chaque élément dans l’ordre et dès qu’il trouve une différence, il détermine le résultat de la comparaison.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">tuple1</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">tuple2</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="c1"># Comparer les tuples</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple1</span> <span class="o">==</span> <span class="n">tuple2</span><span class="p">)</span>  <span class="c1"># Output : False</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">tuple1</span> <span class="o">&lt;</span> <span class="n">tuple2</span><span class="p">)</span>   <span class="c1"># Output : True</span>
+</span></code></pre></div>
+<p>Dans cet exemple, <code>tuple1</code> est considéré comme étant plus petit que <code>tuple2</code> car l’élément <code>3</code> dans <code>tuple1</code> est inférieur à <code>4</code> dans <code>tuple2</code>.</p>
+<h3 id="conversion-dun-tuple-en-liste">Conversion d’un tuple en liste</h3>
+<p>Bien que les tuples soient immuables, il est possible de les <strong>convertir en liste</strong> pour les manipuler plus librement. La conversion se fait en utilisant la fonction <code>list()</code> et permet de créer une liste avec les mêmes éléments.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">mon_tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">liste</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">mon_tuple</span><span class="p">)</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">liste</span><span class="p">)</span>  <span class="c1"># Output : [1, 2, 3, 4]</span>
+</span></code></pre></div>
+<p>Cette méthode est utile si vous avez besoin de modifier les éléments d’un tuple temporairement, puis de les reconstituer dans un tuple si nécessaire.</p>
+<h2 id="les-tuples-nommes-namedtuples">Les tuples nommés (namedtuples)</h2>
+<p>Les <strong>tuples nommés</strong> (ou <strong>namedtuples</strong>) sont une extension des tuples standards en Python, permettant de donner un nom aux éléments d’un tuple pour améliorer la lisibilité et la maintenabilité du code. Ils sont particulièrement utiles lorsqu'on souhaite représenter des données structurées de manière immuable, tout en facilitant l’accès aux éléments par des noms explicites au lieu d’indices.</p>
+<p>Les namedtuples font partie du module <strong><code>collections</code></strong> de Python et sont souvent utilisés pour créer des structures de données légères et faciles à utiliser, idéales pour remplacer les objets simples ou les tuples classiques lorsque des noms d’attributs sont nécessaires.</p>
+<h3 id="creer-un-namedtuple">Créer un namedtuple</h3>
+<p>Pour créer un namedtuple, on utilise la fonction <code>namedtuple()</code> du module <code>collections</code>. Il faut d'abord importer <code>namedtuple</code>, puis définir la structure en lui donnant un nom et une liste d'attributs. Voici comment créer un namedtuple de base :</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">namedtuple</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1"># Création d'un namedtuple appelé Point avec deux attributs : x et y</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">Point</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">"Point"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">])</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="c1"># Créer une instance de Point</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">p</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>  <span class="c1"># Output : Point(x=10, y=20)</span>
+</span></code></pre></div>
+<p>Dans cet exemple, <code>Point</code> est un namedtuple avec deux attributs, <code>x</code> et <code>y</code>. L'objet <code>p</code> est une instance de <code>Point</code> contenant les valeurs <code>10</code> pour <code>x</code> et <code>20</code> pour <code>y</code>.</p>
+<h3 id="acceder-aux-elements-dun-namedtuple">Accéder aux éléments d’un namedtuple</h3>
+<p>Une fois le namedtuple créé, vous pouvez accéder à ses éléments de la même manière qu'avec un tuple standard, en utilisant des <strong>indices</strong>, mais aussi en utilisant des <strong>noms d'attributs</strong> pour plus de clarté.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Accès aux éléments par nom</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>  <span class="c1"># Output : 10</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>  <span class="c1"># Output : 20</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># Accès aux éléments par indice</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># Output : 10</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># Output : 20</span>
+</span></code></pre></div>
+<p>Accéder aux éléments par nom rend le code plus lisible, car <code>p.x</code> et <code>p.y</code> sont plus explicites que <code>p[0]</code> et <code>p[1]</code>.</p>
+<h3 id="utilisation-pratique-des-namedtuples">Utilisation pratique des namedtuples</h3>
+<p>Les namedtuples sont particulièrement utiles pour représenter des données structurées sans avoir à utiliser des classes complètes. Par exemple, ils peuvent être utilisés pour représenter des points géométriques, des dates, des coordonnées GPS, ou même des enregistrements de bases de données.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># Exemple : Représentation d’une personne</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="c1"># Création d'un namedtuple pour représenter une personne</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">Personne</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">"Personne"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"nom"</span><span class="p">,</span> <span class="s2">"prenom"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">])</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="c1"># Créer une instance de Personne</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="n">personne</span> <span class="o">=</span> <span class="n">Personne</span><span class="p">(</span><span class="s2">"Dupont"</span><span class="p">,</span> <span class="s2">"Alice"</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">personne</span><span class="o">.</span><span class="n">nom</span><span class="p">)</span>     <span class="c1"># Output : Dupont</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">personne</span><span class="o">.</span><span class="n">prenom</span><span class="p">)</span>  <span class="c1"># Output : Alice</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">personne</span><span class="o">.</span><span class="n">age</span><span class="p">)</span>     <span class="c1"># Output : 30</span>
+</span></code></pre></div>
+<p>Dans cet exemple, le namedtuple <code>Personne</code> est utilisé pour stocker les informations d'une personne de manière structurée.</p>
+<h3 id="convertir-un-namedtuple-en-dictionnaire">Convertir un namedtuple en dictionnaire</h3>
+<p>Il peut être utile de <strong>convertir un namedtuple en dictionnaire</strong> pour des traitements spécifiques. Les namedtuples disposent de la méthode <code>_asdict()</code> qui retourne un <code>OrderedDict</code> avec les noms d’attributs comme clés.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Conversion d'un namedtuple en dictionnaire</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">personne_dict</span> <span class="o">=</span> <span class="n">personne</span><span class="o">.</span><span class="n">_asdict</span><span class="p">()</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">personne_dict</span><span class="p">)</span>  <span class="c1"># Output : {'nom': 'Dupont', 'prenom': 'Alice', 'age': 30}</span>
+</span></code></pre></div>
+<p>Cette méthode est pratique pour manipuler les données du namedtuple comme un dictionnaire, par exemple pour des opérations de formatage ou pour l'exporter en JSON.</p>
+<h3 id="remplacer-les-valeurs-dans-un-namedtuple-avec-_replace">Remplacer les valeurs dans un namedtuple avec <code>_replace()</code></h3>
+<p>Bien que les namedtuples soient immuables, la méthode <code>_replace()</code> permet de créer une nouvelle instance en modifiant un ou plusieurs attributs. Cette opération est utile lorsque vous avez besoin de créer une version modifiée sans altérer l’original.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># Remplacer l'âge dans le namedtuple</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">personne_modifiee</span> <span class="o">=</span> <span class="n">personne</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">age</span><span class="o">=</span><span class="mi">31</span><span class="p">)</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">personne_modifiee</span><span class="p">)</span>  <span class="c1"># Output : Personne(nom='Dupont', prenom='Alice', age=31)</span>
+</span></code></pre></div>
+<p>Dans cet exemple, <code>personne_modifiee</code> est une nouvelle instance de <code>Personne</code> avec l'âge mis à jour, sans modifier l'objet <code>personne</code> original.</p>
+<h2 id="utilisation-des-tuples-pour-le-retour-de-multiples-valeurs">Utilisation des tuples pour le retour de multiples valeurs</h2>
+<p>En Python, les fonctions peuvent retourner plusieurs valeurs en utilisant un <strong>tuple</strong>. Cela est particulièrement utile pour transmettre plusieurs résultats ou informations d'une fonction sans nécessiter de structures complexes. Lorsque vous retournez plusieurs valeurs dans une fonction, Python les regroupe automatiquement dans un tuple, simplifiant ainsi le code et améliorant sa lisibilité.</p>
+<p>Dans ce chapitre, nous allons voir comment retourner plusieurs valeurs avec un tuple, comment décomposer ces valeurs (ou les "déballer") lors de leur réception et examiner quelques exemples d’utilisation pratiques.</p>
+<h3 id="retourner-plusieurs-valeurs-avec-un-tuple">Retourner plusieurs valeurs avec un tuple</h3>
+<p>Pour retourner plusieurs valeurs d’une fonction, il suffit de les séparer par des virgules après l’instruction <code>return</code>. Python les encapsule automatiquement dans un tuple.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># Fonction qui retourne plusieurs valeurs</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">calculs</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>    <span class="n">somme</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>    <span class="n">produit</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>    <span class="k">return</span> <span class="n">somme</span><span class="p">,</span> <span class="n">produit</span>  <span class="c1"># Retourne un tuple (somme, produit)</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="n">resultat</span> <span class="o">=</span> <span class="n">calculs</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">resultat</span><span class="p">)</span>  <span class="c1"># Output : (8, 15)</span>
+</span></code></pre></div>
+<p>Dans cet exemple, <code>calculs()</code> retourne deux valeurs : la somme et le produit de <code>a</code> et <code>b</code>. La fonction renvoie un tuple <code>(8, 15)</code>.</p>
+<h3 id="deballer-les-valeurs-dun-tuple-lors-du-retour">Déballer les valeurs d’un tuple lors du retour</h3>
+<p>Lorsque vous recevez un tuple contenant plusieurs valeurs, vous pouvez les <strong>déballer</strong> en affectant chaque valeur à une variable séparée. Cela rend le code plus clair et rend chaque valeur immédiatement accessible.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Déballer les valeurs retournées</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">somme</span><span class="p">,</span> <span class="n">produit</span> <span class="o">=</span> <span class="n">calculs</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">somme</span><span class="p">)</span>    <span class="c1"># Output : 8</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">produit</span><span class="p">)</span>  <span class="c1"># Output : 15</span>
+</span></code></pre></div>
+<p>Ici, <code>somme</code> et <code>produit</code> reçoivent respectivement les valeurs <code>8</code> et <code>15</code> du tuple retourné par la fonction, ce qui évite d’avoir à accéder aux valeurs en utilisant des indices.</p>
+<h3 id="cas-dusage-des-tuples-pour-le-retour-de-valeurs-multiples">Cas d’usage des tuples pour le retour de valeurs multiples</h3>
+<p>L’utilisation des tuples pour retourner plusieurs valeurs est particulièrement utile dans des situations où une fonction doit effectuer plusieurs calculs ou vérifier plusieurs conditions. Voici quelques cas pratiques :</p>
+<p>Une fonction qui calcule les statistiques de base sur une liste de nombres peut retourner plusieurs valeurs utiles (moyenne, minimum et maximum) sous forme de tuple.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># Exemple 1 : Retourner des statistiques</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">statistiques</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>    <span class="n">moyenne</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>    <span class="n">minimum</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>    <span class="n">maximum</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>    <span class="k">return</span> <span class="n">moyenne</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="c1"># Utiliser la fonction et déballer les résultats</span>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span>
+</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="n">moyenne</span><span class="p">,</span> <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span> <span class="o">=</span> <span class="n">statistiques</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Moyenne:"</span><span class="p">,</span> <span class="n">moyenne</span><span class="p">)</span>    <span class="c1"># Output : Moyenne : 30.0</span>
+</span><span id="__span-24-13"><a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Min:"</span><span class="p">,</span> <span class="n">minimum</span><span class="p">)</span>        <span class="c1"># Output : Min : 10</span>
+</span><span id="__span-24-14"><a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Max:"</span><span class="p">,</span> <span class="n">maximum</span><span class="p">)</span>        <span class="c1"># Output : Max : 50</span>
+</span></code></pre></div>
+<p>Dans cet exemple, la fonction <code>statistiques()</code> retourne trois valeurs sous forme de tuple, ce qui permet de capturer toutes les informations utiles sans nécessiter de structures de données supplémentaires.</p>
+<p>Une fonction peut également retourner plusieurs informations après avoir validé des données, comme un booléen indiquant la validité et un message d’erreur si les données ne sont pas valides.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># Exemple 2 : Validation de données</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">valider_utilisateur</span><span class="p">(</span><span class="n">nom</span><span class="p">,</span> <span class="n">age</span><span class="p">):</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">nom</span><span class="p">:</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"Nom requis"</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>    <span class="k">if</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"Âge invalide"</span>
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>    <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"Utilisateur valide"</span>
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="c1"># Déballer les valeurs pour récupérer le statut et le message</span>
+</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="n">statut</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="n">valider_utilisateur</span><span class="p">(</span><span class="s2">"Alice"</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">statut</span><span class="p">)</span>   <span class="c1"># Output : True</span>
+</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>  <span class="c1"># Output : Utilisateur valide</span>
+</span></code></pre></div>
+<p>Dans cet exemple, <code>valider_utilisateur()</code> retourne un tuple avec deux valeurs : un booléen indiquant si l'utilisateur est valide et un message descriptif. Ce modèle de retour est pratique pour des vérifications ou validations dans lesquelles plusieurs résultats doivent être retournés.</p>
+<h2 id="exercice">Exercice</h2>
+<p>Dans cet exercice, vous allez construire pas à pas un programme en Python pour gérer les informations des étudiants d'une classe en utilisant des <strong>tuples</strong>. L'objectif est de pratiquer la manipulation des <strong>tuples</strong> en tant que structures de données immuables et d'apprendre comment organiser des informations lorsque celles-ci ne sont pas censées être modifiées après leur création.</p>
+<ul>
+<li>Enoncé</li>
+<li>Réponse</li>
+</ul>
+<h3 id="scenario">Scénario</h3>
+<p>Vous êtes responsable de la gestion des informations des étudiants d'une classe. Chaque étudiant possède des informations immuables telles que son <strong>nom</strong>, son <strong>prénom</strong>, son <strong>âge</strong> et sa <strong>note finale</strong>. Vous allez suivre chaque étape pour construire votre programme en utilisant des <strong>tuples</strong> pour chaque étudiant et un <strong>dictionnaire</strong> pour stocker tous les étudiants.</p>
+<h3 id="etapes-de-lexercice">Étapes de l'exercice</h3>
+<p>Traitez les huit étapes dans l'ordre : chacune réutilise la structure construite par la précédente. L'étape 6 est la plus instructive, car elle vous confronte à l'<strong>immuabilité</strong> : modifier une note impose de reconstruire le tuple entier.</p>
+<ol>
+<li>
+<p><strong>Créer un tuple pour un étudiant</strong></p>
+</li>
+<li>
+<p>Créez un tuple pour un étudiant contenant les informations suivantes : nom, prénom, âge et note finale. Remplissez-le avec un exemple de votre choix.</p>
+</li>
+<li>
+<p><strong>Créer une liste d'étudiants sous forme de dictionnaire</strong></p>
+</li>
+<li>
+<p>Créez un dictionnaire vide appelé <code>classe</code> pour stocker les informations de plusieurs étudiants.</p>
+</li>
+<li>
+<p>Ajoutez le tuple de l’étudiant que vous avez créé dans la première étape en lui assignant un identifiant unique (comme "Etudiant1").</p>
+</li>
+<li>
+<p><strong>Ajouter plusieurs étudiants à la classe</strong></p>
+</li>
+<li>
+<p>Créez au moins deux autres tuples pour représenter d'autres étudiants avec les mêmes informations (nom, prénom, âge, note finale).</p>
+</li>
+<li>
+<p>Ajoutez-les au dictionnaire <code>classe</code> en utilisant des identifiants uniques (comme "Etudiant2", "Etudiant3", etc.).</p>
+</li>
+<li>
+<p><strong>Afficher les informations de tous les étudiants</strong></p>
+</li>
+<li>
+<p>Parcourez le dictionnaire <code>classe</code> pour afficher les informations de chaque étudiant. Utilisez une boucle <code>for</code> pour afficher chaque étudiant sous la forme :</p>
+</li>
+</ol>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">Etudiant1</span><span class="p">:</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>  <span class="n">Nom</span> <span class="p">:</span> <span class="p">[</span><span class="n">nom</span><span class="p">]</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>  <span class="n">Prénom</span> <span class="p">:</span> <span class="p">[</span><span class="n">prénom</span><span class="p">]</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>  <span class="n">Âge</span> <span class="p">:</span> <span class="p">[</span><span class="n">âge</span><span class="p">]</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>  <span class="n">Note</span> <span class="n">finale</span> <span class="p">:</span> <span class="p">[</span><span class="n">note</span> <span class="n">finale</span><span class="p">]</span>
+</span></code></pre></div>
+<ol>
+<li>
+<p><strong>Rechercher un étudiant par nom</strong></p>
+</li>
+<li>
+<p>Demandez à l'utilisateur de saisir le nom d'un étudiant.</p>
+</li>
+<li>Parcourez <code>classe</code> pour vérifier si un étudiant avec ce nom existe.</li>
+<li>
+<p>Si l'étudiant est trouvé, affichez toutes ses informations. Sinon, affichez un message indiquant que l'étudiant n'a pas été trouvé.</p>
+</li>
+<li>
+<p><strong>Mettre à jour la note d'un étudiant</strong></p>
+</li>
+<li>
+<p>Demandez à l'utilisateur de saisir l'identifiant d'un étudiant (par exemple, "Etudiant1").</p>
+</li>
+<li>Puis demandez-lui de saisir une nouvelle note.</li>
+<li>
+<p>Mettez à jour la note finale en recréant le tuple correspondant pour l'étudiant dans le dictionnaire <code>classe</code>.</p>
+</li>
+<li>
+<p><strong>Supprimer un étudiant de la classe</strong></p>
+</li>
+<li>
+<p>Demandez à l'utilisateur de saisir l'identifiant d'un étudiant à supprimer (par exemple, "Etudiant2").</p>
+</li>
+<li>
+<p>Supprimez l'étudiant correspondant du dictionnaire <code>classe</code>.</p>
+</li>
+<li>
+<p><strong>Afficher les étudiants ayant une note supérieure à une valeur donnée</strong></p>
+</li>
+<li>
+<p>Demandez à l'utilisateur de saisir une note minimale.</p>
+</li>
+<li>Parcourez <code>classe</code> et affichez les informations de tous les étudiants ayant une note finale supérieure ou égale à cette valeur.</li>
+</ol>
+<p>Cet exercice vous a permis d'explorer la manipulation des <strong>tuples</strong> et leur utilisation pour stocker des informations immuables. En créant et gérant une classe d'étudiants avec des tuples, vous avez appris à organiser et traiter des données sans modifier leur structure initiale.</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li><strong>Un tuple est ordonné et immuable</strong> : ses éléments gardent leur ordre et ne peuvent pas changer après création.</li>
+<li><strong>Création avec des parenthèses</strong> : <code>t = (1, 2, 3)</code> ; un tuple à un seul élément exige une virgule : <code>(1,)</code>.</li>
+<li><strong>Accès identique à la liste</strong> : index, index négatif et <strong>slicing</strong> fonctionnent, mais aucune modification.</li>
+<li><strong>Différence avec la liste</strong> : le tuple est <strong>immuable</strong>, un peu plus <strong>rapide et léger</strong>, et utilisable comme <strong>clé de dictionnaire</strong>.</li>
+<li><strong><code>namedtuple</code></strong> nomme les champs (<code>p.x</code> au lieu de <code>p[0]</code>) pour un code plus lisible.</li>
+<li><strong>Retour multiple</strong> : une fonction renvoie naturellement un tuple, que l'on <strong>déballe</strong> en plusieurs variables.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../3_liste/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Les listes">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Les listes
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../5_set/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Les set">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Les set
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
