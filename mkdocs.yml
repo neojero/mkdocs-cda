@@ -4,7 +4,7 @@ site_url: https://mydomain.org/mysite
 nav:
  - Home: index.html
  - Python : 
-    - bases: ./Python_bases/Volet_1/1_bases.md
+    - Les bases: ./Python_bases/Volet_1/1_bases.md
     - Les structures de contrôle: ./Python_bases/Volet_1/2_structures.md
     - Les structures de données: 
       - Les listes: ./Python_bases/Volet_1/3_liste.md
@@ -13,12 +13,13 @@ nav:
       - Les dictionnaires: ./Python_bases/Volet_1/6_dictionnaire.md
     - Le slicing: ./Python_bases/Volet_1/7_slicing.md
     - Les chaînes de caractères: 
-      - String: ./Python_bases/Volet_1/8_string.md
-      - Formatages: ./Python_bases/Volet_1/9_formatage_string.md
+      - Les String: ./Python_bases/Volet_1/8_string.md
+      - Le formatage: ./Python_bases/Volet_1/9_formatage_string.md
     - Les dataclasses: ./Python_bases/Volet_1/10_dataclasses.md
     - Les enums: ./Python_bases/Volet_1/11_enums.md
     - Travaux pratiques:
       - TP1: ./Python_bases/Volet_1/TP_1.md
+      - TP2: ./Python_bases/Volet_1/TP_2.md
  - About: about.md
 
 theme: 
@@ -51,6 +52,9 @@ extra_css: [asset/stylesheets/extra.css]
 
 markdown_extensions:
   - tables
+  - def_list
+  - pymdownx.tasklist:
+      custom_checkbox: true
   - pymdownx.highlight:
       anchor_linenums: "true"
       line_spans: __span
@@ -64,5 +68,3 @@ markdown_extensions:
   - md_in_html
   - pymdownx.tabbed:
       alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true

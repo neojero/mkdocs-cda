@@ -2,23 +2,20 @@
 
 Vous avez une liste de 1000 utilisateurs et vous cherchez celui dont l'email est "<alice.durand@laposte.net>". Avec une liste classique, vous devez parcourir chaque élément un par un. Avec un **dictionnaire**, l'accès est **instantané** : `users["alice.durand@laposte.net"]`.
 
-Un **dictionnaire Python** (type **`dict`**) est une structure de données qui stocke des paires **clé-valeur**, créée avec des accolades : `utilisateur = {'nom': 'Alice', 'age': 30}`. Contrairement aux listes où vous accédez aux éléments par leur position (index 0, 1, 2...), les dictionnaires vous permettent d'accéder aux données par un **nom significatif** : `utilisateur['nom']`. C'est la structure idéale pour représenter des objets du monde réel : un utilisateur avec son nom, email et âge ; une configuration avec ses paramètres ; ou une réponse d'API au format JSON.
+Un **dictionnaire Python** (type **`dict`**) est une structure de données qui stocke des paires **clé-valeur**, créée avec des accolades : `utilisateur = {'nom': 'Alice', 'age': 30}`. Contrairement aux listes où vous accédez aux éléments par leur position (index 0, 1, 2...), les dictionnaires vous permettent d'accéder aux données par un **nom significatif** : `utilisateur['nom']`. 
 
-Ce guide vous accompagne de la création de votre premier dictionnaire jusqu'aux techniques avancées comme les compréhensions et les structures imbriquées.
+C'est la structure idéale pour représenter des objets du monde réel : un utilisateur avec son nom, email et âge ; une configuration avec ses paramètres ; ou une réponse d'API au format JSON.
 
 ## Ce que vous allez apprendre
 
-Ce guide couvre l'essentiel des dictionnaires Python, de la création à l'utilisation avancée. Chaque section est accompagnée d'exemples concrets que vous pouvez copier et tester immédiatement.
-
-À la fin de ce guide, vous saurez :
-
-* **Créer des dictionnaires** vides ou pré-remplis, la base pour stocker vos données structurées
-* **Accéder aux valeurs** de manière sécurisée avec `get()`, éviter les crashs sur des clés manquantes
-* **Ajouter, modifier et supprimer** des éléments, les opérations CRUD quotidiennes
-* **Parcourir** les clés, valeurs ou les deux ensemble, traiter vos données efficacement
-* **Transformer des données** avec les compréhensions de dictionnaire, écrire du code concis et pythonique
-* **Gérer des structures imbriquées** (dictionnaires dans des dictionnaires), manipuler des données JSON et API
-* **Appliquer les bonnes pratiques** pour un code robuste, éviter les pièges classiques
+!!! question "Comment ?"
+    - **Créer des dictionnaires** vides ou pré-remplis, la base pour stocker vos données structurées
+    - **Accéder aux valeurs** de manière sécurisée avec `get()`, éviter les crashs sur des clés manquantes
+    - **Ajouter, modifier et supprimer** des éléments, les opérations CRUD quotidiennes
+    - **Parcourir** les clés, valeurs ou les deux ensemble, traiter vos données efficacement
+    - **Transformer des données** avec les compréhensions de dictionnaire, écrire du code concis et pythonique
+    - **Gérer des structures imbriquées** (dictionnaires dans des dictionnaires), manipuler des données JSON et API
+    - **Appliquer les bonnes pratiques** pour un code robuste, éviter les pièges classiques
 
 ## Qu'est-ce qu'un dictionnaire Python ?
 
@@ -26,7 +23,7 @@ Ce guide couvre l'essentiel des dictionnaires Python, de la création à l'utili
 
 Un dictionnaire est une collection **non ordonnée** (depuis Python 3.7, l'ordre d'insertion est préservé) de paires **clé-valeur**. Chaque clé est **unique** et pointe vers une valeur.
 
-```py
+```py linenums="1"
 # Un dictionnaire simple
 personne = {
     "nom": "Alice",
@@ -45,11 +42,11 @@ Chaque dictionnaire se compose de trois éléments fondamentaux que vous manipul
 | **Valeur** | Donnée associée (tout type) | `"Alice"`, `30`, `[1, 2, 3]` |
 | **Paire** | Association clé → valeur | `"nom": "Alice"` |
 
-**La clé** joue le rôle d'étiquette : elle doit être **unique** dans le dictionnaire (impossible d'avoir deux clés identiques) et **immuable** (les chaînes, nombres et tuples fonctionnent, mais pas les listes).
+- **La clé** joue le rôle d'étiquette : elle doit être **unique** dans le dictionnaire (impossible d'avoir deux clés identiques) et **immuable** (les chaînes, nombres et tuples fonctionnent, mais pas les listes).
 
-**La valeur** peut être de **n'importe quel type** Python : une chaîne, un nombre, une liste, un autre dictionnaire, ou même une fonction. Cette flexibilité fait des dictionnaires une structure de données extrêmement polyvalente.
+- **La valeur** peut être de **n'importe quel type** Python : une chaîne, un nombre, une liste, un autre dictionnaire, ou même une fonction. Cette flexibilité fait des dictionnaires une structure de données extrêmement polyvalente.
 
-**La paire clé-valeur** est la brique de base : vous écrivez `clé: valeur` séparées par deux-points, et chaque paire est séparée des autres par une virgule.
+- **La paire clé-valeur** est la brique de base : vous écrivez `clé: valeur` séparées par deux-points, et chaque paire est séparée des autres par une virgule.
 
 ### Pourquoi utiliser un dictionnaire ?
 
@@ -67,11 +64,11 @@ Les listes et les dictionnaires sont les deux structures de données les plus ut
 
 Concrètement, voici comment ces différences se manifestent dans le code :
 
-* **Accès par position vs par nom** : avec une liste `["Alice", 30, "Paris"]`, vous devez vous souvenir que l'index 1 correspond à l'âge. Avec un dictionnaire, `utilisateur["age"]` est explicite.
+- **Accès par position vs par nom** : avec une liste `["Alice", 30, "Paris"]`, vous devez vous souvenir que l'index 1 correspond à l'âge. Avec un dictionnaire, `utilisateur["age"]` est explicite.
 
-* **Performance** : pour une liste de 10 000 éléments, trouver une valeur peut nécessiter de parcourir les 10 000 éléments (complexité O(n)). Un dictionnaire accède directement à la valeur via sa clé, quelle que soit la taille (complexité O(1)).
+- **Performance** : pour une liste de 10 000 éléments, trouver une valeur peut nécessiter de parcourir les 10 000 éléments (complexité O(n)). Un dictionnaire accède directement à la valeur via sa clé, quelle que soit la taille (complexité O(1)).
 
-* **Données hétérogènes** : un dictionnaire exprime naturellement qu'un utilisateur a un nom (texte), un âge (nombre) et un statut actif (booléen). Une liste mélange ces types sans contexte.
+- **Données hétérogènes** : un dictionnaire exprime naturellement qu'un utilisateur a un nom (texte), un âge (nombre) et un statut actif (booléen). Une liste mélange ces types sans contexte.
 
 ## Créer un dictionnaire
 
@@ -79,35 +76,41 @@ Concrètement, voici comment ces différences se manifestent dans le code :
 
 La méthode la plus courante et la plus lisible utilise des **accolades** `{}` : vous listez les paires `clé: valeur` séparées par des virgules.
 
-```py
-# Dictionnaire vide
-config = {}
+=== "Dictionnaire vide"
+    ```py linenums="1"
+    config = {}
+    ```
 
-# Dictionnaire avec des données
-utilisateur = {
-    "nom": "Alice",
-    "email": "alice.durand@laposte.net",
-    "age": 30,
-    "actif": True
-}
-```
+=== "Dictionnaire avec des données"
+    ```py linenums="1"
+    utilisateur = {
+        "nom": "Alice",
+        "email": "alice.durand@laposte.net",
+        "age": 30,
+        "actif": True
+    }
+    ```
 
 ### Syntaxe avec `dict()`
 
 Le constructeur **`dict()`** crée un dictionnaire à partir d'**arguments nommés**, d'une liste de **tuples**, ou de deux séquences combinées avec `zip()`. Pratique quand les données viennent déjà sous forme de paires.
 
-```py
-# À partir de mots-clés
-utilisateur = dict(nom="Alice", email="alice.durand@laposte.net", age=30)
+=== "À partir de mots-clés"
+    ```py linenums="1"
+    utilisateur = dict(nom="Alice", email="alice.durand@laposte.net", age=30)
+    ```
 
-# À partir de tuples
-utilisateur = dict([("nom", "Alice"), ("email", "alice.durand@laposte.net")])
+=== "À partir de tuples"
+    ```py linenums="1"
+    utilisateur = dict([("nom", "Alice"), ("email", "alice.durand@laposte.net")])
+    ```
 
-# À partir de deux listes avec zip()
-cles = ["nom", "email", "age"]
-valeurs = ["Alice", "alice.durand@laposte.net", 30]
-utilisateur = dict(zip(cles, valeurs))
-```
+=== "À partir de deux listes avec zip()"
+    ```py linenums="1"
+    cles = ["nom", "email", "age"]
+    valeurs = ["Alice", "alice.durand@laposte.net", 30]
+    utilisateur = dict(zip(cles, valeurs))
+    ```
 
 ### Types de clés autorisés
 
@@ -115,83 +118,89 @@ Les clés doivent être **immuables** (non modifiables). Pourquoi cette contrain
 
 **Types immuables utilisables comme clés :**
 
-```py
-# Clés valides
-valide = {
+!!! success "clés valides"
+    ```py linenums="1"
+    valide = {
     "texte": "valeur",      # str - le plus courant
     42: "valeur",           # int - utile pour les ID numériques
     3.14: "valeur",         # float - rare mais possible
     (1, 2): "valeur",       # tuple - utile pour les coordonnées
     True: "valeur"          # bool - peu recommandé (collision avec 1)
-}
-```
+    }
+    ```
 
-**Types mutables interdits :**
-
-```py
-# Clés invalides (TypeError: unhashable type)
-# invalide = {
-#     [1, 2]: "valeur",     # liste → utilisez un tuple (1, 2)
-#     {"a": 1}: "valeur"    # dict → utilisez un tuple de tuples
-# }
-```
+!!! failure "Types mutables interdits"
+    ```py linenums="1"
+    # Clés invalides (TypeError: unhashable type)
+    # invalide = {  
+    #     [1, 2]: "valeur",     # liste → utilisez un tuple (1, 2)
+    #     {"a": 1}: "valeur"    # dict → utilisez un tuple de tuples
+    # }
+    ```
 
 ## Accéder aux valeurs
-
-Section intitulée « Accéder aux valeurs »
 
 ### Accès direct avec `[]`
 
 L'**accès direct** par crochets renvoie la valeur associée à une clé. C'est la syntaxe la plus rapide, mais elle lève une **`KeyError`** si la clé est absente.
 
-```py
-utilisateur = {"nom": "Alice", "age": 30}
+!!! success "Accès simple"
+    ```py linenums="1"
+    utilisateur = {"nom": "Alice", "age": 30}
+    nom = utilisateur["nom"]
+    print(nom)  # Alice
+    ```
 
-# Accès simple
-nom = utilisateur["nom"]
-print(nom)  # Alice
-
-# Erreur si la clé n'existe pas
-# ville = utilisateur["ville"]  # KeyError: 'ville'
-```
+!!! failure "Erreur si la clé n'existe pas"
+    ```py linenums="1"
+    utilisateur = {"nom": "Alice", "age": 30}
+    ville = utilisateur["ville"]  # KeyError: 'ville'
+    ```
 
 ### Accès sécurisé avec `get()`
 
 La méthode `get()` évite les erreurs `KeyError` :
 
-```py
-utilisateur = {"nom": "Alice", "age": 30}
+=== "Retourne None si la clé n'existe pas"
+    ```py linenums="1"
+    utilisateur = {"nom": "Alice", "age": 30}
+    ville = utilisateur.get("ville")
+    print(ville)  # None
+    ```
 
-# Retourne None si la clé n'existe pas
-ville = utilisateur.get("ville")
-print(ville)  # None
+=== "Retourne une valeur par défaut"
+    ```py linenums="1"
+    utilisateur = {"nom": "Alice", "age": 30}
+    ville = utilisateur.get("ville", "Non renseignée")
+    print(ville)  # Non renseignée
+    ```
 
-# Retourne une valeur par défaut
-ville = utilisateur.get("ville", "Non renseignée")
-print(ville)  # Non renseignée
-
-# La clé existe : retourne sa valeur
-nom = utilisateur.get("nom", "Inconnu")
-print(nom)  # Alice
-```
+=== "La clé existe : retourne sa valeur"
+    ```py linenums="1"
+    utilisateur = {"nom": "Alice", "age": 30}
+    nom = utilisateur.get("nom", "Inconnu")
+    print(nom)  # Alice
+    ```
 
 ### Vérifier l'existence d'une clé
 
 L'opérateur **`in`** teste si une clé est présente **avant** d'y accéder ou d'en ajouter une, ce qui évite les erreurs et les écrasements involontaires.
 
-```py
-utilisateur = {"nom": "Alice", "age": 30}
+=== "Avec 'in'"
+    ```py linenums="1"
+    utilisateur = {"nom": "Alice", "age": 30}
+    if "email" in utilisateur:
+        print(utilisateur["email"])
+    else:
+        print("Email non renseigné")
+    ```
 
-# Avec 'in'
-if "email" in utilisateur:
-    print(utilisateur["email"])
-else:
-    print("Email non renseigné")
-
-# Avec 'not in'
-if "ville" not in utilisateur:
-    utilisateur["ville"] = "Paris"
-```
+=== "Avec 'not in'"
+    ```py linenums="1"
+    utilisateur = {"nom": "Alice", "age": 30}
+    if "ville" not in utilisateur:
+        utilisateur["ville"] = "Paris"
+    ```
 
 ## Modifier un dictionnaire
 
@@ -201,7 +210,7 @@ Une fois le dictionnaire créé, vous **ajoutez**, **modifiez** ou **supprimez**
 
 Pour **ajouter une clé**, affectez-lui une valeur : si la clé n'existe pas, elle est créée ; si elle existe déjà, sa valeur est remplacée.
 
-```py
+```py linenums="1"
 utilisateur = {"nom": "Alice"}
 
 # Ajouter une nouvelle clé
@@ -217,7 +226,7 @@ print(utilisateur)  # {'nom': 'Alice', 'email': 'alice.durand.pro@laposte.net'}
 
 La méthode **`update()`** ajoute ou met à jour **plusieurs clés en une seule opération**, à partir d'un autre dictionnaire. Les clés déjà présentes sont écrasées.
 
-```py
+```py linenums="1"
 utilisateur = {"nom": "Alice"}
 
 # Ajouter plusieurs clés
@@ -238,7 +247,7 @@ print(utilisateur["age"])  # 31
 
 `setdefault()` ajoute une clé **seulement si elle n'existe pas** :
 
-```py
+```py linenums="1"
 utilisateur = {"nom": "Alice"}
 
 # La clé n'existe pas → elle est ajoutée
@@ -256,7 +265,7 @@ print(utilisateur)  # {'nom': 'Alice', 'ville': 'Paris'}
 
 La méthode **`pop()`** supprime une clé et **retourne sa valeur**, ce qui permet de la récupérer au passage. Un second argument sert de valeur de repli si la clé est absente, pour éviter la `KeyError`.
 
-```py
+```py linenums="1"
 utilisateur = {"nom": "Alice", "email": "alice.durand@laposte.net", "age": 30}
 
 # Supprimer et récupérer la valeur
@@ -273,7 +282,7 @@ print(ville)  # Aucune (pas d'erreur)
 
 L'instruction **`del`** supprime une clé **sans renvoyer sa valeur**. Elle lève une `KeyError` si la clé n'existe pas : utilisez-la quand vous êtes sûr de sa présence.
 
-```py
+```py linenums="1"
 utilisateur = {"nom": "Alice", "email": "alice.durand@laposte.net"}
 
 # Supprimer une clé
@@ -288,7 +297,7 @@ print(utilisateur)  # {'nom': 'Alice'}
 
 La méthode **`popitem()`** retire et retourne la **dernière paire insérée**, sous forme de tuple `(clé, valeur)`. Utile pour vider un dictionnaire comme une pile (dernier entré, premier sorti).
 
-```py
+```py linenums="1"
 utilisateur = {"nom": "Alice", "email": "alice.durand@laposte.net", "age": 30}
 
 # Supprime et retourne la dernière paire ajoutée
@@ -301,7 +310,7 @@ print(utilisateur)  # {'nom': 'Alice', 'email': 'alice.durand@laposte.net'}
 
 La méthode **`clear()`** retire **toutes les clés** d'un coup tout en conservant le même objet en mémoire. Les autres variables qui référencent ce dictionnaire voient donc aussi le vidage.
 
-```py
+```py linenums="1"
 utilisateur = {"nom": "Alice", "age": 30}
 
 utilisateur.clear()
@@ -316,7 +325,7 @@ Contrairement aux listes où vous parcourez simplement les éléments dans l'ord
 
 Quand vous avez besoin uniquement des **identifiants** (par exemple, pour vérifier quelles clés existent ou pour construire une liste de noms de champs) :
 
-```py
+```py linenums="1"
 utilisateur = {"nom": "Alice", "age": 30, "ville": "Paris"}
 
 # Par défaut, itérer sur un dict parcourt ses clés
@@ -331,12 +340,14 @@ for cle in utilisateur.keys():
     print(cle)
 ```
 
-**Cas d'usage** : lister les champs d'une configuration, vérifier la présence de certaines clés, générer des rapports sur la structure des données.
+!!! note "**Cas d'usage**"
+    lister les champs d'une configuration, vérifier la présence de certaines clés, générer des rapports sur la structure des données.
 
 ### Parcourir les valeurs
+
 Quand vous n'avez pas besoin de savoir **d'où vient** chaque valeur (par exemple, pour calculer une somme ou trouver un maximum) :
 
-```py
+```py linenums="1"
 utilisateur = {"nom": "Alice", "age": 30, "ville": "Paris"}
 
 for valeur in utilisateur.values():
@@ -346,10 +357,10 @@ for valeur in utilisateur.values():
 # Paris
 ```
 
-**Cas d'usage** : calculer la somme des valeurs numériques, compter les occurrences, vérifier si une valeur particulière existe.
+!!! note "**Cas d'usage**"
+    calculer la somme des valeurs numériques, compter les occurrences, vérifier si une valeur particulière existe.
 
-```py
-# Exemple pratique : calculer le total des scores
+```py title="calculer le total des scores" linenums="1"
 scores = {"Alice": 85, "Bob": 92, "Charlie": 78}
 total = sum(scores.values())
 print(f"Total: {total}")  # Total: 255
@@ -359,7 +370,7 @@ print(f"Total: {total}")  # Total: 255
 
 C'est la méthode la plus courante car vous avez généralement besoin de **contexte** (la clé) pour traiter chaque valeur :
 
-```py
+```py linenums="1"
 utilisateur = {"nom": "Alice", "age": 30, "ville": "Paris"}
 
 for cle, valeur in utilisateur.items():
@@ -369,10 +380,10 @@ for cle, valeur in utilisateur.items():
 # ville: Paris
 ```
 
-**Cas d'usage** : afficher un rapport formaté, transformer les données, filtrer selon des critères, exporter vers un autre format.
+!!! note "**Cas d'usage**"
+    afficher un rapport formaté, transformer les données, filtrer selon des critères, exporter vers un autre format.
 
-```py
-# Exemple pratique : formater pour l'affichage
+```py title="formater pour l'affichage" linenums="1"
 config = {"host": "localhost", "port": 5432, "debug": True}
 print("Configuration:")
 for param, valeur in config.items():
@@ -385,38 +396,34 @@ Les **compréhensions** permettent de créer des dictionnaires de manière conci
 
 ### Syntaxe de base
 
-La syntaxe suit le pattern `{clé: valeur for élément in iterable}`. Lisez-la de droite à gauche : "pour chaque élément dans l'iterable, crée une paire clé-valeur".
+La syntaxe suit le pattern `{clé: valeur for élément in iterable}`. Lisez-la de droite à gauche : **pour chaque élément dans l'iterable, crée une paire clé-valeur**.
 
-```py
-# Version longue avec boucle
+```py title="Version longue avec boucle" linenums="1"
 carres = {}
 for x in range(1, 6):
     carres[x] = x**2
+```
 
-# Version compréhension (équivalente)
+```py title="Version compréhension (équivalente)" linenums="1"
 carres = {x: x**2 for x in range(1, 6)}
 print(carres)  # {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
 ```
 
-**Décomposition** : `{x: x**2 for x in range(1, 6)}`
-
-* `for x in range(1, 6)` → parcourt les nombres 1, 2, 3, 4, 5
-* `x: x**2` → pour chaque x, crée la paire (x, x²)
-* `{}` → le tout dans un dictionnaire
+!!! info "**Décomposition** : `{x: x**2 for x in range(1, 6)}`"
+    - `for x in range(1, 6)` → parcourt les nombres 1, 2, 3, 4, 5
+    - `x: x**2` → pour chaque x, crée la paire (x, x²)
+    - `{}` → le tout dans un dictionnaire
 
 ### Avec condition
 
 Une **condition `if`** placée en fin de compréhension agit comme un filtre : seuls les éléments qui la satisfont produisent une paire dans le dictionnaire final.
 
-```py
-# Garder seulement les nombres pairs
+```py title="Garder seulement les nombres pairs" linenums="1"
 carres_pairs = {x: x**2 for x in range(1, 11) if x % 2 == 0}
 print(carres_pairs)  # {2: 4, 4: 16, 6: 36, 8: 64, 10: 100}
 ```
 
 ### Transformer un dictionnaire existant
-
-Section intitulée « Transformer un dictionnaire existant »
 
 Une compréhension qui itère sur **`items()`** applique un calcul à chaque valeur (ou clé) pour produire un **nouveau dictionnaire**, sans modifier l'original.
 
@@ -434,7 +441,10 @@ print(produits_chers)  # {'pomme': 1.5, 'orange': 2.0}
 
 ### Inverser clés et valeurs
 
-En échangeant `k` et `v` dans la compréhension, vous **inversez** le dictionnaire (les valeurs deviennent des clés). Attention : des valeurs en double provoqueraient des collisions de clés.
+En échangeant `k` et `v` dans la compréhension, vous **inversez** le dictionnaire (les valeurs deviennent des clés). 
+
+!!! danger "Attention"
+    Des valeurs en double provoqueraient des collisions de clés.
 
 ```py
 original = {"a": 1, "b": 2, "c": 3}
@@ -461,9 +471,9 @@ Les dictionnaires peuvent contenir d'autres dictionnaires, ce qui permet de repr
 
 ### Cas d'usage typiques
 
-* **Réponses d'API** : `{"status": "ok", "data": {"user": {...}, "permissions": [...]}}`
-* **Configuration** : `{"database": {"host": "...", "port": 5432}, "cache": {...}}`
-* **Données relationnelles** : employés par département, produits par catégorie
+- **Réponses d'API** : `{"status": "ok", "data": {"user": {...}, "permissions": [...]}}`
+- **Configuration** : `{"database": {"host": "...", "port": 5432}, "cache": {...}}`
+- **Données relationnelles** : employés par département, produits par catégorie
 
 ### Création et accès
 
@@ -610,13 +620,13 @@ Voici les 10 méthodes que vous utiliserez le plus souvent. Gardez ce tableau so
 
 **Les plus utilisées au quotidien :**
 
-* **`get()`** : indispensable pour éviter les crashs quand vous traitez des données externes (API, fichiers JSON, formulaires). Toujours préférer `d.get("clé", valeur_defaut)` à `d["clé"]` quand la clé peut être absente.
+- **`get()`** : indispensable pour éviter les crashs quand vous traitez des données externes (API, fichiers JSON, formulaires). Toujours préférer `d.get("clé", valeur_defaut)` à `d["clé"]` quand la clé peut être absente.
 
-* **`items()`** : la méthode de parcours standard. Dans 90% des cas où vous parcourez un dictionnaire, vous avez besoin à la fois de la clé et de la valeur.
+- **`items()`** : la méthode de parcours standard. Dans 90% des cas où vous parcourez un dictionnaire, vous avez besoin à la fois de la clé et de la valeur.
 
-* **`update()`** : parfait pour fusionner des configurations ou enrichir des données. Attention : les clés existantes sont **écrasées** par les nouvelles valeurs.
+- **`update()`** : parfait pour fusionner des configurations ou enrichir des données. Attention : les clés existantes sont **écrasées** par les nouvelles valeurs.
 
-* **`pop()`** : utile pour extraire une valeur tout en la supprimant du dictionnaire (pattern courant dans les files de traitement).
+- **`pop()`** : utile pour extraire une valeur tout en la supprimant du dictionnaire (pattern courant dans les files de traitement).
 
 ## Bonnes pratiques
 
@@ -706,7 +716,7 @@ class Config:
 
 ## Exercice pratique : gestion de contacts
 
-* Énoncé
+- Énoncé
 
 Créez un programme de gestion de contacts avec les fonctionnalités suivantes :
 
@@ -809,23 +819,23 @@ Utilisez cette checklist pour valider votre maîtrise des dictionnaires. Cochez 
 
 Ces compétences sont indispensables pour tout travail avec les dictionnaires :
 
-* [ ] Créer un dictionnaire avec `{}` ou `dict()`
-* [ ] Accéder aux valeurs avec `[]` et `get()`
-* [ ] Vérifier l'existence d'une clé avec `in`
-* [ ] Ajouter et modifier des éléments
+- [ ] Créer un dictionnaire avec `{}` ou `dict()`
+- [ ] Accéder aux valeurs avec `[]` et `get()`
+- [ ] Vérifier l'existence d'une clé avec `in`
+- [ ] Ajouter et modifier des éléments
 
 ### Opérations
 
 Ces opérations reviennent constamment dans le code du quotidien :
 
-* [ ] Supprimer avec `pop()`, `del`, `clear()`
-* [ ] Parcourir avec `keys()`, `values()`, `items()`
-* [ ] Fusionner avec `update()` ou `|`
+- [ ] Supprimer avec `pop()`, `del`, `clear()`
+- [ ] Parcourir avec `keys()`, `values()`, `items()`
+- [ ] Fusionner avec `update()` ou `|`
 
 ### Avancé
 
 Ces techniques vous permettent d'écrire du code plus élégant et de gérer des données complexes :
 
-* [ ] Utiliser les compréhensions de dictionnaire
-* [ ] Gérer les structures imbriquées
-* [ ] Accès sécurisé aux données imbriquées
+- [ ] Utiliser les compréhensions de dictionnaire
+- [ ] Gérer les structures imbriquées
+- [ ] Accès sécurisé aux données imbriquées

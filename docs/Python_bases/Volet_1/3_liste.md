@@ -551,7 +551,7 @@ print(ensemble)  # Affiche {1, 2, 3}
 
 ### Utilisez `join()` pour assembler des listes de chaînes de caractères
 
-Si vous travaillez avec des listes de chaînes de caractères que vous devez assembler, `join()` est beaucoup plus performant que de faire des concaténations successives. Par exemple :
+Si vous travaillez avec des listes de chaînes de caractères que vous devez assembler, `join()` est beaucoup plus performant que de faire des concaténations successives.
 
 ```py linenums="1"
 mots = ["Python", "est", "génial"]

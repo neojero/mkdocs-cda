@@ -2,13 +2,16 @@
 
 ## Gestion d'une Liste de Courses
 
-Cet exercice réunit toutes les notions précédentes dans un seul programme : création, `append`, `remove`, `index`, parcours avec `enumerate()` et découpage en **fonctions**. Le premier onglet contient l'énoncé à traiter seul, le second une correction complète, étape par étape. Écrivez votre version avant de lire la solution, l'intérêt de l'exercice tient à cette tentative.
+Cet exercice réunit toutes les notions précédentes dans un seul programme : création, `append`, `remove`, `index`, parcours avec `enumerate()` et découpage en **fonctions**.
+
+Écrivez votre version avant de lire la solution, l'intérêt de l'exercice tient à cette tentative.
 
 ### Énoncé
 
 Cet exercice vous guide pas à pas dans la création d’un programme Python qui permet de gérer une **liste de courses**. Vous allez apprendre à utiliser les opérations de base sur les listes, les boucles, les conditions et les fonctions pour créer une petite application en ligne de commande.
 
-**Objectif** : Créer un programme Python interactif permettant d’ajouter, de supprimer, de modifier et de visualiser les articles d'une liste de courses.
+!!! success "**Objectif**"
+    Créer un programme Python interactif permettant d’ajouter, de supprimer, de modifier et de visualiser les articles d'une liste de courses.
 
 #### Étape 1 : Initialiser la Liste
 
@@ -53,28 +56,31 @@ L'affichage s'adresse à un humain : la numérotation commence donc à 1, alors 
 
 Le menu transforme les actions précédentes en programme utilisable : il se réaffiche après chaque opération et ne s'arrête que sur demande explicite.
 
-1. Ajoutez un menu principal qui affiche les options suivantes :
+> **6.1 Ajoutez un menu principal qui affiche les options suivantes :**
 
-   - "1 : Afficher la liste des courses"
-   - "2 : Ajouter un article"
-   - "3 : Supprimer un article"
-   - "4 : Modifier un article"
-   - "5 : Quitter"
+- `1 : Afficher la liste des courses`
+- `2 : Ajouter un article`
+- `3 : Supprimer un article`
+- `4 : Modifier un article`
+- `5 : Quitter`
 
-2. Faites en sorte que le programme répète ce menu après chaque action, jusqu’à ce que l’utilisateur choisisse de quitter.
+> **6.2 Faites en sorte que le programme répète ce menu après chaque action, jusqu’à ce que l’utilisateur choisisse de quitter.**
 
 #### Étape 7 : Gérer les Erreurs d’Entrée
 
 Tout ce qui vient de `input()` est imprévisible. Un article inconnu ou un choix de menu invalide doit produire un message, jamais l'arrêt brutal du programme.
 
-1. Assurez-vous que votre programme peut gérer les erreurs d’entrée courantes :
+> **7.1 Assurez-vous que votre programme peut gérer les erreurs d’entrée courantes :**
 
-   - Si l’utilisateur essaie de supprimer ou de modifier un article qui n’est pas dans la liste, affichez un message d’erreur.
-   - Si l’utilisateur entre une option de menu invalide, affichez un message d'erreur et affichez de nouveau le menu.
+- Si l’utilisateur essaie de supprimer ou de modifier un article qui n’est pas dans la liste, affichez un message d’erreur.
+- Si l’utilisateur entre une option de menu invalide, affichez un message d'erreur et affichez de nouveau le menu.
 
-#### Étape 8 : Rendre le Code Plus Lisible avec des Fonctions
+#### Étape 8 [bonus] : Rendre le Code Plus Lisible avec des Fonctions
 
-Regrouper chaque action dans une **fonction** rend le menu lisible et permet de corriger une opération sans toucher au reste du programme.
+> **8.1 Regrouper chaque action dans une fonction rend le menu lisible et permet de corriger une opération sans toucher au reste du programme.**
 
 1. Créez des fonctions pour chaque action (par exemple : `afficher_liste()`, `ajouter_article()`, `supprimer_article()`, etc.).
 2. Modifiez votre programme pour qu’il utilise ces fonctions, ce qui le rendra plus lisible et organisé.
+
+!!! success "Félicittions"
+    Cet exercice vous a permis d'explorer les différentes scructures de Python, ainsi que la structures de données : les listes.
