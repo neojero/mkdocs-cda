@@ -10,19 +10,19 @@ Apprendre Python efficacement suit une **progression** : on assimile d'abord la 
 
 Python a été créé en **1989** par **Guido van Rossum**, avec l'idée de concevoir un langage **simple** et **flexible**, inspiré par ABC.
 
-- En **1991**, la première version publique de **Python (0.9.0)** voit le jour, introduisant des concepts comme les **fonctions**, les **classes** et les **modules**, qui deviennent des piliers du langage.
+<div class="grid cards" markdown>
 
-- Trois ans plus tard, en **1994**, **Python 1.0** est publié, avec des fonctionnalités clés comme la **gestion des exceptions** et des modules plus robustes.
+- **1991** : **Python (0.9.0)** : **fonctions**, **classes** et **modules**, des piliers du langage.
+- **1994** : **Python 1.0** : fonctionnalités clés comme la **gestion des exceptions** et des modules plus robustes.
+- **2000** : **Python 2.0** : **gestion automatique de la mémoire** et les **compréhensions de listes**, ce qui améliore la flexibilité et la lisibilité du code.
+- **2020** : **Python 2.7** atteint sa **fin de vie**, consacrant Python 3 comme la version standard.
+- **2023** : **Python 3.12** offrant de meilleures **performances** et de nouvelles fonctionnalités pour continuer à faire évoluer le langage.
 
-- En **2000**, **Python 2.0** est lancé, apportant des innovations comme la **gestion automatique de la mémoire** et les **compréhensions de listes**, ce qui améliore la flexibilité et la lisibilité du code.
-  
-- Puis, en **2008**, **Python 3.0** est introduit, avec des améliorations profondes mais non rétrocompatibles, marquant une nouvelle ère pour le langage.
+</div>
 
-- La transition complète vers **Python 3** prend du temps, mais en janvier **2020**, **Python 2.7** atteint sa **fin de vie**, consacrant Python 3 comme la version standard. 
+Aujourd'hui, **Python** est largement utilisé dans des domaines variés comme le **développement Web**, l'**intelligence artificielle** et la **science des données**, grâce à sa **simplicité** et à une **communauté très active**.
 
-- Enfin, en **2023**, **Python 3.12** est publié, offrant de meilleures **performances** et de nouvelles fonctionnalités pour continuer à faire évoluer le langage.
-
-Aujourd'hui, **Python** est largement utilisé dans des domaines variés comme le **développement Web**, l'**intelligence artificielle** et la **science des données**, grâce à sa **simplicité** et à une **communauté très active**. Cette popularité tient à quelques caractéristiques : une **syntaxe lisible**, un **typage dynamique**, une immense **bibliothèque standard** et un écosystème de paquets tiers couvrant presque tous les besoins.
+Cette popularité tient à quelques caractéristiques : une **syntaxe lisible**, un **typage dynamique**, une immense **bibliothèque standard** et un écosystème de paquets tiers couvrant presque tous les besoins.
 
 ## Premier Contact avec le Langage Python
 
@@ -325,15 +325,6 @@ Cela permet d'exécuter le script sans avoir à appeler explicitement Python.
 ```py title="exemple" linenums="1"
 python3 mon_script.py
 ```
-
-## Exercices pratiques
-
-### Ces exercices couvrent notamment
-
-- [X] La création de scripts Python avec un shebang.
-- [X] L'utilisation de commentaires pour documenter le code.
-- [X] La manipulation de variables et de types de données.
-- [X] L'utilisation d'opérations mathématiques et logiques de base.
 
 ## Plus d'infos
 

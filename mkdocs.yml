@@ -17,6 +17,8 @@ nav:
       - Formatages: ./Python_bases/Volet_1/9_formatage_string.md
     - Les dataclasses: ./Python_bases/Volet_1/10_dataclasses.md
     - Les enums: ./Python_bases/Volet_1/11_enums.md
+    - Travaux pratiques:
+      - TP1: ./Python_bases/Volet_1/TP_1.md
  - About: about.md
 
 theme: 
@@ -24,8 +26,8 @@ theme:
   language: fr
   palette: 
     scheme: default
-    primary: teal
-    accent: green
+    primary: cyan
+    accent: light blue
   font:
     text: Roboto
     code: Roboto Mono
@@ -33,6 +35,9 @@ theme:
     - navigation.footer
     - content.code.copy
     - content.code.select
+    - content.code.annotate
+  icon:
+    annotation: material/arrow-right-circle 
 
 extra:
   version:
@@ -42,8 +47,7 @@ extra:
       link: https://github.com/neojero
   copyright: Copyright &copy; 2026 - Jérôme BOEBION
   
-extra_css:
-  - stylesheets/extra.css
+extra_css: [asset/stylesheets/extra.css]  
 
 markdown_extensions:
   - tables
@@ -56,5 +60,9 @@ markdown_extensions:
   - pymdownx.superfences
   - admonition
   - pymdownx.details
+  - attr_list
+  - md_in_html
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.tasklist:
       custom_checkbox: true
