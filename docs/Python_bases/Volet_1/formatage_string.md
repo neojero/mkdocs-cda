@@ -1,98 +1,66 @@
 # Formater une chaîne : f-strings, format et %
 
-**En Python, la façon moderne de formater une chaîne est la f-string : on préfixe la chaîne par `f` et on insère variables et expressions entre accolades**, comme `f"Bonjour {nom}"`. Ce guide couvre tout le formatage de chaînes : les **f-strings** (variables, expressions, débogage avec `{x=}`), le **formatage numérique** (`.2f`, séparateurs, pourcentages, alignement), les **dates**, les anciennes méthodes **`.format()`** et **`%`**, et les nouvelles **t-strings** arrivées avec **Python 3.14**.
+**En Python, la façon moderne de formater une chaîne est la f-string : on préfixe la chaîne par `f` et on insère variables et expressions entre accolades**, comme `f"Bonjour {nom}"`.
 
 ## Ce que vous allez apprendre
 
-* Écrire une **f-string** avec variables, expressions et appels de fonction.
-* **Formater des nombres** : décimales (`.2f`), milliers, pourcentages, alignement.
-* **Formater des dates** avec le module `datetime`.
-* **Déboguer** rapidement avec la syntaxe `f"{variable=}"`.
-* Quand préférer **`.format()`** ou **`%`**, et à quoi servent les **t-strings**.
-
-## Historique du formatage des chaînes en Python
-
-### La méthode `.format()`.
-
-Introduite en [**Python**](/docs/developper/programmation/python/) 2.7 et améliorée en version 3, la méthode `.format()` a apporté une meilleure lisibilité et une plus grande flexibilité par rapport à l’opérateur `%`. Elle permet d’insérer des valeurs dans des chaînes de manière plus explicite en utilisant des accolades `{}` comme des "espaces réservés". Par exemple :
-
-```py
-nom = "Alice"
-age = 25
-message = "Je m'appelle {} et j'ai {} ans".format(nom, age)
-print(message)
-```
-
-L’approche avec `.format()` est plus lisible et plus puissante. Elle permet aussi d'indiquer explicitement l'ordre des variables et de formater des nombres plus facilement. Par exemple, vous pouvez formater un nombre avec deux chiffres après la virgule :
-
-```py
-valeur = 123.456
-message = "La valeur est {:.2f}".format(valeur)
-print(message)
-```
-
-Cependant, malgré ces améliorations, la méthode `.format()` peut devenir verbeuse, surtout lorsque les variables sont nombreuses ou que les expressions sont complexes. C'est dans ce contexte que les f-strings ont vu le jour.
-
-### L’opérateur `%`.
-
-L'une des premières méthodes pour formater des chaînes était l’opérateur `%`. Elle s’inspire du langage C et permet d’insérer des variables dans une chaîne en utilisant des spécificateurs de format. Par exemple, pour insérer une chaîne et un nombre dans une autre chaîne, vous écririez :
-
-```py
-nom = "Alice"
-age = 25
-message = "Je m'appelle %s et j'ai %d ans" % (nom, age)
-print(message)
-```
-
-Ici, `%s` est utilisé pour les chaînes et `%d` pour les entiers. Cette méthode a été largement utilisée, mais elle est parfois difficile à lire, surtout lorsqu'il faut gérer plusieurs variables ou des formats complexes.
+!!! question "Comment ?"
+    - Écrire une **f-string** avec variables, expressions et appels de fonction.
+    - **Formater des nombres** : décimales (`.2f`), milliers, pourcentages, alignement.
+    - **Formater des dates** avec le module `datetime`.
+    - **Déboguer** rapidement avec la syntaxe `f"{variable=}"`.
+    - Quand préférer **`.format()`** ou **`%`**, et à quoi servent les **t-strings**.
 
 ## Présentation des f-strings
 
-Les f-strings, ou **formatted string literals**, ont été introduites avec Python 3.6 pour simplifier la façon dont on formate des chaînes de caractères. La syntaxe est simple : il suffit de préfixer la chaîne par un `f` (ou un `F`), puis d’insérer les variables ou les expressions à l’intérieur d’accolades `{}`. Cela permet d'intégrer directement des valeurs dans une chaîne, sans avoir à recourir à des méthodes comme `.format()` ou à l’opérateur `%`. Voici comment cela fonctionne.
+Les f-strings, ou **formatted string literals**, ont été introduites avec Python 3.6 pour simplifier la façon dont on formate des chaînes de caractères. La syntaxe est simple : il suffit de préfixer la chaîne par un `f` (ou un `F`), puis d’insérer les variables ou les expressions à l’intérieur d’accolades `{}`. Cela permet d'intégrer directement des valeurs dans une chaîne, sans avoir à recourir à des méthodes comme `.format()` ou à l’opérateur `%`. 
 
 ### Syntaxe de base des f-strings
 
 La structure d’une f-string est très intuitive. Vous pouvez intégrer des variables et des expressions à l’intérieur des accolades `{}`. Par exemple :
 
-```py
+```py linenums="1"
 nom = "Alice"
 age = 25
 message = f"Je m'appelle {nom} et j'ai {age} ans"
 print(message)
 ```
 
-Dans cet exemple, la variable `nom` et la variable `age` sont directement insérées dans la chaîne de caractères. Inutile d’utiliser une méthode externe ou d’écrire du code additionnel pour formater cette chaîne.
+!!! note "Note" 
+    La variable `nom` et la variable `age` sont directement insérées dans la chaîne de caractères. Inutile d’utiliser une méthode externe ou d’écrire du code additionnel pour formater cette chaîne.
 
 ### Expressions dans les f-strings
 
 L’un des avantages des f-strings est qu’on peut y insérer non seulement des variables, mais aussi des expressions. Par exemple, vous pouvez effectuer des opérations mathématiques directement dans la chaîne de caractères :
 
-```py
+```py linenums="1"
 largeur = 5
 hauteur = 10
 message = f"L'aire du rectangle est {largeur * hauteur}"
 print(message)
 ```
 
-Ici, l’expression `{largeur * hauteur}` est évaluée et son résultat est inséré directement dans la chaîne. Cela rend le code plus fluide et évite de devoir créer des variables intermédiaires juste pour afficher une valeur calculée.
+!!! note "Note" 
+    L’expression `{largeur * hauteur}` est évaluée et son résultat est inséré directement dans la chaîne. Cela rend le code plus fluide et évite de devoir créer des variables intermédiaires juste pour afficher une valeur calculée.
 
 ### Appels de fonctions dans les f-strings
 
 En plus des expressions simples, vous pouvez aussi appeler des fonctions à l’intérieur des accolades d’une f-string. Par exemple, vous pouvez formater du texte en appelant la méthode `.upper()` pour mettre une chaîne en majuscules :
 
-```py
+```py linenums="1"
 nom = "Alice"
 message = f"Bonjour {nom.upper()}"
 print(message)
 ```
 
-Dans cet exemple, le résultat de `nom.upper()` est directement inséré dans la chaîne, transformant le nom en majuscules. Cela montre la flexibilité des f-strings, qui peuvent évaluer n’importe quelle expression Python.
+!!! note "Note" 
+    Le résultat de `nom.upper()` est directement inséré dans la chaîne, transformant le nom en majuscules. Cela montre la flexibilité des f-strings, qui peuvent évaluer n’importe quelle expression Python.
 
 ### Déboguer avec la syntaxe `=`
 
 Depuis **Python 3.8**, ajouter un signe **`=`** après une expression dans une f-string affiche à la fois le **nom** et sa **valeur**. C'est un raccourci de débogage bien plus pratique qu'un `print` manuel :
 
-```py
+```py linenums="1"
 prix = 123.456
 print(f"{prix=}")         # prix=123.456
 print(f"{prix=:.2f}")     # prix=123.46
@@ -100,22 +68,23 @@ print(f"{prix=:.2f}")     # prix=123.46
 
 Cette forme **self-documenting** évite de répéter le nom de la variable, et elle respecte le format demandé après les deux-points. Deux **conversions** complètent l'affichage : **`!r`** applique `repr()` (utile pour voir les guillemets d'une chaîne) et **`!s`** force `str()`.
 
-```py
+```py linenums="1"
 nom = "Alice"
 print(f"{nom!r}")         # 'Alice'
 ```
 
 ### Mélanger des types dans une f-string
 
-Les f-strings gèrent automatiquement les conversions de type. Si vous avez un entier ou un float dans votre variable, vous n’avez pas besoin de le convertir en chaîne de caractères avant de l'insérer. Par exemple :
+Les f-strings gèrent automatiquement les conversions de type. Si vous avez un entier ou un float dans votre variable, vous n’avez pas besoin de le convertir en chaîne de caractères avant de l'insérer.
 
-```py
+```py linenums="1"
 age = 25
 message = f"J'ai {age} ans"
 print(message)
 ```
 
-Vous n'avez pas besoin d'utiliser `str(age)` pour convertir l’entier en chaîne, car Python s’en occupe automatiquement à l’intérieur de la f-string. Cela rend le code plus compact et facile à lire.
+!!! info "Info"
+    Vous n'avez pas besoin d'utiliser `str(age)` pour convertir l’entier en chaîne, car Python s’en occupe automatiquement à l’intérieur de la f-string. Cela rend le code plus compact et facile à lire.
 
 ### Formatage de valeurs numériques avec les f-strings
 
@@ -127,25 +96,28 @@ Lorsque vous travaillez avec des **nombres à virgule flottante** (les floats), 
 
 Par exemple, pour afficher un nombre avec **deux chiffres après la virgule**, vous utiliseriez la syntaxe suivante :
 
-```py
+```py linenums="1"
 pi = 3.14159
 message = f"Le nombre pi arrondi à deux décimales est {pi:.2f}"
 print(message)
 ```
 
-Ici, `:.2f` indique que vous souhaitez formater la valeur de `pi` avec deux chiffres après la virgule. Le résultat sera :
+!!! info "Info"
+    `:.2f` indique que vous souhaitez formater la valeur de `pi` avec deux chiffres après la virgule. 
 
-```py
-Le nombre pi arrondi à deux décimales est 3.14
-```
+!!! success "Résultat"
+    ```py linenums="1"
+    Le nombre pi arrondi à deux décimales est 3.14
+    ```
 
-Cette méthode est particulièrement pratique pour les rapports financiers ou scientifiques, où il est essentiel de **contrôler la précision** des nombres affichés.
+!!! note "Note" 
+    Cette méthode est particulièrement pratique pour les rapports financiers ou scientifiques, où il est essentiel de **contrôler la précision** des nombres affichés.
 
 #### Ajouter des séparateurs de milliers
 
-Il est également possible d’insérer automatiquement des **séparateurs de milliers** pour rendre les grands nombres plus lisibles. Cela se fait simplement en ajoutant une virgule dans le format de l’accolade. Par exemple :
+Il est également possible d’insérer automatiquement des **séparateurs de milliers** pour rendre les grands nombres plus lisibles. Cela se fait simplement en ajoutant une virgule dans le format de l’accolade.
 
-```py
+```py linenums="1"
 nombre = 1234567890
 message = f"Le nombre avec des séparateurs de milliers est {nombre:,}"
 print(message)
@@ -153,29 +125,31 @@ print(message)
 
 Le résultat affichera le nombre avec des **espaces** ou des **virgules** selon la configuration locale, comme ceci :
 
-```py
-Le nombre avec des séparateurs de milliers est 1,234,567,890
-```
+!!! success "Résultat"
+    ```py linenums="1"
+    Le nombre avec des séparateurs de milliers est 1,234,567,890
+    ```
 
-Cela est utile pour afficher des **sommes d'argent** ou des **statistiques** où la lisibilité des nombres est indispensable.
+!!! note "Note"
+    Cela est utile pour afficher des **sommes d'argent** ou des **statistiques** où la lisibilité des nombres est indispensable.
 
 #### Formatage des nombres avec des zéros de remplissage
 
 Si vous devez afficher un nombre en garantissant un certain nombre de chiffres, vous pouvez utiliser les **zéros de remplissage**. Cela est souvent utilisé dans des cas où l'alignement est important, par exemple dans les numéros de série ou les identifiants. Voici un exemple simple où vous souhaitez afficher un entier sur **4 chiffres**, en complétant avec des zéros à gauche si nécessaire :
 
-```py
+```py linenums="1"
 numero = 42
 message = f"Le numéro avec zéros de remplissage est {numero:04}"
 print(message)
 ```
 
-Le résultat sera :
+!!! success "Résultat"
+    ```py linenums="1"
+    Le numéro avec zéros de remplissage est 0042
+    ```
 
-```py
-Le numéro avec zéros de remplissage est 0042
-```
-
-Cela garantit que le nombre aura toujours **au moins quatre chiffres**, même si la valeur est plus petite.
+!!! note "Note" 
+    Cela garantit que le nombre aura toujours **au moins quatre chiffres**, même si la valeur est plus petite.
 
 #### Formatage des pourcentages
 
@@ -183,19 +157,19 @@ Les f-strings permettent également de formater des valeurs sous forme de **pour
 
 Par exemple, pour afficher une proportion sous forme de pourcentage avec **une seule décimale** :
 
-```py
+```py linenums="1"
 proportion = 0.756
 message = f"Le pourcentage est {proportion:.1%}"
 print(message)
 ```
 
-Le résultat sera :
+!!! success "Résultat"
+    ```py linenums="1"
+    Le pourcentage est 75.6%
+    ```
 
-```py
-Le pourcentage est 75.6%
-```
-
-Cela permet de convertir directement des fractions en pourcentages tout en contrôlant le nombre de **chiffres significatifs**.
+!!! note "Note"
+    Cela permet de convertir directement des fractions en pourcentages tout en contrôlant le nombre de **chiffres significatifs**.
 
 #### Alignement et largeur minimale
 
@@ -203,137 +177,27 @@ Les f-strings offrent également des options pour **aligner les valeurs** dans u
 
 Par exemple, si vous souhaitez aligner plusieurs nombres à droite dans une colonne de 10 caractères :
 
-```py
+```py linenums="1"
 for i in range(1, 6):
     message = f"Le nombre est : {i:>10}"
     print(message)
 ```
 
-Le résultat sera :
+!!! success "Rsultat"
+    ```py linenums="1"
+    Le nombre est :          1
+    Le nombre est :          2
+    Le nombre est :          3
+    Le nombre est :          4
+    Le nombre est :          5
+    ```
 
-```py
-Le nombre est :          1
-Le nombre est :          2
-Le nombre est :          3
-Le nombre est :          4
-Le nombre est :          5
-```
-
-Cela garantit que tous les nombres seront **alignés à droite** dans un espace de 10 caractères, ce qui est utile pour générer des rapports lisibles et bien structurés.
-
-### Gestion des dates et heures avec les f-strings
-
-En Python, la gestion des **dates et heures** est une tâche courante, que ce soit pour afficher des horodatages, générer des journaux d'activité ou formater des rapports. Les f-strings simplifient considérablement le formatage des dates en permettant d'intégrer directement les objets de type `datetime` dans une chaîne et de les formater selon vos besoins.
-
-#### Le module `datetime`
-
-Avant d’entrer dans les détails du formatage avec les f-strings, il faut d’abord rappeler que la gestion des dates et heures en Python passe par le module `datetime`. Il permet de créer des objets représentant des dates et des heures, que vous pouvez ensuite manipuler ou formater.
-
-Voici un exemple basique pour créer une date et une heure avec ce module :
-
-```py
-from datetime import datetime
-
-maintenant = datetime.now()
-print(maintenant)
-```
-
-Cela affiche la date et l’heure actuelles sous la forme d’un objet `datetime`, comme `2024-10-05 14:23:45.678912`.
-
-#### Formatage simple avec les f-strings
-
-L’un des grands avantages des f-strings est leur capacité à formater directement les objets `datetime` en spécifiant le **format d'affichage** à l’intérieur des accolades `{}`. Vous pouvez utiliser la syntaxe suivante pour afficher une date dans le format de votre choix :
-
-```py
-from datetime import datetime
-
-maintenant = datetime.now()
-message = f"Nous sommes le {maintenant:%d/%m/%Y}"
-print(message)
-```
-
-Dans cet exemple, vous spécifiez le format de la date à l’aide de `:%d/%m/%Y`, ce qui signifie :
-
-* `%d` pour le jour du mois sur deux chiffres,
-* `%m` pour le mois sur deux chiffres,
-* `%Y` pour l'année sur quatre chiffres.
-
-Le résultat sera quelque chose comme :
-
-```py
-Nous sommes le 05/10/2024
-```
-
-#### Formatage complet : date et heure
-
-Vous pouvez également formater une date avec l'heure en utilisant des spécificateurs supplémentaires. Par exemple, pour afficher la date avec l'heure complète en heures, minutes et secondes, vous pouvez écrire :
-
-```py
-message = f"La date et l'heure actuelles sont {maintenant:%d/%m/%Y %H:%M:%S}"
-print(message)
-```
-
-Ici, les spécificateurs `:%H:%M:%S` ajoutent respectivement l’heure (`%H`), les minutes (`%M`) et les secondes (`%S`). Le résultat serait :
-
-```py
-La date et l'heure actuelles sont 05/10/2024 14:23:45
-```
-
-Cela est extrêmement pratique pour **générer des horodatages** dans des journaux ou des rapports.
-
-#### Formats personnalisés
-
-L’un des grands avantages du formatage avec les f-strings est la flexibilité offerte par les spécificateurs de format de **datetime**. Je peux créer des formats très personnalisés selon vos besoins. Par exemple, si vous voulez afficher la date sous la forme « Samedi, 05 Octobre 2024 », vous pouvez le faire ainsi :
-
-```py
-message = f"Aujourd'hui, c'est {maintenant:%A, %d %B %Y}"
-print(message)
-```
-
-* `%A` affiche le nom complet du jour de la semaine,
-* `%B` affiche le nom complet du mois.
-
-Le résultat sera :
-
-```py
-Aujourd'hui, c'est Samedi, 05 Octobre 2024
-```
-
-Vous pouvez ajuster ces spécificateurs selon le besoin, par exemple pour raccourcir les noms des jours ou des mois avec `%a` pour le jour en version abrégée et `%b` pour le mois en version abrégée.
-
-#### Manipuler des objets `timedelta`
-
-Le module `datetime` permet aussi de travailler avec des durées, représentées par des objets `timedelta`. Cela vous permet, par exemple, de calculer des intervalles de temps, puis d'afficher le résultat avec une f-string.
-
-Voici comment ajouter un **délai** de 7 jours à la date actuelle et l'afficher :
-
-```py
-from datetime import timedelta
-
-dans_une_semaine = maintenant + timedelta(days=7)
-message = f"Dans une semaine, nous serons le {dans_une_semaine:%d/%m/%Y}"
-print(message)
-```
-
-Cela permet d'afficher la date d’aujourd’hui plus 7 jours, tout en utilisant le même formatage que précédemment.
-
-#### Conversion de fuseaux horaires
-
-Si vous travaillez avec des **fuseaux horaires**, vous pouvez aussi manipuler les dates et heures avec le module `pytz` ou la classe `timezone` de Python. Voici comment afficher l'heure actuelle dans un fuseau horaire différent avec une f-string :
-
-```py
-from datetime import timezone
-
-utc = maintenant.astimezone(timezone.utc)
-message = f"L'heure actuelle en UTC est {utc:%Y-%m-%d %H:%M:%S %Z}"
-print(message)
-```
-
-Le spécificateur `%Z` permet d'afficher le **nom du fuseau horaire** (`UTC` dans ce cas).
+!!! note "Note" 
+    Cela garantit que tous les nombres seront **alignés à droite** dans un espace de 10 caractères, ce qui est utile pour générer des rapports lisibles et bien structurés.
 
 ## Avantages des f-strings
 
-Les f-strings sont rapidement devenues l'outil préféré des développeurs en Python pour le formatage des chaînes de caractères. Elles offrent plusieurs avantages par rapport aux méthodes plus anciennes, comme l’opérateur `%` ou la méthode `.format()`. Voici pourquoi elles sont si efficaces :
+Les f-strings sont rapidement devenues l'outil préféré des développeurs en Python pour le formatage des chaînes de caractères. Elles offrent plusieurs avantages par rapport aux méthodes plus anciennes, comme l’opérateur `%` ou la méthode `.format()`. 
 
 ### Syntaxe compacte et simple
 
@@ -341,7 +205,7 @@ L'un des principaux atouts des f-strings est leur **simplicité**. Au lieu d'uti
 
 Par exemple :
 
-```py
+```py linenums="1"
 nom = "Alice"
 age = 25
 message = f"Je m'appelle {nom} et j'ai {age} ans"
@@ -361,7 +225,7 @@ Les f-strings sont évaluées au moment de la compilation, ce qui les rend lég�
 
 Les f-strings gèrent automatiquement les conversions de types, qu'il s'agisse d’un entier, d’un float ou même d’un objet plus complexe. Par exemple :
 
-```py
+```py linenums="1"
 age = 25
 pi = 3.14159
 message = f"J'ai {age} ans et pi vaut {pi:.2f}"
@@ -381,7 +245,7 @@ Les f-strings sont **évaluées au moment de la compilation**, ce qui signifie q
 
 Voici un exemple qui ne fonctionne pas :
 
-```py
+```py linenums="1"
 nom = "Alice"
 # Ceci provoque une erreur, car f"..." est évalué directement à la création
 template = f"Bonjour {nom}"
@@ -397,7 +261,7 @@ Certains environnements ou bibliothèques ne permettent pas l’utilisation dire
 
 Prenons un exemple avec une chaîne traduite :
 
-```py
+```py linenums="1"
 # Imaginons une bibliothèque de traduction où les variables sont définies dans les chaînes
 message = f"Hello, {nom}"
 ```
@@ -410,19 +274,19 @@ Les f-strings utilisent les **accolades `{}`** pour insérer des expressions ou 
 
 Par exemple :
 
-```py
+```py linenums="1"
 # Si je veux afficher des accolades, je dois les doubler
 message = f"Voici une accolade {{}}"
 print(message)
 ```
 
-Le résultat sera :
+!!! success "Résultat"
+    ```py linenums="1"
+    Voici une accolade {}
+    ```
 
-```py
-Voici une accolade {}
-```
-
-Si vous ne doublez pas les accolades, Python tentera d’évaluer ce qui se trouve à l’intérieur, ce qui provoquera une erreur si ce n’est pas une expression valide.
+!!! note "Note" 
+    Si vous ne doublez pas les accolades, Python tentera d’évaluer ce qui se trouve à l’intérieur, ce qui provoquera une erreur si ce n’est pas une expression valide.
 
 ### Pas de formatage avancé des chaînes multilignes
 
@@ -430,7 +294,7 @@ Les f-strings fonctionnent très bien pour formater des chaînes **simples**, ma
 
 Par exemple, si vous essayez d'insérer des variables dans un texte multilignes :
 
-```py
+```py linenums="1"
 nom = "Alice"
 message = f"""
 Bonjour {nom},
@@ -439,7 +303,8 @@ Bienvenue dans notre programme. Nous espérons que vous apprécierez votre expé
 print(message)
 ```
 
-Ce code fonctionne, mais si vous devez manipuler des blocs de texte plus complexes, d’autres méthodes comme `.format()` ou l’utilisation d’un système de **template** peuvent être plus adaptées pour un meilleur contrôle de l’affichage.
+!!! note "Note" 
+    Ce code fonctionne, mais si vous devez manipuler des blocs de texte plus complexes, d’autres méthodes comme `.format()` ou l’utilisation d’un système de **template** peuvent être plus adaptées pour un meilleur contrôle de l’affichage.
 
 ### Compatibilité avec les versions de Python antérieures à 3.6
 
@@ -447,14 +312,14 @@ Les f-strings ne sont disponibles qu'à partir de **Python 3.6**. Si vous devez 
 
 Par exemple, ce code ne fonctionnera pas sous **Python 2.7** :
 
-```py
+```py linenums="1"
 nom = "Alice"
 message = f"Bonjour {nom}"
 ```
 
 Pour assurer la compatibilité, vous devriez écrire :
 
-```py
+```py linenums="1"
 message = "Bonjour {}".format(nom)
 ```
 
@@ -466,7 +331,7 @@ Les f-strings ne permettent pas de gérer des **formatages conditionnels complex
 
 Par exemple, si vous voulez changer dynamiquement le format en fonction d’une condition :
 
-```py
+```py linenums="1"
 condition = True
 message = f"Valeur: {10:.2f}" if condition else f"Valeur: {10}"
 ```
@@ -481,7 +346,7 @@ Le formatage de chaînes a continué d'évoluer après Python 3.6. Deux évoluti
 
 Jusqu'à Python 3.11, les f-strings imposaient plusieurs **restrictions** : impossible de réutiliser à l'intérieur le **même type de guillemets** que ceux qui délimitent la chaîne, ni d'y placer un **antislash**. **Python 3.12** (PEP 701) a **levé** ces limites. On peut désormais écrire sans jongler avec les guillemets :
 
-```py
+```py linenums="1"
 data = {"ville": "Lyon"}
 print(f"Ville : {data["ville"]}")   # valide depuis 3.12
 ```
@@ -494,7 +359,7 @@ La principale limite des f-strings est qu'elles produisent **immédiatement** un
 
 Une t-string se préfixe par **`t`** et produit non pas une `str`, mais un objet **`Template`** :
 
-```py
+```py linenums="1"
 from string.templatelib import Interpolation
 
 nom = "Alice"
@@ -504,7 +369,7 @@ type(template)          # string.templatelib.Template
 
 L'intérêt : on accède **séparément** aux **parties statiques** et aux **interpolations**, pour appliquer un traitement adapté avant le rendu. C'est la base d'un **échappement contextuel sûr**, par exemple pour neutraliser une injection **HTML** ou **SQL** :
 
-```py
+```py linenums="1"
 from html import escape
 from string.templatelib import Interpolation
 
@@ -524,12 +389,11 @@ print(rendre_html(t"<p>{saisie}</p>"))
 
 ## À retenir
 
-Section intitulée « À retenir »
-
-* La f-string (`f"..."`, Python 3.6+) est la méthode moderne : on insère variables et expressions entre **accolades**.
-* Le **format** se place après les deux-points : **`:.2f`** (décimales), **`:,`** (milliers), **`:.1%`** (pourcentage), **`:>10`** (alignement).
-* On formate un objet **`datetime`** directement dans la f-string avec les codes `%d/%m/%Y %H:%M`.
-* **`f"{x=}"`** (Python 3.8) affiche nom et valeur : un raccourci de **débogage** précieux.
-* **`.format()`** garde son intérêt quand le **gabarit** précède les valeurs ; **`%`** est l'ancienne méthode, à éviter sur du code neuf.
-* **Python 3.12** (PEP 701) a **assoupli** les f-strings ; **Python 3.14** ajoute les **t-strings** pour un formatage **différé** et **sûr**.
-* Les f-strings sont évaluées **immédiatement** : elles ne conviennent pas à un gabarit réutilisé ou à l'i18n, où l'on passe aux t-strings.
+!!! example "A retenir"
+    - La f-string (`f"..."`, Python 3.6+) est la méthode moderne : on insère variables et expressions entre **accolades**.
+    - Le **format** se place après les deux-points : **`:.2f`** (décimales), **`:,`** (milliers), **`:.1%`** (pourcentage), **`:>10`** (alignement).
+    - On formate un objet **`datetime`** directement dans la f-string avec les codes `%d/%m/%Y %H:%M`.
+    - **`f"{x=}"`** (Python 3.8) affiche nom et valeur : un raccourci de **débogage** précieux.
+    - **`.format()`** garde son intérêt quand le **gabarit** précède les valeurs ; **`%`** est l'ancienne méthode, à éviter sur du code neuf.
+    - **Python 3.12** (PEP 701) a **assoupli** les f-strings ; **Python 3.14** ajoute les **t-strings** pour un formatage **différé** et **sûr**.
+    - Les f-strings sont évaluées **immédiatement** : elles ne conviennent pas à un gabarit réutilisé ou à l'i18n, où l'on passe aux t-strings.

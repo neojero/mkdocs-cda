@@ -1,16 +1,6 @@
 ---
-title: "Programmation orientée objet Python (POO) : classes, objets"
-description: "La POO en Python expliquée simplement : créer une classe, instancier un objet, comprendre self et __init__, l'encapsulation, l'héritage et le polymorphisme. Exemples testés."
-url: https://blog.stephane-robert.info/docs/developper/programmation/python/poo-base/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.1.4
-author: Stéphane Robert
-publish_date: 2024-11-06T00:00:00.000Z
+level: Python_bases/volet_2
 ---
-
-Aller au contenu
-
-Développement medium
 
 # Programmation orientée objet Python (POO) : classes, objets
 

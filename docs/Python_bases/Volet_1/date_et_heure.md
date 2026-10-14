@@ -157,32 +157,115 @@ ts = dt.timestamp()                          # 1782950400.0
 datetime.fromtimestamp(ts, timezone.utc)     # retour à un datetime
 ```
 
-## Contrôle de connaissances
+### Gestion des dates et heures avec les f-strings
 
-Section intitulée « Contrôle de connaissances »
+En Python, la gestion des **dates et heures** est une tâche courante, que ce soit pour afficher des horodatages, générer des journaux d'activité ou formater des rapports. Les f-strings simplifient considérablement le formatage des dates en permettant d'intégrer directement les objets de type `datetime` dans une chaîne et de les formater selon vos besoins.
 
-Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.
+#### Le module `datetime`
 
-### Contrôle de connaissances
+Avant d’entrer dans les détails du formatage avec les f-strings, il faut d’abord rappeler que la gestion des dates et heures en Python passe par le module `datetime`. Il permet de créer des objets représentant des dates et des heures, que vous pouvez ensuite manipuler ou formater.
 
-Validez vos connaissances avec ce quiz interactif
+Voici un exemple basique pour créer une date et une heure avec ce module :
 
-**6** questions
+```py
+from datetime import datetime
 
-**6** min.
+maintenant = datetime.now()
+print(maintenant)
+```
 
-**70%** requis
+Cela affiche la date et l’heure actuelles sous la forme d’un objet `datetime`, comme `2024-10-05 14:23:45.678912`.
 
-#### Informations
+#### Formatage simple avec les f-strings
 
-* Le chronomètre démarre au clic sur *Démarrer*
-* Questions à choix multiples, vrai/faux et réponses courtes
-* Vous pouvez naviguer entre les questions
-* Les résultats détaillés sont affichés à la fin
+L’un des grands avantages des f-strings est leur capacité à formater directement les objets `datetime` en spécifiant le **format d'affichage** à l’intérieur des accolades `{}`. Vous pouvez utiliser la syntaxe suivante pour afficher une date dans le format de votre choix :
 
-Démarrer le quiz
+```py
+from datetime import datetime
 
-Lance le quiz et démarre le chronomètre
+maintenant = datetime.now()
+message = f"Nous sommes le {maintenant:%d/%m/%Y}"
+print(message)
+```
+
+Dans cet exemple, vous spécifiez le format de la date à l’aide de `:%d/%m/%Y`, ce qui signifie :
+
+* `%d` pour le jour du mois sur deux chiffres,
+* `%m` pour le mois sur deux chiffres,
+* `%Y` pour l'année sur quatre chiffres.
+
+Le résultat sera quelque chose comme :
+
+```py
+Nous sommes le 05/10/2024
+```
+
+#### Formatage complet : date et heure
+
+Vous pouvez également formater une date avec l'heure en utilisant des spécificateurs supplémentaires. Par exemple, pour afficher la date avec l'heure complète en heures, minutes et secondes, vous pouvez écrire :
+
+```py
+message = f"La date et l'heure actuelles sont {maintenant:%d/%m/%Y %H:%M:%S}"
+print(message)
+```
+
+Ici, les spécificateurs `:%H:%M:%S` ajoutent respectivement l’heure (`%H`), les minutes (`%M`) et les secondes (`%S`). Le résultat serait :
+
+```py
+La date et l'heure actuelles sont 05/10/2024 14:23:45
+```
+
+Cela est extrêmement pratique pour **générer des horodatages** dans des journaux ou des rapports.
+
+#### Formats personnalisés
+
+L’un des grands avantages du formatage avec les f-strings est la flexibilité offerte par les spécificateurs de format de **datetime**. Je peux créer des formats très personnalisés selon vos besoins. Par exemple, si vous voulez afficher la date sous la forme « Samedi, 05 Octobre 2024 », vous pouvez le faire ainsi :
+
+```py
+message = f"Aujourd'hui, c'est {maintenant:%A, %d %B %Y}"
+print(message)
+```
+
+* `%A` affiche le nom complet du jour de la semaine,
+* `%B` affiche le nom complet du mois.
+
+Le résultat sera :
+
+```py
+Aujourd'hui, c'est Samedi, 05 Octobre 2024
+```
+
+Vous pouvez ajuster ces spécificateurs selon le besoin, par exemple pour raccourcir les noms des jours ou des mois avec `%a` pour le jour en version abrégée et `%b` pour le mois en version abrégée.
+
+#### Manipuler des objets `timedelta`
+
+Le module `datetime` permet aussi de travailler avec des durées, représentées par des objets `timedelta`. Cela vous permet, par exemple, de calculer des intervalles de temps, puis d'afficher le résultat avec une f-string.
+
+Voici comment ajouter un **délai** de 7 jours à la date actuelle et l'afficher :
+
+```py
+from datetime import timedelta
+
+dans_une_semaine = maintenant + timedelta(days=7)
+message = f"Dans une semaine, nous serons le {dans_une_semaine:%d/%m/%Y}"
+print(message)
+```
+
+Cela permet d'afficher la date d’aujourd’hui plus 7 jours, tout en utilisant le même formatage que précédemment.
+
+#### Conversion de fuseaux horaires
+
+Si vous travaillez avec des **fuseaux horaires**, vous pouvez aussi manipuler les dates et heures avec le module `pytz` ou la classe `timezone` de Python. Voici comment afficher l'heure actuelle dans un fuseau horaire différent avec une f-string :
+
+```py
+from datetime import timezone
+
+utc = maintenant.astimezone(timezone.utc)
+message = f"L'heure actuelle en UTC est {utc:%Y-%m-%d %H:%M:%S %Z}"
+print(message)
+```
+
+Le spécificateur `%Z` permet d'afficher le **nom du fuseau horaire** (`UTC` dans ce cas).
 
 ## À retenir
 
@@ -195,45 +278,3 @@ Section intitulée « À retenir »
 * **`strptime`** lit une chaîne en date, **`strftime`** fait l'inverse (codes `%d`, `%m`, `%Y`).
 * Depuis Python 3.9, **`zoneinfo`** gère les fuseaux sans dépendance (remplace `pytz`).
 * Règle d'or : **stocker en UTC**, convertir à l'affichage.
-
-## FAQ : les dates et heures en Python
-
-Section intitulée « FAQ : les dates et heures en Python »
-
-Comment obtenir la date et l'heure actuelles en Python ?
-
-Importez datetime depuis le module datetime, puis appelez datetime.now() pour la date et l'heure locales, ou date.today() pour la date seule. Pour une heure fiable indépendante du fuseau, utilisez datetime.now(timezone.utc), car datetime.utcnow() est déprécié depuis Python 3.12.
-
-Comment ajouter ou soustraire des jours à une date en Python ?
-
-Utilisez un objet timedelta, qui représente une durée. Ajoutez-le ou soustrayez-le d'une date : datetime.now() + timedelta(days=7) donne dans une semaine. timedelta accepte days, hours, minutes, seconds et weeks, que l'on combine librement pour décaler une date.
-
-Comment calculer la différence entre deux dates en Python ?
-
-Soustrayez une date d'une autre : le résultat est un objet timedelta. Son attribut .days donne le nombre de jours, et .total\_seconds() le nombre total de secondes. Par exemple date(2026, 12, 25) - date(2026, 7, 2) renvoie un timedelta dont .days vaut 176.
-
-Comment convertir une chaîne en date en Python ?
-
-Utilisez datetime.strptime(texte, format), en décrivant le format avec des codes comme %d, %m, %Y, %H, %M. Par exemple datetime.strptime("02/07/2026", "%d/%m/%Y") lit la chaîne en objet datetime. L'opération inverse, du datetime vers texte, se fait avec strftime.
-
-Comment gérer les fuseaux horaires en Python ?
-
-Distinguez les dates naïves, sans fuseau, des dates conscientes, avec fuseau. Depuis Python 3.9, le module zoneinfo fournit les fuseaux : ZoneInfo("Europe/Paris"). astimezone convertit d'un fuseau à un autre. La bonne pratique est de stocker en UTC et de convertir à l'affichage.
-
-Quelle différence entre date, time et datetime en Python ?
-
-date représente une date seule, année mois jour. time représente une heure seule, sans date. datetime combine les deux, une date et une heure. timedelta, à part, représente une durée. On choisit la classe selon qu'on manipule un jour, un horaire, un instant complet ou un écart.
-
-## Pour aller plus loin
-
-Section intitulée « Pour aller plus loin »
-
-Les dates servent surtout à horodater, journaliser et sérialiser. Voici les sujets liés.
-
-* [Journaliser avec logging](/docs/developper/programmation/python/logging/) : horodater proprement les messages de log de vos scripts.
-
-Soutenez-moi !
-
----
-
-Powered by [curl.md](https://curl.md)

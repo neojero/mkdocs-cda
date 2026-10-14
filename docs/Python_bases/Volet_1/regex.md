@@ -1,54 +1,23 @@
----
-title: "Expressions régulières en Python : le module re (regex)"
-description: "Maîtrisez les regex en Python avec le module re : search, match, findall, sub, groupes nommés, lookarounds et validation. Guide complet avec exemples testés."
-url: https://blog.stephane-robert.info/docs/developper/programmation/python/expressions-regulieres/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.1.4
-author: Stéphane Robert
-publish_date: 2024-11-03T00:00:00.000Z
----
+# Expressions régulières : le module re (regex)
 
-Aller au contenu
-
-Développement medium
-
-# Expressions régulières en Python : le module re (regex)
-
- 
-
-  
-
-Mis à jour le 29 juillet 2026 Publié le 3 novembre 2024
-
-Glossaire : activé
-
-70 min de lecture
-
-![logo python](../../img.png)
-
-**Une expression régulière (regex) est un motif qui décrit un ensemble de chaînes de caractères, pour rechercher, extraire ou remplacer du texte.** En [Python](/docs/developper/programmation/python/), tout passe par le module **`re`**, intégré à la bibliothèque standard : on écrit un motif comme `r"\d+"` (un ou plusieurs chiffres) et on l'applique à un texte. Ce guide part de zéro et couvre les **bases** (symboles, classes de caractères, quantificateurs), les **fonctions** du module `re` (`search`, `match`, `findall`, `sub`...), les **groupes** et **lookarounds**, puis les points de sécurité comme les attaques **ReDoS**.
-
-Il s'adresse aux débutants qui découvrent les regex comme à celles et ceux qui veulent valider des formats ou extraire des données d'un texte. Chaque notion est illustrée par un **exemple** exécutable. Le code a été testé avec **Python 3.12**.
+**Une expression régulière (regex) est un motif qui décrit un ensemble de chaînes de caractères, pour rechercher, extraire ou remplacer du texte.** En Python, tout passe par le module **`re`**, intégré à la bibliothèque standard : on écrit un motif comme `r"\d+"` (un ou plusieurs chiffres) et on l'applique à un texte.
 
 ## Ce que vous allez apprendre
 
-Section intitulée « Ce que vous allez apprendre »
-
-* **Lire et écrire** un motif regex : symboles, classes de caractères, quantificateurs.
-* Utiliser les **fonctions** du module `re` : `search`, `match`, `findall`, `sub`, `split`.
-* **Capturer** des sous-parties avec les groupes, y compris **nommés**.
-* Valider et affiner avec les **lookarounds** et **`re.fullmatch`**.
-* Éviter les pièges de **lisibilité** et de **sécurité** (ReDoS).
+!!! question "Comment ?"
+    - **Lire et écrire** un motif regex : symboles, classes de caractères, quantificateurs.
+    - Utiliser les **fonctions** du module `re` : `search`, `match`, `findall`, `sub`, `split`.
+    - **Capturer** des sous-parties avec les groupes, y compris **nommés**.
+    - Valider et affiner avec les **lookarounds** et **`re.fullmatch`**.
+    - Éviter les pièges de **lisibilité** et de **sécurité** (ReDoS).
 
 ## Premier pas
 
-Section intitulée « Premier pas »
-
 Bonne nouvelle : vous n’avez rien à installer pour utiliser les **expressions régulières** en Python ! Le module `re` est intégré par défaut dans la bibliothèque standard de Python. En gros, il est prêt à l'emploi dès que vous installez Python.
 
-Avant toute chose, on importe simplement le module `re` dans notre script. Voici comment faire :
+Avant toute chose, on importe simplement le module `re` dans notre script.
 
-```
+```py
 import re
 ```
 
@@ -56,7 +25,7 @@ Et voilà, vous êtes prêt à travailler avec des regex ! Maintenant, passons
 
 Une regex, c’est un peu comme un détective textuel. Par exemple, si vous voulez trouver le mot "Python" dans une phrase, vous pouvez utiliser cette expression régulière :
 
-```
+```py
 import re
 
 # La chaîne de texte où chercher
@@ -75,7 +44,7 @@ Quand vous exécutez ce script, il affichera **"Mot trouvé !"** si la chaîne
 
 Si vous voulez que votre recherche ignore les majuscules et minuscules, ajoutez l'option `re.IGNORECASE` :
 
-```
+```py
 resultat = re.search("python", texte, re.IGNORECASE)
 ```
 
@@ -89,7 +58,7 @@ Les regex reposent sur des symboles qui ont des significations précises. Voici 
 
 1. **Le point (`.`)** Correspond à **n'importe quel caractère** sauf une nouvelle ligne (`\n`). Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "chat"
@@ -98,49 +67,49 @@ Les regex reposent sur des symboles qui ont des significations précises. Voici 
 
 2. **Le symbole d'ancrage début (`^`)** Vérifie si un motif est **au début** de la chaîne. Exemple :
 
-   ```
+   ```py
    texte = "Python est génial"
    print(re.match("^Python", texte))  # Motif trouvé au début
    ```
 
 3. **Le symbole d'ancrage fin (`$`)** Vérifie si un motif est **à la fin** de la chaîne. Exemple :
 
-   ```
+   ```py
    texte = "J'adore le Python"
    print(re.search("Python$", texte))  # Motif trouvé à la fin
    ```
 
 4. **Les crochets (`[]`)** Spécifient un **ensemble de caractères** possibles. Exemple :
 
-   ```
+   ```py
    texte = "chat"
    print(re.search("[aeiou]", texte))  # Trouve "a", une voyelle
    ```
 
 5. **Le tiret dans les crochets (`[a-z]`)** Définit une plage de caractères. Exemple :
 
-   ```
+   ```py
    texte = "Mon mot de passe est sûr123"
    print(re.search("[0-9]", texte))  # Trouve un chiffre
    ```
 
 6. **L'étoile (`*`)** Correspond à **zéro ou plusieurs occurrences** du caractère précédent. Exemple :
 
-   ```
+   ```py
    texte = "baaa"
    print(re.search("ba*", texte))  # Trouve "baaa"
    ```
 
 7. **Le plus (`+`)** Correspond à **une ou plusieurs occurrences** du caractère précédent. Exemple :
 
-   ```
+   ```py
    texte = "baaa"
    print(re.search("ba+", texte))  # Trouve aussi "baaa"
    ```
 
 8. **Le point d'interrogation (`?`)** Correspond à **zéro ou une occurrence** du caractère précédent. Exemple :
 
-   ```
+   ```py
    texte = "color"
    print(re.search("colou?r", texte))  # Trouve "color" ou "colour"
    ```
@@ -159,7 +128,7 @@ Les classes de caractères permettent de définir un ensemble de caractères à 
 
 1. **Caractères individuels** Correspondent à l’un des caractères définis dans les crochets. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "chat"
@@ -171,7 +140,7 @@ Les classes de caractères permettent de définir un ensemble de caractères à 
 
 2. **Plages de caractères** Utilisez un tiret `-` pour définir une plage. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "abcd"
@@ -183,7 +152,7 @@ Les classes de caractères permettent de définir un ensemble de caractères à 
 
 3. **Exclusion avec `^`** Le `^` en début de crochets exclut les caractères spécifiés. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "123abc"
@@ -195,7 +164,7 @@ Les classes de caractères permettent de définir un ensemble de caractères à 
 
 4. **Combinaison de caractères et plages** Vous pouvez combiner des plages et des caractères individuels. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "a1b2c3"
@@ -213,7 +182,7 @@ Les métasymboles représentent des motifs spécifiques.
 
 1. **Le point (`.`)** Correspond à **n'importe quel caractère** sauf une nouvelle ligne. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "abc\ndef"
@@ -225,7 +194,7 @@ Les métasymboles représentent des motifs spécifiques.
 
 2. **Le backslash (`\`)** Utilisé pour échapper un caractère spécial ou pour indiquer une classe prédéfinie. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Le coût est de 100$"
@@ -237,7 +206,7 @@ Les métasymboles représentent des motifs spécifiques.
 
 3. **Le pipe (`|`)** Correspond à une **alternative** (ou logique). Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "J'aime les pommes ou les oranges"
@@ -255,7 +224,7 @@ Ces classes simplifient les recherches courantes.
 
 1. **`\d`** Correspond à un chiffre (0-9). Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Il y a 42 pommes"
@@ -267,7 +236,7 @@ Ces classes simplifient les recherches courantes.
 
 2. **`\D`** Correspond à tout sauf un chiffre. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "42 pommes"
@@ -279,7 +248,7 @@ Ces classes simplifient les recherches courantes.
 
 3. **`\w`** Correspond à un caractère alphanumérique (a-z, A-Z, 0-9 et `_`). Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Python_3 est génial !"
@@ -291,7 +260,7 @@ Ces classes simplifient les recherches courantes.
 
 4. **`\W`** Correspond à tout sauf un caractère alphanumérique. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Python_3 est génial !"
@@ -303,7 +272,7 @@ Ces classes simplifient les recherches courantes.
 
 5. **`\s`** Correspond à un espace, une tabulation ou une nouvelle ligne. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Python est génial"
@@ -315,7 +284,7 @@ Ces classes simplifient les recherches courantes.
 
 6. **`\S`** Correspond à tout sauf un espace. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Python est génial"
@@ -337,7 +306,7 @@ Section intitulée « Les principaux quantificateurs »
 
 1. **L’astérisque (`*`)** Correspond à **zéro ou plusieurs** occurrences du caractère ou du groupe précédent. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "hellooo"
@@ -351,7 +320,7 @@ Section intitulée « Les principaux quantificateurs »
 
 2. **Le plus (`+`)** Correspond à **une ou plusieurs** occurrences du caractère ou du groupe précédent. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "hellooo"
@@ -365,7 +334,7 @@ Section intitulée « Les principaux quantificateurs »
 
 3. **Le point d’interrogation (`?`)** Correspond à **zéro ou une** occurrence du caractère ou du groupe précédent. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "color"  # ou "colour"
@@ -383,7 +352,7 @@ Section intitulée « Les principaux quantificateurs »
 
    Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "aaaaa"
@@ -401,7 +370,7 @@ Par défaut, les quantificateurs sont **gourmands**, c'est-à-dire qu'ils captur
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "<tag>contenu</tag>"
@@ -421,7 +390,7 @@ Section intitulée « Combinaisons pratiques »
 
 1. **Capturer une adresse IP** : Une adresse IP se compose de 4 groupes de 1 à 3 chiffres séparés par des points.
 
-   ```
+   ```py
    import re
 
    texte = "Mon IP est 192.168.1.1"
@@ -434,7 +403,7 @@ Section intitulée « Combinaisons pratiques »
 
 2. **Trouver des mots répétés** :
 
-   ```
+   ```py
    import re
 
    texte = "Je suis très très content."
@@ -447,7 +416,7 @@ Section intitulée « Combinaisons pratiques »
 
 3. **Valider un numéro de téléphone** :
 
-   ```
+   ```py
    import re
 
    texte = "Mon numéro est 06-12-34-56-78"
@@ -472,7 +441,7 @@ La fonction `re.match()` vérifie si un motif apparaît **au début** d'une cha�
 
 Exemple simple :
 
-```
+```py
 import re
 
 texte = "Python est génial"
@@ -495,7 +464,7 @@ Contrairement à `re.match()`, la fonction `re.search()` recherche le motif **n'
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "J'adore le Python"
@@ -516,7 +485,7 @@ Section intitulée « Fonction re.fullmatch() »
 
 Pour **valider un format**, `re.match` et `re.search` ne suffisent pas : ils acceptent une correspondance **partielle**. La fonction `re.fullmatch()` exige que le motif couvre **toute** la chaîne, du premier au dernier caractère.
 
-```
+```py
 import re
 
 bool(re.fullmatch(r"\d{5}", "75001"))    # True
@@ -533,7 +502,7 @@ La fonction `re.findall()` retourne une **liste** contenant toutes les occurrenc
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "123 456 789"
@@ -545,7 +514,7 @@ print("Occurrences trouvées :", resultat)
 
 **Sortie :**
 
-```
+```py
 Occurrences trouvées : ['123', '456', '789']
 ```
 
@@ -557,7 +526,7 @@ C’est une variante de `re.findall()`, mais elle retourne un **itérateur** au 
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "Bonjour Python, au revoir Python"
@@ -576,7 +545,7 @@ La fonction `re.sub()` permet de **remplacer** un motif par une autre chaîne.
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "Python est génial, Python est puissant"
@@ -589,7 +558,7 @@ print(resultat)
 
 **Sortie :**
 
-```
+```py
 Java est génial, Java est puissant
 ```
 
@@ -601,7 +570,7 @@ La fonction `re.split()` découpe une chaîne en fonction d'un motif et retourne
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "Un;deux;trois;quatre"
@@ -613,7 +582,7 @@ print(resultat)
 
 **Sortie :**
 
-```
+```py
 ['Un', 'deux', 'trois', 'quatre']
 ```
 
@@ -625,7 +594,7 @@ Vous pouvez "préparer" une regex pour la réutiliser plusieurs fois grâce à `
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "Python est génial. Python est puissant."
@@ -649,7 +618,7 @@ Un groupe est une partie de l’expression régulière entourée de parenthèses
 
 Exemple simple :
 
-```
+```py
 import re
 
 texte = "Mon numéro est 06-12-34-56-78"
@@ -664,7 +633,7 @@ if resultat:
 
 **Sortie :**
 
-```
+```py
 Match complet : 06-12-34-56-78
 Groupe 1 : 06
 Groupe 2 : 12
@@ -678,7 +647,7 @@ Les groupes capturés sont numérotés automatiquement de gauche à droite, à p
 
 Exemple avec plusieurs groupes :
 
-```
+```py
 import re
 
 texte = "Date : 2024-12-01"
@@ -699,7 +668,7 @@ Pour rendre votre regex plus lisible, vous pouvez nommer vos groupes avec `(?P<n
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "Date : 2024-12-01"
@@ -720,7 +689,7 @@ Vous pouvez récupérer tous les groupes d’un match sous forme de tuple avec `
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "Date : 2024-12-01"
@@ -739,7 +708,7 @@ Parfois, vous voulez grouper sans capturer, par exemple pour appliquer un quanti
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "apple banana apple"
@@ -757,7 +726,7 @@ Vous pouvez imbriquer des groupes pour capturer des sous-parties plus précises.
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "Coordonnées : (06) 12-34-56-78"
@@ -777,7 +746,7 @@ Vous pouvez utiliser `|` pour spécifier des alternatives au sein d’un groupe.
 
 Exemple :
 
-```
+```py
 import re
 
 texte = "J'aime les pommes ou les oranges"
@@ -794,7 +763,7 @@ Section intitulée « Utilisation pratique »
 
 1. **Extraire un e-mail :**
 
-   ```
+   ```py
    import re
 
    texte = "Contactez-nous à support@ma-boutique.fr"
@@ -807,7 +776,7 @@ Section intitulée « Utilisation pratique »
 
 2. **Extraire une URL :**
 
-   ```
+   ```py
    import re
 
    texte = "Visitez https://www.ma-boutique.fr pour en savoir plus"
@@ -832,7 +801,7 @@ Les assertions permettent de fixer des conditions sur la position d’un motif s
 
 1. **Mot entier (`\b`)** Correspond à une limite de mot (début ou fin). Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "J'aime Python, pas Pythonesque"
@@ -843,7 +812,7 @@ Les assertions permettent de fixer des conditions sur la position d’un motif s
 
 2. **Non-mot entier (`\B`)** Correspond à tout sauf une limite de mot. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Pythonesque est complexe"
@@ -860,7 +829,7 @@ Les lookarounds permettent de vérifier des motifs **avant ou après** une posit
 
 1. **Lookahead positif (`(?=...)`)** Vérifie qu’un motif suit la position actuelle. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Python3 est génial"
@@ -871,7 +840,7 @@ Les lookarounds permettent de vérifier des motifs **avant ou après** une posit
 
 2. **Lookahead négatif (`(?!...)`)** Vérifie qu’un motif **ne suit pas** la position actuelle. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Python est génial"
@@ -882,7 +851,7 @@ Les lookarounds permettent de vérifier des motifs **avant ou après** une posit
 
 3. **Lookbehind positif (`(?<=...)`)** Vérifie qu’un motif précède la position actuelle. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "J'aime le Python"
@@ -893,7 +862,7 @@ Les lookarounds permettent de vérifier des motifs **avant ou après** une posit
 
 4. **Lookbehind négatif (`(?<!...)`)** Vérifie qu’un motif **ne précède pas** la position actuelle. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "J'aime Python, pas JavaPython"
@@ -908,7 +877,7 @@ Section intitulée « Modifier le comportement des regex »
 
 1. **Mode multi-lignes (`re.MULTILINE`)** Le caractère `^` correspond au début de chaque ligne et `$` à la fin de chaque ligne. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Python\nJava\nC++"
@@ -919,7 +888,7 @@ Section intitulée « Modifier le comportement des regex »
 
 2. **Mode point étendu (`re.DOTALL`)** Le point (`.`) correspond également aux sauts de ligne (`\n`). Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Bonjour.\nComment ça va ?"
@@ -930,7 +899,7 @@ Section intitulée « Modifier le comportement des regex »
 
 3. **Mode insensible à la casse (`re.IGNORECASE`)** Les correspondances ignorent les majuscules et les minuscules. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "PYTHON est génial"
@@ -945,7 +914,7 @@ Section intitulée « Sécurité : attention aux attaques ReDoS »
 
 Une regex n'est pas seulement une question de lisibilité, c'est aussi un **risque de sécurité**. Un motif mal formé peut provoquer un **backtracking catastrophique** : sur une entrée piégée, le moteur explore un nombre exponentiel de combinaisons et le programme **se bloque** pendant des secondes, voire des minutes. C'est une attaque par déni de service appelée **ReDoS** (*Regular expression Denial of Service*).
 
-```
+```py
 import re
 
 # DANGEREUX sur une entrée non fiable : ce motif peut bloquer le programme
@@ -959,7 +928,7 @@ Trois réflexes pour s'en prémunir :
 * **Simplifier** le motif et éviter les **quantificateurs imbriqués** (`(a+)+`, `(.*)*`).
 * Sur une entrée non fiable, préférer les **quantificateurs possessifs** (`a++`, `\d++`) ou les **groupes atomiques** (`(?>...)`), ajoutés au module `re` en **Python 3.11**. Ils interdisent le retour en arrière et coupent court au backtracking.
 
-```
+```py
 import re
 
 # Possessif et groupe atomique : pas de backtracking, donc pas de ReDoS
@@ -977,19 +946,19 @@ Les **expressions régulières** sont puissantes, mais elles peuvent vite deveni
 
    Mauvais :
 
-   ```
+   ```py
    ([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})
    ```
 
    Mieux :
 
-   ```
+   ```py
    \w+@\w+\.\w{2,}
    ```
 
 2. **Ajoutez des commentaires** Si votre regex devient trop complexe, utilisez le mode verbose (`re.VERBOSE`) pour ajouter des commentaires. Exemple :
 
-   ```
+   ```py
    import re
 
    motif = re.compile(r"""
@@ -1003,7 +972,7 @@ Les **expressions régulières** sont puissantes, mais elles peuvent vite deveni
 
    Mauvais :
 
-   ```
+   ```py
    import re
 
    texte = "Python"
@@ -1013,7 +982,7 @@ Les **expressions régulières** sont puissantes, mais elles peuvent vite deveni
 
    Mieux :
 
-   ```
+   ```py
    texte = "Python"
    if "Python" in texte:
        print("Mot trouvé")
@@ -1023,7 +992,7 @@ Les **expressions régulières** sont puissantes, mais elles peuvent vite deveni
 
 5. **Échappez les caractères spéciaux** Si vous recherchez des caractères spéciaux (comme `.` ou `*`), échappez-les avec `\`. Exemple :
 
-   ```
+   ```py
    import re
 
    texte = "Fichier.log"
@@ -1038,7 +1007,7 @@ Section intitulée « Astuces pour le débogage »
 
 1. **Utilisez `re.DEBUG`** pour afficher des informations sur la regex. Exemple :
 
-   ```
+   ```py
    import re
 
    re.compile(r"\d+", re.DEBUG)
@@ -1048,83 +1017,13 @@ Section intitulée « Astuces pour le débogage »
 
 3. **Visualisez les captures** avec `resultat.groups()` ou `resultat.groupdict()` pour comprendre ce qui est extrait.
 
-## Contrôle de connaissances
-
-Section intitulée « Contrôle de connaissances »
-
-Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.
-
-### Contrôle de connaissances
-
-Validez vos connaissances avec ce quiz interactif
-
-**6** questions
-
-**6** min.
-
-**70%** requis
-
-#### Informations
-
-* Le chronomètre démarre au clic sur *Démarrer*
-* Questions à choix multiples, vrai/faux et réponses courtes
-* Vous pouvez naviguer entre les questions
-* Les résultats détaillés sont affichés à la fin
-
-Démarrer le quiz
-
-Lance le quiz et démarre le chronomètre
-
 ## À retenir
 
-Section intitulée « À retenir »
-
-* Les **expressions régulières** Python passent par le module `re` : `search`, `match`, `findall`, `sub` couvrent 95 % des cas.
-* Les **groupes nommés** (`(?P<nom>...)`) et `groupdict()` donnent du sens aux captures et évitent les indices fragiles.
-* Les **lookarounds** (`(?=...)`, `(?!...)`) permettent de matcher sans consommer, utile pour valider sans extraire.
-* Le **quantificateur non-gourmand** (`*?`, `+?`) évite les matches trop larges sur du HTML/JSON imbriqué.
-* Le piège principal reste la **lisibilité** : une regex simple + commentée [bat](/docs/outils/fichiers/bat/) toujours une regex compacte non-relisable. Le mode `re.VERBOSE` formate la regex sur plusieurs lignes.
-* [Regex101](https://regex101.com/) reste l'outil de référence pour prototyper, expliquer chaque token et exporter le résultat.
-* Sur une entrée **non fiable**, méfiez-vous des **ReDoS** : motif simple, et quantificateurs **possessifs** (`a++`) si besoin (Python 3.11+).
-
-## FAQ : les expressions régulières en Python
-
-Section intitulée « FAQ : les expressions régulières en Python »
-
-Comment utiliser les expressions régulières en Python ?
-
-Importez le module re, intégré à Python, puis appelez re.search(motif, texte) pour chercher un motif. Le motif s'écrit dans une chaîne brute préfixée par r. Le résultat est un objet match, ou None si rien ne correspond ; on récupère la valeur avec .group().
-
-Quelle différence entre re.match et re.search en Python ?
-
-re.match ne teste le motif qu'au tout début de la chaîne : si le motif n'est pas au début, elle renvoie None. re.search cherche le motif n'importe où dans la chaîne. Dans la plupart des cas on veut re.search ; re.match sert quand la correspondance doit obligatoirement commencer au premier caractère.
-
-Comment extraire toutes les occurrences d'un motif en Python ?
-
-re.findall renvoie la liste de toutes les correspondances d'un motif. re.finditer renvoie un itérateur d'objets match, utile pour connaître la position de chaque occurrence avec .start() et .end(). findall donne les valeurs, finditer les détails.
-
-Comment remplacer du texte avec une regex en Python ?
-
-re.sub(motif, remplacement, texte) remplace toutes les occurrences du motif. Le remplacement peut réutiliser les groupes capturés avec \1, \2 ou \g\<nom>. On peut aussi passer une fonction comme remplacement pour un traitement dynamique de chaque correspondance.
-
-Comment valider un format complet avec une regex en Python ?
-
-Utilisez re.fullmatch, qui n'accepte que si le motif couvre toute la chaîne, du premier au dernier caractère. C'est la bonne fonction pour valider un code postal, un identifiant ou un format attendu, là où re.search accepterait une correspondance partielle.
-
-Qu'est-ce qu'une attaque ReDoS et comment l'éviter ?
-
-Une ReDoS est un déni de service par regex : un motif mal formé, comme (a+)+$, provoque un backtracking catastrophique et bloque le programme. Évitez les quantificateurs imbriqués, préférez des motifs simples, et utilisez les possessifs ou groupes atomiques ajoutés en Python 3.11.
-
-## Pour aller plus loin
-
-Section intitulée « Pour aller plus loin »
-
-* [Journaliser avec logging](/docs/developper/programmation/python/logging/) : Produire et filtrer des lignes de log, la matière première des regex au quotidien.
-* [Appeler des API avec requests](/docs/developper/programmation/python/requests/) : Récupérer les réponses HTTP dans lesquelles vos motifs iront chercher l'information utile.
-* [Les annotations de type](/docs/developper/programmation/python/type-hints/) : Décrire ce que renvoie une fonction de parsing pour que l'appelant ne se trompe pas.
-
-Soutenez-moi !
-
----
-
-Powered by [curl.md](https://curl.md)
+!!! example "A retenir"
+    - Les **expressions régulières** Python passent par le module `re` : `search`, `match`, `findall`, `sub` couvrent 95 % des cas.
+    - Les **groupes nommés** (`(?P<nom>...)`) et `groupdict()` donnent du sens aux captures et évitent les indices fragiles.
+    - Les **lookarounds** (`(?=...)`, `(?!...)`) permettent de matcher sans consommer, utile pour valider sans extraire.
+    - Le **quantificateur non-gourmand** (`*?`, `+?`) évite les matches trop larges sur du HTML/JSON imbriqué.
+    - Le piège principal reste la **lisibilité** : une regex simple + commentée [bat](/docs/outils/fichiers/bat/) toujours une regex compacte non-relisable. Le mode `re.VERBOSE` formate la regex sur plusieurs lignes.
+    - [Regex101](https://regex101.com/) reste l'outil de référence pour prototyper, expliquer chaque token et exporter le résultat.
+    - Sur une entrée **non fiable**, méfiez-vous des **ReDoS** : motif simple, et quantificateurs **possessifs** (`a++`) si besoin (Python 3.11+).

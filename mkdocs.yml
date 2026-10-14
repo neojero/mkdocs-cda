@@ -4,22 +4,28 @@ site_url: https://mydomain.org/mysite
 nav:
  - Home: index.html
  - Python : 
-    - Les bases: ./Python_bases/Volet_1/1_bases.md
-    - Les structures de contrôle: ./Python_bases/Volet_1/2_structures.md
+    - Les bases: ./Python_bases/Volet_1/bases.md
+    - Les structures de contrôle: ./Python_bases/Volet_1/structures.md
+    - Les fonctions: ./Python_bases/Volet_1/fonction.md
     - Les structures de données: 
-      - Les listes: ./Python_bases/Volet_1/3_liste.md
-      - Les tuples: ./Python_bases/Volet_1/4_tuple.md
-      - Les set: ./Python_bases/Volet_1/5_set.md
-      - Les dictionnaires: ./Python_bases/Volet_1/6_dictionnaire.md
-    - Le slicing: ./Python_bases/Volet_1/7_slicing.md
+      - Les listes: ./Python_bases/Volet_1/liste.md
+      - Les tuples: ./Python_bases/Volet_1/tuple.md
+      - Les set: ./Python_bases/Volet_1/set.md
+      - Les dictionnaires: ./Python_bases/Volet_1/dictionnaire.md
+      - Le slicing: ./Python_bases/Volet_1/slicing.md
     - Les chaînes de caractères: 
-      - Les String: ./Python_bases/Volet_1/8_string.md
-      - Le formatage: ./Python_bases/Volet_1/9_formatage_string.md
-    - Les dataclasses: ./Python_bases/Volet_1/10_dataclasses.md
-    - Les enums: ./Python_bases/Volet_1/11_enums.md
+        - Les String: ./Python_bases/Volet_1/string.md
+        - Le formatage: ./Python_bases/Volet_1/formatage_string.md
+        - Les regex: ./Python_bases/Volet_1/regex.md
+    - Les dates et heures: ./Python_bases/Volet_1/date_et_heure.md  
+    - Les dataclasses: ./Python_bases/Volet_1/dataclasses.md
+    - Les enums: ./Python_bases/Volet_1/enums.md
     - Travaux pratiques:
-      - TP1: ./Python_bases/Volet_1/TP_1.md
-      - TP2: ./Python_bases/Volet_1/TP_2.md
+      - TP1: ./Python_bases/Volet_1/TP/TP_1.md
+      - TP2: ./Python_bases/Volet_1/TP/TP_2.md
+      - TP3: ./Python_bases/Volet_1/TP/TP_3.md
+    
+    - La POO: ./Python_bases/Volet_2/2_POO_bases.md
  - About: about.md
 
 theme: 
@@ -68,3 +74,9 @@ markdown_extensions:
   - md_in_html
   - pymdownx.tabbed:
       alternate_style: true
+
+plugins:
+  - encryptcontent:
+      password_file: passwords.yml
+      remember_keys: false
+      remember_password: false
