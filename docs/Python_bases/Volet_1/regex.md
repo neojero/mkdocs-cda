@@ -1,6 +1,8 @@
 # Expressions régulières : le module re (regex)
 
-**Une expression régulière (regex) est un motif qui décrit un ensemble de chaînes de caractères, pour rechercher, extraire ou remplacer du texte.** En Python, tout passe par le module **`re`**, intégré à la bibliothèque standard : on écrit un motif comme `r"\d+"` (un ou plusieurs chiffres) et on l'applique à un texte.
+**Une expression régulière (regex) est un motif qui décrit un ensemble de chaînes de caractères, pour rechercher, extraire ou remplacer du texte.** 
+
+- En Python, tout passe par le module **`re`**, intégré à la bibliothèque standard : on écrit un motif comme `r"\d+"` (un ou plusieurs chiffres) et on l'applique à un texte.
 
 ## Ce que vous allez apprendre
 
@@ -17,7 +19,7 @@ Bonne nouvelle : vous n’avez rien à installer pour utiliser les **expressions
 
 Avant toute chose, on importe simplement le module `re` dans notre script.
 
-```py
+```py linenums="1"
 import re
 ```
 
@@ -25,7 +27,7 @@ Et voilà, vous êtes prêt à travailler avec des regex ! Maintenant, passons
 
 Une regex, c’est un peu comme un détective textuel. Par exemple, si vous voulez trouver le mot "Python" dans une phrase, vous pouvez utiliser cette expression régulière :
 
-```py
+```py linenums="1"
 import re
 
 # La chaîne de texte où chercher
@@ -40,337 +42,328 @@ else:
     print("Mot non trouvé.")
 ```
 
-Quand vous exécutez ce script, il affichera **"Mot trouvé !"** si la chaîne contient "Python". Facile, non ?
+!!! note "Note"
+    Quand vous exécutez ce script, il affichera **"Mot trouvé !"** si la chaîne contient "Python". Facile, non ?
+    Si vous voulez que votre recherche ignore les majuscules et minuscules, ajoutez l'option `re.IGNORECASE` :
 
-Si vous voulez que votre recherche ignore les majuscules et minuscules, ajoutez l'option `re.IGNORECASE` :
-
-```py
-resultat = re.search("python", texte, re.IGNORECASE)
-```
+    ```py linenums="1"
+    resultat = re.search("python", texte, re.IGNORECASE)
+    ```
 
 ## Les bases des regex
-
-Section intitulée « Les bases des regex »
 
 Pour vraiment comprendre les **expressions régulières**, il faut se familiariser avec les bases. Les regex utilisent des **caractères spéciaux** et des règles qui permettent de rechercher, capturer ou manipuler du texte. Pas d’inquiétude, je vais tout vous expliquer simplement !
 
 Les regex reposent sur des symboles qui ont des significations précises. Voici les principaux que vous rencontrerez souvent :
 
-1. **Le point (`.`)** Correspond à **n'importe quel caractère** sauf une nouvelle ligne (`\n`). Exemple :
+=== "."
+    > Correspond à **n'importe quel caractère** sauf une nouvelle ligne (`\n`).
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "chat"
+    print(re.search("c.a.", texte))  
+    # Renvoie None car "chat" ne correspond pas à "c.a."
+    ```
 
-   texte = "chat"
-   print(re.search("c.a.", texte))  # Renvoie None car "chat" ne correspond pas à "c.a."
-   ```
+=== "^"
+    > Vérifie si un motif est **au début** de la chaîne.
+    ```py linenums="1"
+    import re
 
-2. **Le symbole d'ancrage début (`^`)** Vérifie si un motif est **au début** de la chaîne. Exemple :
+    texte = "Python est génial"
+    print(re.match("^Python", texte))  # Motif trouvé au début
+    ```
 
-   ```py
-   texte = "Python est génial"
-   print(re.match("^Python", texte))  # Motif trouvé au début
-   ```
+=== "$"
+    > Vérifie si un motif est **à la fin** de la chaîne.
+    ```py linenums="1"
+    import re
 
-3. **Le symbole d'ancrage fin (`$`)** Vérifie si un motif est **à la fin** de la chaîne. Exemple :
+    texte = "J'adore le Python"
+    print(re.search("Python$", texte))  # Motif trouvé à la fin
+    ```
 
-   ```py
-   texte = "J'adore le Python"
-   print(re.search("Python$", texte))  # Motif trouvé à la fin
-   ```
+=== "[]"
+    > Spécifient un **ensemble de caractères** possibles.
+    ```py linenums="1"
+    import re
 
-4. **Les crochets (`[]`)** Spécifient un **ensemble de caractères** possibles. Exemple :
+    texte = "chat"
+    print(re.search("[aeiou]", texte))  # Trouve "a", une voyelle
+    ```
 
-   ```py
-   texte = "chat"
-   print(re.search("[aeiou]", texte))  # Trouve "a", une voyelle
-   ```
+=== "[a-z]"
+    > Définit une plage de caractères.
+    ```py linenums="1"
+    import re
 
-5. **Le tiret dans les crochets (`[a-z]`)** Définit une plage de caractères. Exemple :
+    texte = "Mon mot de passe est sûr123"
+    print(re.search("[0-9]", texte))  # Trouve un chiffre
+    ```
 
-   ```py
-   texte = "Mon mot de passe est sûr123"
-   print(re.search("[0-9]", texte))  # Trouve un chiffre
-   ```
+=== "*"
+    > Correspond à **zéro ou plusieurs occurrences** du caractère précédent.
+    ```py linenums="1"
+    texte = "baaa"
+    print(re.search("ba*", texte))  # Trouve "baaa"
+    ```
 
-6. **L'étoile (`*`)** Correspond à **zéro ou plusieurs occurrences** du caractère précédent. Exemple :
+=== "+"
+    > Correspond à **une ou plusieurs occurrences** du caractère précédent.
+    ```py linenums="1"
+    import re
 
-   ```py
-   texte = "baaa"
-   print(re.search("ba*", texte))  # Trouve "baaa"
-   ```
+    texte = "baaa"
+    print(re.search("ba+", texte))  # Trouve aussi "baaa"
+    ```
 
-7. **Le plus (`+`)** Correspond à **une ou plusieurs occurrences** du caractère précédent. Exemple :
+=== "?"
+    > Correspond à **zéro ou une occurrence** du caractère précédent.
+    ```py linenums="1"
+    import re
 
-   ```py
-   texte = "baaa"
-   print(re.search("ba+", texte))  # Trouve aussi "baaa"
-   ```
-
-8. **Le point d'interrogation (`?`)** Correspond à **zéro ou une occurrence** du caractère précédent. Exemple :
-
-   ```py
-   texte = "color"
-   print(re.search("colou?r", texte))  # Trouve "color" ou "colour"
-   ```
+    texte = "color"
+    print(re.search("colou?r", texte))  # Trouve "color" ou "colour"
+    ```
 
 ## Classes de caractères et métasymboles
-
-Section intitulée « Classes de caractères et métasymboles »
 
 Les **classes de caractères** et les **métasymboles** permettent de créer des **expressions régulières** plus flexibles et précises. Ils définissent des ensembles de caractères ou des motifs spécifiques que vous pouvez utiliser dans vos recherches.
 
 ### Les classes de caractères
 
-Section intitulée « Les classes de caractères »
-
 Les classes de caractères permettent de définir un ensemble de caractères à matcher. Elles sont encadrées par des crochets `[]`.
 
-1. **Caractères individuels** Correspondent à l’un des caractères définis dans les crochets. Exemple :
+=== "Caractères individuels"
+    Correspondent à l’un des caractères définis dans les crochets.
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "chat"
+    motif = r"[abc]"
 
-   texte = "chat"
-   motif = r"[abc]"
+    resultat = re.search(motif, texte)
+    print(resultat.group())  # Trouve "c"
+    ```
 
-   resultat = re.search(motif, texte)
-   print(resultat.group())  # Trouve "c"
-   ```
+=== "Plages de caractères"
+    > Utilisez un tiret `-` pour définir une plage.
+    ```py linenums="1"
+    import re
 
-2. **Plages de caractères** Utilisez un tiret `-` pour définir une plage. Exemple :
+    texte = "abcd"
+    motif = r"[a-c]"
 
-   ```py
-   import re
+    resultat = re.findall(motif, texte)
+    print(resultat)  # ['a', 'b', 'c']
+    ```
 
-   texte = "abcd"
-   motif = r"[a-c]"
+=== "Exclusion avec `^`** Le `^`"
+    En début de crochets exclut les caractères spécifiés.
+    ```py linenums="1"
+    import re
 
-   resultat = re.findall(motif, texte)
-   print(resultat)  # ['a', 'b', 'c']
-   ```
+    texte = "123abc"
+    motif = r"[^0-9]"
 
-3. **Exclusion avec `^`** Le `^` en début de crochets exclut les caractères spécifiés. Exemple :
+    resultat = re.findall(motif, texte)
+    print(resultat)  # ['a', 'b', 'c']
+    ```
 
-   ```py
-   import re
+=== "Combinaison de caractères et plages"
+    Vous pouvez combiner des plages et des caractères individuels.
+    ```py linenums="1"
+    import re
 
-   texte = "123abc"
-   motif = r"[^0-9]"
+    texte = "a1b2c3"
+    motif = r"[a-z1-3]"
 
-   resultat = re.findall(motif, texte)
-   print(resultat)  # ['a', 'b', 'c']
-   ```
-
-4. **Combinaison de caractères et plages** Vous pouvez combiner des plages et des caractères individuels. Exemple :
-
-   ```py
-   import re
-
-   texte = "a1b2c3"
-   motif = r"[a-z1-3]"
-
-   resultat = re.findall(motif, texte)
-   print(resultat)  # ['a', '1', 'b', '2', 'c', '3']
-   ```
+    resultat = re.findall(motif, texte)
+    print(resultat)  # ['a', '1', 'b', '2', 'c', '3']
+    ```
 
 ### Les métasymboles
 
-Section intitulée « Les métasymboles »
-
 Les métasymboles représentent des motifs spécifiques.
 
-1. **Le point (`.`)** Correspond à **n'importe quel caractère** sauf une nouvelle ligne. Exemple :
+=== "Le point (`.`)"
+    Correspond à **n'importe quel caractère** sauf une nouvelle ligne.
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "abc\ndef"
+    motif = r"a.c"
 
-   texte = "abc\ndef"
-   motif = r"a.c"
+    resultat = re.search(motif, texte)
+    print(resultat.group())  # "abc"
+    ```
 
-   resultat = re.search(motif, texte)
-   print(resultat.group())  # "abc"
-   ```
+=== "Le backslash (`\`)"
+    Utilisé pour échapper un caractère spécial ou pour indiquer une classe prédéfinie.
+    ```py linenums="1"
+    import re
 
-2. **Le backslash (`\`)** Utilisé pour échapper un caractère spécial ou pour indiquer une classe prédéfinie. Exemple :
+    texte = "Le coût est de 100$"
+    motif = r"100\$"
 
-   ```py
-   import re
+    resultat = re.search(motif, texte)
+    print(resultat.group())  # "100$"
+    ```
 
-   texte = "Le coût est de 100$"
-   motif = r"100\$"
+=== "Le pipe (`|`)"
+    Correspond à une **alternative** (ou logique).
+    ```py linenums="1"
+    import re
 
-   resultat = re.search(motif, texte)
-   print(resultat.group())  # "100$"
-   ```
+    texte = "J'aime les pommes ou les oranges"
+    motif = r"pommes|oranges"
 
-3. **Le pipe (`|`)** Correspond à une **alternative** (ou logique). Exemple :
-
-   ```py
-   import re
-
-   texte = "J'aime les pommes ou les oranges"
-   motif = r"pommes|oranges"
-
-   resultat = re.search(motif, texte)
-   print(resultat.group())  # "pommes"
-   ```
+    resultat = re.search(motif, texte)
+    print(resultat.group())  # "pommes"
+    ```
 
 ### Classes de caractères prédéfinies
 
-Section intitulée « Classes de caractères prédéfinies »
-
 Ces classes simplifient les recherches courantes.
 
-1. **`\d`** Correspond à un chiffre (0-9). Exemple :
+=== "`\d`"
+    Correspond à un chiffre (0-9).
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "Il y a 42 pommes"
+    motif = r"\d+"
 
-   texte = "Il y a 42 pommes"
-   motif = r"\d+"
+    resultat = re.search(motif, texte)
+    print(resultat.group())  # "42"
+    ```
 
-   resultat = re.search(motif, texte)
-   print(resultat.group())  # "42"
-   ```
+=== "`\D`"
+    Correspond à tout sauf un chiffre.
+    ```py linenums="1"
+    import re
 
-2. **`\D`** Correspond à tout sauf un chiffre. Exemple :
+    texte = "42 pommes"
+    motif = r"\D+"
 
-   ```py
-   import re
+    resultat = re.search(motif, texte)
+    print(resultat.group())  # " pommes"
+    ```
 
-   texte = "42 pommes"
-   motif = r"\D+"
+=== "`\w`"
+    Correspond à un caractère alphanumérique (a-z, A-Z, 0-9 et `_`).
+    ```py linenums="1"
+    import re
 
-   resultat = re.search(motif, texte)
-   print(resultat.group())  # " pommes"
-   ```
+    texte = "Python_3 est génial !"
+    motif = r"\w+"
 
-3. **`\w`** Correspond à un caractère alphanumérique (a-z, A-Z, 0-9 et `_`). Exemple :
+    resultat = re.findall(motif, texte)
+    print(resultat)  # ['Python_3', 'est', 'génial']
+    ```
 
-   ```py
-   import re
+=== "`\W`"
+    Correspond à tout sauf un caractère alphanumérique.
+    ```py linenums="1"
+    import re
 
-   texte = "Python_3 est génial !"
-   motif = r"\w+"
+    texte = "Python_3 est génial !"
+    motif = r"\W+"
 
-   resultat = re.findall(motif, texte)
-   print(resultat)  # ['Python_3', 'est', 'génial']
-   ```
+    resultat = re.findall(motif, texte)
+    print(resultat)  # [' ', ' ', ' !']
+    ```
 
-4. **`\W`** Correspond à tout sauf un caractère alphanumérique. Exemple :
+=== "`\s`"
+    Correspond à un espace, une tabulation ou une nouvelle ligne.
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "Python est génial"
+    motif = r"\s"
 
-   texte = "Python_3 est génial !"
-   motif = r"\W+"
+    resultat = re.findall(motif, texte)
+    print(resultat)  # [' ', ' ']
+    ```
 
-   resultat = re.findall(motif, texte)
-   print(resultat)  # [' ', ' ', ' !']
-   ```
+=== "`\S`"
+    Correspond à tout sauf un espace.
+    ```py linenums="1"
+    import re
 
-5. **`\s`** Correspond à un espace, une tabulation ou une nouvelle ligne. Exemple :
+    texte = "Python est génial"
+    motif = r"\S+"
 
-   ```py
-   import re
-
-   texte = "Python est génial"
-   motif = r"\s"
-
-   resultat = re.findall(motif, texte)
-   print(resultat)  # [' ', ' ']
-   ```
-
-6. **`\S`** Correspond à tout sauf un espace. Exemple :
-
-   ```py
-   import re
-
-   texte = "Python est génial"
-   motif = r"\S+"
-
-   resultat = re.findall(motif, texte)
-   print(resultat)  # ['Python', 'est', 'génial']
-   ```
+    resultat = re.findall(motif, texte)
+    print(resultat)  # ['Python', 'est', 'génial']
+    ```
 
 ## Les quantificateurs
-
-Section intitulée « Les quantificateurs »
 
 Les **quantificateurs** sont des outils puissants des **expressions régulières** qui permettent de définir combien de fois un motif peut se répéter. Ils sont essentiels pour matcher des motifs variables, comme des séquences de chiffres ou des mots avec des longueurs différentes.
 
 ### Les principaux quantificateurs
 
-Section intitulée « Les principaux quantificateurs »
+=== "L’astérisque (`*`)"
+    Correspond à **zéro ou plusieurs** occurrences du caractère ou du groupe précédent. Le motif capture "l" suivi de zéro ou plusieurs "o".
+    ```py linenums="1"
+    import re
 
-1. **L’astérisque (`*`)** Correspond à **zéro ou plusieurs** occurrences du caractère ou du groupe précédent. Exemple :
+    texte = "hellooo"
+    motif = r"lo*"
 
-   ```py
-   import re
+    resultat = re.search(motif, texte)
+    print(resultat.group())  # "loo"
+    ```
 
-   texte = "hellooo"
-   motif = r"lo*"
+=== "Le plus (`+`)"
+     Correspond à **une ou plusieurs** occurrences du caractère ou du groupe précédent.
+     Contrairement à `*`, le motif échoue si aucune occurrence n'est trouvée.
+     ```py linenums="1"
+     import re
 
-   resultat = re.search(motif, texte)
-   print(resultat.group())  # "loo"
-   ```
+     texte = "hellooo"
+     motif = r"lo+"
 
-   Ici, le motif capture "l" suivi de zéro ou plusieurs "o".
+     resultat = re.search(motif, texte)
+     print(resultat.group())  # "looo"
+     ```
 
-2. **Le plus (`+`)** Correspond à **une ou plusieurs** occurrences du caractère ou du groupe précédent. Exemple :
+=== "Le point d’interrogation (`?`)"
+    Correspond à **zéro ou une** occurrence du caractère ou du groupe précédent.
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "color"  # ou "colour"
+    motif = r"colou?r"
 
-   texte = "hellooo"
-   motif = r"lo+"
+    resultat = re.search(motif, texte)
+    print(resultat.group())  # "color" ou "colour"
+    ```
 
-   resultat = re.search(motif, texte)
-   print(resultat.group())  # "looo"
-   ```
+=== "Les accolades (`{n}` ou `{n,m}`)"
+     Correspondent à un nombre précis ou une plage d’occurrences.
 
-   Contrairement à `*`, le motif échoue si aucune occurrence n'est trouvée.
+     - `{n}` : exactement `n` occurrences.
+     - `{n,}` : au moins `n` occurrences.
+     - `{n,m}` : entre `n` et `m` occurrences.
 
-3. **Le point d’interrogation (`?`)** Correspond à **zéro ou une** occurrence du caractère ou du groupe précédent. Exemple :
+     ```py linenums="1"
+     import re
 
-   ```py
-   import re
+     texte = "aaaaa"
+     motif = r"a{2,4}"
 
-   texte = "color"  # ou "colour"
-   motif = r"colou?r"
-
-   resultat = re.search(motif, texte)
-   print(resultat.group())  # "color" ou "colour"
-   ```
-
-4. **Les accolades (`{n}` ou `{n,m}`)** Correspondent à un nombre précis ou une plage d’occurrences.
-
-   * `{n}` : exactement `n` occurrences.
-   * `{n,}` : au moins `n` occurrences.
-   * `{n,m}` : entre `n` et `m` occurrences.
-
-   Exemple :
-
-   ```py
-   import re
-
-   texte = "aaaaa"
-   motif = r"a{2,4}"
-
-   resultat = re.search(motif, texte)
-   print(resultat.group())  # "aaaa"
-   ```
+     resultat = re.search(motif, texte)
+     print(resultat.group())  # "aaaa"
+     ```
 
 ### Quantificateurs "gourmands" et "non-gourmands"
 
-Section intitulée « Quantificateurs "gourmands" et "non-gourmands" »
-
 Par défaut, les quantificateurs sont **gourmands**, c'est-à-dire qu'ils capturent autant de caractères que possible. Pour les rendre **non-gourmands**, ajoutez un point d'interrogation `?` juste après le quantificateur.
 
-Exemple :
-
-```py
+```py linenums="1"
 import re
 
 texte = "<tag>contenu</tag>"
@@ -386,239 +379,168 @@ print("Non-gourmand :", resultat_non_gourmand.group())  # "<tag>"
 
 ### Combinaisons pratiques
 
-Section intitulée « Combinaisons pratiques »
+=== "Capturer une adresse IP" 
+    Une adresse IP se compose de 4 groupes de 1 à 3 chiffres séparés par des points.
 
-1. **Capturer une adresse IP** : Une adresse IP se compose de 4 groupes de 1 à 3 chiffres séparés par des points.
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "Mon IP est 192.168.1.1"
+    motif = r"(\d{1,3}\.){3}\d{1,3}"
 
-   texte = "Mon IP est 192.168.1.1"
-   motif = r"(\d{1,3}\.){3}\d{1,3}"
+    resultat = re.search(motif, texte)
+    if resultat:
+        print("IP trouvée :", resultat.group())
+    ```
 
-   resultat = re.search(motif, texte)
-   if resultat:
-       print("IP trouvée :", resultat.group())
-   ```
+=== "Trouver des mots répétés"
 
-2. **Trouver des mots répétés** :
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "Je suis très très content."
+    motif = r"\b(\w+)\s+\1\b"
 
-   texte = "Je suis très très content."
-   motif = r"\b(\w+)\s+\1\b"
+    resultat = re.search(motif, texte)
+    if resultat:
+        print("Mot répété trouvé :", resultat.group())
+    ```
 
-   resultat = re.search(motif, texte)
-   if resultat:
-       print("Mot répété trouvé :", resultat.group())
-   ```
+=== "Valider un numéro de téléphone"
 
-3. **Valider un numéro de téléphone** :
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "Mon numéro est 06-12-34-56-78"
+    motif = r"\d{2}(-\d{2}){4}"
 
-   texte = "Mon numéro est 06-12-34-56-78"
-   motif = r"\d{2}(-\d{2}){4}"
-
-   resultat = re.search(motif, texte)
-   if resultat:
-       print("Numéro trouvé :", resultat.group())
-   ```
+    resultat = re.search(motif, texte)
+    if resultat:
+        print("Numéro trouvé :", resultat.group())
+    ```
 
 ## Les fonctions du module re
 
-Section intitulée « Les fonctions du module re »
-
 Le module `re` de Python propose plusieurs fonctions très pratiques pour travailler avec les **expressions régulières**. Chaque fonction a un rôle précis et vous permet de rechercher, remplacer ou diviser des chaînes de caractères efficacement.
 
-### Fonction re.match()
+=== "Fonction re.match()"
+    La fonction `re.match()` vérifie si un motif apparaît **au début** d'une chaîne. Si ce n’est pas le cas, elle retourne `None`. **Limitation** : Si le motif n’est pas au début de la chaîne, il ne sera pas trouvé.
 
-Section intitulée « Fonction re.match() »
+    ```py linenums="1"
+    import re
 
-La fonction `re.match()` vérifie si un motif apparaît **au début** d'une chaîne. Si ce n’est pas le cas, elle retourne `None`.
+    texte = "Python est génial"
+    motif = r"Python"
 
-Exemple simple :
+    resultat = re.match(motif, texte)
+    if resultat:
+       print("Match trouvé :", resultat.group())
+    else:
+       print("Aucun match trouvé")
+    ```
 
-```py
-import re
+=== "Fonction re.search()"
+    Contrairement à `re.match()`, la fonction `re.search()` recherche le motif **n'importe où** dans la chaîne. Ici, le mot "Python" est trouvé même s’il n’est pas au début de la chaîne.
 
-texte = "Python est génial"
-motif = r"Python"
+    ```py linenums="1"
+    import re
 
-resultat = re.match(motif, texte)
-if resultat:
-    print("Match trouvé :", resultat.group())
-else:
-    print("Aucun match trouvé")
-```
+    texte = "J'adore le Python"
+    motif = r"Python"
 
-**Limitation** : Si le motif n’est pas au début de la chaîne, il ne sera pas trouvé.
+    resultat = re.search(motif, texte)
+    if resultat:
+       print("Match trouvé :", resultat.group())
+    else:
+       print("Aucun match trouvé")
+    ```
 
-### Fonction re.search()
+=== "Fonction re.fullmatch()"
+    Pour **valider un format**, `re.match` et `re.search` ne suffisent pas : ils acceptent une correspondance **partielle**. La fonction `re.fullmatch()` exige que le motif couvre **toute** la chaîne, du premier au dernier caractère. C'est la bonne fonction pour vérifier un **code postal**, un **identifiant** ou tout format attendu. Avec `re.search`, `"75001x"` correspondrait quand même.
 
-Section intitulée « Fonction re.search() »
+    ```py linenums="1"
+    import re
 
-Contrairement à `re.match()`, la fonction `re.search()` recherche le motif **n'importe où** dans la chaîne.
+    bool(re.fullmatch(r"\d{5}", "75001"))    # True  
+    bool(re.fullmatch(r"\d{5}", "75001x"))   # False, un caractère en trop
+    ```
 
-Exemple :
+=== "Fonction re.findall()"
+    La fonction `re.findall()` retourne une **liste** contenant toutes les occurrences correspondant au motif.
 
-```py
-import re
+    ```py linenums="1"
+    import re
 
-texte = "J'adore le Python"
-motif = r"Python"
+    texte = "123 456 789"
+    motif = r"\d+"
 
-resultat = re.search(motif, texte)
-if resultat:
-    print("Match trouvé :", resultat.group())
-else:
-    print("Aucun match trouvé")
-```
+    resultat = re.findall(motif, texte)
+    print("Occurrences trouvées :", resultat)
+    ```
 
-Ici, le mot "Python" est trouvé même s’il n’est pas au début de la chaîne.
+=== "Fonction re.finditer()"
+    C’est une variante de `re.findall()`, mais elle retourne un **itérateur** au lieu d'une liste. Cet itérateur contient des objets match que vous pouvez manipuler.
 
-### Fonction re.fullmatch()
+    ```py linenums="1"
+    import re
 
-Section intitulée « Fonction re.fullmatch() »
+    texte = "Bonjour Python, au revoir Python"
+    motif = r"Python"
 
-Pour **valider un format**, `re.match` et `re.search` ne suffisent pas : ils acceptent une correspondance **partielle**. La fonction `re.fullmatch()` exige que le motif couvre **toute** la chaîne, du premier au dernier caractère.
+    resultats = re.finditer(motif, texte)
+    for match in resultats:
+      print("Match trouvé à la position :", match.start(), "-", match.end())
+    ```
 
-```py
-import re
+=== "Fonction re.sub()"
+    La fonction `re.sub()` permet de **remplacer** un motif par une autre chaîne.
 
-bool(re.fullmatch(r"\d{5}", "75001"))    # True
-bool(re.fullmatch(r"\d{5}", "75001x"))   # False, un caractère en trop
-```
+    ```py linenums="1"
+    import re
 
-C'est la bonne fonction pour vérifier un **code postal**, un **identifiant** ou tout format attendu. Avec `re.search`, `"75001x"` correspondrait quand même.
+    texte = "Python est génial, Python est puissant"
+    motif = r"Python"
+    remplacement = "Java"
 
-### Fonction re.findall()
+    resultat = re.sub(motif, remplacement, texte)
+    print(resultat)
+    ```
 
-Section intitulée « Fonction re.findall() »
+=== "Fonction re.split()"
+    La fonction `re.split()` découpe une chaîne en fonction d'un motif et retourne une liste des segments.
 
-La fonction `re.findall()` retourne une **liste** contenant toutes les occurrences correspondant au motif.
+    ```py linenums="1"
+    import re
 
-Exemple :
+    texte = "Un;deux;trois;quatre"
+    motif = r";"
 
-```py
-import re
+    resultat = re.split(motif, texte)
+    print(resultat)
+    ```
 
-texte = "123 456 789"
-motif = r"\d+"
+=== "Fonction re.compile()"
+    Vous pouvez "préparer" une regex pour la réutiliser plusieurs fois grâce à `re.compile()`. Cela peut aussi améliorer les performances.
 
-resultat = re.findall(motif, texte)
-print("Occurrences trouvées :", resultat)
-```
+    ```py linenums="1"
+    import re
 
-**Sortie :**
+    texte = "Python est génial. Python est puissant."
+    motif = re.compile(r"Python")
 
-```py
-Occurrences trouvées : ['123', '456', '789']
-```
-
-### Fonction re.finditer()
-
-Section intitulée « Fonction re.finditer() »
-
-C’est une variante de `re.findall()`, mais elle retourne un **itérateur** au lieu d'une liste. Cet itérateur contient des objets match que vous pouvez manipuler.
-
-Exemple :
-
-```py
-import re
-
-texte = "Bonjour Python, au revoir Python"
-motif = r"Python"
-
-resultats = re.finditer(motif, texte)
-for match in resultats:
-    print("Match trouvé à la position :", match.start(), "-", match.end())
-```
-
-### Fonction re.sub()
-
-Section intitulée « Fonction re.sub() »
-
-La fonction `re.sub()` permet de **remplacer** un motif par une autre chaîne.
-
-Exemple :
-
-```py
-import re
-
-texte = "Python est génial, Python est puissant"
-motif = r"Python"
-remplacement = "Java"
-
-resultat = re.sub(motif, remplacement, texte)
-print(resultat)
-```
-
-**Sortie :**
-
-```py
-Java est génial, Java est puissant
-```
-
-### Fonction re.split()
-
-Section intitulée « Fonction re.split() »
-
-La fonction `re.split()` découpe une chaîne en fonction d'un motif et retourne une liste des segments.
-
-Exemple :
-
-```py
-import re
-
-texte = "Un;deux;trois;quatre"
-motif = r";"
-
-resultat = re.split(motif, texte)
-print(resultat)
-```
-
-**Sortie :**
-
-```py
-['Un', 'deux', 'trois', 'quatre']
-```
-
-### Fonction re.compile()
-
-Section intitulée « Fonction re.compile() »
-
-Vous pouvez "préparer" une regex pour la réutiliser plusieurs fois grâce à `re.compile()`. Cela peut aussi améliorer les performances.
-
-Exemple :
-
-```py
-import re
-
-texte = "Python est génial. Python est puissant."
-motif = re.compile(r"Python")
-
-resultats = motif.findall(texte)
-print("Occurrences trouvées :", resultats)
-```
+    resultats = motif.findall(texte)
+    print("Occurrences trouvées :", resultats)
+    ```
 
 ## Travailler avec des groupes et des captures
-
-Section intitulée « Travailler avec des groupes et des captures »
 
 Les **groupes** et les **captures** sont l’un des aspects les plus puissants des **expressions régulières** en Python. Ils permettent d’extraire des sous-parties précises d’un texte, comme un e-mail dans une phrase ou une date dans un journal.
 
 ### Qu’est-ce qu’un groupe ?
 
-Section intitulée « Qu’est-ce qu’un groupe ? »
-
 Un groupe est une partie de l’expression régulière entourée de parenthèses `()`. Ces parenthèses permettent de capturer et de manipuler des sous-chaînes correspondant au motif.
 
-Exemple simple :
-
-```py
+```py linenums="1"
 import re
 
 texte = "Mon numéro est 06-12-34-56-78"
@@ -631,23 +553,18 @@ if resultat:
     print("Groupe 2 :", resultat.group(2))     # Deuxième groupe
 ```
 
-**Sortie :**
-
-```py
-Match complet : 06-12-34-56-78
-Groupe 1 : 06
-Groupe 2 : 12
-```
+!!! success "Sortie"
+    ```py
+    Match complet : 06-12-34-56-78
+    Groupe 1 : 06
+    Groupe 2 : 12
+    ```
 
 ### Numérotation des groupes
 
-Section intitulée « Numérotation des groupes »
-
 Les groupes capturés sont numérotés automatiquement de gauche à droite, à partir de 1 (le groupe 0 correspond au motif complet).
 
-Exemple avec plusieurs groupes :
-
-```py
+```py linenums="1"
 import re
 
 texte = "Date : 2024-12-01"
@@ -662,13 +579,9 @@ if resultat:
 
 ### Nommage des groupes
 
-Section intitulée « Nommage des groupes »
-
 Pour rendre votre regex plus lisible, vous pouvez nommer vos groupes avec `(?P<nom>)`. Vous accéderez ensuite aux groupes avec leurs noms.
 
-Exemple :
-
-```py
+```py linenums="1"
 import re
 
 texte = "Date : 2024-12-01"
@@ -681,240 +594,215 @@ if resultat:
     print("Jour :", resultat.group("jour"))    # 01
 ```
 
-### Récupérer tous les groupes
+=== "Récupérer tous les groupes"
+    Vous pouvez récupérer tous les groupes d’un match sous forme de tuple avec `groups()`.
 
-Section intitulée « Récupérer tous les groupes »
+    ```py linenums="1"
+    import re
 
-Vous pouvez récupérer tous les groupes d’un match sous forme de tuple avec `groups()`.
+    texte = "Date : 2024-12-01"
+    motif = r"(\d{4})-(\d{2})-(\d{2})"
 
-Exemple :
+    resultat = re.search(motif, texte)
+    if resultat:
+       print("Tous les groupes :", resultat.groups())  # ('2024', '12', '01')
+    ```
 
-```py
-import re
+=== "Groupes non capturants"
+    Parfois, vous voulez grouper sans capturer, par exemple pour appliquer un quantificateur à un groupe sans l’enregistrer. Utilisez alors `(?:...)`.
+    ```py linenums="1"
+    import re
 
-texte = "Date : 2024-12-01"
-motif = r"(\d{4})-(\d{2})-(\d{2})"
+    texte = "apple banana apple"
+    motif = r"(?:apple|banana)"
 
-resultat = re.search(motif, texte)
-if resultat:
-    print("Tous les groupes :", resultat.groups())  # ('2024', '12', '01')
-```
+    resultats = re.findall(motif, texte)
+    print("Occurrences trouvées :", resultats)  # ['apple', 'banana', 'apple']
+    ```
 
-### Groupes non capturants
+=== "Captures imbriquées"
+    Vous pouvez imbriquer des groupes pour capturer des sous-parties plus précises.
 
-Section intitulée « Groupes non capturants »
+    ```py linenums="1"
+    import re
 
-Parfois, vous voulez grouper sans capturer, par exemple pour appliquer un quantificateur à un groupe sans l’enregistrer. Utilisez alors `(?:...)`.
+    texte = "Coordonnées : (06) 12-34-56-78"
+    motif = r"\((\d{2})\)\s(\d{2})-(\d{2})-(\d{2})-(\d{2})"
 
-Exemple :
+    resultat = re.search(motif, texte)
+    if resultat:
+       print("Numéro complet :", resultat.group())  # Match complet
+       print("Préfixe :", resultat.group(1))       # 06
+    ```
 
-```py
-import re
+=== "Groupes alternatifs"
+    Vous pouvez utiliser `|` pour spécifier des alternatives au sein d’un groupe.
 
-texte = "apple banana apple"
-motif = r"(?:apple|banana)"
+    ```py linenums="1"
+    import re
 
-resultats = re.findall(motif, texte)
-print("Occurrences trouvées :", resultats)  # ['apple', 'banana', 'apple']
-```
+    texte = "J'aime les pommes ou les oranges"
+    motif = r"(pommes|oranges)"
 
-### Captures imbriquées
+    resultat = re.search(motif, texte)
+    if resultat:
+       print("Fruit trouvé :", resultat.group())  # pommes ou oranges
+    ```
 
-Section intitulée « Captures imbriquées »
+=== "Utilisation pratique"
+    **Extraire un e-mail :**
 
-Vous pouvez imbriquer des groupes pour capturer des sous-parties plus précises.
+    ```py linenums="1"
+    import re
 
-Exemple :
+    texte = "Contactez-nous à support@ma-boutique.fr"
+    motif = r"([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})"
 
-```py
-import re
-
-texte = "Coordonnées : (06) 12-34-56-78"
-motif = r"\((\d{2})\)\s(\d{2})-(\d{2})-(\d{2})-(\d{2})"
-
-resultat = re.search(motif, texte)
-if resultat:
-    print("Numéro complet :", resultat.group())  # Match complet
-    print("Préfixe :", resultat.group(1))       # 06
-```
-
-### Groupes alternatifs
-
-Section intitulée « Groupes alternatifs »
-
-Vous pouvez utiliser `|` pour spécifier des alternatives au sein d’un groupe.
-
-Exemple :
-
-```py
-import re
-
-texte = "J'aime les pommes ou les oranges"
-motif = r"(pommes|oranges)"
-
-resultat = re.search(motif, texte)
-if resultat:
-    print("Fruit trouvé :", resultat.group())  # pommes ou oranges
-```
-
-### Utilisation pratique
-
-Section intitulée « Utilisation pratique »
-
-1. **Extraire un e-mail :**
-
-   ```py
-   import re
-
-   texte = "Contactez-nous à support@ma-boutique.fr"
-   motif = r"([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})"
-
-   resultat = re.search(motif, texte)
-   if resultat:
+    resultat = re.search(motif, texte)
+    if resultat:
        print("E-mail trouvé :", resultat.group())
-   ```
+    ```
 
-2. **Extraire une URL :**
+    **Extraire une URL :**
 
-   ```py
-   import re
+    ```py linenums="1"
+    import re
 
-   texte = "Visitez https://www.ma-boutique.fr pour en savoir plus"
-   motif = r"https?://[a-zA-Z0-9.-]+"
+    texte = "Visitez https://www.ma-boutique.fr pour en savoir plus"
+    motif = r"https?://[a-zA-Z0-9.-]+"
 
-   resultat = re.search(motif, texte)
-   if resultat:
+    resultat = re.search(motif, texte)
+    if resultat:
        print("URL trouvée :", resultat.group())
-   ```
+    ```
 
 ## Expressions régulières avancées
-
-Section intitulée « Expressions régulières avancées »
 
 Maintenant que vous maîtrisez les bases des **expressions régulières**, il est temps de découvrir des fonctionnalités avancées qui rendent les regex encore plus puissantes. Dans ce chapitre, nous allons explorer les assertions, les lookarounds et les regex optimisées.
 
 ### Assertions : les ancres de position
 
-Section intitulée « Assertions : les ancres de position »
-
 Les assertions permettent de fixer des conditions sur la position d’un motif sans le capturer.
 
-1. **Mot entier (`\b`)** Correspond à une limite de mot (début ou fin). Exemple :
+=== "Mot entier (`\b`)"
+    Correspond à une limite de mot (début ou fin).
 
-   ```py
-   import re
+    ```py linenums="1"
+    import re
 
-   texte = "J'aime Python, pas Pythonesque"
-   motif = r"\bPython\b"
+    texte = "J'aime Python, pas Pythonesque"
+    motif = r"\bPython\b"
 
-   print(re.search(motif, texte))  # Trouve "Python"
-   ```
+    print(re.search(motif, texte))  # Trouve "Python"
+    ```
 
-2. **Non-mot entier (`\B`)** Correspond à tout sauf une limite de mot. Exemple :
+=== "Non-mot entier (`\B`)"
+    Correspond à tout sauf une limite de mot.
 
-   ```py
-   import re
+    ```py linenums="1"
+    import re
 
-   texte = "Pythonesque est complexe"
-   motif = r"Python\B"
+    texte = "Pythonesque est complexe"
+    motif = r"Python\B"
 
-   print(re.search(motif, texte))  # Trouve "Python" dans "Pythonesque"
-   ```
+    print(re.search(motif, texte))  # Trouve "Python" dans "Pythonesque"
+    ```
 
 ### Lookahead et Lookbehind : les lookarounds
 
-Section intitulée « Lookahead et Lookbehind : les lookarounds »
-
 Les lookarounds permettent de vérifier des motifs **avant ou après** une position sans les capturer.
 
-1. **Lookahead positif (`(?=...)`)** Vérifie qu’un motif suit la position actuelle. Exemple :
+=== "Lookahead positif (`(?=...)`)"
+    Vérifie qu’un motif suit la position actuelle.
 
-   ```py
-   import re
+    ```py linenums="1"
+    import re
 
-   texte = "Python3 est génial"
-   motif = r"Python(?=\d)"
+    texte = "Python3 est génial"
+    motif = r"Python(?=\d)"
 
-   print(re.search(motif, texte))  # Trouve "Python" suivi d'un chiffre
-   ```
+    print(re.search(motif, texte))  # Trouve "Python" suivi d'un chiffre
+    ```
 
-2. **Lookahead négatif (`(?!...)`)** Vérifie qu’un motif **ne suit pas** la position actuelle. Exemple :
+=== "Lookahead négatif (`(?!...)`)"
+    Vérifie qu’un motif **ne suit pas** la position actuelle.
+  
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "Python est génial"
+    motif = r"Python(?!\d)"
 
-   texte = "Python est génial"
-   motif = r"Python(?!\d)"
+    print(re.search(motif, texte))  # Trouve "Python" non suivi d'un chiffre
+    ```
 
-   print(re.search(motif, texte))  # Trouve "Python" non suivi d'un chiffre
-   ```
+=== "Lookbehind positif (`(?<=...)`)"
+    Vérifie qu’un motif précède la position actuelle.
 
-3. **Lookbehind positif (`(?<=...)`)** Vérifie qu’un motif précède la position actuelle. Exemple :
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "J'aime le Python"
+    motif = r"(?<=le )Python"
 
-   texte = "J'aime le Python"
-   motif = r"(?<=le )Python"
+    print(re.search(motif, texte))  # Trouve "Python" précédé de "le"
+    ```
 
-   print(re.search(motif, texte))  # Trouve "Python" précédé de "le"
-   ```
+=== "Lookbehind négatif (`(?<!...)`)"
+    Vérifie qu’un motif **ne précède pas** la position actuelle.
 
-4. **Lookbehind négatif (`(?<!...)`)** Vérifie qu’un motif **ne précède pas** la position actuelle. Exemple :
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "J'aime Python, pas JavaPython"
+    motif = r"(?<!Java)Python"
 
-   texte = "J'aime Python, pas JavaPython"
-   motif = r"(?<!Java)Python"
-
-   print(re.search(motif, texte))  # Trouve "Python" non précédé de "Java"
-   ```
+    print(re.search(motif, texte))  # Trouve "Python" non précédé de "Java"
+    ```
 
 ### Modifier le comportement des regex
 
-Section intitulée « Modifier le comportement des regex »
+=== "Mode multi-lignes (`re.MULTILINE`)"
+    Le caractère `^` correspond au début de chaque ligne et `$` à la fin de chaque ligne.
 
-1. **Mode multi-lignes (`re.MULTILINE`)** Le caractère `^` correspond au début de chaque ligne et `$` à la fin de chaque ligne. Exemple :
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "Python\nJava\nC++"
+    motif = r"^Java"
 
-   texte = "Python\nJava\nC++"
-   motif = r"^Java"
+    print(re.search(motif, texte, re.MULTILINE))  # Trouve "Java" en début de ligne
+    ```
 
-   print(re.search(motif, texte, re.MULTILINE))  # Trouve "Java" en début de ligne
-   ```
+=== "Mode point étendu (`re.DOTALL`)"
+    Le point (`.`) correspond également aux sauts de ligne (`\n`).  
 
-2. **Mode point étendu (`re.DOTALL`)** Le point (`.`) correspond également aux sauts de ligne (`\n`). Exemple :
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "Bonjour.\nComment ça va ?"
+    motif = r".*"
 
-   texte = "Bonjour.\nComment ça va ?"
-   motif = r".*"
+    print(re.search(motif, texte, re.DOTALL).group())  # Capture tout, y compris les sauts de ligne
+    ```
 
-   print(re.search(motif, texte, re.DOTALL).group())  # Capture tout, y compris les sauts de ligne
-   ```
+=== "Mode insensible à la casse (`re.IGNORECASE`)"
+    Les correspondances ignorent les majuscules et les minuscules.
 
-3. **Mode insensible à la casse (`re.IGNORECASE`)** Les correspondances ignorent les majuscules et les minuscules. Exemple :
+    ```py linenums="1"
+    import re
 
-   ```py
-   import re
+    texte = "PYTHON est génial"
+    motif = r"python"
 
-   texte = "PYTHON est génial"
-   motif = r"python"
-
-   print(re.search(motif, texte, re.IGNORECASE))  # Trouve "PYTHON"
-   ```
+    print(re.search(motif, texte, re.IGNORECASE))  # Trouve "PYTHON"
+    ```
 
 ## Sécurité : attention aux attaques ReDoS
 
-Section intitulée « Sécurité : attention aux attaques ReDoS »
-
 Une regex n'est pas seulement une question de lisibilité, c'est aussi un **risque de sécurité**. Un motif mal formé peut provoquer un **backtracking catastrophique** : sur une entrée piégée, le moteur explore un nombre exponentiel de combinaisons et le programme **se bloque** pendant des secondes, voire des minutes. C'est une attaque par déni de service appelée **ReDoS** (*Regular expression Denial of Service*).
 
-```py
+```py linenums="1"
 import re
 
 # DANGEREUX sur une entrée non fiable : ce motif peut bloquer le programme
@@ -925,10 +813,10 @@ Le motif `(a+)+` imbrique deux quantificateurs, ce qui multiplie les chemins à 
 
 Trois réflexes pour s'en prémunir :
 
-* **Simplifier** le motif et éviter les **quantificateurs imbriqués** (`(a+)+`, `(.*)*`).
-* Sur une entrée non fiable, préférer les **quantificateurs possessifs** (`a++`, `\d++`) ou les **groupes atomiques** (`(?>...)`), ajoutés au module `re` en **Python 3.11**. Ils interdisent le retour en arrière et coupent court au backtracking.
-
-```py
+- **Simplifier** le motif et éviter les **quantificateurs imbriqués** (`(a+)+`, `(.*)*`).
+- Sur une entrée non fiable, préférer les **quantificateurs possessifs** (`a++`, `\d++`) ou les **groupes atomiques** (`(?>...)`), ajoutés au module `re` en **Python 3.11**. Ils interdisent le retour en arrière et coupent court au backtracking.
+ 
+```py linenums="1"
 import re
 
 # Possessif et groupe atomique : pas de backtracking, donc pas de ReDoS
@@ -938,84 +826,80 @@ re.match(r"(?>a+)b", "aaab")     # aaab
 
 ## Bonnes pratiques
 
-Section intitulée « Bonnes pratiques »
-
 Les **expressions régulières** sont puissantes, mais elles peuvent vite devenir un casse-tête si on les utilise mal. Voici quelques **bonnes pratiques** pour écrire des regex efficaces et les erreurs courantes à éviter.
 
-1. **Privilégiez la simplicité** Évitez les regex trop complexes. Une regex simple est plus facile à lire, à maintenir et à déboguer. Exemple :
+=== "Privilégiez la simplicité"
+    Évitez les regex trop complexes. Une regex simple est plus facile à lire, à maintenir et à déboguer.
 
-   Mauvais :
+    !!! failure "Mauvais"
+        ```py linenums="1"
+        ([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})
+        ```
 
-   ```py
-   ([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})
-   ```
+    !!! success "Mieux"
+        ```py linenums="1"
+        \w+@\w+\.\w{2,}
+        ```
 
-   Mieux :
+=== "Ajoutez des commentaires"
+    Si votre regex devient trop complexe, utilisez le mode verbose (`re.VERBOSE`) pour ajouter des commentaires.
 
-   ```py
-   \w+@\w+\.\w{2,}
-   ```
+    ```py linenums="1"
+    import re
 
-2. **Ajoutez des commentaires** Si votre regex devient trop complexe, utilisez le mode verbose (`re.VERBOSE`) pour ajouter des commentaires. Exemple :
+    motif = re.compile(r"""
+        \w+        # Partie avant l'@
+        @          # Symbole @
+        \w+\.\w+   # Domaine
+    """, re.VERBOSE)
+    ```
 
-   ```py
-   import re
+=== "Évitez les regex inutiles"
+    Parfois, une fonction Python standard est suffisante.
 
-   motif = re.compile(r"""
-       \w+        # Partie avant l'@
-       @          # Symbole @
-       \w+\.\w+   # Domaine
-   """, re.VERBOSE)
-   ```
+    !!! error "Mauvais"
+        ```py linenums="1"
+        import re
 
-3. **Évitez les regex inutiles** Parfois, une fonction Python standard est suffisante. Exemple :
+        texte = "Python"
+        if re.match(r"Python", texte):
+           print("Mot trouvé")
+        ```
 
-   Mauvais :
+    !!! success "Mieux"
+        ```py linenums="1"
+        texte = "Python"
+        if "Python" in texte:
+           print("Mot trouvé")
+        ```
 
-   ```py
-   import re
+=== "Utilisez des outils pour tester vos regex"
+    Des plateformes comme [Regex101](https://regex101.com/) vous aident à visualiser et tester vos regex.
 
-   texte = "Python"
-   if re.match(r"Python", texte):
-       print("Mot trouvé")
-   ```
+=== "Échappez les caractères spéciaux"
+    Si vous recherchez des caractères spéciaux (comme `.` ou `*`), échappez-les avec `\`.
 
-   Mieux :
+    ```py linenums="1"
+    import re
+ 
+    texte = "Fichier.log"
+    motif = r"\."
 
-   ```py
-   texte = "Python"
-   if "Python" in texte:
-       print("Mot trouvé")
-   ```
-
-4. **Utilisez des outils pour tester vos regex** Des plateformes comme [Regex101](https://regex101.com/) vous aident à visualiser et tester vos regex.
-
-5. **Échappez les caractères spéciaux** Si vous recherchez des caractères spéciaux (comme `.` ou `*`), échappez-les avec `\`. Exemple :
-
-   ```py
-   import re
-
-   texte = "Fichier.log"
-   motif = r"\."
-
-   print(re.search(motif, texte))  # Trouve le point littéral
-   ```
+    print(re.search(motif, texte))  # Trouve le point littéral
+    ```
 
 ## Astuces pour le débogage
 
-Section intitulée « Astuces pour le débogage »
+- Utilisez `re.DEBUG`" pour afficher des informations sur la regex.  
 
-1. **Utilisez `re.DEBUG`** pour afficher des informations sur la regex. Exemple :
+```py linenums="1"
+import re
 
-   ```py
-   import re
+re.compile(r"\d+", re.DEBUG)
+```
 
-   re.compile(r"\d+", re.DEBUG)
-   ```
-
-2. **Découpez les regex complexes en sous-parties** et testez-les indépendamment.
-
-3. **Visualisez les captures** avec `resultat.groups()` ou `resultat.groupdict()` pour comprendre ce qui est extrait.
+- Découpez les regex complexes en sous-parties** et testez-les indépendamment.
+- Visualisez les captures** avec `resultat.groups()` ou `resultat.groupdict()` pour comprendre ce qui est extrait.
 
 ## À retenir
 
@@ -1024,6 +908,6 @@ Section intitulée « Astuces pour le débogage »
     - Les **groupes nommés** (`(?P<nom>...)`) et `groupdict()` donnent du sens aux captures et évitent les indices fragiles.
     - Les **lookarounds** (`(?=...)`, `(?!...)`) permettent de matcher sans consommer, utile pour valider sans extraire.
     - Le **quantificateur non-gourmand** (`*?`, `+?`) évite les matches trop larges sur du HTML/JSON imbriqué.
-    - Le piège principal reste la **lisibilité** : une regex simple + commentée [bat](/docs/outils/fichiers/bat/) toujours une regex compacte non-relisable. Le mode `re.VERBOSE` formate la regex sur plusieurs lignes.
+    - Le piège principal reste la **lisibilité** : une regex simple + commentée toujours une regex compacte non-relisable. Le mode `re.VERBOSE` formate la regex sur plusieurs lignes.
     - [Regex101](https://regex101.com/) reste l'outil de référence pour prototyper, expliquer chaque token et exporter le résultat.
     - Sur une entrée **non fiable**, méfiez-vous des **ReDoS** : motif simple, et quantificateurs **possessifs** (`a++`) si besoin (Python 3.11+).

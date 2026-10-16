@@ -1,31 +1,28 @@
 # Python et les énumérations : enum, Flag, StrEnum
 
-**Une énumération est un ensemble fixe de valeurs nommées et constantes, regroupées dans une seule classe.** Au lieu de disperser des **constantes magiques** (`"publie"`, `200`, `0644`) dans votre code, vous les rassemblez sous un **type unique**, lisible et vérifiable. Le module **`enum`** de la bibliothèque standard fournit tout le nécessaire : la classe de base **`Enum`**, les variantes typées **`IntEnum`** et **`StrEnum`**, les indicateurs de bits **`Flag`** et **`IntFlag`**, plus les outils **`auto()`** et **`@unique`**. Ce guide couvre chacun de ces éléments avec du code exécutable.
-
-Il s'adresse aux développeurs qui manipulent des **statuts**, des **codes de retour**, des **niveaux de priorité** ou des **combinaisons d'options**, et qui veulent remplacer leurs chaînes ou entiers en dur par des valeurs robustes. Les exemples ont été exécutés avec **Python 3.12**.
+**Une énumération est un ensemble fixe de valeurs nommées et constantes, regroupées dans une seule classe.** Au lieu de disperser des **constantes magiques** (`"publie"`, `200`, `0644`) dans votre code, vous les rassemblez sous un **type unique**, lisible et vérifiable. Le module **`enum`** de la bibliothèque standard fournit tout le nécessaire : la classe de base **`Enum`**, les variantes typées **`IntEnum`** et **`StrEnum`**, les indicateurs de bits **`Flag`** et **`IntFlag`**, plus les outils **`auto()`** et **`@unique`**. 
 
 ## Ce que vous allez apprendre
 
-* Créer une **énumération** avec `enum.Enum` et lire ses membres via `.name` et `.value`.
-* **Itérer**, comparer et accéder aux membres par nom ou par valeur.
-* Générer des valeurs avec **`auto()`** et garantir l'unicité avec **`@unique`**.
-* Choisir entre **`IntEnum`**, **`StrEnum`**, **`Flag`** et **`IntFlag`** selon le besoin.
-* Combiner des options par **opérations sur les bits** et ajouter des **méthodes** à une énumération.
-* Décider **quand** une énumération vaut mieux que de simples constantes.
+!!! question "Comment ?"
+    - Créer une **énumération** avec `enum.Enum` et lire ses membres via `.name` et `.value`.
+    - **Itérer**, comparer et accéder aux membres par nom ou par valeur.
+    - Générer des valeurs avec **`auto()`** et garantir l'unicité avec **`@unique`**.
+    - Choisir entre **`IntEnum`**, **`StrEnum`**, **`Flag`** et **`IntFlag`** selon le besoin.
+    - Combiner des options par **opérations sur les bits** et ajouter des **méthodes** à une énumération.
+    - Décider **quand** une énumération vaut mieux que de simples constantes.
 
 ## Qu'est-ce qu'une énumération
 
 Une **énumération** (souvent abrégée *enum*) est une classe qui hérite de **`enum.Enum`** et dont chaque attribut devient un **membre constant**. Chaque membre possède deux propriétés : son **nom** (`.name`, la chaîne de gauche) et sa **valeur** (`.value`, l'objet de droite). L'exemple ci-dessous modélise le statut d'un article de blog.
 
-```py
+```py linenums="1"
 from enum import Enum
-
 
 class Statut(Enum):
     BROUILLON = "brouillon"
     PUBLIE = "publie"
     ARCHIVE = "archive"
-
 
 print(Statut.PUBLIE)         # Statut.PUBLIE
 print(Statut.PUBLIE.name)    # PUBLIE
@@ -39,14 +36,14 @@ Chaque membre est une **instance unique** de la classe, créée une seule fois a
 
 Un membre d'énumération se récupère de trois façons : par **attribut** (`Statut.PUBLIE`), par **valeur** avec un appel (`Statut("publie")`), ou par **nom** avec des crochets (`Statut["PUBLIE"]`). La forme par valeur sert typiquement à reconstruire un membre depuis une donnée lue en base ou dans un fichier **JSON**.
 
-```py
+```py linenums="1"
 print(Statut("publie"))    # Statut.PUBLIE  (recherche par valeur)
 print(Statut["PUBLIE"])    # Statut.PUBLIE  (recherche par nom)
 ```
 
 Comme chaque membre est un **singleton**, la comparaison d'identité **`is`** est la manière idiomatique de tester un statut. L'égalité `==` fonctionne aussi, mais `is` exprime clairement qu'on compare des constantes.
 
-```py
+```py linenums="1"
 print(Statut.PUBLIE is Statut.PUBLIE)     # True
 print(Statut.PUBLIE == Statut.ARCHIVE)    # False
 ```
@@ -55,12 +52,12 @@ print(Statut.PUBLIE == Statut.ARCHIVE)    # False
 
 Une énumération est **itérable** dans l'ordre de déclaration. Cette propriété est précieuse pour remplir un menu déroulant, générer une documentation ou construire une liste de choix dans un formulaire.
 
-```py
+```py linenums="1"
 for statut in Statut:
     print(statut.name, "->", statut.value)
 ```
 
-```py
+```py linenums="1"
 BROUILLON -> brouillon
 PUBLIE -> publie
 ARCHIVE -> archive
@@ -68,7 +65,7 @@ ARCHIVE -> archive
 
 Le dictionnaire spécial **`__members__`** expose la correspondance nom vers membre, et une simple compréhension de liste extrait toutes les valeurs. Ces deux formes couvrent la quasi-totalité des besoins de parcours.
 
-```py
+```py linenums="1"
 print([s.value for s in Statut])       # ['brouillon', 'publie', 'archive']
 print(list(Statut.__members__))        # ['BROUILLON', 'PUBLIE', 'ARCHIVE']
 ```
@@ -77,7 +74,7 @@ print(list(Statut.__members__))        # ['BROUILLON', 'PUBLIE', 'ARCHIVE']
 
 Quand la **valeur exacte** des membres n'a pas d'importance et que seul leur **nom** compte, écrire `1`, `2`, `3` à la main est fastidieux et source d'erreurs. La fonction **`auto()`** attribue automatiquement une valeur entière croissante à partir de 1.
 
-```py
+```py linenums="1"
 from enum import Enum, auto
 
 class Priorite(Enum):
@@ -89,7 +86,7 @@ for p in Priorite:
     print(p.name, p.value)
 ```
 
-```py
+```py linenums="1"
 BASSE 1
 MOYENNE 2
 HAUTE 3
@@ -101,7 +98,7 @@ Utilisez `auto()` lorsque les valeurs sont un **détail d'implémentation**. Si 
 
 Par défaut, Python autorise **plusieurs noms pour une même valeur** : le second devient un **alias** du premier. C'est parfois voulu, mais souvent c'est un bug de copier-coller. Le décorateur **`@unique`** interdit ce cas et lève une erreur au chargement du module, donc **avant** l'exécution du reste du programme.
 
-```py
+```py linenums="1"
 from enum import Enum, unique
 
 @unique
@@ -113,7 +110,7 @@ class Feu(Enum):
 
 Si deux membres partagent une valeur sous `@unique`, l'import échoue avec un message explicite. Cette vérification précoce évite qu'un doublon silencieux ne se propage.
 
-```py
+```py linenums="1"
 @unique
 class FeuCasse(Enum):
     ROUGE = 1
@@ -125,7 +122,7 @@ class FeuCasse(Enum):
 
 Une classe qui hérite de **`IntEnum`** produit des membres qui **sont** des entiers à part entière. Ils s'additionnent, se comparent et se trient comme des `int`, tout en gardant un nom lisible. C'est le bon choix pour des **codes HTTP**, des **codes de sortie** ou tout ce qui doit rester numériquement compatible avec du code existant.
 
-```py
+```py linenums="1"
 from enum import IntEnum
 
 class CodeHTTP(IntEnum):
@@ -138,7 +135,7 @@ print(CodeHTTP.ERREUR_SERVEUR >= 500)     # True
 print(sorted([CodeHTTP.ERREUR_SERVEUR, CodeHTTP.OK, CodeHTTP.NON_TROUVE]))
 ```
 
-```py
+```py linenums="1"
 [<CodeHTTP.OK: 200>, <CodeHTTP.NON_TROUVE: 404>, <CodeHTTP.ERREUR_SERVEUR: 500>]
 ```
 
@@ -148,7 +145,7 @@ La contrepartie de cette souplesse est une **frontière de type plus floue** : u
 
 Les classes **`Flag`** et **`IntFlag`** sont conçues pour des membres que l'on **combine**, à la manière des permissions d'un fichier [Linux](/docs/admin-serveurs/linux/). Chaque membre reçoit une **puissance de deux** (via `auto()`), ce qui permet de les assembler avec l'opérateur **OU binaire `|`** et de tester leur présence avec le **ET binaire `&`** ou l'opérateur `in`.
 
-```py
+```py linenums="1"
 from enum import Flag, auto
 
 class Permission(Flag):
@@ -165,19 +162,19 @@ print(bool(acces & Permission.LECTURE))   # True
 
 Une combinaison de `Flag` reste **itérable** : la parcourir énumère les membres réellement activés, ce qui simplifie l'affichage ou la journalisation d'un ensemble de droits.
 
-```py
+```py linenums="1"
 for perm in acces:
     print("actif:", perm.name)
 ```
 
-```py
+```py linenums="1"
 actif: LECTURE
 actif: ECRITURE
 ```
 
 La variante **`IntFlag`** ajoute la compatibilité entière : la combinaison se convertit en `int` et expose sa valeur numérique, utile quand un masque de bits doit voyager vers une API ou un système externe.
 
-```py
+```py linenums="1"
 from enum import IntFlag
 
 class Options(IntFlag):
@@ -195,7 +192,7 @@ print(combo)          # 5
 
 Depuis **Python 3.11**, la classe **`StrEnum`** joue pour les chaînes le rôle que `IntEnum` tient pour les entiers : ses membres **sont** des `str`. Ils se concatènent, se mettent en majuscules et se comparent directement à des chaînes, tout en conservant l'intérêt d'un type nommé. C'est pratique pour des **noms d'environnement**, des **clés de configuration** ou des libellés sérialisés en JSON.
 
-```py
+```py linenums="1"
 from enum import StrEnum
 
 class Environnement(StrEnum):
@@ -217,7 +214,7 @@ Une énumération reste une **classe** : elle peut porter des **méthodes**, des
 
 L'exemple ci-dessous stocke pour chaque planète sa **masse** et son **rayon**, puis calcule la **gravité** de surface et le **poids** d'un objet à partir de ces attributs.
 
-```py
+```py linenums="1"
 from enum import Enum
 
 class Planete(Enum):
@@ -243,7 +240,7 @@ print(round(Planete.MERCURE.gravite, 2))   # 3.7
 
 Une méthode plus simple encapsule une **règle métier** directement sur l'énumération, ce qui évite de dupliquer des conditions un peu partout dans le code.
 
-```py
+```py linenums="1"
 class Jour(Enum):
     LUNDI = 1
     SAMEDI = 6
@@ -272,13 +269,12 @@ Choisissez une **énumération** dès qu'un ensemble de valeurs est **fermé et 
 
 ## À retenir
 
-Section intitulée « À retenir »
-
-* Une **énumération** hérite de `enum.Enum` ; chaque membre expose son **`.name`** et sa **`.value`**.
-* Chaque membre est un **singleton** : comparez avec **`is`**, accédez par valeur `Statut("publie")` ou par nom `Statut["PUBLIE"]`.
-* Une énumération est **itérable** dans l'ordre de déclaration ; `__members__` liste noms et membres.
-* **`auto()`** génère les valeurs quand elles n'ont pas de sens métier ; **`@unique`** interdit les doublons dès l'import.
-* **`IntEnum`** et **`StrEnum`** produisent des membres qui **sont** des `int` ou des `str` ; pratique mais typage plus lâche.
-* **`Flag`** et **`IntFlag`** combinent des options par bits avec `|` et `&` ; une combinaison reste itérable.
-* Une énumération peut porter des **méthodes**, des **propriétés** et un `__init__` pour des attributs multiples.
-* Préférez une énumération dès qu'un **ensemble de valeurs est fermé et connu** ; gardez des constantes pour les valeurs isolées.
+!!! example "A retenir"
+    - Une **énumération** hérite de `enum.Enum` ; chaque membre expose son **`.name`** et sa **`.value`**.
+    - Chaque membre est un **singleton** : comparez avec **`is`**, accédez par valeur `Statut("publie")` ou par nom `Statut["PUBLIE"]`.
+    - Une énumération est **itérable** dans l'ordre de déclaration ; `__members__` liste noms et membres.
+    - **`auto()`** génère les valeurs quand elles n'ont pas de sens métier ; **`@unique`** interdit les doublons dès l'import.
+    - **`IntEnum`** et **`StrEnum`** produisent des membres qui **sont** des `int` ou des `str` ; pratique mais typage plus lâche.
+    - **`Flag`** et **`IntFlag`** combinent des options par bits avec `|` et `&` ; une combinaison reste itérable.
+    - Une énumération peut porter des **méthodes**, des **propriétés** et un `__init__` pour des attributs multiples.
+    - Préférez une énumération dès qu'un **ensemble de valeurs est fermé et connu** ; gardez des constantes pour les valeurs isolées.

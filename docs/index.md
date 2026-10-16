@@ -9,3 +9,5 @@ Du développement web à la programmation, les cours vous permettent d’acquér
 Prêt à commencer votre aventure dans le développement ? Explorez nos cours et transformez vos idées en projets !
 
 ### Apprenez dès aujourd’hui, codez dès maintenant ! 💻
+
+## Jerome
