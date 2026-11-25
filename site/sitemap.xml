@@ -2,290 +2,422 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://mydomain.org/mysite/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/ACD_python_mindmap/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
          <loc>https://mydomain.org/mysite/about/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_IA/intro/1_ia/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-0-base/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_1_Concurrence/1_asyncio_avance/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-1-Cr%C3%A9er/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_1_Concurrence/2_Threading/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-2-Enregistrer/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_1_Concurrence/3_multiprocessing/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-3-gitignore/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_1_Concurrence/4_concurent_future/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-4-Consulter/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_1_Concurrence/5_Gil/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-5-Annuler/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_2_Performance%20et%20memoire/1_profiling/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-6-Tags/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_2_Performance%20et%20memoire/2_optimiser_son_code/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-7-AliasGit%20/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_2_Performance%20et%20memoire/3_gestion_memoire/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Les_fondements_du_versioning/git-0-intro/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_3_Metaprogrammation/1_metaclasse/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Les_fondements_du_versioning/git-1-comprendre/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_3_Metaprogrammation/2_descriptor/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Les_fondements_du_versioning/git-2-pourquoi/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_3_Metaprogrammation/3_design_pattern/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Les_fondements_du_versioning/git-3-Historique%20/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_4_industrialiser/1_tests_avanc%C3%A9s/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Les_fondements_du_versioning/git-4-mod%C3%A8le/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_avanc%C3%A9/Volet_4_industrialiser/2_cython/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Les_fondements_du_versioning/git-5-Installer%20/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_1/10_dataclasses/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Les_fondements_du_versioning/git-6-aide%20/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_1/11_enums/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Les_fondements_du_versioning/git-7-Vocabulaire%20/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_1/1_bases/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Travailler_en_parallele_branche/git-0-branches/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_1/2_structures/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Travailler_en_parallele_branche/git-1-enbref/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_1/3_liste/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Travailler_en_parallele_branche/git-2-Merge_et_conflits/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_1/4_tuple/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Travailler_en_parallele_branche/git-3-rebase/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_1/5_set/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Travailler_en_parallele_branche/git-4-Gestion/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_1/6_dictionnaire/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Travailler_en_parallele_branche/git-5-Branches_distantes_et_tracking/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_1/7_slicing/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Travailler_en_parallele_branche/git-6-Cherry-pick/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_1/8_string/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/GIT/Travailler_en_parallele_branche/git-7-HEAD%20d%C3%A9tach%C3%A9/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_1/9_formatage_string/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/9_pattern_matching/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_2_Fonctions%20et%20POO/1_fonction/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_1_Concurrence/1_asyncio_avance/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_2_Fonctions%20et%20POO/2_POO_bases/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_1_Concurrence/2_Threading/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_2_Fonctions%20et%20POO/3_POO_avance/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_1_Concurrence/3_multiprocessing/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_2_Fonctions%20et%20POO/4_decorateur/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_1_Concurrence/4_concurent_future/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_2_Fonctions%20et%20POO/5_generateur/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_1_Concurrence/5_Gil/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_2_Fonctions%20et%20POO/6_context_managers/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_2_Performance%20et%20memoire/1_profiling/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_2_Fonctions%20et%20POO/7_exceptions/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_2_Performance%20et%20memoire/2_optimiser_son_code/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_2_Fonctions%20et%20POO/8_le_fonctionnel_utile/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_2_Performance%20et%20memoire/3_gestion_memoire/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/10_type_hints/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_3_Metaprogrammation/1_metaclasse/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/11_log/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_3_Metaprogrammation/2_descriptor/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/12_api_request/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_3_Metaprogrammation/3_design_pattern/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/1_fichiers/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_4_industrialiser/1_tests_avanc%C3%A9s/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/2_pathlib/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/AVANCE/Volet_4_industrialiser/2_cython/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/3_modules_packages/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/bases/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/4_manip_JSON/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/dataclasses/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/5_manip_yaml/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/date_et_heure/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/6_jinja/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/dictionnaire/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/7_date_et_heure/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/enums/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/8_expr_reguliere/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/env_virtuel/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_3_Fichiers%2C%20formats%20et%20modules/9_pattern_matching/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/fonction/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_4_Outillage%20et%20environnement/1_env_virtuel/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/formatage_string/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_4_Outillage%20et%20environnement/2_pyenv/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/liste/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_4_Outillage%20et%20environnement/3_pipx/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/regex/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_4_Outillage%20et%20environnement/4_gestion_projet/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/set/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_4_Outillage%20et%20environnement/5_outillage_ameliore_uv/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/slicing/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_4_Outillage%20et%20environnement/6_analyse_securise_code/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/string/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_4_Outillage%20et%20environnement/7_ruff/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/structures/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_4_Outillage%20et%20environnement/8_pypi_empaqueter_et_publier/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/tuple/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/10_pytest/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/TP/TP_1/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/11_unittest/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/TP/TP_2/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/12_mock/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES/TP/TP_3/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/13_tox-test-multi-version/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES%2B/10_type_hints/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/14_asynchrone/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES%2B/11_log/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/15_nmap/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES%2B/12_api_request/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/16_fabric-ssh/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES%2B/1_fichiers/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/17_Pyinfra/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES%2B/2_pathlib/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/1_click/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES%2B/3_modules_packages/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/2_rich/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES%2B/4_manip_JSON/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/3_textual/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES%2B/5_manip_yaml/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/4_fastapi/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES%2B/TP/correction/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/5_connect-BDD/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/BASES%2B/TP/enonce/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/6_connect-BDD%2B/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/IA/intro/1_ia/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/7_SQLAlchemy/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/IA/intro/ia-panorama/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/8_SQLAlchemy-Alembic/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/IA/intro/intro1/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
     <url>
-         <loc>https://mydomain.org/mysite/Python_bases/Volet_5_Mettre%20en%20pratique/9_tester%20son%20code/</loc>
-         <lastmod>2026-10-12</lastmod>
+         <loc>https://mydomain.org/mysite/PYTHON/IA/intro/intro2/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/10_pytest/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/11_unittest/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/12_mock/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/13_tox-test-multi-version/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/14_asynchrone/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/15_nmap/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/16_fabric-ssh/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/17_Pyinfra/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/1_click/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/2_pyenv/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/2_rich/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/3_pipx/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/3_textual/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/4_fastapi/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/4_gestion_projet/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/5_connect-BDD/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/5_outillage_ameliore_uv/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/6_analyse_securise_code/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/6_connect-BDD%2B/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/6_jinja/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/7_SQLAlchemy/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/7_ruff/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/8_SQLAlchemy-Alembic/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/8_pypi_empaqueter_et_publier/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/OUTILS/9_tester%20son%20code/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/POO/2_POO_bases/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/POO/3_POO_avance/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/POO/4_decorateur/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/POO/5_generateur/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/POO/6_context_managers/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/POO/7_exceptions/</loc>
+         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+         <loc>https://mydomain.org/mysite/PYTHON/POO/8_le_fonctionnel_utile/</loc>
+         <lastmod>2026-11-25</lastmod>
     </url>
 </urlset>

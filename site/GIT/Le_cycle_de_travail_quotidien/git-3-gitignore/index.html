@@ -1,0 +1,2209 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Écrire des règles .gitignore, savoir pourquoi un fichier est ignoré avec git check-ignore, et réparer le fichier déjà suivi que .gitignore ne filtre plus.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-3-gitignore/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Le fichier .gitignore : ignorer des fichiers et vérifier ce que Git prend en compte - CDA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#le-fichier-gitignore-ignorer-des-fichiers-et-verifier-ce-que-git-prend-en-compte" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA" class="md-header__button md-logo" aria-label="CDA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Le fichier .gitignore : ignorer des fichiers et vérifier ce que Git prend en compte
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA" class="md-nav__button md-logo" aria-label="CDA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isoler ses projets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/1_fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/2_pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/3_modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/11_log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/12_api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/2_POO_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/3_POO_avance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO avancée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/4_decorateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les décorateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/5_generateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les générateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/6_context_managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le contexte manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/7_exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/8_le_fonctionnel_utile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fonctionnel utile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prérequis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quun-gitignore-fait-et-ce-quil-ne-fait-pas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'un .gitignore fait, et ce qu'il ne fait pas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifier-ce-que-git-prend-en-compte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier ce que Git prend en compte
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vérifier ce que Git prend en compte">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git-check-ignore-quelle-regle-sapplique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        git check-ignore : quelle règle s'applique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#piege-1-une-negation-saffiche-comme-une-correspondance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Piège 1 : une négation s'affiche comme une correspondance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lister-tout-ce-que-git-ecarte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lister tout ce que Git écarte
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifier-ce-que-git-suit-reellement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier ce que Git suit réellement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-piege-du-fichier-deja-suivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le piège du fichier déjà suivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-trois-endroits-ou-git-lit-des-regles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les trois endroits où Git lit des règles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-syntaxe-des-motifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La syntaxe des motifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forcer-lajout-dun-fichier-ignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forcer l'ajout d'un fichier ignoré
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modeles-prets-a-lemploi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modèles prêts à l'emploi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depannage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dépannage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-questions-frequentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ : questions fréquentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<h1 id="le-fichier-gitignore-ignorer-des-fichiers-et-verifier-ce-que-git-prend-en-compte">Le fichier .gitignore : ignorer des fichiers et vérifier ce que Git prend en compte</h1>
+<ul>
+<li>50 min</li>
+<li>Quiz · 10 questions</li>
+</ul>
+<p>Par <a href="/docs/equipe/">Stéphane Robert</a> mis à jour le 1 octobre 2026</p>
+<p>Glossaire : activé désactivé</p>
+<p>Améliorer cette page</p>
+<p>Que voulez-vous signaler ?</p>
+<ul>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=page-error.yml\&amp;title=%5BPage%5D+Le+fichier+.gitignore+%3A+ignorer+des+fichiers+et+v%C3%A9rifier+ce+que+Git+prend+en+compte\&amp;page-title=Le+fichier+.gitignore+%3A+ignorer+des+fichiers+et+v%C3%A9rifier+ce+que+Git+prend+en+compte\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fgitignore%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fgitignore\&amp;locale=fr"><strong>Erreur dans la page</strong> Une commande fausse, une explication inexacte</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=outdated-content.yml\&amp;title=%5BObsol%C3%A8te%5D+Le+fichier+.gitignore+%3A+ignorer+des+fichiers+et+v%C3%A9rifier+ce+que+Git+prend+en+compte\&amp;page-title=Le+fichier+.gitignore+%3A+ignorer+des+fichiers+et+v%C3%A9rifier+ce+que+Git+prend+en+compte\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fgitignore%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fgitignore\&amp;locale=fr"><strong>Contenu obsolète</strong> Une version dépassée, un comportement qui a changé</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=broken-link.yml\&amp;title=%5BLien%5D+Le+fichier+.gitignore+%3A+ignorer+des+fichiers+et+v%C3%A9rifier+ce+que+Git+prend+en+compte\&amp;page-title=Le+fichier+.gitignore+%3A+ignorer+des+fichiers+et+v%C3%A9rifier+ce+que+Git+prend+en+compte\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fgitignore%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fgitignore\&amp;locale=fr"><strong>Lien cassé</strong> Un lien qui ne répond plus</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=improvement.yml\&amp;title=%5BAm%C3%A9lioration%5D+Le+fichier+.gitignore+%3A+ignorer+des+fichiers+et+v%C3%A9rifier+ce+que+Git+prend+en+compte\&amp;page-title=Le+fichier+.gitignore+%3A+ignorer+des+fichiers+et+v%C3%A9rifier+ce+que+Git+prend+en+compte\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fgitignore%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fgitignore\&amp;locale=fr"><strong>Amélioration</strong> Le contenu est juste, la forme peut être meilleure</a></li>
+</ul>
+<p>L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.</p>
+<p>Un dépôt <a href="/docs/developper/version/git/">Git</a> ne doit contenir que ce que vous écrivez. Les dépendances installées, les artefacts de build, les journaux et les fichiers de configuration locale n'ont rien à y faire : ils alourdissent le dépôt, polluent les revues de code et exposent parfois des <strong>secrets</strong>.</p>
+<p>Le fichier <strong><code>.gitignore</code></strong> répond à ce besoin. Il contient des <strong>motifs</strong>, un par ligne, et Git écarte les fichiers qui leur correspondent. Une règle détermine tout le reste : <strong><code>.gitignore</code> ne filtre que les fichiers que Git ne suit pas encore</strong>. Un fichier déjà commité continue d'être suivi, quelle que soit la règle ajoutée ensuite. C'est l'origine de la quasi-totalité des « mon <code>.gitignore</code> ne fonctionne pas ».</p>
+<p>Ce guide couvre l'écriture des règles, mais surtout la <strong>vérification</strong> : savoir quelle règle s'applique à un fichier donné, lister ce que Git écarte, et distinguer un fichier réellement ignoré d'un fichier simplement non modifié.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Écrire des règles</strong> : jokers, ancrage à la racine, dossiers, négation</li>
+<li><strong><code>git check-ignore -v</code></strong> : savoir quelle ligne de quel fichier ignore un chemin</li>
+<li><strong>Deux pièges de vérification</strong> qui font croire à une règle inopérante</li>
+<li><strong>Lister</strong> ce que Git ignore, et ce qu'il suit réellement</li>
+<li><strong>Réparer</strong> le cas du fichier déjà suivi</li>
+<li><strong>Les trois sources de règles</strong> : partagée, locale, globale</li>
+</ul>
+<h2 id="prerequis">Prérequis</h2>
+<p>Section intitulée « Prérequis »</p>
+<ul>
+<li><strong>Git installé</strong> (<a href="/docs/developper/version/git/installer-configurer-git/">installer et configurer Git</a>). Toutes les commandes de ce guide fonctionnent depuis longtemps ; les sorties publiées ont été obtenues avec <strong>Git 2.43.0</strong>.</li>
+<li><strong>Un dépôt initialisé</strong> et le cycle <code>add</code> / <code>commit</code> compris (<a href="/docs/developper/version/git/creer-repository/">créer un dépôt</a>, <a href="/docs/developper/version/git/enregistrer-modifications/">enregistrer des modifications</a>).</li>
+</ul>
+<h2 id="ce-quun-gitignore-fait-et-ce-quil-ne-fait-pas">Ce qu'un .gitignore fait, et ce qu'il ne fait pas</h2>
+<p>Section intitulée « Ce qu'un .gitignore fait, et ce qu'il ne fait pas »</p>
+<p>Git classe chaque fichier du répertoire de travail dans l'une de trois catégories : <strong>suivi</strong> (il est dans l'index, Git surveille ses modifications), <strong>non suivi</strong> (Git le voit mais ne le surveille pas), ou <strong>ignoré</strong> (Git le voit et a reçu l'ordre de ne pas le proposer).</p>
+<p><code>.gitignore</code> n'agit que sur la frontière entre les deux dernières. Il <strong>retire du bruit</strong> un fichier non suivi pour qu'il n'apparaisse plus dans <code>git status</code> et qu'un <code>git add .</code> ne l'attrape pas. Il n'a <strong>aucun effet</strong> sur un fichier déjà suivi, et il ne supprime rien du disque ni de l'historique.</p>
+<p>Voici un projet Node.js avant toute règle :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git status --short
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>?? README.md
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>?? debug.log
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>?? dist/
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>?? erreurs.log
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>?? node_modules/
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>?? src/
+</span></code></pre></div>
+<p>Les <strong>fichiers utiles</strong> se noient parmi les <strong>dépendances</strong> et les <strong>artefacts</strong>. Un <code>.gitignore</code> placé à la <strong>racine du dépôt</strong> règle le problème :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cat &gt; .gitignore &lt;&lt;'EOF'
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a># Dependances installees par npm
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>node_modules/
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a># Artefacts de build
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>dist/
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a># Journaux, sauf celui qu'on veut versionner
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>*.log
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>!erreurs.log
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a># Secrets
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>.env
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>EOF
+</span></code></pre></div>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git status --short
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>?? .gitignore
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>?? README.md
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>?? erreurs.log
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>?? src/
+</span></code></pre></div>
+<p>Le <code>.gitignore</code> apparaît lui-même dans la liste, et c'est voulu : <strong>il doit être versionné</strong> pour que toute l'équipe partage les mêmes exclusions.</p>
+<h2 id="verifier-ce-que-git-prend-en-compte">Vérifier ce que Git prend en compte</h2>
+<p>Section intitulée « Vérifier ce que Git prend en compte »</p>
+<p>Écrire une règle est facile, savoir si elle s'applique l'est moins. Trois questions reviennent : <strong>pourquoi</strong> ce fichier est-il ignoré, qu'est-ce que Git <strong>écarte</strong> au total, et qu'est-ce qu'il <strong>suit</strong> réellement. Chacune a sa commande dédiée.</p>
+<h3 id="git-check-ignore-quelle-regle-sapplique">git check-ignore : quelle règle s'applique</h3>
+<p>Section intitulée « git check-ignore : quelle règle s'applique »</p>
+<p><code>git check-ignore -v</code> prend un chemin et répond en désignant la <strong>règle exacte</strong> qui le concerne, au format <code>fichier:ligne:motif</code> suivi du chemin testé.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git check-ignore -v debug.log
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>.gitignore:8:*.log  debug.log
+</span></code></pre></div>
+<p>La réponse se lit : la ligne <strong>8</strong> du fichier <code>.gitignore</code>, qui contient le motif <code>*.log</code>, s'applique à <code>debug.log</code>. C'est bien plus utile qu'un simple oui ou non, surtout dans un projet qui empile plusieurs <code>.gitignore</code>.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>git check-ignore -v dist/bundle.js
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>.gitignore:5:dist/  dist/bundle.js
+</span></code></pre></div>
+<h3 id="piege-1-une-negation-saffiche-comme-une-correspondance">Piège 1 : une négation s'affiche comme une correspondance</h3>
+<p>Section intitulée « Piège 1 : une négation s'affiche comme une correspondance »</p>
+<p>L'option <code>-v</code> affiche <strong>tout motif qui correspond</strong>, y compris un motif de négation. Or un motif commençant par <code>!</code> signifie exactement l'inverse : le fichier n'est <strong>pas</strong> ignoré.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>git check-ignore -v erreurs.log
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>.gitignore:9:!erreurs.log  erreurs.log
+</span></code></pre></div>
+<p>La documentation officielle le formule ainsi : « <em>Matching an exclude pattern usually means the path is excluded, but if the pattern begins with <code>!</code> then it is a negated pattern and matching it means the path is NOT excluded</em> ». Une sortie non vide ne veut donc <strong>pas</strong> dire « ignoré » : il faut regarder si le motif commence par <code>!</code>.</p>
+<p>Le code de retour n'aide pas davantage en mode <code>-v</code> : il vaut <strong>0</strong> ici, alors que le fichier n'est pas ignoré. Sans <code>-v</code>, en revanche, la réponse est nette, car la commande ne liste plus que les chemins réellement écartés :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>git check-ignore erreurs.log
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>[aucune sortie, code de retour 1]
+</span></code></pre></div>
+<p>C'est cette forme qu'il faut utiliser dans un script : <strong>code 0</strong> signifie ignoré, <strong>code 1</strong> signifie conservé.</p>
+<h3 id="lister-tout-ce-que-git-ecarte">Lister tout ce que Git écarte</h3>
+<p>Section intitulée « Lister tout ce que Git écarte »</p>
+<p>Pour la vue d'ensemble, <code>git status --ignored</code> ajoute les fichiers ignorés au rapport habituel, préfixés de <code>!!</code> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>git status --ignored --short
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>?? .gitignore
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>?? README.md
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>?? erreurs.log
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>?? src/
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>!! debug.log
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>!! dist/
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>!! node_modules/
+</span></code></pre></div>
+<p>Cette sortie regroupe les dossiers entiers. Pour obtenir la liste <strong>fichier par fichier</strong>, ce qui est nécessaire avant de vérifier qu'aucun fichier utile ne s'est fait attraper par une règle trop large :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>git ls-files --others --ignored --exclude-standard
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>debug.log
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>dist/bundle.js
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>node_modules/express/index.js
+</span></code></pre></div>
+<p>Les trois options se lisent ensemble : <code>--others</code> sélectionne les fichiers <strong>non suivis</strong>, <code>--ignored</code> restreint aux <strong>ignorés</strong>, et <code>--exclude-standard</code> applique les <strong>règles habituelles</strong> au lieu d'exiger qu'on les fournisse à la main.</p>
+<h3 id="verifier-ce-que-git-suit-reellement">Vérifier ce que Git suit réellement</h3>
+<p>Section intitulée « Vérifier ce que Git suit réellement »</p>
+<p>La commande symétrique répond à la question la plus importante avant un <code>push</code> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>git ls-files
+</span></code></pre></div>
+<p>Elle liste le contenu de l'<strong>index</strong>, donc tout ce que Git surveille. Un fichier qui apparaît ici est suivi, quelles que soient vos règles d'exclusion. C'est le contrôle à faire quand vous soupçonnez qu'un fichier sensible est entré dans le dépôt.</p>
+<h2 id="le-piege-du-fichier-deja-suivi">Le piège du fichier déjà suivi</h2>
+<p>Section intitulée « Le piège du fichier déjà suivi »</p>
+<p>Voici le scénario le plus fréquent. Un fichier <code>.env</code> a été <strong>commité par inadvertance</strong>, puis la règle <code>.env</code> a été ajoutée au <code>.gitignore</code>. La règle semble <strong>sans effet</strong>, et la vérification donne un résultat <strong>déroutant</strong> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>git check-ignore -v .env
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>[aucune sortie, code de retour 1]
+</span></code></pre></div>
+<p><code>check-ignore</code> affirme qu'aucune règle ne s'applique, alors que la ligne existe bel et bien. L'explication tient en une phrase de la documentation : « <em>tracked files are not shown at all since they are not subject to exclude rules</em> ». Un fichier suivi n'est pas soumis aux règles d'exclusion, la commande n'a donc rien à en dire.</p>
+<p>L'option <code>--no-index</code> demande d'<strong>ignorer l'index</strong> et de ne consulter que les <strong>règles</strong>. Elle a été ajoutée à Git pour exactement ce diagnostic :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>git check-ignore -v --no-index .env
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>.gitignore:12:.env  .env
+</span></code></pre></div>
+<p>La règle était donc <strong>correcte depuis le début</strong>. Le problème n'est pas le <strong>motif</strong>, c'est l'<strong>index</strong>. La preuve tient en une commande :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>git ls-files
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>.env
+</span></code></pre></div>
+<p>La réparation consiste à <strong>retirer le fichier de l'index sans le supprimer du disque</strong>, ce que fait <code>git rm --cached</code> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>git rm --cached .env
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>git status --short
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>D  .env
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>?? .gitignore
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>?? README.md
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>?? erreurs.log
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>?? src/
+</span></code></pre></div>
+<p>Le <code>D</code> signale que la <strong>suppression est indexée</strong> : le prochain commit retirera le fichier du dépôt. Sur le <strong>disque</strong>, il est toujours là, et il est désormais bien <strong>ignoré</strong> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>git check-ignore -v .env
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>.gitignore:12:.env  .env
+</span></code></pre></div>
+<h2 id="les-trois-endroits-ou-git-lit-des-regles">Les trois endroits où Git lit des règles</h2>
+<p>Section intitulée « Les trois endroits où Git lit des règles »</p>
+<p><code>.gitignore</code> n'est pas la seule source. Git en consulte trois, qui répondent à des besoins différents.</p>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Portée</th>
+<th>Versionné</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.gitignore</code></td>
+<td>Le dépôt, pour toute l'équipe</td>
+<td>Oui</td>
+<td>Règles du projet : dépendances, artefacts, secrets</td>
+</tr>
+<tr>
+<td><code>.git/info/exclude</code></td>
+<td>Votre copie locale du dépôt</td>
+<td>Non</td>
+<td>Vos fichiers de travail, sans imposer la règle aux autres</td>
+</tr>
+<tr>
+<td><code>core.excludesFile</code></td>
+<td>Toutes vos machines et tous vos dépôts</td>
+<td>Non</td>
+<td>Fichiers de votre éditeur ou de votre système</td>
+</tr>
+</tbody>
+</table>
+<p>Le fichier local sert quand une exclusion ne concerne que vous. Elle n'a pas à polluer le <code>.gitignore</code> partagé :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>echo 'notes-perso.md' &gt;&gt; .git/info/exclude
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>git check-ignore -v notes-perso.md
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>.git/info/exclude:7:notes-perso.md  notes-perso.md
+</span></code></pre></div>
+<p>La <strong>règle globale</strong> s'applique à tous vos dépôts. C'est la bonne place pour les fichiers de votre <strong>outillage personnel</strong>, que vos collègues n'ont aucune raison de <strong>subir</strong> dans le fichier partagé :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>git config --global core.excludesFile ~/.gitignore_global
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>echo '*.bak' &gt;&gt; ~/.gitignore_global
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>git check-ignore -v serveur.js.bak
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>/home/dev/.gitignore_global:1:*.bak  serveur.js.bak
+</span></code></pre></div>
+<p>L'intérêt de <code>check-ignore -v</code> apparaît pleinement ici : il nomme le fichier source, donc vous savez immédiatement <strong>laquelle des trois</strong> est en cause.</p>
+<h2 id="la-syntaxe-des-motifs">La syntaxe des motifs</h2>
+<p>Section intitulée « La syntaxe des motifs »</p>
+<p>Un motif se lit de gauche à droite, et quatre mécanismes suffisent à couvrir la quasi-totalité des besoins.</p>
+<p>Le <strong>joker</strong> <code>*</code> remplace n'importe quelle suite de caractères dans un nom : <code>*.log</code> attrape <code>debug.log</code> comme <code>application.log</code>. La <strong>barre oblique finale</strong> restreint la règle aux dossiers : <code>dist/</code> ignore le dossier et tout son contenu, là où <code>dist</code> attraperait aussi un fichier nommé <code>dist</code>.</p>
+<p>La <strong>barre oblique initiale</strong> ancre la règle à la racine du dépôt. Sans elle, un motif s'applique à n'importe quelle profondeur, ce qui surprend souvent :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>git check-ignore -v config.json
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>.gitignore:13:/config.json  config.json
+</span></code></pre></div>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>git check-ignore -v src/config.json
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>[aucune sortie, code de retour 1]
+</span></code></pre></div>
+<p>Le fichier de la racine est ignoré, celui de <code>src/</code> ne l'est pas. Sans le <code>/</code> initial, les deux l'auraient été.</p>
+<p>Le point d'exclamation <strong>réintègre</strong> un fichier qu'une règle précédente excluait. L'ordre compte : une exception doit venir <strong>après</strong> la règle qu'elle contredit, puisque c'est le dernier motif correspondant qui l'emporte.</p>
+<h2 id="forcer-lajout-dun-fichier-ignore">Forcer l'ajout d'un fichier ignoré</h2>
+<p>Section intitulée « Forcer l'ajout d'un fichier ignoré »</p>
+<p>Git refuse d'indexer un fichier ignoré, et le dit clairement :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>git add debug.log
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>The following paths are ignored by one of your .gitignore files:
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>debug.log
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>hint: Use -f if you really want to add them.
+</span></code></pre></div>
+<p>L'option <code>-f</code> passe outre. Elle se justifie pour un <strong>artefact</strong> qu'il faut <strong>exceptionnellement</strong> versionner, par exemple un fichier de <strong>build de référence</strong> servant de point de comparaison :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>git add -f debug.log
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>git status --short debug.log
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>A  debug.log
+</span></code></pre></div>
+<p>Ce contournement crée précisément la situation décrite plus haut : le fichier devient suivi, et la règle qui l'exclut n'a plus prise sur lui. Préférez donc une <strong>négation explicite</strong> dans le <code>.gitignore</code>, qui reste lisible pour l'équipe, plutôt qu'un <code>-f</code> dont personne ne gardera la trace.</p>
+<h2 id="modeles-prets-a-lemploi">Modèles prêts à l'emploi</h2>
+<p>Section intitulée « Modèles prêts à l'emploi »</p>
+<p>GitHub maintient une collection de <strong>modèles <code>.gitignore</code></strong> par langage et par outil, sur <a href="https://github.com/github/gitignore">github.com/github/gitignore</a>. Partir de ces modèles évite d'oublier les fichiers propres à un <strong>écosystème</strong>, comme <code>__pycache__/</code> en <strong><a href="/docs/developper/programmation/python/">Python</a></strong> ou <code>.terraform/</code> en <strong><a href="/docs/infra-as-code/provisionnement/terraform/">Terraform</a></strong>.</p>
+<p>Ces modèles restent un <strong>point de départ</strong>. Vérifiez toujours le résultat avec <code>git status --ignored</code>, car un modèle <strong>générique</strong> peut écarter un fichier que votre projet doit <strong>versionner</strong>.</p>
+<h2 id="depannage">Dépannage</h2>
+<p>Section intitulée « Dépannage »</p>
+<p>Les symptômes se ressemblent tous, mais la cause diffère selon que le fichier est <strong>déjà suivi</strong>, qu'une <strong>négation</strong> le réintègre, ou que le <strong>motif</strong> ne correspond pas à ce que vous croyez. La colonne du milieu donne la commande qui tranche entre les trois.</p>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Comment trancher</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le fichier apparaît encore dans <code>git status</code></td>
+<td><code>git ls-files &lt;fichier&gt;</code> le retourne</td>
+<td>Il est suivi : <code>git rm --cached &lt;fichier&gt;</code></td>
+</tr>
+<tr>
+<td><code>check-ignore</code> ne trouve aucune règle, pourtant elle existe</td>
+<td><code>git check-ignore -v --no-index &lt;fichier&gt;</code> la montre</td>
+<td>Le fichier est suivi, même solution</td>
+</tr>
+<tr>
+<td><code>check-ignore -v</code> affiche une règle mais le fichier n'est pas ignoré</td>
+<td>Le motif affiché commence par <code>!</code></td>
+<td>Une négation le réintègre, revoyez l'ordre des lignes</td>
+</tr>
+<tr>
+<td>Une négation reste sans effet</td>
+<td>La règle affichée est un dossier avec <code>/</code> final</td>
+<td>Réintégrez d'abord le dossier parent</td>
+</tr>
+<tr>
+<td>Une règle attrape trop de fichiers</td>
+<td><code>git ls-files --others --ignored --exclude-standard</code></td>
+<td>Ancrez le motif avec un <code>/</code> initial</td>
+</tr>
+<tr>
+<td><code>git add</code> refuse le fichier</td>
+<td>Message <code>paths are ignored</code></td>
+<td><code>git add -f</code>, ou ajoutez une négation</td>
+</tr>
+<tr>
+<td>La règle ne vient pas du <code>.gitignore</code> du projet</td>
+<td>La sortie de <code>check-ignore -v</code> nomme le fichier source</td>
+<td>Regardez <code>.git/info/exclude</code> et <code>core.excludesFile</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ol>
+<li><strong><code>.gitignore</code> ne filtre que les fichiers non suivis</strong> : un fichier déjà commité échappe à toute règle ajoutée après coup.</li>
+<li><strong><code>git check-ignore -v &lt;fichier&gt;</code></strong> désigne la règle exacte, au format <code>fichier:ligne:motif</code>.</li>
+<li><strong>Un motif affiché commençant par <code>!</code> signifie que le fichier n'est PAS ignoré</strong>, malgré un code de retour 0.</li>
+<li><strong>Sans <code>-v</code>, le code de retour est fiable</strong> : 0 pour ignoré, 1 pour conservé. C'est la forme à scripter.</li>
+<li><strong><code>--no-index</code> révèle la règle</strong> qui s'applique à un fichier suivi, et prouve que le motif est correct.</li>
+<li><strong><code>git rm --cached</code></strong> arrête le suivi sans supprimer le fichier du disque, mais <strong>ne nettoie pas l'historique</strong>.</li>
+<li><strong><code>git ls-files</code></strong> liste ce que Git suit réellement : le contrôle à faire avant de pousser.</li>
+<li><strong>Trois sources de règles</strong> : <code>.gitignore</code> partagé, <code>.git/info/exclude</code> local, <code>core.excludesFile</code> global.</li>
+</ol>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>10</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="faq-questions-frequentes">FAQ : questions fréquentes</h2>
+<p>Section intitulée « FAQ : questions fréquentes »</p>
+<p>Les questions ci-dessous portent sur les situations où le comportement observé contredit ce que la règle laisse attendre. Chaque réponse indique la <strong>commande de vérification</strong> qui permet de trancher sur votre propre dépôt.</p>
+<p>Pourquoi mon .gitignore ne fonctionne-t-il pas ?</p>
+<p>Comment savoir quelle règle ignore un fichier précis ?</p>
+<p>Pourquoi git check-ignore affiche-t-il une règle alors que le fichier n'est pas ignoré ?</p>
+<p>Comment lister tous les fichiers que Git ignore ?</p>
+<p>Pourquoi ma règle de négation avec ! ne réintègre-t-elle pas le fichier ?</p>
+<p>Comment ignorer un fichier sans modifier le .gitignore partagé ?</p>
+<p>Faut-il versionner le fichier .gitignore ?</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

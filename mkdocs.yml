@@ -1,31 +1,50 @@
-site_name: Concepteur Développeur d'Applications
+site_name: CDA
 site_url: https://mydomain.org/mysite
 
 nav:
  - Home: index.html
- - Python : 
-    - Les bases: ./Python_bases/Volet_1/bases.md
-    - Les structures de contrôle: ./Python_bases/Volet_1/structures.md
-    - Les fonctions: ./Python_bases/Volet_1/fonction.md
+ - Python: 
+    - Les bases: ./PYTHON/BASES/bases.md
+    - Environnement virtuel: ./PYTHON/BASES/env_virtuel.md
+    - Les structures de contrôle: ./PYTHON/BASES/structures.md
+    - Les fonctions: ./PYTHON/BASES/fonction.md
     - Les structures de données: 
-      - Les listes: ./Python_bases/Volet_1/liste.md
-      - Les tuples: ./Python_bases/Volet_1/tuple.md
-      - Les set: ./Python_bases/Volet_1/set.md
-      - Les dictionnaires: ./Python_bases/Volet_1/dictionnaire.md
-      - Le slicing: ./Python_bases/Volet_1/slicing.md
+      - Les listes: ./PYTHON/BASES/liste.md
+      - Les tuples: ./PYTHON/BASES/tuple.md
+      - Les set: ./PYTHON/BASES/set.md
+      - Les dictionnaires: ./PYTHON/BASES/dictionnaire.md
+      - Le slicing: ./PYTHON/BASES/slicing.md
     - Les chaînes de caractères: 
-        - Les String: ./Python_bases/Volet_1/string.md
-        - Le formatage: ./Python_bases/Volet_1/formatage_string.md
-        - Les regex: ./Python_bases/Volet_1/regex.md
-    - Les dates et heures: ./Python_bases/Volet_1/date_et_heure.md  
-    - Les dataclasses: ./Python_bases/Volet_1/dataclasses.md
-    - Les enums: ./Python_bases/Volet_1/enums.md
+        - Les String: ./PYTHON/BASES/string.md
+        - Le formatage: ./PYTHON/BASES/formatage_string.md
+        - Les regex: ./PYTHON/BASES/regex.md
+    - Les dates et heures: ./PYTHON/BASES/date_et_heure.md  
+    - Les dataclasses: ./PYTHON/BASES/dataclasses.md
+    - Les enums: ./PYTHON/BASES/enums.md
     - Travaux pratiques:
-      - TP1: ./Python_bases/Volet_1/TP/TP_1.md
-      - TP2: ./Python_bases/Volet_1/TP/TP_2.md
-      - TP3: ./Python_bases/Volet_1/TP/TP_3.md
-    
-    - La POO: ./Python_bases/Volet_2/2_POO_bases.md
+      - TP1: ./PYTHON/BASES/TP/TP_1.md
+      - TP2: ./PYTHON/BASES/TP/TP_2.md
+      - TP3: ./PYTHON/BASES/TP/TP_3.md
+ - Python - compléments aux bases:
+    - Les fichiers: 
+      - Les fichiers: ./PYTHON/BASES+/fichiers.md
+      - Exercice: ./PYTHON/BASES+/TP/enonce.md
+      - Correction: ./PYTHON/BASES+/TP/correction.md
+    - type Hints: ./PYTHON/BASES+/type_hints.md  
+    - Manipuler les chemins: ./PYTHON/BASES+/pathlib.md
+    - Les modules et packages: ./PYTHON/BASES+/modules_packages.md
+    - JSON: ./PYTHON/BASES+/manip_JSON.md
+    - YAML: ./PYTHON/BASES+/manip_YAML.md
+    - Les logs: ./PYTHON/BASES+/log.md
+    - Appeler une API REST: ./PYTHON/BASES+/api_request.md 
+ - Python - la POO :
+    - La POO: ./PYTHON/POO/2_POO_bases.md
+    - La POO avancée: ./PYTHON/POO/3_POO_avance.md
+    - Les décorateurs: ./PYTHON/POO/4_decorateur.md
+    - Les générateurs: ./PYTHON/POO/5_generateur.md
+    - Le contexte manager: ./PYTHON/POO/6_context_managers.md
+    - Les exceptions: ./PYTHON/POO/7_exceptions.md
+    - Le fonctionnel utile: ./PYTHON/POO/8_le_fonctionnel_utile.md
  - About: about.md
 
 theme: 

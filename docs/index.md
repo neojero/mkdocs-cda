@@ -10,4 +10,4 @@ Prêt à commencer votre aventure dans le développement ? Explorez nos cours et
 
 ### Apprenez dès aujourd’hui, codez dès maintenant ! 💻
 
-## Jerome
+## Jérôme BOEBION

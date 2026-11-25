@@ -1,0 +1,2149 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-0-base/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Apprendre Git : commandes de base et workflows DevOps - CDA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#apprendre-git-commandes-de-base-et-workflows-devops" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA" class="md-header__button md-logo" aria-label="CDA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Apprendre Git : commandes de base et workflows DevOps
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA" class="md-nav__button md-logo" aria-label="CDA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isoler ses projets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/1_fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/2_pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/3_modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/11_log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/12_api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/2_POO_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/3_POO_avance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO avancée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/4_decorateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les décorateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/5_generateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les générateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/6_context_managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le contexte manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/7_exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/8_le_fonctionnel_utile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fonctionnel utile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#git-en-une-minute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git en une minute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-apprendre-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi apprendre Git ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commencer-maintenant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commencer maintenant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choisissez-votre-parcours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choisissez votre parcours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parcours-debutant-modules-1-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcours débutant (Modules 1-2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parcours-intermediaire-modules-3-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcours intermédiaire (Modules 3-4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parcours-avance-modules-5-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcours avancé (Modules 5-10)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parcours avancé (Modules 5-10)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maitriser-lhistorique-technique-avancee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maîtriser l'historique (technique avancée)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collaboration-avancee-et-plateformes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collaboration avancée et plateformes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#depannage-maintenance-et-projets-complexes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dépannage, maintenance et projets complexes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#je-veux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Je veux…
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-erreurs-frequentes-des-debutants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les erreurs fréquentes des débutants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#git-dans-lecosysteme-devops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git dans l'écosystème DevOps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Git dans l&#39;écosystème DevOps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cinq-bonnes-pratiques-git-en-devops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cinq bonnes pratiques Git en DevOps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ressources-complementaires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ressources complémentaires
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ressources complémentaires">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#livres-gratuits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Livres gratuits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#videos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vidéos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exercices-interactifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercices interactifs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testez-vos-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testez vos connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Testez vos connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="apprendre-git-commandes-de-base-et-workflows-devops">Apprendre Git : commandes de base et workflows DevOps</h1>
+<p><strong>Git est l'outil de versioning de référence pour suivre l'évolution d'un projet, collaborer en équipe et sécuriser ses changements dans le temps.</strong> Que vous écriviez du code, des <a href="/docs/infra-as-code/gestion-de-configuration/ansible/">playbooks</a> <a href="/docs/infra-as-code/gestion-de-configuration/ansible/">Ansible</a>, des manifests <a href="/docs/conteneurs/orchestrateurs/kubernetes/">Kubernetes</a> ou des pipelines CI/CD, Git vous permet de savoir qui a changé quoi, quand, et pourquoi.</p>
+<h2 id="git-en-une-minute">Git en une minute</h2>
+<p>Si vous découvrez Git, voici l'essentiel avant de taper la première commande :</p>
+<ul>
+<li><strong>Git est un système de contrôle de version distribué</strong> : il enregistre l'historique complet de votre projet sous forme de <strong>commits</strong> (des instantanés datés et signés).</li>
+<li>Vous pouvez créer des <strong>branches</strong> pour travailler sur une fonctionnalité sans toucher au reste du projet.</li>
+<li>Vous pouvez fusionner votre travail, comparer les versions et revenir en arrière à tout moment sur n'importe quel commit enregistré.</li>
+<li>Git fonctionne <strong>entièrement en local</strong> sur votre machine, puis se synchronise avec un serveur distant si vous le souhaitez.</li>
+</ul>
+<h2 id="pourquoi-apprendre-git">Pourquoi apprendre Git ?</h2>
+<p>Un professionnel <strong>DevOps</strong> écrit du code tous les jours : scripts d'automatisation, fichiers d'<strong>infrastructure as code</strong>, pipelines CI/CD, configurations. <strong>Tout ce code doit être versionné, partagé et traçable.</strong></p>
+<p>Git ne sert pas seulement à « sauvegarder du code ». Il sert à <strong>travailler proprement</strong>, <strong>relire les changements avant de les valider</strong>, <strong>tester des idées en branche</strong>, <strong>collaborer sans écraser le travail des autres</strong> et <strong>revenir rapidement à un état stable</strong> après une erreur. Sans Git, les équipes jonglent avec des noms de fichiers (<code>v1</code>, <code>v2-final</code>, <code>v2-final-VRAIMENT-final</code>), n'ont aucune trace de qui a changé quoi, et ne peuvent pas revenir en arrière proprement.</p>
+<p>Avec Git, <strong>plusieurs personnes</strong> peuvent travailler en parallèle sur le même projet. Quand leurs modifications se croisent, Git aide à les <strong>fusionner</strong> et à traiter explicitement les <strong>conflits</strong> : ils ne disparaissent pas, mais ils sont gérés avec des outils dédiés.</p>
+<h2 id="commencer-maintenant">Commencer maintenant</h2>
+<p>Voici les cinq commandes du cycle de base. Elles suffisent pour comprendre le rythme quotidien avec Git :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git init                          # Initialiser un dépôt dans le dossier courant
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>git status                        # Voir l'état des fichiers
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>git add .                         # Ajouter tous les fichiers modifiés au staging
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>git commit -m "feat: premier commit"  # Enregistrer un instantané
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>git log --oneline                 # Consulter l'historique
+</span></code></pre></div>
+<p>Le parcours débutant les explique pas à pas avec les concepts qui les sous-tendent.</p>
+<p>Pour préparer votre poste, la leçon <a href="/docs/developper/version/git/installer-configurer-git/">Installer et configurer Git</a> couvre l'<strong>installation</strong>, l'<strong>identité</strong>, l'éditeur et les alias. <a href="/docs/developper/version/git/modele-git-snapshots/">Le modèle Git : snapshots et 3 états</a> explique comment Git pense avant la première commande : c'est la clé pour ne jamais être perdu, grâce aux <strong>snapshots</strong> et aux <strong>trois états</strong> d'un fichier.</p>
+<h2 id="choisissez-votre-parcours">Choisissez votre parcours</h2>
+<p>Section intitulée « Choisissez votre parcours »</p>
+<p>Trois parcours sont disponibles selon votre niveau. Chaque guide est autonome, mais ils se complètent dans l'ordre proposé.</p>
+<table>
+<thead>
+<tr>
+<th>Parcours</th>
+<th>Pour qui</th>
+<th>Ce que vous saurez faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Débutant</strong></td>
+<td>Première découverte de Git</td>
+<td>Créer un dépôt, versionner du code, consulter l'historique</td>
+</tr>
+<tr>
+<td><strong>Intermédiaire</strong></td>
+<td>Vous utilisez déjà add/commit</td>
+<td>Travailler en branche, fusionner, collaborer en équipe</td>
+</tr>
+<tr>
+<td><strong>Avancé</strong></td>
+<td>Vous pratiquez Git au quotidien</td>
+<td>Réécrire l'historique, déboguer, automatiser, comprendre les internals</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vous débutez complètement ?</strong> Commencez par <a href="/docs/developper/version/git/modele-git-snapshots/">Le modèle Git</a>, puis enchaînez avec <a href="/docs/developper/version/git/installer-configurer-git/">Installer et configurer Git</a>.</p>
+<p><strong>Vous utilisez déjà <code>add</code>, <code>commit</code> et <code>push</code> ?</strong> Sautez directement au parcours intermédiaire.</p>
+<h2 id="parcours-debutant-modules-1-2">Parcours débutant (Modules 1-2)</h2>
+<p>Section intitulée « Parcours débutant (Modules 1-2) »</p>
+<p>Commencez ici si vous n'avez jamais utilisé Git ou si vous voulez <strong>consolider vos bases</strong>. Ces guides couvrent tout ce dont vous avez besoin pour utiliser Git <strong>au quotidien</strong> en <strong>solo</strong>.</p>
+<ol>
+<li>
+<p><strong>Comprendre le modèle Git</strong> : avant de taper des commandes, comprenez comment Git pense (<strong>snapshots</strong>, <strong>3 états</strong>, <strong>SHA</strong>). C'est la clé pour ne jamais être perdu. Voir <a href="/docs/developper/version/git/modele-git-snapshots/">Le modèle Git : snapshots et 3 états</a>.</p>
+</li>
+<li>
+<p><strong>Installer et configurer</strong> : préparez votre poste avec Git configuré correctement (<strong>identité</strong>, <strong>éditeur</strong>, <strong>alias</strong>). Voir <a href="/docs/developper/version/git/installer-configurer-git/">Installer et configurer Git</a>, qui couvre <a href="/docs/admin-serveurs/linux/">Linux</a>, macOS et Windows.</p>
+</li>
+<li>
+<p><strong>Créer un dépôt, enregistrer des modifications, consulter l'historique</strong> : le <strong>cycle de travail</strong> quotidien, avec <code>git init</code>, <code>add</code>, <code>commit</code> et <code>log</code>, en vérifiant l'<strong>état</strong> avec <code>git status</code>. Voir <a href="/docs/developper/version/git/creer-repository/">Créer un dépôt Git</a> (<code>git init</code> et <strong><code>git clone</code></strong>), <a href="/docs/developper/version/git/enregistrer-modifications/">Enregistrer des modifications</a> (le cycle <code>add</code> et <code>commit</code>, les diffs) et <a href="/docs/developper/version/git/consulter-historique/">Consulter l'historique</a> (<code>git log</code> filtré, cherché, formaté).</p>
+</li>
+<li>
+<p><strong>Annuler des erreurs</strong> : corrigez vos modifications <strong>sans panique</strong> avec <strong><code>restore</code></strong>, <code>commit --amend</code> et <strong><code>revert</code></strong>, selon que le commit est publié ou non. Voir <a href="/docs/developper/version/git/annuler-modifications/">Annuler des modifications</a>.</p>
+</li>
+</ol>
+<h2 id="parcours-intermediaire-modules-3-4">Parcours intermédiaire (Modules 3-4)</h2>
+<p>Section intitulée « Parcours intermédiaire (Modules 3-4) »</p>
+<p>Vous maîtrisez add, commit et log ? Passez aux branches et au travail en équipe. C'est ici que Git révèle toute sa puissance.</p>
+<ol>
+<li>
+<p><strong>Créer et naviguer entre les branches</strong> : travaillez sur plusieurs <strong>fonctionnalités</strong> en <strong>parallèle</strong> sans risque. Voir <a href="/docs/developper/version/git/branches-en-bref/">Les branches Git en bref</a> (créer, lister, supprimer, comprendre HEAD et le pointeur).</p>
+</li>
+<li>
+<p><strong>Fusionner et résoudre les conflits</strong> : intégrez vos <strong>branches</strong> en confiance avec <code>merge</code>, qu'il soit en <strong>fast-forward</strong> ou à trois voies. Voir <a href="/docs/developper/version/git/merge-et-conflits/">Merge et résolution de conflits</a> (fast-forward, 3-way merge, marqueurs de conflit).</p>
+</li>
+<li>
+<p><strong>Synchroniser avec un serveur distant</strong> : <code>push</code>, <code>pull</code> et <code>fetch</code> pour <strong>collaborer</strong> avec votre <strong>équipe</strong>. Voir <a href="/docs/developper/version/git/remotes-fondamentaux/">Travailler avec les remotes</a>.</p>
+</li>
+<li>
+<p><strong>Adopter un workflow</strong> : choisissez la méthode adaptée à votre organisation entre <strong>Feature Branch</strong>, <strong>Gitflow</strong> et <strong>Trunk-Based</strong>. Voir <a href="/docs/developper/version/git/workflows-git/">Workflows Git</a>.</p>
+</li>
+</ol>
+<h2 id="parcours-avance-modules-5-10">Parcours avancé (Modules 5-10)</h2>
+<p>Section intitulée « Parcours avancé (Modules 5-10) »</p>
+<p>Vous utilisez Git au quotidien et souhaitez aller plus loin ? Le parcours avancé se divise en trois dimensions complémentaires.</p>
+<h3 id="maitriser-lhistorique-technique-avancee">Maîtriser l'historique (technique avancée)</h3>
+<p>Section intitulée « Maîtriser l'historique (technique avancée) »</p>
+<p>Les outils de manipulation (<strong>rebase interactif</strong>, <strong>reset</strong>, staging partiel, <strong>stash</strong>) transforment vos habitudes de commit. Vous produisez un historique <strong>propre</strong> et <strong>lisible</strong> qui facilite les <strong>revues de code</strong> et la recherche de régressions.</p>
+<p>Le socle est <a href="/docs/developper/version/git/rebase-fondamental/">Rebase fondamental</a> : le <strong>principe</strong>, le <strong>rebase interactif</strong> et la <strong>règle d'or</strong> qui dit quand et comment réécrire. <a href="/docs/developper/version/git/reecrire-historique/">Réécrire l'historique</a> détaille <code>amend</code>, <code>rebase -i</code> (squash, fixup, reword) et <strong><code>filter-repo</code></strong> pour supprimer un <strong>fichier sensible</strong>. <a href="/docs/developper/version/git/reset-demystifie/">Reset démystifié</a> explique les <strong>3 arbres</strong> de Git et les modes <code>--soft</code>, <code>--mixed</code> et <code>--hard</code>, et <a href="/docs/developper/version/git/cherry-pick/">Cherry-pick</a> applique un commit d'une autre branche (mécanisme, conflits, options clés). Les commandes puissantes restantes (stash, staging interactif, bisect, submodules, bundling) sont réunies dans <a href="/docs/developper/version/git/outils-avances-git/">Outils Git avancés</a>.</p>
+<h3 id="collaboration-avancee-et-plateformes">Collaboration avancée et plateformes</h3>
+<p>Section intitulée « Collaboration avancée et plateformes »</p>
+<p>Ce sous-parcours couvre ce que vous devez maîtriser pour travailler sur des projets partagés, open source ou d'entreprise.</p>
+<p><a href="/docs/developper/version/git/pull-requests-code-review/">Pull requests et code review</a> apprend à créer une <strong>PR structurée</strong>, à conduire une <strong>revue constructive</strong> et à gérer son <strong>cycle de vie</strong>. <a href="/docs/developper/version/git/workflows-distribues/">Workflows distribués</a> compare le workflow centralisé, l'integration manager et le dictateur pour collaborer à grande échelle. <a href="/docs/developper/version/git/plateformes-git/">Plateformes Git</a> met en regard GitHub, GitLab, Gitea et Forgejo, en SaaS ou en self-hosted, selon vos contraintes. Si vous retenez GitLab, sa <a href="/docs/services/devops/gitlab/presentation/">présentation</a> montre une plateforme <strong><a href="/docs/devops/fondamentaux/devsecops/">DevSecOps</a></strong> complète : CI/CD intégrée, issues, sécurité et registry, bien plus qu'un simple hébergeur.</p>
+<h3 id="depannage-maintenance-et-projets-complexes">Dépannage, maintenance et projets complexes</h3>
+<p>Section intitulée « Dépannage, maintenance et projets complexes »</p>
+<p>Quand quelque chose casse, <a href="/docs/developper/version/git/operations-git/">Opérations Git</a> propose des guides de survie classés <strong>par symptôme</strong> : push rejeté, commit mal placé, données perdues. Pour retrouver des commits, des branches ou du travail disparus, <a href="/docs/developper/version/git/recuperer-donnees-perdues/">Récupérer des données perdues</a> utilise <strong>reflog</strong>, <code>fsck</code> et <code>ORIG_HEAD</code>. Enfin, <a href="/docs/developper/version/git/maintenir-projet/">Maintenir un projet</a> couvre l'accueil des contributions, la préparation d'une <strong>release</strong> et la gestion du changelog.</p>
+<h2 id="je-veux">Je veux…</h2>
+<p>Section intitulée « Je veux… »</p>
+<p>Vous ne savez pas par quel guide commencer ? Choisissez selon votre besoin immédiat :</p>
+<table>
+<thead>
+<tr>
+<th>Je veux…</th>
+<th>Par où commencer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Démarrer Git depuis zéro</td>
+<td><a href="/docs/developper/version/git/installer-configurer-git/">Installer et configurer Git</a></td>
+</tr>
+<tr>
+<td>Comprendre comment Git fonctionne</td>
+<td><a href="/docs/developper/version/git/modele-git-snapshots/">Le modèle Git</a></td>
+</tr>
+<tr>
+<td>Travailler avec des branches</td>
+<td><a href="/docs/developper/version/git/branches-en-bref/">Les branches en bref</a></td>
+</tr>
+<tr>
+<td>Corriger une erreur</td>
+<td><a href="/docs/developper/version/git/annuler-modifications/">Annuler des modifications</a> ou <a href="/docs/developper/version/git/recuperer-donnees-perdues/">Récupérer des données perdues</a></td>
+</tr>
+<tr>
+<td>Comprendre rebase</td>
+<td><a href="/docs/developper/version/git/rebase-fondamental/">Rebase fondamental</a></td>
+</tr>
+<tr>
+<td>Choisir GitHub ou GitLab</td>
+<td><a href="/docs/developper/version/git/plateformes-git/">Plateformes Git</a></td>
+</tr>
+<tr>
+<td>Contribuer à un projet open source</td>
+<td><a href="/docs/developper/version/git/pull-requests-code-review/">Pull requests et code review</a></td>
+</tr>
+<tr>
+<td>Intégrer Git dans mes pratiques DevOps</td>
+<td><a href="/docs/developper/version/git/workflows-git/">Workflows Git</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="les-erreurs-frequentes-des-debutants">Les erreurs fréquentes des débutants</h2>
+<p>Section intitulée « Les erreurs fréquentes des débutants »</p>
+<p>Ces erreurs sont commises par presque tout le monde au début. Les connaître à l'avance vous fera gagner beaucoup de temps.</p>
+<table>
+<thead>
+<tr>
+<th>Erreur</th>
+<th>Ce qu'il faut faire à la place</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confondre Git et GitHub</td>
+<td>Git est l'outil local, GitHub est la plateforme en ligne, ils sont distincts</td>
+</tr>
+<tr>
+<td>Faire <code>git add .</code> sans vérifier</td>
+<td>Toujours lancer <code>git status</code> avant d'ajouter quoi que ce soit</td>
+</tr>
+<tr>
+<td>Committer des secrets</td>
+<td>Configurer <code>.gitignore</code> et utiliser des gestionnaires de secrets</td>
+</tr>
+<tr>
+<td>Travailler directement sur <code>main</code></td>
+<td>Créer une branche pour chaque fonctionnalité ou correctif</td>
+</tr>
+<tr>
+<td>Utiliser <code>push --force</code> sur une branche partagée</td>
+<td>Comprendre les conséquences avant de réécrire l'historique distant</td>
+</tr>
+<tr>
+<td>Oublier <code>git status</code></td>
+<td>En faire un réflexe : lancer avant et après chaque opération</td>
+</tr>
+<tr>
+<td>Messages de commit vagues (<code>update</code>, <code>fix</code>)</td>
+<td>Expliquer l'intention : <code>fix: correct null pointer in login handler</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="git-dans-lecosysteme-devops">Git dans l'écosystème DevOps</h2>
+<p>Section intitulée « Git dans l'écosystème DevOps »</p>
+<p>Git n'est pas qu'un outil de développeur. En DevOps, il est au centre de tout :</p>
+<ul>
+<li><strong>Infrastructure as Code</strong> : vos fichiers <a href="/docs/infra-as-code/provisionnement/terraform/">Terraform</a>, Ansible, Kubernetes sont versionnés dans Git (<a href="/docs/infra-as-code/provisionnement/">provisionnement</a>, <a href="/docs/infra-as-code/gestion-de-configuration/">gestion de configuration</a>)</li>
+<li><strong>Pipelines CI/CD</strong> : chaque push déclenche un pipeline (<a href="/docs/pipeline-cicd/gitlab/">GitLab CI</a>, <a href="/docs/pipeline-cicd/github/">GitHub Actions</a>)</li>
+<li><strong>GitOps</strong> : le dépôt Git devient la source de vérité unique pour vos déploiements (<a href="/docs/devops/delivery/gitops/">en savoir plus</a>)</li>
+<li><strong>Sécurité</strong> : ne jamais committer de secrets (<a href="/docs/securiser/secrets/secrets-code-git/">secrets dans le code</a>)</li>
+</ul>
+<h3 id="cinq-bonnes-pratiques-git-en-devops">Cinq bonnes pratiques Git en DevOps</h3>
+<p>Section intitulée « Cinq bonnes pratiques Git en DevOps »</p>
+<ol>
+<li><strong>Un commit = une intention</strong> : chaque commit doit être petit, cohérent et compréhensible sans contexte supplémentaire.</li>
+<li><strong>Soignez vos messages de commit</strong> : un bon message explique le <em>pourquoi</em>, pas le <em>quoi</em> (<code>fix: correct null pointer in auth</code> est utile, <code>update file</code> ne l'est pas).</li>
+<li><strong>Jamais de secrets dans Git</strong> : mots de passe, clés API et tokens n'ont rien à faire dans l'historique, même dans un dépôt privé.</li>
+<li><strong>Protégez votre branche principale</strong> : activez les protections de branche sur votre plateforme pour forcer les revues de code avant merge.</li>
+<li><strong>Automatisez les contrôles</strong> : lint, tests et analyse de sécurité dans votre CI pour valider chaque push.</li>
+</ol>
+<h2 id="ressources-complementaires">Ressources complémentaires</h2>
+<p>Section intitulée « Ressources complémentaires »</p>
+<h3 id="livres-gratuits">Livres gratuits</h3>
+<p>Section intitulée « Livres gratuits »</p>
+<ul>
+<li><a href="http://www.git-scm.com/book/fr/">Pro Git</a> : le livre officiel, complet et gratuit</li>
+<li><a href="http://www-cs-students.stanford.edu/~blynn/gitmagic/intl/fr/">Git Magic</a> : approche progressive</li>
+<li><a href="https://riptutorial.com/Download/git-fr.pdf">Apprenez Git</a> : format PDF</li>
+</ul>
+<h3 id="videos">Vidéos</h3>
+<p>Section intitulée « Vidéos »</p>
+<ul>
+<li><a href="https://www.youtube.com/playlist?list=PLn6POgpklwWrRoZZXv0xf71mvT4E0QDOF">xavki : playlist Git</a> (35 vidéos)</li>
+</ul>
+<h3 id="exercices-interactifs">Exercices interactifs</h3>
+<p>Section intitulée « Exercices interactifs »</p>
+<ul>
+<li><a href="https://learngitbranching.js.org/">Learn Git Branching</a> : visualisez les branches en temps réel</li>
+<li><a href="https://ohmygit.org/">Oh My Git!</a> : apprenez Git en jouant</li>
+</ul>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li><strong>Git trace chaque modification</strong> : chaque commit enregistré dans l'historique peut être inspecté et, dans la grande majorité des cas, retrouvé, y compris après une suppression accidentelle via le reflog.</li>
+<li><strong>Git est distribué</strong> : chaque développeur possède une copie complète de l'historique, ce qui permet de travailler hors ligne.</li>
+<li><strong>Git pense en snapshots</strong> : chaque commit est une photo complète de votre projet, pas une liste de différences.</li>
+<li><strong>Les 3 états</strong> : vos fichiers passent par Working Directory → Staging Area → Repository. Comprendre ce modèle évite la majorité des confusions.</li>
+<li><strong>Les branches sont légères</strong> : une branche est juste un pointeur vers un commit, pas une copie du projet. Créez-en autant que nécessaire, elles ne coûtent presque rien.</li>
+<li><strong>Git ≠ GitHub</strong> : Git est l'outil de versioning, les plateformes (GitHub, GitLab, Forgejo) sont les services qui l'hébergent.</li>
+<li><strong>Jamais de secrets dans Git</strong> : ni dans les fichiers, ni dans les messages de commit, ni dans aucune branche.</li>
+</ul>
+<h2 id="testez-vos-connaissances">Testez vos connaissances</h2>
+<p>Section intitulée « Testez vos connaissances »</p>
+<p>Dix questions sur les <strong>opérations de base</strong> : ce que crée vraiment <code>git init</code>, la différence entre retirer de l'index et détruire du travail, pourquoi on <strong><code>revert</code></strong> un commit publié au lieu de le réécrire, et les deux commandes que tout le monde confond, <strong><code>fetch</code></strong> et <strong><code>pull</code></strong>. Cet objectif est <strong>évalué dans le parcours LFCS</strong>, qui délègue Git à cette section.</p>
+<h3 id="controle-de-connaissances">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>10</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
