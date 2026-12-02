@@ -100,11 +100,3 @@ plugins:
       password_file: passwords.yml
       remember_keys: false
       remember_password: false
-  - exporter:
-      formats:
-        pdf:
-          covers:
-            front: resources/covers/front.html.j2
-          toc:
-            enabled: true
-            title: Contents
