@@ -1,5 +1,7 @@
 # Type hints en Python : annoter et vérifier son code (typing)
 
+---
+
 **Un type hint est une annotation qui indique le type attendu d'une variable, d'un paramètre ou d'une valeur de retour.** Python reste un langage à **typage dynamique** : ces annotations ne sont **pas vérifiées à l'exécution**, mais elles documentent le code, alimentent l'autocomplétion de l'éditeur et permettent à un outil comme **mypy** d'attraper des bugs **avant** de lancer le programme. Ce guide couvre l'**annotation** des fonctions et variables, le typage des **collections** (`list`, `dict`), les **unions** (`X | None`), les **alias**, et la vérification avec **mypy**.
 
 ## Ce que vous allez apprendre

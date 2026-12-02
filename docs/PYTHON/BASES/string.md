@@ -1,5 +1,7 @@
 # Méthodes des chaînes : split, join, strip, replace
 
+---
+
 **Les chaînes de caractères Python offrent des dizaines de méthodes pour manipuler du texte : découper, assembler, nettoyer, remplacer, changer la casse.** Ce sont les opérations les plus fréquentes dans un script, du traitement de logs à la lecture de fichiers CSV.
 
 ## Ce que vous allez apprendre

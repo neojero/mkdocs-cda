@@ -1,6 +1,8 @@
 # Manipuler les chemins en Python avec pathlib (Path)
 
-**Le module `pathlib` représente un chemin de fichier comme un objet `Path`, avec des méthodes lisibles pour tester, composer, lire et parcourir l'arborescence.** Fini d'empiler les appels `os.path.join`, `os.path.exists` et `os.path.splitext` : une seule classe **`Path`** remplace une dizaine de fonctions dispersées, avec l'opérateur **`/`** pour assembler les chemins comme on lirait une phrase. 
+---
+
+**Le module `pathlib` représente un chemin de fichier comme un objet `Path`, avec des méthodes lisibles pour tester, composer, lire et parcourir l'arborescence.** Fini d'empiler les appels `os.path.join`, `os.path.exists` et `os.path.splitext` : une seule classe **`Path`** remplace une dizaine de fonctions dispersées, avec l'opérateur **`/`** pour assembler les chemins comme on lirait une phrase.
 
 Ce guide couvre la **composition** de chemins, les **tests** (`exists`, `is_file`), la **création** de dossiers, la **lecture-écriture** de texte, le **parcours** avec `glob` et `rglob`, et le **comparatif** avec l'ancien `os.path`.
 
@@ -16,7 +18,7 @@ Ce guide couvre la **composition** de chemins, les **tests** (`exists`, `is_file
 
 ## Créer un chemin avec Path
 
-Tout commence par la classe **`Path`**, importée depuis le module `pathlib` de la bibliothèque standard. On lui passe un chemin sous forme de texte, et elle renvoie un **objet chemin** que l'on manipule ensuite par méthodes. 
+Tout commence par la classe **`Path`**, importée depuis le module `pathlib` de la bibliothèque standard. On lui passe un chemin sous forme de texte, et elle renvoie un **objet chemin** que l'on manipule ensuite par méthodes.
 
 !!! note "Note"
     Sur Linux et macOS, l'objet concret est une **`PosixPath`**. Le code reste identique quelle que soit la plateforme.

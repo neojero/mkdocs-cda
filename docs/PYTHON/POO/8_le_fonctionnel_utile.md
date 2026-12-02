@@ -1,30 +1,6 @@
----
-title: "Python itertools et functools : le fonctionnel utile"
-description: "Maîtrisez itertools et functools : chain, groupby, product, accumulate, reduce, partial, lru_cache, wraps, singledispatch. Exemples testés."
-url: https://blog.stephane-robert.info/docs/developper/programmation/python/itertools-functools/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.1.4
-author: Stéphane Robert
-publish_date: 2026-07-17T00:00:00.000Z
----
-
-Aller au contenu
-
-Développement medium
-
 # Python itertools et functools : le fonctionnel utile
 
- 
-
-  
-
-Publié le 17 juillet 2026
-
-Glossaire : activé
-
-35 min de lecture
-
-![logo python](../../img.png)
+---
 
 **`itertools` et `functools` sont deux modules de la bibliothèque standard qui outillent la programmation fonctionnelle en [Python](/docs/developper/programmation/python/) : composer des itérateurs paresseux et transformer des fonctions.** Le premier fournit des briques pour **chainer**, **grouper**, **combiner** ou **accumuler** des séquences sans écrire de boucle verbeuse. Le second apporte la **mémoïsation** (`lru_cache`), l'**application partielle** (`partial`), la **surcharge par type** (`singledispatch`) et de quoi écrire des **décorateurs** propres (`wraps`). Ce guide montre quand chaque outil rend le code plus **lisible** et plus **rapide**, avec des exemples que vous pouvez rejouer.
 

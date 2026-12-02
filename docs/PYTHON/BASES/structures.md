@@ -1,5 +1,7 @@
 # Structures de contrôle
 
+---
+
 **Les structures de contrôle** décident du déroulement d'un programme Python (conditions `if`/`elif`/`else`, boucles `for`/`while`), Ce sont les briques qui font passer d'un script linéaire à un programme capable de prendre des décisions, de répéter des actions et d'organiser des données.
 
 ## Instructions Conditionnelles

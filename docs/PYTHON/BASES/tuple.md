@@ -1,5 +1,7 @@
 # Tuple : c'est quoi, créer et différence avec une liste
 
+---
+
 **Un tuple en Python est une collection ordonnée et immuable de valeurs, créée avec des parenthèses : `point = (48.85, 2.35)`.**
 
 !!! danger "Attention"

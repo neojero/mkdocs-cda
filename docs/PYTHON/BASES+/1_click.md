@@ -1,30 +1,6 @@
----
-title: Créer une CLI Python avec Click
-description: Découvrez Click, la librairie Python pour créer des applications CLI facilement. Tutoriel, astuces et exemples pratiques pour des commandes interactives.
-url: https://blog.stephane-robert.info/docs/developper/programmation/python/click/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.1.4
-author: Stéphane Robert
-publish_date: 2024-11-13T00:00:00.000Z
----
-
-Aller au contenu
-
-Développement medium
-
 # Créer une CLI Python avec Click
 
-![Photo de Stéphane Robert](/stephane-robert-avatar.png)
-
-[Stéphane Robert ](/docs/equipe/)DevOps Engineer
-
-Mis à jour le 6 juillet 2026 Publié le 13 novembre 2024
-
-Glossaire : activé
-
-60 min de lecture
-
-![logo python](/_astro/logo-python.BBifYTul_ZTiPsy.webp)
+---
 
 **Créer des applications en ligne de commande (CLI) avec [Python](/docs/developper/programmation/python/) peut sembler intimidant au début, surtout quand on pense à toutes les options et arguments à gérer. Si vous avez déjà exploré les modules standard comme `argparse` ou `optparse`, vous avez sûrement remarqué que la gestion des erreurs, des messages d’aide, ou encore des formats d’arguments peut vite devenir un casse-tête.**
 

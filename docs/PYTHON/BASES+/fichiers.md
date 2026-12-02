@@ -1,5 +1,7 @@
 # Lire et écrire un fichier en Python (open, with, modes)
 
+---
+
 La **gestion des fichiers** est une compétence essentielle en Python. Elle permet de lire, écrire et manipuler des données stockées sur le disque : fichiers texte, **CSV**, **JSON** ou binaires. Ce guide, pour développeurs débutants et intermédiaires, couvre l'ouverture avec `open()`, la méthode moderne `with`, les **modes** d'accès, la gestion des **exceptions** et les bonnes pratiques (encodage, `pathlib`).
 
 ## Ce que vous allez apprendre

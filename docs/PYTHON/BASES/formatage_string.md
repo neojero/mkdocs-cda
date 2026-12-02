@@ -1,5 +1,7 @@
 # Formater une chaîne : f-strings, format et %
 
+---
+
 **En Python, la façon moderne de formater une chaîne est la f-string : on préfixe la chaîne par `f` et on insère variables et expressions entre accolades**, comme `f"Bonjour {nom}"`.
 
 ## Ce que vous allez apprendre

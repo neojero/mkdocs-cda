@@ -1,5 +1,7 @@
 # Fonctions Python : définir, paramètres et return (def)
 
+---
+
 **Une fonction Python est un bloc de code nommé et réutilisable, défini avec le mot-clé `def`, qui prend éventuellement des paramètres et renvoie un résultat avec `return`.** Elle vous permet de donner un nom à une série d'actions et de les réutiliser au lieu de répéter le même code. Imaginez expliquer comment préparer un café : au lieu de redonner toute la procédure, vous dites simplement « prépare un café ».
 
 ## Ce que vous allez apprendre

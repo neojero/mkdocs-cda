@@ -1,5 +1,7 @@
 # Environnements virtuels Python : isoler vos projets
 
+---
+
 Vous travaillez sur deux projets Python : l'un utilise **Django 3.2**, l'autre **Django 4.2**. Sans isolation, installer la nouvelle version écraserait l'ancienne et casserait votre premier projet. Les **environnements virtuels** résolvent ce problème en créant un espace isolé pour chaque projet, avec ses propres versions de packages.
 
 Un **environnement virtuel** est un dossier contenant une copie de Python et un espace dédié pour les packages. Quand vous l'activez, toutes les commandes `pip install` n'affectent que cet environnement, votre système reste intact, vos autres projets aussi.

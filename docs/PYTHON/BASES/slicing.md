@@ -1,5 +1,7 @@
 # Slicing : découper listes, chaînes et tuples (\[:])
 
+---
+
 **Le slicing en Python est une technique incontournable pour extraire, modifier ou analyser des séquences comme les listes, tuples et chaînes de caractères.** Il repose sur une syntaxe simple basée sur des indices, **`sequence[start:stop:step]`**, qui permet de manipuler efficacement des données sans boucles complexes.
 
 Que ce soit pour extraire une sous-liste, inverser une chaîne de caractères ou récupérer des éléments spécifiques, le **slicing** est un outil puissant et intuitif.

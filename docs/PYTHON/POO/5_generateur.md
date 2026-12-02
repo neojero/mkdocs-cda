@@ -1,5 +1,7 @@
 # Générateurs et yield : l'itération paresseuse en Python
 
+---
+
 **Un générateur, c'est une fonction qui produit des valeurs une par une au lieu de tout calculer d'un coup.** Résultat concret : vous pouvez parcourir un fichier de logs de 10 Go avec seulement quelques kilo-octets de RAM. Le mot-clé `yield` rend ça possible en mettant la fonction en **pause** entre chaque valeur. Ce guide vous accompagne pas à pas, en partant de ce que vous connaissez déjà (les listes et les boucles `for`) jusqu'aux cas réels.
 
 !!! warning "Prérequis"

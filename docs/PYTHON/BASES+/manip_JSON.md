@@ -1,5 +1,7 @@
 # JSON en Python : lire, écrire et manipuler (json.dump, load)
 
+---
+
 Le module standard **`json`** de Python lit et écrit le format **JSON** [***JavaScript Object Notation***], l'un des plus utilisés pour échanger des données entre un serveur et un client, notamment via les **API**. Ce guide couvre tout le cycle : **convertir** un dictionnaire en JSON, **lire et écrire** un fichier, gérer l'**encodage UTF-8**, distinguer **`json.dump`** de **`json.dumps`**, exploiter une **réponse d'API** et filtrer des données imbriquées avec **JMESPath**.
 
 ## Ce que vous allez apprendre

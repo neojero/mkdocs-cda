@@ -1,30 +1,6 @@
----
-title: "Context managers Python : le mot-clé with (et contextlib)"
-description: "Comprenez les context managers en Python : le mot-clé with, créer le vôtre avec __enter__/__exit__ ou @contextmanager, et garantir le nettoyage des ressources."
-url: https://blog.stephane-robert.info/docs/developper/programmation/python/context-managers/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.1.4
-author: Stéphane Robert
-publish_date: 2026-07-02T00:00:00.000Z
----
-
-Aller au contenu
-
-Développement medium
-
 # Context managers Python : le mot-clé with (et contextlib)
 
- 
-
-  
-
-Publié le 2 juillet 2026
-
-Glossaire : activé
-
-30 min de lecture
-
-![logo python](../../img.png)
+---
 
 **Un context manager est un objet qui gère automatiquement une ressource : il prépare quelque chose à l'entrée d'un bloc et le nettoie à la sortie, quoi qu'il arrive.** C'est le mécanisme derrière le mot-clé **`with`** que vous utilisez sans doute déjà avec `open` : le fichier se ferme tout seul à la fin du bloc, **même si une erreur survient**. Ce guide explique le fonctionnement du `with`, montre comment créer vos propres context managers avec une **classe** (`__enter__`/`__exit__`) ou avec le décorateur **`@contextmanager`**, et présente les outils du module **`contextlib`**.
 

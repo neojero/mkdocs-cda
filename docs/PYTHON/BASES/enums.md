@@ -1,5 +1,7 @@
 # Python et les énumérations : enum, Flag, StrEnum
 
+---
+
 **Une énumération est un ensemble fixe de valeurs nommées et constantes, regroupées dans une seule classe.** Au lieu de disperser des **constantes magiques** (`"publie"`, `200`, `0644`) dans votre code, vous les rassemblez sous un **type unique**, lisible et vérifiable. Le module **`enum`** de la bibliothèque standard fournit tout le nécessaire : la classe de base **`Enum`**, les variantes typées **`IntEnum`** et **`StrEnum`**, les indicateurs de bits **`Flag`** et **`IntFlag`**, plus les outils **`auto()`** et **`@unique`**. 
 
 ## Ce que vous allez apprendre

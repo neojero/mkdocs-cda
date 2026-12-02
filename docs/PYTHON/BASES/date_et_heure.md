@@ -1,5 +1,7 @@
 # Dates et heures en Python : datetime, timedelta, fuseaux
 
+---
+
 **Le module standard `datetime` gère tout ce qui touche aux dates et aux heures en Python : créer une date, calculer une échéance, mesurer un écart, convertir une chaîne en date.** Il fournit quatre classes clés : **`date`** (une date), **`time`** (une heure), **`datetime`** (les deux) et **`timedelta`** (une durée). Ce guide couvre l'obtention de la **date actuelle**, l'**arithmétique** avec `timedelta`, la **conversion** texte-date avec `strptime`, et la gestion des **fuseaux horaires** avec `zoneinfo`.
 
 Il s'adresse aux développeurs qui horodatent des logs, calculent des échéances ou lisent des dates depuis un fichier. Un concept structure tout : une date peut être **naïve** (sans fuseau) ou **consciente** (avec fuseau).

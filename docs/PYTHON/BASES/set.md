@@ -1,5 +1,7 @@
 # Ensembles (set) : créer, opérations et frozenset
 
+---
+
 **Un ensemble (`set`) est une collection non ordonnée d'éléments uniques : il supprime automatiquement les doublons.**
 
 - C'est le quatrième type de collection natif de Python, aux côtés des listes, tuples et dictionnaires.

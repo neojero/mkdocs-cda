@@ -1,5 +1,7 @@
 # POO avancée en Python : dataclass, abc, MRO, mixins
 
+---
+
 **La POO avancée en Python regroupe les outils qui vont au-delà des classes de base : les `dataclass` pour écrire moins de code, les classes abstraites (`abc`) pour imposer un contrat, l'héritage multiple et le MRO, les mixins, la surcharge d'opérateurs, `__slots__` et les métaclasses.** 
 
 Ces mécanismes servent à structurer des applications réelles, réduire la duplication et rendre vos objets prévisibles.

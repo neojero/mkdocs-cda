@@ -1,5 +1,7 @@
 # Décorateurs Python : enrichir vos fonctions (@, wraps)
 
+---
+
 Les **décorateurs Python**, c'est un peu comme ajouter une couche de vernis à vos fonctions : ils permettent de **modifier ou d'enrichir leur comportement**, sans toucher à leur code. En gros, ils prennent une fonction, l’enrobent de logique supplémentaire et renvoient une version boostée. Que vous vouliez mesurer le temps d’exécution d’une méthode, vérifier des permissions ou simplement ajouter un peu de magie, les décorateurs sont vos alliés. 
 
 ## Ce que vous allez apprendre

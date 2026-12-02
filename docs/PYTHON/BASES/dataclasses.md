@@ -1,5 +1,7 @@
 # Dataclasses Python : classes de données sans boilerplate
 
+---
+
 **Une dataclass est une classe conçue pour stocker des données, dont Python génère automatiquement le code répétitif : le constructeur `__init__`, l'affichage `__repr__` et la comparaison `__eq__`.** 
 
 - Vous décrivez juste les **attributs typés**, le décorateur `@dataclass` s'occupe du reste. Fini les constructeurs de dix lignes qui recopient chaque paramètre dans `self`. 

@@ -1,5 +1,7 @@
 # Logging Python : maîtriser vos logs (module logging)
 
+---
+
 Le **logging** est un élément essentiel pour **surveiller**, **déboguer** et maintenir les applications en **production**. En Python, la bibliothèque de logging intégrée permet de créer et de gérer des **journaux** de manière flexible, facilitant ainsi la détection et la résolution des problèmes.
 
 ## Ce que vous allez apprendre

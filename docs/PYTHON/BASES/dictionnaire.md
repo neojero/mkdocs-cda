@@ -1,5 +1,7 @@
 # Dictionnaires (dict) : créer, ajouter, parcourir
 
+---
+
 Vous avez une liste de 1000 utilisateurs et vous cherchez celui dont l'email est "<john.doe@foupoudav.net>". Avec une liste classique, vous devez parcourir chaque élément un par un. Avec un **dictionnaire**, l'accès est **instantané** : `users["john.doe@foupoudav.net"]`.
 
 Un **dictionnaire Python** (type **`dict`**) est une structure de données qui stocke des paires **clé-valeur**, créée avec des accolades : `utilisateur = {'nom': 'John', 'age': 30}`. Contrairement aux listes où vous accédez aux éléments par leur position (index 0, 1, 2...), les dictionnaires vous permettent d'accéder aux données par un **nom significatif** : `utilisateur['nom']`. 

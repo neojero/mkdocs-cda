@@ -1,5 +1,7 @@
 # Expressions régulières : le module re (regex)
 
+---
+
 **Une expression régulière (regex) est un motif qui décrit un ensemble de chaînes de caractères, pour rechercher, extraire ou remplacer du texte.** 
 
 - En Python, tout passe par le module **`re`**, intégré à la bibliothèque standard : on écrit un motif comme `r"\d+"` (un ou plusieurs chiffres) et on l'applique à un texte.

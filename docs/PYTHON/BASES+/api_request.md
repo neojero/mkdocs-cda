@@ -1,5 +1,7 @@
 # Appeler une API REST en Python avec requests (GET, POST)
 
+---
+
 Les **API REST** sont aujourd'hui omniprésentes : services de géolocalisation, paiements en ligne, données météorologiques, réseaux sociaux... La capacité à communiquer avec ces interfaces depuis Python est devenue essentielle pour tout développeur. Qu'il s'agisse d'automatiser des processus métier, de récupérer des données externes ou d'intégrer des services tiers dans vos applications, les API REST constituent le pont qui relie votre code au monde extérieur. La bibliothèque **`requests`** de Python transforme cette communication en une tâche intuitive et élégante, permettant d'effectuer des **requêtes HTTP** complexes avec seulement quelques lignes de code.
 
 ## Ce que vous allez apprendre

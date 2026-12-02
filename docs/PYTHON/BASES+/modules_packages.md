@@ -1,5 +1,7 @@
 # Modules et packages Python : créer, importer, publier
 
+---
+
 Les modules permettent de structurer votre code, le rendre **réutilisable** et **maintenable**. Un **module** est simplement un fichier Python contenant des fonctions, des variables, des classes, etc., que vous pouvez importer et utiliser dans d'autres scripts ou projets Python.
 
 ## Ce que vous allez apprendre

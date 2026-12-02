@@ -1,5 +1,7 @@
 # Listes : créer, parcourir, trier
 
+---
+
 **Une liste en Python est une collection ordonnée et modifiable d'éléments, créée avec des crochets : `courses = ["pain", "lait", "oeufs"]`.**
 
 Elle stocke plusieurs valeurs dans une seule variable, de n'importe quel type (nombres, chaînes, objets, voire d'autres listes), et vous pouvez à tout moment **ajouter**, **supprimer** ou **modifier** ses éléments. **C'est la structure de données la plus utilisée en Python.**

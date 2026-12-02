@@ -1,8 +1,5 @@
 # Mindmap de la formation Python pour administrateurs système
 
-> Suite du document « bases de Python ». Ce fichier contient la carte mentale (au format Mermaid) et sa version texte.
-> Statut : **proposition à valider**.
-
 ---
 
 ## 1. Carte mentale (Mermaid)
@@ -10,8 +7,23 @@
 Le bloc ci-dessous s'affiche comme un schéma dans les éditeurs compatibles Mermaid (GitHub, GitLab, VS Code avec extension, Obsidian, etc.). Sinon, la version texte de la section 2 contient exactement le même contenu.
 
 ```mermaid
+---
+config:
+  mindmap:
+    colorBy: depth
+  themeVariables:
+    git0: '#16d6c6'
+    cScale1: '#bfdbfe'
+    cScaleLabel1: '#172554'
+    cScale2: '#bbf7d0'
+    cScaleLabel2: '#14532d'
+    cScale3: '#fde68a'
+    cScaleLabel3: '#451a03'
+    cScale4: '#fd8e8a'
+    cScaleLabel4: '#301202'
+---
 mindmap
-  root((Python pour admins systeme))
+  root((Python - ACD))
     Le noyau - priorite 1
       Environnement venv et pip
       Syntaxe variables types f-strings
@@ -38,6 +50,8 @@ mindmap
       Classes et heritage en lecture seule
       Decorateurs generateurs asynchrone
 ```
+
+![Mindmap](./asset/mindmap_formation_python_admins_systeme.svg)
 
 ---
 
@@ -72,19 +86,7 @@ mindmap
 
 ---
 
-## 3. Comment l'utiliser en formation
-
-| Usage | Suggestion |
-|-------|------------|
-| **Séance d'ouverture** | Présenter la carte entière : les apprenants voient la destination avant de partir |
-| **Fil conducteur** | La reprendre en début de chaque séance en surlignant la branche en cours |
-| **Auto-évaluation** | Leur faire colorer chaque thème : « je ne connais pas », « je lis », « j'écris seul » |
-| **Positionnement** | La même carte sert de base au test de positionnement du Module 0 |
-| **Bilan de fin** | Comparer la carte colorée du début et celle de la fin : la progression devient visible |
-
----
-
-## 4. Correspondance avec la progression en 7 étapes
+## 3. Correspondance avec la progression en 7 étapes
 
 | Branche de la carte | Étape(s) de la progression |
 |---------------------|----------------------------|
@@ -97,10 +99,3 @@ mindmap
 | Toutes les branches | Étape 7 (mini-projet) |
 
 ---
-
-## 5. Prochaines étapes possibles (à choisir)
-
-- [ ] Détailler l'**étape 1** en séquences pédagogiques.
-- [ ] Transformer la carte en **grille d'auto-évaluation** (une ligne par thème, trois niveaux).
-- [ ] Construire le **test de positionnement** à partir de la carte.
-- [ ] Rédiger les **énoncés d'exercices** pour les étapes 1 à 3.

@@ -4,6 +4,8 @@ level: Python_bases/volet_2
 
 # Programmation orientée objet Python (POO) : classes, objets
 
+---
+
 **La programmation orientée objet (POO) en Python consiste à regrouper des données (les attributs) et des comportements (les méthodes) dans des objets, créés à partir d'un modèle appelé classe.** Au lieu d'éparpiller variables et fonctions, vous décrivez une fois une **classe** (par exemple `Voiture`), puis vous fabriquez autant d'**objets** que nécessaire, chacun avec ses propres caractéristiques.
 
 Python est d'ailleurs un langage **objet** de bout en bout : les chaînes, les listes et les dictionnaires que vous utilisez déjà sont des objets.
