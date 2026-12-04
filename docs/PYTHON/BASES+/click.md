@@ -8,8 +8,6 @@
 
 ## Ce que vous allez apprendre
 
-Section intitulée « Ce que vous allez apprendre »
-
 * **Créer** une CLI avec des commandes et des options.
 * **Gérer** arguments, options et types de données.
 * **Organiser** une CLI complexe en groupes de sous-commandes.
@@ -17,8 +15,6 @@ Section intitulée « Ce que vous allez apprendre »
 * **Tester** sa CLI avec `CliRunner`.
 
 ## Pourquoi choisir Click ?
-
-Section intitulée « Pourquoi choisir Click ? »
 
 Pourquoi choisir **Click** plutôt qu'un autre module ? La réponse est dans la philosophie de la librairie : faire en sorte que le développement soit un jeu d’enfant tout en restant suffisamment flexible pour des projets complexes. Au lieu de se perdre dans des configurations interminables, **Click** vous permet de vous concentrer sur les fonctionnalités et de produire un code propre.
 

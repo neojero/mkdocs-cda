@@ -232,7 +232,7 @@ Python propose plusieurs fonctions intégrées pour travailler avec les tuples, 
 
 Ces fonctions permettent d’obtenir des informations essentielles sur les tuples.
 
-```py
+```py linenums="1"
 mon_tuple = (10, 20, 30, 40)
 
 # Nombre d'éléments dans le tuple
@@ -328,7 +328,7 @@ p = Point(10, 20)
 print(p)  # Output : Point(x=10, y=20)
 ```
 
-!!! note "Note" 
+!!! note "Note"
     Dans cet exemple, `Point` est un namedtuple avec deux attributs, `x` et `y`. L'objet `p` est une instance de `Point` contenant les valeurs `10` pour `x` et `20` pour `y`.
 
 ### Accéder aux éléments d’un namedtuple

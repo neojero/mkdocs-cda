@@ -205,9 +205,7 @@ Les f-strings sont rapidement devenues l'outil préféré des développeurs en P
 
 L'un des principaux atouts des f-strings est leur **simplicité**. Au lieu d'utiliser des structures complexes ou de devoir appeler des méthodes externes, vous pouvez simplement insérer des variables ou des expressions à l'intérieur des accolades `{}`. Cela réduit considérablement le nombre de lignes de code et améliore la lisibilité.
 
-Par exemple :
-
-```py linenums="1"
+```py linenums="1" title="Exemple"
 nom = "Alice"
 age = 25
 message = f"Je m'appelle {nom} et j'ai {age} ans"

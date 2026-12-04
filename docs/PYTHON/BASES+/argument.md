@@ -2,35 +2,32 @@
 
 ---
 
-## 1. Objectifs
+## Ce que vous allez apprendre
 
-À la fin de ce cours, vous saurez :
+!!! question "Comment ?"
+    - expliquer ce qu'est un **argument** de ligne de commande et distinguer argument positionnel, option et indicateur ;
+    - lire les arguments reçus par un script avec `sys.argv` et comprendre ses limites ;
+    - écrire un script paramétrable avec **`argparse`** ;
+    - obtenir gratuitement une **aide** (`--help`) et des **messages d'erreur** ;
+    - retourner un **code de sortie** adapté ;
+    - lancer un script avec des arguments sous **Windows et Linux**, y compris avec des espaces dans les valeurs.
 
-1. expliquer ce qu'est un **argument** de ligne de commande et distinguer argument positionnel, option et indicateur ;
-2. lire les arguments reçus par un script avec `sys.argv` et comprendre ses limites ;
-3. écrire un script paramétrable avec **`argparse`** ;
-4. obtenir gratuitement une **aide** (`--help`) et des **messages d'erreur** ;
-5. retourner un **code de sortie** adapté ;
-6. lancer un script avec des arguments sous **Windows et Linux**, y compris avec des espaces dans les valeurs.
+**Prérequis** : fonctions, conditions, boucles, `if __name__ == "__main__"` 
 
-**Prérequis** : fonctions, conditions, boucles, `if __name__ == "__main__"` (vu en E3.3).
-
----
-
-## 2. Pourquoi des arguments ?
+## Pourquoi des arguments ?
 
 Comparez deux versions d'un même outil.
 
 **Script « figé »** : pour vérifier un autre dossier ou changer un seuil, il faut **modifier le code**.
 
-```python
+```sh
 chemin = "C:\\"
 seuil = 90
 ```
 
 **Script « paramétrable »** : le code ne change pas, c'est celui qui l'utilise qui choisit.
 
-```
+```sh
 python verif_disque.py D:\ --critique 80
 ```
 
@@ -42,15 +39,14 @@ C'est exactement ce que font les commandes que vous utilisez déjà :
 | `ls -l /var/log` | `ls` | option `-l`, puis le dossier |
 | `git commit -m "texte"` | `git` | sous-commande `commit`, option `-m` avec sa valeur |
 
-> **Idée-clé** : un bon script d'administration est un **outil** qu'on peut réutiliser sans l'ouvrir. Ses arguments sont son mode d'emploi.
+!!! infos "Idée-clé"
+    Un bon script d'administration est un **outil** qu'on peut réutiliser sans l'ouvrir. Ses arguments sont son mode d'emploi.
 
-Autres avantages : le script s'intègre dans une **tâche planifiée**, un **pipeline** ou un autre script ; il se **teste** plus facilement ; il ne contient **ni valeur codée en dur ni secret**.
+    Autres avantages : le script s'intègre dans une **tâche planifiée**, un **pipeline** ou un autre script ; il se **teste** plus facilement ; il ne contient **ni valeur codée en dur ni secret**.
 
----
+## Anatomie d'une ligne de commande
 
-## 3. Anatomie d'une ligne de commande
-
-```
+```sh
 python verif_disque.py  D:\  --critique 80  --avertissement 60
   │           │          │        │              │
   │           │          │        └─ option avec valeur
@@ -66,42 +62,38 @@ python verif_disque.py  D:\  --critique 80  --avertissement 60
 | **Indicateur** (*flag*) | Option **sans valeur** : sa simple présence active un comportement | `--supprimer` |
 | **Forme courte / longue** | `-n` ou `--nombre` : deux écritures de la même option | `-h` / `--help` |
 
-> **Convention** : sous Linux, on écrit `--option` (longue) et `-o` (courte). Certains outils Windows historiques utilisent `/option` (`robocopy /E`), mais **Python et `argparse` utilisent `-` et `--`** sur les deux systèmes.
+!!! infos "Convention"
+    Sous Linux, on écrit `--option` (longue) et `-o` (courte). Certains outils Windows historiques utilisent `/option` (`robocopy /E`), mais **Python et `argparse` utilisent `-` et `--`** sur les deux systèmes.
 
----
-
-## 4. Première approche : `sys.argv`
+## Première approche : `sys.argv`
 
 Python range tous les mots de la ligne de commande dans une liste, `sys.argv`. Le **premier élément est le nom du script**.
 
-```python
+```py linenums="1"
 import sys
 
 print(sys.argv)
 ```
 
-Lancement :
+!!! success "Lancement"
 
-| Windows (PowerShell) | Linux |
-|----------------------|-------|
-| `py args1.py a b "c d"` | `python3 args1.py a b "c d"` |
+    | Windows (PowerShell) | Linux |
+    |----------------------|-------|
+    | `py args1.py a b "c d"` | `python3 args1.py a b "c d"` |
 
-Résultat :
+    ```sh
+    ['args1.py', 'a', 'b', 'c d']
+    ```
 
-```
-['args1.py', 'a', 'b', 'c d']
-```
-
-**Observations**
-- C'est une **liste** de chaînes : un nombre `5` arrive sous la forme `"5"`.
-- Les guillemets servent à **regrouper** `c d` en un seul argument ; ils disparaissent dans la liste.
-- Sans argument : `['args1.py']`.
+!!! infos "Observations"
+    - C'est une **liste** de chaînes : un nombre `5` arrive sous la forme `"5"`.
+    - Les guillemets servent à **regrouper** `c d` en un seul argument ; ils disparaissent dans la liste.
+    - Sans argument : `['args1.py']`.
 
 ### Un script utilisable avec `sys.argv`
 
-```python
+```py linenums="1"
 import sys
-
 
 def main():
     if len(sys.argv) != 2:
@@ -127,22 +119,20 @@ Dès qu'on veut des options, on doit tout écrire soi-même :
 
 C'est long, répétitif et source de bugs. **`argparse` fait tout cela pour vous.**
 
----
-
-## 5. La solution : `argparse`
+## La solution : `argparse`
 
 `argparse` fait partie de la **bibliothèque standard** : rien à installer.
 
-### 5.1 Les 4 étapes
+### Les 4 étapes
 
 1. **Créer** un analyseur : `argparse.ArgumentParser(...)`
 2. **Déclarer** chaque argument : `add_argument(...)`
 3. **Lire** la ligne de commande : `parse_args()`
 4. **Utiliser** les valeurs : `args.nom`, `args.fois`…
 
-### 5.2 Premier exemple complet : `bonjour.py`
+### Premier exemple complet : `bonjour.py`
 
-```python
+```py linenums="1"
 import argparse
 
 
@@ -171,30 +161,30 @@ if __name__ == "__main__":
     raise SystemExit(main())
 ```
 
-**Lecture ligne par ligne**
+!!! sucess "Lecture ligne par ligne"
+    | Ligne | Rôle |
+    |-------|------|
+    | `ArgumentParser(description=...)` | Crée l'analyseur ; la description apparaît dans l'aide |
+    | `add_argument("nom", ...)` | Argument **positionnel**, obligatoire |
+    | `add_argument("--fois", type=int, default=1, ...)` | **Option** avec valeur ; `type=int` convertit et **refuse** un texte ; `default` est utilisé si l'option est absente |
+    | `add_argument("--fort", action="store_true")` | **Indicateur** : `True` si présent, `False` sinon |
+    | `parse_args()` | Lit `sys.argv`, vérifie, convertit, et retourne un objet `args` |
+    | `args.nom`, `args.fois`, `args.fort` | Les valeurs, accessibles par nom |
 
-| Ligne | Rôle |
-|-------|------|
-| `ArgumentParser(description=...)` | Crée l'analyseur ; la description apparaît dans l'aide |
-| `add_argument("nom", ...)` | Argument **positionnel**, obligatoire |
-| `add_argument("--fois", type=int, default=1, ...)` | **Option** avec valeur ; `type=int` convertit et **refuse** un texte ; `default` est utilisé si l'option est absente |
-| `add_argument("--fort", action="store_true")` | **Indicateur** : `True` si présent, `False` sinon |
-| `parse_args()` | Lit `sys.argv`, vérifie, convertit, et retourne un objet `args` |
-| `args.nom`, `args.fois`, `args.fort` | Les valeurs, accessibles par nom |
+### Ce que vous obtenez gratuitement
 
-### 5.3 Ce que vous obtenez gratuitement
-
-```
+```sh
 python bonjour.py Alice --fois 2 --fort
 ```
-```
+
+```sh
 BONJOUR ALICE !
 BONJOUR ALICE !
 ```
 
 Une aide automatique avec `--help` (ou `-h`) :
 
-```
+```sh
 usage: bonjour.py [-h] [--fois FOIS] [--fort] nom
 
 Dit bonjour
@@ -212,7 +202,7 @@ options:
 
 Des erreurs claires, **sans code à écrire** :
 
-```
+```sh
 python bonjour.py
 → bonjour.py: error: the following arguments are required: nom
 
@@ -222,15 +212,13 @@ python bonjour.py Alice --fois abc
 
 Dans les deux cas, le script **s'arrête avec le code de sortie 2**.
 
-### 5.4 L'ordre est libre pour les options
+### L'ordre est libre pour les options
 
 `python bonjour.py Alice --fois 3` et `python bonjour.py --fois 3 Alice` donnent le même résultat. Seul l'ordre des arguments **positionnels** entre eux compte.
 
-### 5.5 Le nom de l'option devient le nom de l'attribut
+### Le nom de l'option devient le nom de l'attribut
 
 Les tirets deviennent des soulignés : `--max-lignes` se lit `args.max_lignes`.
-
----
 
 ## 6. Les cas à connaître
 
@@ -249,7 +237,7 @@ Les tirets deviennent des soulignés : `--max-lignes` se lit `args.max_lignes`.
 
 ### Exemple avec `choices` : `taille_fichier.py`
 
-```python
+```py linenums="1"
 import argparse
 import sys
 from pathlib import Path
@@ -277,13 +265,13 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-Remarquez la **répartition des rôles** :
-- `argparse` vérifie la **forme** (unité autorisée, nombre entier…) ;
-- votre code vérifie le **fond** (le fichier existe-t-il ?).
+!!! success "Remarquez répartition des rôles"
+    - `argparse` vérifie la **forme** (unité autorisée, nombre entier…) ;
+    - votre code vérifie le **fond** (le fichier existe-t-il ?).
 
 ### Exemple avec `nargs="+"` : `liste_hotes.py`
 
-```python
+```py linenums="1"
 import argparse
 
 
@@ -303,14 +291,12 @@ if __name__ == "__main__":
 
 `python liste_hotes.py web01 web02 --prefixe srv-` affiche :
 
-```
+```sh
 1. srv-web01
 2. srv-web02
 ```
 
----
-
-## 7. Codes de sortie
+## Codes de sortie
 
 Tout programme termine avec un **code de sortie** : un entier lu par celui qui l'a lancé (un autre script, une tâche planifiée, un pipeline).
 
@@ -319,42 +305,35 @@ Tout programme termine avec un **code de sortie** : un entier lu par celui qui l
 | `0` | Succès |
 | Autre valeur | Échec ou situation particulière |
 
-**Le motif à retenir**
-
-```python
+```py linenums="1" title="Le motif à retenir"
 def main():
     ...
     return 0           # ou 1, 2, 3 selon la situation
-
 
 if __name__ == "__main__":
     sys.exit(main())   # transmet le code au système
 ```
 
-Lire le code après exécution :
+!!! tip "Lire le code après exécution"
+    | Windows (PowerShell) | Linux |
+    |----------------------|-------|
+    | `echo $LASTEXITCODE` | `echo $?` |
 
-| Windows (PowerShell) | Linux |
-|----------------------|-------|
-| `echo $LASTEXITCODE` | `echo $?` |
+!!! warning "Point d'attention"
+    `argparse` termine lui-même avec le code **2** quand les arguments sont invalides. Dans l'exercice E4.1 et le TP, nous donnons aussi un sens au code `2` (« critique »). Ce n'est pas bloquant, car une erreur d'utilisation s'accompagne d'un message explicite, mais c'est un bon sujet de discussion : plusieurs outils de supervision utilisent `0` = OK, `1` = avertissement, `2` = critique, `3` = inconnu.
 
-> **Point d'attention** : `argparse` termine lui-même avec le code **2** quand les arguments sont invalides. Dans l'exercice E4.1 et le TP, nous donnons aussi un sens au code `2` (« critique »). Ce n'est pas bloquant, car une erreur d'utilisation s'accompagne d'un message explicite, mais c'est un bon sujet de discussion : plusieurs outils de supervision utilisent `0` = OK, `1` = avertissement, `2` = critique, `3` = inconnu.
+## La structure type d'un script
 
----
-
-## 8. La structure type d'un script
-
-```python
+```py linenums="1"
 """Description courte du script (ce qu'il fait)."""
 import argparse
 import sys
 
 SEUIL_PAR_DEFAUT = 90            # 1. constantes
 
-
 def faire_le_travail(chemin, seuil):   # 2. fonctions (testables)
     """Docstring d'une ligne."""
     ...
-
 
 def analyser_arguments():              # 3. lecture des arguments
     """Lit les arguments de la ligne de commande."""
@@ -363,21 +342,18 @@ def analyser_arguments():              # 3. lecture des arguments
     parser.add_argument("--seuil", type=int, default=SEUIL_PAR_DEFAUT)
     return parser.parse_args()
 
-
 def main():                            # 4. orchestration
     """Point d'entrée : retourne le code de sortie."""
     args = analyser_arguments()
     ...
     return 0
 
-
 if __name__ == "__main__":             # 5. lancement
     sys.exit(main())
 ```
 
-**Pourquoi `if __name__ == "__main__"` ?** Quand le fichier est **lancé** directement, ce bloc s'exécute. Quand il est **importé** (par un test ou un autre script), il ne s'exécute pas : le fichier peut donc servir de bibliothèque sans lancer le programme.
-
----
+!!! infos "Pourquoi"
+    `if __name__ == "__main__"` ?** Quand le fichier est **lancé** directement, ce bloc s'exécute. Quand il est **importé** (par un test ou un autre script), il ne s'exécute pas : le fichier peut donc servir de bibliothèque sans lancer le programme.
 
 ## 9. Lancer un script avec des arguments : Windows et Linux
 
@@ -388,15 +364,13 @@ if __name__ == "__main__":             # 5. lancement
 | Code de sortie | `echo $LASTEXITCODE` | `echo $?` |
 | Aide | `py script.py --help` | `python3 script.py --help` |
 
-**Pièges fréquents**
-- **Espaces** : sans guillemets, `Mon dossier` devient **deux** arguments.
-- **Chemins Windows** : les `\` sont des caractères normaux dans une chaîne saisie sur la ligne de commande. Dans le code Python, en revanche, pensez au `\\` ou aux chaînes brutes `r"C:\dossier"`.
-- **Barre oblique inverse finale** : sous Windows, un chemin entre guillemets qui se termine par `\` (`"C:\dossier\"`) peut être mal interprété (le `\"` est lu comme un guillemet échappé). **À vérifier sur votre poste** ; le plus simple est d'écrire `"C:\dossier"` sans barre finale.
-- **Python choisi** : une fois l'environnement virtuel activé, `python` désigne le bon interpréteur.
+!!! warning "Pièges fréquents"
+    - **Espaces** : sans guillemets, `Mon dossier` devient **deux** arguments.
+    - **Chemins Windows** : les `\` sont des caractères normaux dans une chaîne saisie sur la ligne de commande. Dans le code Python, en revanche, pensez au `\\` ou aux chaînes brutes `r"C:\dossier"`.
+    - **Barre oblique inverse finale** : sous Windows, un chemin entre guillemets qui se termine par `\` (`"C:\dossier\"`) peut être mal interprété (le `\"` est lu comme un guillemet échappé). **À vérifier sur votre poste** ; le plus simple est d'écrire `"C:\dossier"` sans barre finale.
+    - **Python choisi** : une fois l'environnement virtuel activé, `python` désigne le bon interpréteur.
 
----
-
-## 10. Bonnes pratiques
+## Bonnes pratiques
 
 1. **Un nom d'option explicite** : `--critique` plutôt que `-c` seul ; ajoutez la forme courte seulement si elle est très courante.
 2. **Toujours un `help`** : c'est la documentation que l'utilisateur lira en premier.
@@ -410,7 +384,7 @@ if __name__ == "__main__":             # 5. lancement
 
 On peut fournir une liste à `parse_args` : le test n'a plus besoin de lancer un terminal.
 
-```python
+```py linenums="1"
 import argparse
 
 
@@ -425,7 +399,7 @@ def analyser_arguments(argv=None):
     return parser.parse_args(argv)
 ```
 
-```python
+```py linenums="1"
 import pytest
 
 from bonjour import analyser_arguments
@@ -450,9 +424,7 @@ def test_argument_manquant_quitte_avec_le_code_2():
     assert erreur.value.code == 2
 ```
 
----
-
-## 11. Mini-exercices préparatoires (avant E4.1)
+## Mini-exercices
 
 Ils sont **volontairement courts**. Faites-les dans l'ordre, dans votre dossier `exercices/`.
 
@@ -485,14 +457,11 @@ Ils sont **volontairement courts**. Faites-les dans l'ordre, dans votre dossier 
 ### Pont vers la suite
 Vous êtes prêts pour **E4.1** (`verif_disque.py`) et **E4.2** (`nettoyage_logs.py`). Vous y réutiliserez : argument positionnel facultatif (`nargs="?"`), options entières, indicateur `store_true`, codes de sortie.
 
----
+## Aide-mémoire
 
-## 12. Aide-mémoire
-
-```python
+```py linenums="1"
 import argparse
 import sys
-
 
 def analyser_arguments(argv=None):
     parser = argparse.ArgumentParser(description="Ce que fait le script")
@@ -503,12 +472,10 @@ def analyser_arguments(argv=None):
     parser.add_argument("--supprimer", action="store_true", help="indicateur")
     return parser.parse_args(argv)
 
-
 def main():
     args = analyser_arguments()
     ...
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
@@ -525,9 +492,7 @@ if __name__ == "__main__":
 | Lire la valeur | `args.x` (tirets → soulignés) |
 | Retourner un code | `return n` puis `sys.exit(main())` |
 
----
-
-## 13. Pour aller plus loin (facultatif)
+## Pour aller plus loin (facultatif)
 
 - `--version` : `parser.add_argument("--version", action="version", version="1.0")`.
 - **Sous-commandes** (`git commit`, `git push`) avec `add_subparsers` : un seul programme, plusieurs actions.
