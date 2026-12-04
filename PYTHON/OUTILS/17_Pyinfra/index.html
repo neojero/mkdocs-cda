@@ -1,0 +1,2560 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Automatisez vos serveurs avec PyInfra, outil Python idempotent et sans agent, intégrable aux workflows DevOps via des scripts déclaratifs.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/PYTHON/OUTILS/17_Pyinfra/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Infrastructure automatisée avec PyInfra - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#infrastructure-automatisee-avec-pyinfra" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Infrastructure automatisée avec PyInfra
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lancer des commandes système
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/2_POO_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/3_POO_avance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO avancée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/4_decorateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les décorateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/5_generateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les générateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/6_context_managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le contexte manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/7_exceptions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/8_le_fonctionnel_utile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fonctionnel utile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-cles-de-pyinfra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts clés de PyInfra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation-de-pyinfra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation de PyInfra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#premiers-pas-avec-pyinfra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Premiers pas avec PyInfra
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Premiers pas avec PyInfra">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creation-dun-inventaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Création d'un inventaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilisation-des-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisation des opérations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arguments-globaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arguments Globaux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creer-un-deploiement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un déploiement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simuler-un-deploiement-avec-dry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simuler un déploiement avec --dry
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#syntaxe-avancee-de-pyinfra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe Avancée de PyInfra
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syntaxe Avancée de PyInfra">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arguments-globaux_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arguments Globaux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lobjet-host-et-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L’objet host et inventory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operations-conditionnelles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opérations conditionnelles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inclusion-de-fichiers-multiples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inclusion de fichiers multiples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objet-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objet config
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structure-dun-projet-pyinfra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure d’un projet PyInfra
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structure d’un projet PyInfra">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arborescence-minimale-conseillee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arborescence minimale conseillée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inventaires-fichiers-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inventaires : fichiers Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#group_data-variables-par-groupe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        group_data : variables par groupe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hierarchie-des-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hiérarchie des données
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparaison-avec-ansible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparaison avec Ansible
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-pyinfra-en-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ : pyinfra en Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="infrastructure-automatisee-avec-pyinfra">Infrastructure automatisée avec PyInfra</h1>
+<p><img alt="Photo de Stéphane Robert" src="/stephane-robert-avatar.png" /></p>
+<p><a href="/docs/equipe/">Stéphane Robert </a>DevOps Engineer</p>
+<p>Publié le 9 juillet 2025</p>
+<p>Glossaire : activé</p>
+<p>65 min de lecture</p>
+<p><img alt="logo PyInfra" src="/_astro/logo_pyinfra.DiMusIPS_2kd7Hv.webp" /></p>
+<p><strong>PyInfra est un outil d’automation d’infrastructure écrit en <a href="/docs/developper/programmation/python/">Python</a>, conçu pour gérer des serveurs via SSH de manière simple, rapide et idempotente. Contrairement à des solutions comme Ansible qui utilisent <a href="/docs/developper/autres-langages/yaml/">YAML</a>, PyInfra propose une approche déclarative en Python, permettant une meilleure intégration dans des workflows <a href="/docs/devops/fondamentaux/">DevOps</a> existants. Il s'adresse à ceux qui veulent automatiser le déploiement, la configuration et la gestion de serveurs sans agents, avec une syntaxe claire et des performances optimisées.</strong></p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Comprendre</strong> le modèle de pyinfra : opérations idempotentes et inventaire.</li>
+<li><strong>Installer</strong> pyinfra et écrire un premier fichier de déploiement.</li>
+<li><strong>Utiliser</strong> les opérations (<code>apt</code>, <code>files</code>, <code>systemd</code>, <code>server</code>).</li>
+<li><strong>Cibler</strong> un inventaire d'hôtes distants via SSH.</li>
+<li><strong>Vérifier</strong> un déploiement avec le mode <code>--dry</code>.</li>
+</ul>
+<h2 id="concepts-cles-de-pyinfra">Concepts clés de PyInfra</h2>
+<p>Section intitulée « Concepts clés de PyInfra »</p>
+<p><strong>PyInfra</strong> repose sur une architecture modulaire et une approche déclarative pour gérer des serveurs à distance. Son fonctionnement s’articule autour de plusieurs concepts fondamentaux : <strong>l’inventaire</strong>, les <strong>opérations</strong>, les <strong>facts</strong> et les <strong>connecteurs</strong>. Ces éléments permettent de modéliser une infrastructure de manière structurée tout en garantissant l’<strong>idempotence</strong> des actions.</p>
+<ul>
+<li><strong>Inventaire</strong> : L’<strong>inventaire</strong> est au cœur de <strong>PyInfra</strong>. Il définit les hôtes que l’on souhaite gérer, qu’il s’agisse de serveurs physiques, virtuels, conteneurs ou autres. Cet inventaire peut être statique (fichier texte ou Python) ou dynamique (généré à partir d’une API ou d’un script). Il permet aussi de regrouper les hôtes par environnement ou rôle, facilitant la réutilisation des configurations. Chaque hôte peut contenir des <strong>données spécifiques</strong> (comme des variables d’environnement ou des secrets), ce qui permet de personnaliser les opérations en fonction du contexte.</li>
+<li><strong>Opérations</strong> : Les <strong>opérations</strong> sont les actions exécutées sur les hôtes, comme installer un paquet, modifier un fichier, ou créer un utilisateur. Elles sont déclarées de manière <strong>déclarative</strong>, c’est-à-dire que l’on décrit l’état désiré plutôt que les étapes pour y arriver. Chaque opération est conçue pour être <strong>idempotente</strong> : elle ne modifie le système que si nécessaire. Cela permet d’exécuter plusieurs fois un même déploiement sans provoquer d’effets secondaires.</li>
+<li><strong>Facts</strong> : Les <strong>facts</strong> sont des données collectées depuis les hôtes avant l’exécution des opérations. Par exemple, la version d’un paquet, le type de distribution <a href="/docs/admin-serveurs/linux/">Linux</a>, ou la présence d’un fichier. Ces informations permettent d’adapter dynamiquement les actions à l’état réel du système distant. <strong>PyInfra</strong> fournit une collection de facts intégrés, mais il est également possible d’en définir sur mesure, pour des besoins spécifiques.</li>
+<li><strong>Connecteurs</strong> : <strong>PyInfra</strong> fonctionne sans agent installé sur les machines gérées. Il utilise des <strong>connecteurs</strong> pour interagir avec elles. Le plus courant est le <strong>connecteur SSH</strong>, qui permet de piloter n’importe quel serveur disposant d’un accès SSH. D’autres connecteurs existent, comme ceux pour <strong><a href="/docs/conteneurs/moteurs-conteneurs/docker/">Docker</a></strong> ou <strong>Chroot</strong>, élargissant les possibilités à d’autres types d’environnements.</li>
+</ul>
+<p>Section intitulée « Comment fonctionne PyInfra ? »</p>
+<p><strong>PyInfra</strong> utilise des connecteurs pour se connecter aux hôtes et exécuter des commandes déclarées dans des fichiers Python. Il suit un processus en plusieurs étapes :</p>
+<ol>
+<li><strong>Chargement de l’inventaire</strong> : <strong>PyInfra</strong> charge l’inventaire défini dans un fichier Python, qui peut contenir des groupes d’hôtes et des données spécifiques.</li>
+<li><strong>Collecte des facts</strong> : Avant d’exécuter les opérations, <strong>PyInfra</strong> collecte les facts de chaque hôte. Cela permet de connaître l’état actuel du système et d’adapter les actions en conséquence.</li>
+<li><strong>Exécution des opérations</strong> : Les opérations sont exécutées de manière déclarative. <strong>PyInfra</strong> compare l’état actuel du système avec l’état désiré défini dans les opérations. Si l’état est déjà conforme, aucune action n’est effectuée. Sinon, les modifications nécessaires sont appliquées.</li>
+<li><strong>Affichage des résultats</strong> : Après l’exécution, <strong>PyInfra</strong> affiche un résumé des actions effectuées, indiquant les changements appliqués et ceux qui n’ont pas nécessité de modifications. Cela permet de suivre l’évolution de l’infrastructure et de vérifier que les opérations ont été appliquées correctement.</li>
+</ol>
+<h2 id="installation-de-pyinfra">Installation de PyInfra</h2>
+<p>Section intitulée « Installation de PyInfra »</p>
+<p>L’installation de <strong>PyInfra</strong> est simple et rapide grâce à sa distribution via <strong>pip</strong>. Il peut être installé globalement, dans un environnement virtuel, ou via <strong><a href="/docs/developper/programmation/python/pipx/">pipx</a></strong> pour un usage isolé sans perturber les dépendances du système.</p>
+<p>L’utilisation de <strong>pipx</strong> est particulièrement adaptée pour les outils en ligne de commande Python. Elle permet d’installer <strong>PyInfra</strong> dans un environnement isolé tout en gardant la commande disponible globalement.</p>
+<ol>
+<li>Installer <code>pipx</code> (si ce n’est pas déjà fait) :</li>
+</ol>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3 -m pip install --user pipx
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python3 -m pipx ensurepath
+</span></code></pre></div>
+<ol>
+<li>Installer <code>pyinfra</code> avec <code>pipx</code> :</li>
+</ol>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pipx install pyinfra
+</span></code></pre></div>
+<ol>
+<li>Vérifier l’installation :</li>
+</ol>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pyinfra --version
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pyinfra: v3.9.2
+</span></code></pre></div>
+<p>Cette méthode assure une séparation propre entre les outils et les bibliothèques Python du système, ce qui évite les conflits de dépendances.</p>
+<h2 id="premiers-pas-avec-pyinfra">Premiers pas avec PyInfra</h2>
+<p>Section intitulée « Premiers pas avec PyInfra »</p>
+<p><strong>PyInfra</strong> est conçu pour être simple à prendre en main, même pour ceux qui n’ont pas d’expérience préalable en automation d’infrastructure. Voici les étapes pour commencer à utiliser <strong>PyInfra</strong> efficacement.</p>
+<h3 id="creation-dun-inventaire">Création d'un inventaire</h3>
+<p>Section intitulée « Création d'un inventaire »</p>
+<p>Un <strong>inventaire</strong> est un fichier Python qui liste les hôtes à gérer. Il peut être statique (une liste d’adresses IP ou de noms de domaine) ou dynamique (généré par un script ou une API). Voici un exemple d’inventaire statique :</p>
+<p>inventory.py</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>my_hosts = [
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    "my-server.net",
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    "@docker/ubuntu:18.04",  # Conteneur Docker
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    "@local",                # Machine locale
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>]
+</span></code></pre></div>
+<p>Cet inventaire peut être utilisé pour exécuter des commandes ou des opérations sur les hôtes listés. Les hôtes peuvent être regroupés par environnement ou par rôle, facilitant ainsi la gestion de configurations complexes. Nous verrons plus loin comment structurer les inventaires pour différents environnements.</p>
+<p>Vous remarquerez que les hôtes peuvent être désignés par leur nom de domaine, leur adresse IP, ou par des alias comme <code>@docker/ubuntu:18.04</code> pour indiquer un conteneur Docker ou <code>@local</code> pour la machine locale. Ces alias utilisent des connecteurs spécifiques pour interagir avec les cibles. Parmi les connecteurs disponibles, on trouve :</p>
+<ul>
+<li><strong>@ssh</strong> : pour les serveurs distants accessibles via SSH.</li>
+<li><strong>@docker</strong> : pour les conteneurs Docker.</li>
+<li><strong>@local</strong> : pour exécuter des commandes sur la machine locale.</li>
+<li><strong>@terraform</strong> : pour exécuter des commandes dans un environnement Terraform.</li>
+<li><strong>@<a href="/docs/infra-as-code/provisionnement/vagrant/">vagrant</a></strong> : pour les machines virtuelles gérées par Vagrant.</li>
+</ul>
+<p>Il est possible d'écrire son propre connecteur pour des besoins spécifiques, mais les connecteurs fournis couvrent déjà la plupart des cas d'usage courants.</p>
+<p>Section intitulée « Exécution de commandes simples (ad-hoc) »</p>
+<p>Pour exécuter des commandes simples sur des hôtes distants, <strong>PyInfra</strong> propose la commande <code>exec</code>.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pyinfra INVENTAIRE exec -- commande
+</span></code></pre></div>
+<p>Elle permet d’envoyer des commandes shell à un ou plusieurs hôtes définis dans un inventaire. Voici quelques exemples :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a># Exemple : via SSH
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>pyinfra my-server.net exec -- echo "hello world"
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a># Exemple : dans un conteneur Docker
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>pyinfra @docker/ubuntu:18.04 exec -- echo "hello world"
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a># Exemple : sur la machine locale
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>pyinfra @local exec -- echo "hello world"
+</span></code></pre></div>
+<p>Cette méthode utilise le connecteur <strong>SSH</strong>, <strong>Docker</strong> ou <strong>local</strong> selon la cible et affiche le résultat en temps réel.</p>
+<h3 id="utilisation-des-operations">Utilisation des opérations</h3>
+<p>Section intitulée « Utilisation des opérations »</p>
+<p>Les <strong>opérations</strong> sont le cœur de <strong>PyInfra</strong>. Elles permettent de déclarer des actions à exécuter sur les hôtes, comme installer des paquets, modifier des fichiers, ou gérer des utilisateurs. Contrairement aux commandes ad-hoc, les opérations sont déclaratives et idempotentes, ce qui signifie qu’elles ne modifient l’état du système que si nécessaire.</p>
+<p>Voici un exemple d’opération pour installer un paquet avec <strong>PyInfra</strong> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a># Installer le paquet vim sur une machine distante
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>pyinfra dev apt.packages vim _sudo=True
+</span></code></pre></div>
+<p>Dans cet exemple, <code>dev</code> est l’hôte défini dans l’inventaire, <code>apt.packages</code> est l’opération pour gérer les paquets sur les systèmes basés sur Debian/Ubuntu, et <code>_sudo=True</code> indique que l’opération doit être exécutée avec des privilèges élevés (<a href="/docs/admin-serveurs/linux/securiser/sudo/">sudo</a>).</p>
+<p>A la première exécution, <strong>PyInfra</strong> va installer le paquet <code>vim</code> si nécessaire. Si le paquet est déjà installé, l’opération ne fera rien, ce qui garantit l’idempotence.</p>
+<p>Il existe de nombreuses opérations prédéfinies pour gérer les paquets, les utilisateurs, les fichiers, les services, etc.</p>
+<p>Vous pouvez consulter les opérations disponibles dans la <a href="https://docs.pyinfra.com/en/3.x/operations.html">documentation officielle de PyInfra</a>.</p>
+<h3 id="arguments-globaux">Arguments Globaux</h3>
+<p>Section intitulée « Arguments Globaux »</p>
+<p><strong>PyInfra</strong> propose plusieurs arguments globaux pour personnaliser le comportement des opérations :</p>
+<ul>
+<li><code>--sudo</code> : exécute les opérations avec des privilèges élevés (sudo).</li>
+<li><code>--data</code> : permet de passer des données supplémentaires aux opérations.</li>
+<li><code>--chdir</code> : change le répertoire de travail avant d’exécuter les opérations.</li>
+<li><code>--group-data</code> : spécifie un répertoire contenant des données de groupe supplémentaires.</li>
+</ul>
+<p>Ces arguments peuvent être combinés pour adapter le comportement des opérations à vos besoins spécifiques. Par exemple, pour exécuter des opérations avec sudo et passer des données personnalisées :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pyinfra inventory.py deploy.py --sudo --data key=value
+</span></code></pre></div>
+<h3 id="creer-un-deploiement">Créer un déploiement</h3>
+<p>Section intitulée « Créer un déploiement »</p>
+<p>Un <strong>deploy</strong> regroupe inventaires et opérations dans des fichiers Python pour être versionné et réutilisé :</p>
+<p>inventory.py</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>my_hosts = ["dev"]
+</span></code></pre></div>
+<p>deploy.py</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>from pyinfra.operations import apt
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>apt.packages(
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    name="Installer le paquet vim",
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    packages=["vim"],
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    _sudo=True,
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>)
+</span></code></pre></div>
+<p>Exécution :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>pyinfra inventory.py deploy.py
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>--&gt; Loading config...
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>--&gt; Loading inventory...
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>--&gt; Connecting to hosts...
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    [dev] Connected
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>--&gt; Preparing operation files...
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    Loading: deploy.py
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    [dev] Ready: deploy.py
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>--&gt; Detected changes:
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    Operation                 Change   Conditional Change
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>    Installer le paquet vim   -        -
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>    Detected changes may not include every change pyinfra will execute.
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>    Hidden side effects of operations may alter behaviour of future operations,
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>    this will be shown in the results. The remote state will always be updated
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>    to reflect the state defined by the input operations.
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>    Detected changes displayed above, skip this step with -y
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>--&gt; Beginning operation run...
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a>--&gt; Starting operation: Installer le paquet vim
+</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a>    [dev] No changes
+</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a>
+</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a>--&gt; Results:
+</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a>    Operation                 Hosts   Success   Error   No Change
+</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>    Installer le paquet vim   1       -         -       1
+</span><span id="__span-10-30"><a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a>    Grand total               1       -         -       1
+</span><span id="__span-10-31"><a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a>
+</span><span id="__span-10-32"><a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a>--&gt; Disconnecting from hosts...
+</span></code></pre></div>
+<p>Cette approche, similaire à un playbook Ansible, facilite la maintenance et le partage de vos procédures.</p>
+<p>Si vous souhaitez désinstaller un paquet, vous pouvez utiliser l’option <code>present=False</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>apt.packages(
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    name="Désinstaller le paquet vim",
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    packages=["vim"],
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    present=False,
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>)
+</span></code></pre></div>
+<p>Chaque opération possède différents arguments pour personnaliser son comportement, comme <code>mode</code> pour définir les permissions d’un fichier. Référez-vous à la <a href="https://docs.pyinfra.com/en/3.x/operations.html">documentation officielle de PyInfra</a> pour une liste complète des opérations et de leurs arguments.</p>
+<h3 id="simuler-un-deploiement-avec-dry">Simuler un déploiement avec <code>--dry</code></h3>
+<p>Section intitulée « Simuler un déploiement avec --dry »</p>
+<p>Avant d’appliquer réellement un déploiement, le mode <strong><code>--dry</code></strong> montre ce que <strong>PyInfra</strong> ferait sans rien modifier sur les hôtes. C’est le réflexe à adopter avant toute exécution en production :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pyinfra inventory.py deploy.py --dry
+</span></code></pre></div>
+<p><strong>PyInfra</strong> collecte les <strong>facts</strong>, compare l’état réel à l’état désiré et affiche les <strong>changements détectés</strong>, mais n’exécute aucune opération. La ligne de résultats distingue les opérations qui <strong>modifieraient</strong> le système de celles qui ne changeraient rien :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>--&gt; Beginning operation run...
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>--&gt; Starting operation: Installer le paquet vim
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    [dev] Would install packages: vim
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>--&gt; Results:
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    Operation                 Hosts   Success   Error   No Change
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    Installer le paquet vim   1       1         -       -
+</span></code></pre></div>
+<p>Une fois la simulation validée, relancez la même commande sans <code>--dry</code> pour appliquer réellement les changements.</p>
+<h2 id="syntaxe-avancee-de-pyinfra">Syntaxe Avancée de PyInfra</h2>
+<p>Section intitulée « Syntaxe Avancée de PyInfra »</p>
+<p>Pour aller plus loin, explorons les mécanismes avancés de <strong>PyInfra</strong> qui offrent un contrôle précis sur le déroulement des <strong>opérations</strong> et la gestion de l’<strong>inventaire</strong>.</p>
+<h3 id="arguments-globaux_1">Arguments Globaux</h3>
+<p>Section intitulée « Arguments Globaux »</p>
+<p><strong>PyInfra</strong> propose plusieurs arguments globaux pour personnaliser le comportement d'une opération.</p>
+<ul>
+<li><code>_sudo</code> : exécute les opérations avec des privilèges élevés (sudo).</li>
+<li><code>_sudo_user</code> : spécifie un utilisateur pour sudo.</li>
+<li><code>_chdir</code> : change le répertoire de travail avant d’exécuter les opérations.</li>
+<li><code>_env</code> : permet de passer des variables d’environnement aux opérations.</li>
+<li><code>_timeout</code> : spécifie un délai d’attente pour les opérations.</li>
+<li><code>_ignore_errors</code> : ignore les erreurs lors de l’exécution des opérations.</li>
+<li><code>_if</code> : conditionne l’exécution d’une opération en fonction du résultat d’une autre opération.</li>
+</ul>
+<p>Ces arguments peuvent être combinés pour adapter le comportement des opérations à vos besoins spécifiques. Par exemple, pour exécuter des opérations avec sudo et passer des données personnalisées :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>server.user(
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    name="Create pyinfra user using sudo",
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    user="pyinfra",
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    _sudo=True,
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    _sudo_password="my-secret-password",
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>)
+</span></code></pre></div>
+<p>Pour plus de détails sur les arguments globaux, consultez la <a href="https://docs.pyinfra.com/en/3.x/arguments.html">documentation officielle de PyInfra</a>.</p>
+<h3 id="lobjet-host-et-inventory">L’objet <code>host</code> et <code>inventory</code></h3>
+<p>Section intitulée « L’objet host et inventory »</p>
+<p>Comment récupérer des données dynamiques ? Grâce à l’<strong>objet</strong> <code>host</code>, vous pouvez interroger :</p>
+<ul>
+<li><code>host.name</code> et <code>host.groups</code> pour cibler des machines précises</li>
+<li><code>host.data</code> pour accéder aux <strong>variables d’inventaire</strong></li>
+<li><code>host.get_fact(...)</code> pour obtenir des <strong>facts</strong> (distribution, version, etc.)</li>
+</ul>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>from pyinfra import host, inventory
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>from pyinfra.facts.server import LinuxName
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>from pyinfra.operations import apt
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>if host.get_fact(LinuxName) == "Ubuntu":
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    apt.update(
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>        name="Mettre à jour les paquets sur Ubuntu",
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>        _sudo=True,
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    )
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>    apt.upgrade(
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>        name="Mettre à niveau les paquets sur Ubuntu",
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>        _sudo=True,
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>    )
+</span></code></pre></div>
+<p>Pour plus d’informations sur les facts disponibles, consultez la <a href="https://docs.pyinfra.com/en/3.x/facts.html">documentation officielle de PyInfra</a>.</p>
+<p>De son côté, l’<strong>objet</strong> <code>inventory</code> facilite l’accès aux autres hôtes, idéal pour générer des configurations croisées.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>from pyinfra import inventory
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>from pyinfra.operations import server
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a># Créer un utilisateur sur tous les hôtes du groupe "web"
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>for host in inventory.get_group("web"):
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    server.user(
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>        name="Créer l'utilisateur web sur {}".format(host.name),
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>        user="web",
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        shell="/bin/bash",
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>        home="/home/web",
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>        _sudo=True,
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>    )
+</span></code></pre></div>
+<h3 id="operations-conditionnelles">Opérations conditionnelles</h3>
+<p>Section intitulée « Opérations conditionnelles »</p>
+<p>Les <strong>opérations conditionnelles</strong> permettent de n’exécuter une action que si certaines conditions sont remplies. Par exemple, vous pouvez conditionner l’exécution d’une opération en fonction du résultat d’une autre opération.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>from pyinfra import host
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>from pyinfra.operations import server, files
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>template = files.template(
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    name="Déployer le fichier de configuration",
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    src="templates/myapp.conf.j2",
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    dest="/etc/myapp/myapp.conf",
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    mode="644",
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>    user="root",
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>    group="root",
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>    _sudo=True,
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>)
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>server.service(
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>    name="Redémarrer le service si le fichier a changé",
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>    service="myapp",
+</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>    _if=template.did_change,
+</span><span id="__span-17-18"><a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>    _sudo=True,
+</span><span id="__span-17-19"><a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>)
+</span></code></pre></div>
+<p>Dans cet exemple, le service <code>myapp</code> ne sera redémarré que si le fichier de configuration a été modifié par l’opération <code>files.template</code>. Cela permet d’éviter des redémarrages inutiles et de gagner du temps lors des déploiements.</p>
+<h3 id="inclusion-de-fichiers-multiples">Inclusion de fichiers multiples</h3>
+<p>Section intitulée « Inclusion de fichiers multiples »</p>
+<p>Pour un déploiement modulaire, <code>local.include</code> permet d’importer d’autres scripts <strong>pyinfra</strong> et de leur passer des données via l’argument <code>data</code>. Cela facilite les <strong>rôles</strong> et les <strong>tâches</strong> partagées :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>from pyinfra import local
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>local.include("tasks/setup_db.py", data={"db_user": "app"})
+</span></code></pre></div>
+<h3 id="objet-config">Objet <code>config</code></h3>
+<p>Section intitulée « Objet config »</p>
+<p>Enfin, l’<strong>objet</strong> <code>config</code> offre des <strong>defaults globaux</strong> pour toutes les opérations du deploy :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>from pyinfra import config
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>config.SUDO = True
+</span></code></pre></div>
+<p>Tous les appels suivants utiliseront sudo par défaut et vérifieront la version de <strong>pyinfra</strong> exigée.</p>
+<h2 id="structure-dun-projet-pyinfra">Structure d’un projet PyInfra</h2>
+<p>Section intitulée « Structure d’un projet PyInfra »</p>
+<p>Un projet <strong>PyInfra</strong> se compose de quelques fichiers et répertoires bien identifiés ; leur agencement conditionne la façon dont l’outil charge les cibles, les variables et les opérations.</p>
+<h3 id="arborescence-minimale-conseillee">Arborescence minimale conseillée</h3>
+<p>Section intitulée « Arborescence minimale conseillée »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>proj_PyInfra/
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>├─ deploy.py            # scénario principal (opérations)
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>├─ inventories/
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>│  ├─ production.py     # inventaire statique ou dynamique
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>│  └─ staging.py
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>└─ group_data/
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>   ├─ all.py            # variables communes
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>   ├─ production.py     # données propres à l’environnement de production
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>   └─ staging.py        # données propres à l’environnement de staging
+</span></code></pre></div>
+<p>Cet exemple, repris de la documentation officielle, illustre la séparation entre <strong>inventaires</strong> et <strong>données de groupe</strong> pour plusieurs environnements ; chaque fichier d’inventaire devient automatiquement un groupe du même nom ( <code>production</code>, <code>staging</code> ) en plus du groupe spécial <strong>all</strong> qui englobe toutes les machines.</p>
+<h3 id="inventaires-fichiers-python">Inventaires : fichiers Python</h3>
+<p>Section intitulée « Inventaires : fichiers Python »</p>
+<ul>
+<li>Les fichiers d’inventaire sont des scripts Python qui définissent les hôtes à gérer.</li>
+<li>Ils sont placés dans le répertoire <code>inventories/</code> et peuvent être nommés comme <code>production.py</code>, <code>staging.py</code>, etc.</li>
+<li>Chaque fichier d’inventaire peut contenir des groupes d’hôtes, des variables spécifiques, et des données d’environnement.</li>
+<li>Il est possible de spécifier un inventaire différent avec l’option <code>--inventory</code> ou <code>-i</code></li>
+</ul>
+<h3 id="group_data-variables-par-groupe">group_data : variables par groupe</h3>
+<p>Section intitulée « group_data : variables par groupe »</p>
+<ul>
+<li>Tout fichier <code>group_data/&lt;nom_du_groupe&gt;.py</code> expose des variables accessibles via <code>host.data</code> dans les opérations.</li>
+<li>Le répertoire <code>group_data</code> est résolu relativement au répertoire courant ; il peut être déplacé avec l’option <code>--group-data</code> ou <code>--chdir</code>.</li>
+</ul>
+<h3 id="hierarchie-des-donnees">Hiérarchie des données</h3>
+<p>Section intitulée « Hiérarchie des données »</p>
+<p>Lorsqu’une clé est définie à plusieurs niveaux, PyInfra applique cette priorité (de la plus forte à la plus faible) :</p>
+<ol>
+<li><strong>Override</strong> fourni en ligne de commande (<code>--data key=value</code>)</li>
+<li><strong>host_data</strong> dans l’inventaire</li>
+<li><strong>group_data</strong> normaux</li>
+<li><strong>all.py</strong> (valeurs par défaut)</li>
+</ol>
+<p>Ainsi, une même variable peut être définie globalement puis surchargée finement par environnement ou par hôte.</p>
+<h2 id="comparaison-avec-ansible">Comparaison avec Ansible</h2>
+<p>Section intitulée « Comparaison avec Ansible »</p>
+<p><strong>PyInfra</strong> et <strong>Ansible</strong> répondent au même besoin (automatiser la configuration de serveurs sans agent), mais avec des philosophies différentes. Le tableau ci-dessous compare les deux outils sur les critères qui pèsent le plus au moment du choix : le <strong>langage</strong>, la <strong>performance</strong>, la <strong>transparence</strong> et l’<strong>écosystème</strong>. Retenez la logique générale : <strong>Ansible</strong> privilégie la lisibilité du YAML et la richesse de son catalogue de modules, là où <strong>PyInfra</strong> mise sur la puissance de <strong>Python</strong> et la rapidité d’exécution.</p>
+<ul>
+<li>
+<p><strong>Langage et flexibilité</strong></p>
+</li>
+<li>
+<p>pyinfra : tout l’<strong>inventaire</strong> et les <strong>opérations</strong> sont écrits en <strong>Python</strong>, permettant d’intégrer boucles, conditions et fonctions complexes au besoin.</p>
+</li>
+<li>
+<p>Ansible : playbooks en <strong>YAML</strong> enrichis de <strong>Jinja2</strong>, plus accessible pour les débutants mais moins souple dès qu’il faut gérer de la logique avancée.</p>
+</li>
+<li>
+<p><strong>Performance</strong></p>
+</li>
+<li>
+<p>pyinfra exécute les commandes shell en parallèle, sans couche JSON intermédiaire, et ne modifie l’hôte que si nécessaire (idempotence).</p>
+</li>
+<li>
+<p><strong>Transparence et débogage</strong></p>
+</li>
+<li>
+<p>pyinfra affiche en <strong>temps réel</strong> la sortie des commandes et propose un diff avant/après chaque opération.</p>
+</li>
+<li>
+<p>Ansible passe par des modules encapsulés et un échange JSON, rendant parfois le débogage moins direct</p>
+</li>
+<li>
+<p><strong>Modèle déclaratif vs impératif</strong></p>
+</li>
+<li>
+<p>Ansible impose un modèle <strong>strictement déclaratif</strong> (playbooks YAML).</p>
+</li>
+<li>
+<p>pyinfra reste déclaratif pour la plupart des opérations, mais autorise l’insertion de code Python impératif (via <code>host.get_fact</code>, callbacks, etc.) pour les cas complexes</p>
+</li>
+<li>
+<p><strong>Inventaire et variables</strong></p>
+</li>
+<li>
+<p>pyinfra : inventaire en Python (listes/tuples), enrichi par <code>host_data</code> et <code>group_data</code> pour définir variables et secrets.</p>
+</li>
+<li>
+<p>Ansible : inventaire en INI ou YAML, variables réparties dans les répertoires <code>group_vars/</code> et <code>host_vars/</code></p>
+</li>
+<li>
+<p><strong>Écosystème et modules</strong></p>
+</li>
+<li>
+<p>Ansible dispose de milliers de modules officiels (<code>ansible-doc -l</code>) couvrant une large gamme de cas d’usage.</p>
+</li>
+<li>pyinfra s’appuie sur ses <strong>operations</strong> Python et la richesse de l’écosystème des packages Python pour étendre ses fonctionnalités</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>Section intitulée « Conclusion »</p>
+<p>Comparé à <a href="/docs/developper/programmation/python/fabric/"><strong>Fabric</strong></a>, PyInfra offre une approche plus moderne et performante pour l’automatisation d’infrastructure, tout en restant accessible aux développeurs Python. Contrairement à Fabric, les modules Pyinfra garantissent l’idempotence.</p>
+<p><strong>PyInfra</strong> est donc un outil puissant et flexible pour l’automatisation d’infrastructure écrit en Python. Sa syntaxe claire et sa capacité à gérer des opérations idempotentes en font un choix idéal pour les équipes DevOps qui cherchent à simplifier la gestion de leurs serveurs.</p>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li><strong>pyinfra</strong> automatise la configuration de serveurs via <strong>SSH</strong>, en <strong>pur Python</strong>.</li>
+<li>On déclare des <strong>opérations</strong> idempotentes ; pyinfra n'applique que ce qui <strong>diffère</strong>.</li>
+<li>La commande <code>pyinfra &lt;inventaire&gt; &lt;deploy.py&gt;</code> lance le déploiement.</li>
+<li><strong><code>--dry</code></strong> simule sans rien modifier : le réflexe avant toute exécution réelle.</li>
+<li>Alternative en <strong>Python</strong> à Ansible (YAML) ; réputé plus <strong>rapide</strong>, écosystème plus restreint.</li>
+</ul>
+<h2 id="faq-pyinfra-en-python">FAQ : pyinfra en Python</h2>
+<p>Section intitulée « FAQ : pyinfra en Python »</p>
+<p>Qu'est-ce que pyinfra et à quoi ça sert ?</p>
+<p>pyinfra est un outil Python d'automatisation d'infrastructure : il exécute des opérations sur des serveurs distants via SSH, à partir de code Python. On déclare l'état voulu (paquets, fichiers, services) et pyinfra applique seulement ce qui diffère. Il est réputé très rapide.</p>
+<p>Comment lancer un déploiement pyinfra ?</p>
+<p>Utilisez la commande pyinfra en indiquant l'inventaire (des hôtes ou un fichier) puis le fichier de deploy : pyinfra serveur.example.com deploy.py. pyinfra se connecte en SSH, calcule les changements et les applique. L'option --dry montre ce qui serait fait sans rien modifier.</p>
+<p>Quelle différence entre pyinfra et Ansible ?</p>
+<p>Les deux automatisent la configuration via SSH, de façon idempotente. Ansible s'écrit en YAML, pyinfra en Python, avec toute la puissance du langage. pyinfra est souvent plus rapide ; Ansible a un écosystème de modules bien plus vaste et mature.</p>
+<p>Comment tester un déploiement pyinfra sans rien casser ?</p>
+<p>Lancez la commande avec l'option --dry : pyinfra applique son moteur d'idempotence pour calculer les changements, mais ne les exécute pas. Vous voyez la liste des opérations qui seraient faites. C'est le réflexe à avoir avant tout déploiement réel, surtout en production.</p>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

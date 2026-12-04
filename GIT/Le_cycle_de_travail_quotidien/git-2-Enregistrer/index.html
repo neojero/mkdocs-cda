@@ -1,0 +1,2629 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apprenez le cycle de travail Git : git status, git add, git diff, git commit et .gitignore, avec des exemples à reproduire sur votre dépôt.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-2-Enregistrer/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Enregistrer des modifications avec Git : add, commit, status - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#enregistrer-des-modifications-avec-git-add-commit-status" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Enregistrer des modifications avec Git : add, commit, status
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lancer des commandes système
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/2_POO_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/3_POO_avance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO avancée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/4_decorateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les décorateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/5_generateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les générateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/6_context_managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le contexte manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/7_exceptions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/8_le_fonctionnel_utile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fonctionnel utile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-cycle-de-vie-des-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le cycle de vie des fichiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifier-letat-avec-git-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier l'état avec git status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#indexer-des-fichiers-avec-git-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indexer des fichiers avec git add
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Indexer des fichiers avec git add">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-un-fichier-specifique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter un fichier spécifique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-plusieurs-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter plusieurs fichiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-tous-les-fichiers-modifies-et-non-suivis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter tous les fichiers modifiés et non suivis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-se-passe-t-il-si-vous-modifiez-un-fichier-apres-git-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Que se passe-t-il si vous modifiez un fichier après git add ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-des-parties-dun-fichier-staging-interactif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter des parties d'un fichier (staging interactif)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspecter-les-differences-avec-git-diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspecter les différences avec git diff
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inspecter les différences avec git diff">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#voir-les-modifications-non-indexees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voir les modifications non indexées
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#voir-les-modifications-indexees-pretes-a-committer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voir les modifications indexées (prêtes à committer)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resume-des-commandes-diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Résumé des commandes diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creer-un-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un commit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Créer un commit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#commit-avec-message-en-ligne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commit avec message en ligne
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commit-avec-message-detaille" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commit avec message détaillé
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#raccourci-add-commit-en-une-seule-commande" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raccourci : add + commit en une seule commande
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifier-le-dernier-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier le dernier commit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ecrire-de-bons-messages-de-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Écrire de bons messages de commit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retirer-des-fichiers-de-lindex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retirer des fichiers de l'index
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Retirer des fichiers de l&#39;index">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#desindexer-un-fichier-sans-perdre-les-modifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Désindexer un fichier (sans perdre les modifications)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-un-fichier-du-suivi-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer un fichier du suivi Git
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configurer-le-gitignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurer le .gitignore
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configurer le .gitignore">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-de-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe de base
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-patterns-les-plus-courants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les patterns les plus courants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modeles-gitignore-par-langage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modèles .gitignore par langage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depannage-problemes-courants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dépannage : problèmes courants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<h1 id="enregistrer-des-modifications-avec-git-add-commit-status">Enregistrer des modifications avec Git : add, commit, status</h1>
+<ul>
+<li>45 min</li>
+<li>Quiz · 10 questions</li>
+</ul>
+<p>Par <a href="/docs/equipe/">Stéphane Robert</a> mis à jour le 15 novembre 2026</p>
+<p>Glossaire : activé désactivé</p>
+<p>Améliorer cette page</p>
+<p>Que voulez-vous signaler ?</p>
+<ul>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=page-error.yml\&amp;title=%5BPage%5D+Enregistrer+des+modifications+avec+Git+%3A+add%2C+commit%2C+status\&amp;page-title=Enregistrer+des+modifications+avec+Git+%3A+add%2C+commit%2C+status\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fenregistrer-modifications%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fenregistrer-modifications\&amp;locale=fr"><strong>Erreur dans la page</strong> Une commande fausse, une explication inexacte</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=outdated-content.yml\&amp;title=%5BObsol%C3%A8te%5D+Enregistrer+des+modifications+avec+Git+%3A+add%2C+commit%2C+status\&amp;page-title=Enregistrer+des+modifications+avec+Git+%3A+add%2C+commit%2C+status\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fenregistrer-modifications%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fenregistrer-modifications\&amp;locale=fr"><strong>Contenu obsolète</strong> Une version dépassée, un comportement qui a changé</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=broken-link.yml\&amp;title=%5BLien%5D+Enregistrer+des+modifications+avec+Git+%3A+add%2C+commit%2C+status\&amp;page-title=Enregistrer+des+modifications+avec+Git+%3A+add%2C+commit%2C+status\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fenregistrer-modifications%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fenregistrer-modifications\&amp;locale=fr"><strong>Lien cassé</strong> Un lien qui ne répond plus</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=improvement.yml\&amp;title=%5BAm%C3%A9lioration%5D+Enregistrer+des+modifications+avec+Git+%3A+add%2C+commit%2C+status\&amp;page-title=Enregistrer+des+modifications+avec+Git+%3A+add%2C+commit%2C+status\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fenregistrer-modifications%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fenregistrer-modifications\&amp;locale=fr"><strong>Amélioration</strong> Le contenu est juste, la forme peut être meilleure</a></li>
+</ul>
+<p>L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.</p>
+<p><strong>Ce guide vous apprend à enregistrer vos modifications dans <a href="/docs/developper/version/git/">Git</a>, étape par étape.</strong> Vous allez suivre le cycle de travail quotidien : vérifier l'état de vos fichiers (<code>status</code>), choisir ce qui entre dans le prochain commit (<code>add</code>), relire les différences (<code>diff</code>), puis créer le <strong>commit</strong>. Vous apprendrez aussi à exclure les fichiers indésirables avec <code>.gitignore</code>.</p>
+<p><strong>Prérequis</strong> : <a href="/docs/developper/version/git/creer-repository/">un dépôt Git initialisé</a>. Avoir compris <a href="/docs/developper/version/git/modele-git-snapshots/">les 3 états de Git</a> (Working Directory, Staging Area, Repository).</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Le cycle de vie des fichiers</strong> : non suivi → non modifié → modifié → indexé</li>
+<li><strong><code>git status</code></strong> : voir l'état de chaque fichier</li>
+<li><strong><code>git add</code></strong> : placer des modifications dans la Staging Area</li>
+<li><strong><code>git diff</code></strong> : inspecter ce qui a changé</li>
+<li><strong><code>git commit</code></strong> : enregistrer un snapshot dans l'historique</li>
+<li><strong><code>.gitignore</code></strong> : exclure les fichiers qui ne doivent pas être versionnés</li>
+</ul>
+<h2 id="le-cycle-de-vie-des-fichiers">Le cycle de vie des fichiers</h2>
+<p>Section intitulée « Le cycle de vie des fichiers »</p>
+<p>Git range chaque fichier de votre projet dans l'un de quatre états : non suivi, non modifié, modifié ou indexé. Le schéma montre les trois endroits où se trouve votre travail : le répertoire de travail (vos fichiers), la <strong>Staging Area</strong> (aussi appelée index, ce qui partira au prochain commit) et le dépôt (l'historique). Les flèches indiquent les commandes qui font passer un fichier de l'un à l'autre.</p>
+<p><a href="/_astro/trois-etats.BWc5D8vm.mmd">Source</a> · <a href="/_astro/trois-etats.BLcVDou8.svg">SVG</a></p>
+<p>Un fichier <strong>non suivi</strong> (untracked) est un fichier que Git ne connaît pas encore. Dès que vous l'ajoutez avec <code>git add</code>, Git commence à le suivre et il devient <strong>indexé</strong>.</p>
+<p>Après un commit, le fichier est <strong>non modifié</strong> jusqu'à votre prochaine modification, qui le rend <strong>modifié</strong> : il attend alors un nouveau <code>git add</code>.</p>
+<h2 id="verifier-letat-avec-git-status">Vérifier l'état avec <code>git status</code></h2>
+<p>Section intitulée « Vérifier l'état avec git status »</p>
+<p>Vous lancerez <code>git status</code> très souvent : elle montre dans quel état se trouve chaque fichier.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git status
+</span></code></pre></div>
+<p>Sortie attendue (dépôt avec des fichiers dans différents états) :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>On branch main
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Changes to be committed:
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  (use "git restore --staged &lt;file&gt;..." to unstage)
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        new file:   index.html
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Changes not staged for commit:
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>  (use "git add &lt;file&gt;..." to update what will be committed)
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>  (use "git restore &lt;file&gt;..." to discard changes in working directory)
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        modified:   style.css
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>Untracked files:
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>  (use "git add &lt;file&gt;..." to include in what will be committed)
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        script.js
+</span></code></pre></div>
+<p>Cette sortie vous indique trois choses :</p>
+<ul>
+<li><code>index.html</code> est dans la <strong>Staging Area</strong>, prêt à être committé</li>
+<li><code>style.css</code> est <strong>modifié</strong> mais pas encore indexé</li>
+<li><code>script.js</code> est <strong>non suivi</strong>, Git ne le connaît pas encore</li>
+</ul>
+<h2 id="indexer-des-fichiers-avec-git-add">Indexer des fichiers avec <code>git add</code></h2>
+<p>Section intitulée « Indexer des fichiers avec git add »</p>
+<p>La commande <code>git add</code> déplace des fichiers du <strong>Working Directory</strong> vers la <strong>Staging Area</strong>. C'est l'étape de <strong>sélection</strong> : vous choisissez exactement quelles modifications inclure dans votre prochain commit.</p>
+<h3 id="ajouter-un-fichier-specifique">Ajouter un fichier spécifique</h3>
+<p>Section intitulée « Ajouter un fichier spécifique »</p>
+<p>Nommer le fichier est le réflexe sûr : vous indexez exactement ce que vous voulez, et rien d'autre. Il convient surtout quand votre répertoire contient des <strong>modifications en cours</strong> que vous n'êtes pas prêt à committer.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git add index.html
+</span></code></pre></div>
+<h3 id="ajouter-plusieurs-fichiers">Ajouter plusieurs fichiers</h3>
+<p>Section intitulée « Ajouter plusieurs fichiers »</p>
+<p>Vous pouvez écrire plusieurs noms sur la même ligne : Git les indexe tous en une passe. Cette forme vous laisse le <strong>contrôle de ce qui entre dans le commit</strong>, ce que <code>git add .</code> ne permet pas.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git add index.html style.css script.js
+</span></code></pre></div>
+<h3 id="ajouter-tous-les-fichiers-modifies-et-non-suivis">Ajouter tous les fichiers modifiés et non suivis</h3>
+<p>Section intitulée « Ajouter tous les fichiers modifiés et non suivis »</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>git add .
+</span></code></pre></div>
+<p>Cette commande ajoute tout le contenu du répertoire courant et de ses sous-répertoires. C'est pratique, mais vérifiez d'abord avec <code>git status</code> que vous n'allez pas indexer des <strong>fichiers indésirables</strong>.</p>
+<h3 id="que-se-passe-t-il-si-vous-modifiez-un-fichier-apres-git-add">Que se passe-t-il si vous modifiez un fichier après <code>git add</code> ?</h3>
+<p>Section intitulée « Que se passe-t-il si vous modifiez un fichier après git add ? »</p>
+<p>Le commit enregistre ce qui est dans la Staging Area, pas ce qui est sur votre disque. Si vous modifiez <code>style.css</code> après l'avoir indexé, la nouvelle modification reste hors de l'index jusqu'à un nouveau <code>git add</code>. <code>git status</code> affiche alors le fichier <strong>dans les deux listes</strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Changes to be committed:
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  (use "git restore --staged &lt;file&gt;..." to unstage)
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>        modified:   style.css
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>Changes not staged for commit:
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>  (use "git add &lt;file&gt;..." to update what will be committed)
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>  (use "git restore &lt;file&gt;..." to discard changes in working directory)
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        modified:   style.css
+</span></code></pre></div>
+<p>La première liste décrit la version indexée, celle qui partira au prochain commit. La seconde décrit les changements plus récents, qui ne partiront pas. Relancez <code>git add style.css</code> pour que la version finale soit enregistrée.</p>
+<h3 id="ajouter-des-parties-dun-fichier-staging-interactif">Ajouter des parties d'un fichier (staging interactif)</h3>
+<p>Section intitulée « Ajouter des parties d'un fichier (staging interactif) »</p>
+<p>Pour n'indexer que certaines modifications d'un fichier, utilisez le mode patch :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git add -p style.css
+</span></code></pre></div>
+<p>Git vous présente chaque bloc de modifications (appelé <strong><a href="/docs/developper/version/git/vocabulaire-git/#hunk">hunk</a></strong>) et vous demande quoi en faire :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>diff --git a/style.css b/style.css
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>index 5324dac..f540e30 100644
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>--- a/style.css
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>+++ b/style.css
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>@@ -1,5 +1,6 @@
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a> body {
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>   font-family: sans-serif;
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>+  color: #333;
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>   margin: 0;
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>   padding: 0;
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a> }
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>(1/1) Stage this hunk [y,n,q,a,d,e,p,?]?
+</span></code></pre></div>
+<p>Les options principales :</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>y</code></td>
+<td>Indexer ce bloc</td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td>Ne pas indexer ce bloc</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>Quitter (ne plus proposer de blocs)</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>Découper le bloc en morceaux plus petits, quand c'est possible</td>
+</tr>
+</tbody>
+</table>
+<p>Le staging interactif vous permet de créer des commits <strong>propres et ciblés</strong>, même quand vous avez fait plusieurs modifications dans le même fichier.</p>
+<h2 id="inspecter-les-differences-avec-git-diff">Inspecter les différences avec <code>git diff</code></h2>
+<p>Section intitulée « Inspecter les différences avec git diff »</p>
+<p>Avant de committer, inspectez ce qui a changé pour vérifier que vos modifications sont correctes.</p>
+<h3 id="voir-les-modifications-non-indexees">Voir les modifications non indexées</h3>
+<p>Section intitulée « Voir les modifications non indexées »</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>git diff
+</span></code></pre></div>
+<p>Cette commande compare le Working Directory avec la Staging Area. Elle montre ce que vous avez modifié mais <strong>pas encore ajouté</strong> avec <code>git add</code>.</p>
+<p>Sortie attendue :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>diff --git a/style.css b/style.css
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>index 5324dac..f540e30 100644
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>--- a/style.css
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>+++ b/style.css
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>@@ -1,5 +1,6 @@
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a> body {
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>   font-family: sans-serif;
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>+  color: #333;
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>   margin: 0;
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>   padding: 0;
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a> }
+</span></code></pre></div>
+<p>Les lignes préfixées par <code>+</code> sont des <strong>ajouts</strong>, celles par <code>-</code> sont des <strong>suppressions</strong>. Le <strong>contexte</strong> (lignes sans préfixe) vous aide à situer les modifications.</p>
+<h3 id="voir-les-modifications-indexees-pretes-a-committer">Voir les modifications indexées (prêtes à committer)</h3>
+<p>Section intitulée « Voir les modifications indexées (prêtes à committer) »</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>git diff --staged
+</span></code></pre></div>
+<p>Cette commande compare la Staging Area avec le dernier commit. Elle montre exactement ce qui sera enregistré au prochain <code>git commit</code>.</p>
+<h3 id="resume-des-commandes-diff">Résumé des commandes diff</h3>
+<p>Section intitulée « Résumé des commandes diff »</p>
+<p>La distinction à retenir porte sur les <strong>deux points de comparaison</strong>. <code>git diff</code> seul regarde ce qui n'est pas encore indexé, <code>git diff --staged</code> regarde ce qui l'est déjà. Cette différence déroute souvent les débutants : un <code>git diff</code> qui n'affiche rien ne signifie pas que le travail est vide, mais souvent que <strong>tout est déjà dans la Staging Area</strong>. La troisième ligne, <code>git diff HEAD</code>, cumule les deux et montre l'écart total avec le dernier commit.</p>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Compare</th>
+<th>Montre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git diff</code></td>
+<td>Working Dir ↔ Staging</td>
+<td>Modifications non indexées</td>
+</tr>
+<tr>
+<td><code>git diff --staged</code></td>
+<td>Staging ↔ Dernier commit</td>
+<td>Ce qui sera committé</td>
+</tr>
+<tr>
+<td><code>git diff HEAD</code></td>
+<td>Working Dir ↔ Dernier commit</td>
+<td>Toutes les modifications des fichiers suivis</td>
+</tr>
+</tbody>
+</table>
+<p>Voici <code>git diff HEAD</code> dans le dépôt de l'exemple de <code>git status</code> plus haut : <code>index.html</code> est indexé, <code>style.css</code> est modifié, et <code>script.js</code> n'est pas suivi.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>git diff HEAD
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>diff --git a/index.html b/index.html
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>new file mode 100644
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>index 0000000..bd54434
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>--- /dev/null
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>+++ b/index.html
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>@@ -0,0 +1,3 @@
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>+&lt;!DOCTYPE html&gt;
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>+&lt;html&gt;
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>+&lt;/html&gt;
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>diff --git a/style.css b/style.css
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>index 5324dac..f540e30 100644
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>--- a/style.css
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>+++ b/style.css
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>@@ -1,5 +1,6 @@
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a> body {
+</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>   font-family: sans-serif;
+</span><span id="__span-12-17"><a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>+  color: #333;
+</span><span id="__span-12-18"><a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>   margin: 0;
+</span><span id="__span-12-19"><a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>   padding: 0;
+</span><span id="__span-12-20"><a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a> }
+</span></code></pre></div>
+<p>Le diff réunit le fichier indexé et le fichier modifié, mais <code>script.js</code> n'y figure pas : tant qu'un fichier n'est pas suivi, <code>git diff HEAD</code> ne le voit pas. Indexez-le avec <code>git add script.js</code> pour qu'il apparaisse.</p>
+<h2 id="creer-un-commit">Créer un commit</h2>
+<p>Section intitulée « Créer un commit »</p>
+<p>Un commit enregistre le contenu de la Staging Area comme un nouveau <strong>snapshot</strong> dans l'historique. Chaque commit est identifié par un <strong>SHA unique</strong> et contient un <strong>message descriptif</strong>.</p>
+<h3 id="commit-avec-message-en-ligne">Commit avec message en ligne</h3>
+<p>Section intitulée « Commit avec message en ligne »</p>
+<p>Avec l'option <code>-m</code>, le message tient sur une ligne et Git n'ouvre pas d'éditeur. Elle convient aux modifications qu'une phrase décrit entièrement. Dès que le changement mérite d'expliquer le <strong>pourquoi</strong>, préférez la forme sans <code>-m</code>, détaillée juste après.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>git commit -m "Ajouter la page d'accueil et les styles de base"
+</span></code></pre></div>
+<p>Sortie obtenue avec Git 2.47.3, pour le tout premier commit d'un dépôt :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>[main (root-commit) 4335e40] Ajouter la page d'accueil et les styles de base
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a> 2 files changed, 45 insertions(+)
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a> create mode 100644 index.html
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a> create mode 100644 style.css
+</span></code></pre></div>
+<p>La mention <code>(root-commit)</code> n'apparaît que pour le premier commit, celui qui n'a pas de parent. Les commits suivants affichent seulement <code>[main 3f7a2b1]</code>, avec leur propre SHA abrégé.</p>
+<h3 id="commit-avec-message-detaille">Commit avec message détaillé</h3>
+<p>Section intitulée « Commit avec message détaillé »</p>
+<p>Pour les modifications plus complexes, ouvrez votre éditeur pour écrire un message sur plusieurs lignes :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>git commit
+</span></code></pre></div>
+<p>Git ouvre l'éditeur configuré. Écrivez un titre court (50 caractères max), une ligne vide, puis une description détaillée :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Ajouter l'authentification des utilisateurs
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>- Créer le formulaire de connexion (login.html)
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>- Valider la saisie côté client (auth.js)
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>- Mettre en forme le formulaire (auth.css)
+</span></code></pre></div>
+<h3 id="raccourci-add-commit-en-une-seule-commande">Raccourci : add + commit en une seule commande</h3>
+<p>Section intitulée « Raccourci : add + commit en une seule commande »</p>
+<p>Pour les fichiers <strong>déjà suivis</strong> par Git (pas les nouveaux fichiers) :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>git commit -am "Corriger la couleur du texte"
+</span></code></pre></div>
+<p>L'option <code>-a</code> ajoute automatiquement à la Staging Area les fichiers déjà suivis qui ont été modifiés, puis committe. Les <strong>fichiers non suivis</strong> (untracked) ne sont pas inclus.</p>
+<h3 id="modifier-le-dernier-commit">Modifier le dernier commit</h3>
+<p>Section intitulée « Modifier le dernier commit »</p>
+<p>Vous avez oublié un fichier ou fait une faute dans le message ?</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>git add fichier-oublie.css
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>git commit --amend
+</span></code></pre></div>
+<p>Git ouvre l'éditeur pour modifier le message, et le fichier oublié est inclus dans le commit. <strong>Le SHA du commit change</strong>, car son contenu est différent.</p>
+<h2 id="ecrire-de-bons-messages-de-commit">Écrire de bons messages de commit</h2>
+<p>Section intitulée « Écrire de bons messages de commit »</p>
+<p>Un bon message de commit aide à comprendre l'historique du projet. Voici des conventions courantes. Cette formation écrit les titres à l'<strong>infinitif</strong> (« Ajouter », « Corriger »). L'impératif (« Ajoute ») ou la forme nominale (« Ajout de la page de contact », utilisée dans les exemples d'historique de <a href="/docs/developper/version/git/consulter-historique/">consulter l'historique</a>) sont aussi courants : l'essentiel est qu'un dépôt garde <strong>un seul registre</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Règle</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Titre court (50 car. max)</td>
+<td><code>Ajouter la page de contact</code></td>
+</tr>
+<tr>
+<td>Verbe à l'infinitif</td>
+<td><code>Ajouter</code> plutôt que <code>Ajouté</code></td>
+</tr>
+<tr>
+<td>Ligne vide après le titre</td>
+<td>Sépare le titre du corps</td>
+</tr>
+<tr>
+<td>Corps optionnel (72 car./ligne)</td>
+<td>Explique le <strong>pourquoi</strong>, pas le quoi</td>
+</tr>
+</tbody>
+</table>
+<h2 id="retirer-des-fichiers-de-lindex">Retirer des fichiers de l'index</h2>
+<p>Section intitulée « Retirer des fichiers de l'index »</p>
+<h3 id="desindexer-un-fichier-sans-perdre-les-modifications">Désindexer un fichier (sans perdre les modifications)</h3>
+<p>Section intitulée « Désindexer un fichier (sans perdre les modifications) »</p>
+<p>Si vous avez ajouté un fichier par erreur à la Staging Area :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>git restore --staged style.css
+</span></code></pre></div>
+<p>Le fichier revient à l'état "modifié" dans le Working Directory. Vos modifications ne sont pas perdues.</p>
+<h3 id="supprimer-un-fichier-du-suivi-git">Supprimer un fichier du suivi Git</h3>
+<p>Section intitulée « Supprimer un fichier du suivi Git »</p>
+<p>Pour supprimer un fichier et l'enlever du suivi Git :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>git rm ancien-fichier.txt
+</span></code></pre></div>
+<p>Pour arrêter de suivre un fichier <strong>sans le supprimer</strong> du disque (utile si vous l'avez committé par erreur) :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>git rm --cached fichier-secret.env
+</span></code></pre></div>
+<p>Le fichier reste sur votre <strong>disque</strong> mais Git ne le suit plus. Pensez à l'ajouter au <code>.gitignore</code> pour éviter de le ré-indexer. Attention : cette commande ne retire rien des <strong>commits déjà faits</strong>. Un secret committé par erreur reste lisible dans l'historique et doit d'abord être <strong>révoqué</strong>, comme l'explique la leçon <a href="/docs/developper/version/#que-ne-fait-pas-la-gestion-de-version-">Pourquoi versionner</a>.</p>
+<h2 id="configurer-le-gitignore">Configurer le <code>.gitignore</code></h2>
+<p>Section intitulée « Configurer le .gitignore »</p>
+<p>Le fichier <code>.gitignore</code> indique à Git quels <strong>fichiers et dossiers ignorer</strong>. Ces fichiers n'apparaîtront plus dans <code>git status</code> et ne seront <strong>jamais indexés</strong> par <code>git add .</code>, sauf s'ils sont <strong>déjà suivis</strong>.</p>
+<p>Cette section couvre ce qu'il faut savoir pour <strong>démarrer</strong>. Pour les <strong>trois sources</strong> de règles, la vérification de ce que Git prend réellement en compte avec <code>git check-ignore</code>, et le cas du <strong>fichier déjà suivi</strong> qu'aucune règle ne filtre plus, voyez le guide dédié <a href="/docs/developper/version/git/gitignore/">ignorer des fichiers avec .gitignore</a>.</p>
+<h3 id="syntaxe-de-base">Syntaxe de base</h3>
+<p>Section intitulée « Syntaxe de base »</p>
+<p>Chaque ligne du <code>.gitignore</code> est un <strong>motif</strong>. Deux caractères font tout le travail : <code>*</code> remplace n'importe quelle suite de caractères, et <code>/</code> en fin de ligne désigne un <strong>dossier entier</strong>. Le point le plus contre-intuitif est le <code>!</code>, qui <strong>réintègre</strong> un fichier qu'un motif précédent excluait ; l'ordre des lignes compte donc, une exception doit venir après la règle qu'elle contredit.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a># Commentaire
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>*.log           # Tous les fichiers .log
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>node_modules/   # Tout le dossier node_modules
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>!important.log  # Exception : suivre ce fichier malgré *.log
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>build/          # Dossier de build
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>.env            # Fichier d'environnement (secrets)
+</span></code></pre></div>
+<h3 id="les-patterns-les-plus-courants">Les patterns les plus courants</h3>
+<p>Section intitulée « Les patterns les plus courants »</p>
+<p>Ces motifs couvrent les besoins courants. Regardez surtout les deux derniers, plus subtils : <code>doc/**/*.pdf</code> utilise le <strong>double astérisque</strong> pour traverser tous les sous-dossiers, alors qu'un <code>/</code> en tête, comme dans <code>/TODO</code>, <strong>ancre le motif à la racine du dépôt</strong> et n'affecte pas les fichiers <code>TODO</code> situés plus profond. Confondre ces deux comportements explique souvent un fichier qu'on croyait ignoré et qui apparaît quand même dans <code>git status</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Correspond à</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*.log</code></td>
+<td>Tous les fichiers terminant par <code>.log</code></td>
+</tr>
+<tr>
+<td><code>build/</code></td>
+<td>Le dossier <code>build</code> et tout son contenu</td>
+</tr>
+<tr>
+<td><code>doc/**/*.pdf</code></td>
+<td>Tous les <code>.pdf</code> dans <code>doc/</code> et ses sous-dossiers</td>
+</tr>
+<tr>
+<td><code>!README.md</code></td>
+<td>Exception : ne pas ignorer ce fichier</td>
+</tr>
+<tr>
+<td><code>/TODO</code></td>
+<td>Seulement le fichier <code>TODO</code> à la racine</td>
+</tr>
+</tbody>
+</table>
+<h3 id="modeles-gitignore-par-langage">Modèles <code>.gitignore</code> par langage</h3>
+<p>Section intitulée « Modèles .gitignore par langage »</p>
+<p>GitHub maintient une collection de modèles <code>.gitignore</code> pour chaque langage et framework : <a href="https://github.com/github/gitignore">github.com/github/gitignore</a>.</p>
+<p>Quelques exemples courants :</p>
+<ul>
+<li>Python</li>
+<li>Node.js</li>
+<li>Go</li>
+</ul>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>__pycache__/
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>*.py[cod]
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>.venv/
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>*.egg-info/
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>dist/
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>.env
+</span></code></pre></div>
+<h2 id="depannage-problemes-courants">Dépannage : problèmes courants</h2>
+<p>Section intitulée « Dépannage : problèmes courants »</p>
+<p>La plupart des blocages du cycle <code>add</code> puis <code>commit</code> se résument à quelques <strong>symptômes récurrents</strong>. Lisez ce tableau de la colonne de gauche vers la droite : partez du message ou du comportement que vous observez, puis appliquez la solution. Un cas déroutant est le <code>git diff</code> qui n'affiche rien, expliqué plus haut : il vient presque toujours de <strong>modifications déjà indexées</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git add</code> n'ajoute pas un fichier</td>
+<td>Le fichier est dans <code>.gitignore</code></td>
+<td>Vérifiez <code>.gitignore</code> ou utilisez <code>git add -f fichier</code></td>
+</tr>
+<tr>
+<td>Fichier committé par erreur</td>
+<td>Déjà dans l'historique</td>
+<td><code>git rm --cached fichier</code> + ajouter au <code>.gitignore</code></td>
+</tr>
+<tr>
+<td><code>git diff</code> ne montre rien</td>
+<td>Modifications déjà indexées</td>
+<td>Utilisez <code>git diff --staged</code></td>
+</tr>
+<tr>
+<td><code>nothing to commit, working tree clean</code></td>
+<td>Tous les fichiers sont committés</td>
+<td>Normal : faites une modification et recommencez</td>
+</tr>
+<tr>
+<td>Message de commit erroné</td>
+<td>Faute de frappe</td>
+<td><code>git commit --amend</code> (si pas encore poussé)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li><strong><code>git status</code></strong> se lance avant chaque <code>add</code> et chaque <code>commit</code></li>
+<li><strong><code>git add</code></strong> place les modifications dans la Staging Area ; <code>-p</code> choisit les blocs un par un, et une modification faite <strong>après</strong> l'indexation demande un nouveau <code>git add</code></li>
+<li><strong><code>git diff</code></strong> (non indexé) et <strong><code>git diff --staged</code></strong> (indexé) montrent ce qui va être enregistré</li>
+<li><strong><code>git commit -m "message"</code></strong> enregistre le snapshot dans l'historique</li>
+<li><strong><code>.gitignore</code></strong> protège votre dépôt des fichiers indésirables, créez-le avant le premier commit</li>
+<li><strong>Ne committez jamais de secrets</strong> : <code>.env</code>, clés, tokens → dans le <code>.gitignore</code></li>
+</ul>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>10</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2322 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Corriger ses erreurs Git : annuler un git add, réécrire le dernier commit, restaurer un fichier modifié ou inverser un commit déjà publié avec revert.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/GIT/Le_cycle_de_travail_quotidien/git-5-Annuler/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Annuler des modifications dans Git - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#annuler-des-modifications-dans-git" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Annuler des modifications dans Git
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES/TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lancer des commandes système
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/2_POO_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/3_POO_avance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO avancée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/4_decorateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les décorateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/5_generateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les générateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/6_context_managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le contexte manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/7_exceptions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../PYTHON/POO/8_le_fonctionnel_utile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fonctionnel utile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-4-scenarios-dannulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les 4 scénarios d'annulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retirer-un-fichier-du-staging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retirer un fichier du staging
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annuler-les-modifications-dun-fichier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annuler les modifications d'un fichier
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annuler les modifications d&#39;un fichier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dou-vient-le-contenu-restaure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D'où vient le contenu restauré
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-triptyque-restore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le triptyque restore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restaurer-depuis-un-commit-specifique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restaurer depuis un commit spécifique
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#corriger-le-dernier-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corriger le dernier commit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Corriger le dernier commit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modifier-le-message" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier le message
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-des-fichiers-oublies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter des fichiers oubliés
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inverser-un-commit-publie-avec-git-revert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inverser un commit publié avec git revert
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inverser un commit publié avec git revert">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#revert-sans-ouvrir-lediteur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revert sans ouvrir l'éditeur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#revert-plusieurs-commits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revert plusieurs commits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resume-choisir-la-bonne-commande" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Résumé : choisir la bonne commande
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depannage-problemes-courants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dépannage : problèmes courants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<h1 id="annuler-des-modifications-dans-git">Annuler des modifications dans Git</h1>
+<ul>
+<li>30 min</li>
+<li>Quiz · 10 questions</li>
+</ul>
+<p>Par <a href="/docs/equipe/">Stéphane Robert</a> mis à jour le 1 octobre 2026</p>
+<p>Glossaire : activé désactivé</p>
+<p>Améliorer cette page</p>
+<p>Que voulez-vous signaler ?</p>
+<ul>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=page-error.yml\&amp;title=%5BPage%5D+Annuler+des+modifications+dans+Git\&amp;page-title=Annuler+des+modifications+dans+Git\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fannuler-modifications%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fannuler-modifications\&amp;locale=fr"><strong>Erreur dans la page</strong> Une commande fausse, une explication inexacte</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=outdated-content.yml\&amp;title=%5BObsol%C3%A8te%5D+Annuler+des+modifications+dans+Git\&amp;page-title=Annuler+des+modifications+dans+Git\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fannuler-modifications%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fannuler-modifications\&amp;locale=fr"><strong>Contenu obsolète</strong> Une version dépassée, un comportement qui a changé</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=broken-link.yml\&amp;title=%5BLien%5D+Annuler+des+modifications+dans+Git\&amp;page-title=Annuler+des+modifications+dans+Git\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fannuler-modifications%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fannuler-modifications\&amp;locale=fr"><strong>Lien cassé</strong> Un lien qui ne répond plus</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=improvement.yml\&amp;title=%5BAm%C3%A9lioration%5D+Annuler+des+modifications+dans+Git\&amp;page-title=Annuler+des+modifications+dans+Git\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fannuler-modifications%2F\&amp;page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fannuler-modifications\&amp;locale=fr"><strong>Amélioration</strong> Le contenu est juste, la forme peut être meilleure</a></li>
+</ul>
+<p>L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.</p>
+<p><strong>Ce guide vous apprend à corriger vos erreurs dans <a href="/docs/developper/version/git/">Git</a>.</strong> Que vous ayez ajouté un fichier par erreur au <strong>staging</strong>, commité trop vite, ou publié un <strong>commit</strong> défectueux, Git offre une commande pour chaque situation. Trois d'entre elles ne détruisent rien. La quatrième, <code>git restore</code> sur un fichier, <strong>supprime définitivement vos modifications non commitées</strong>, et cette page le signale à chaque fois qu'elle l'emploie.</p>
+<p><strong>Prérequis</strong> : <a href="/docs/developper/version/git/enregistrer-modifications/">comprendre le cycle add/commit</a> et <a href="/docs/developper/version/git/consulter-historique/">consulter l'historique</a>.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Retirer un fichier du staging</strong> sans perdre vos modifications</li>
+<li><strong>Annuler des modifications</strong> dans le répertoire de travail avec <code>restore</code></li>
+<li><strong>Modifier le dernier commit</strong> avec <code>--amend</code> avant de partager</li>
+<li><strong>Inverser un commit public</strong> avec <code>revert</code> sans réécrire l'historique</li>
+</ul>
+<h2 id="les-4-scenarios-dannulation">Les 4 scénarios d'annulation</h2>
+<p>Section intitulée « Les 4 scénarios d'annulation »</p>
+<table>
+<thead>
+<tr>
+<th>Scénario</th>
+<th>Commande</th>
+<th>Danger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retirer un fichier du staging</td>
+<td><code>git restore --staged</code></td>
+<td>Aucun, les fichiers restent modifiés</td>
+</tr>
+<tr>
+<td>Annuler les modifications d'un fichier</td>
+<td><code>git restore</code></td>
+<td><strong>Perte des modifications non commitées</strong></td>
+</tr>
+<tr>
+<td>Corriger le dernier commit</td>
+<td><code>git commit --amend</code></td>
+<td>Réécrit l'historique local</td>
+</tr>
+<tr>
+<td>Inverser un commit publié</td>
+<td><code>git revert</code></td>
+<td>Aucun, crée un nouveau commit</td>
+</tr>
+</tbody>
+</table>
+<p>Le tableau ci-dessus résume les quatre situations que vous rencontrerez. Les sections suivantes détaillent chacune d'elles.</p>
+<h2 id="retirer-un-fichier-du-staging">Retirer un fichier du staging</h2>
+<p>Section intitulée « Retirer un fichier du staging »</p>
+<p>Vous avez fait <code>git add</code> sur un fichier par erreur. Le fichier est dans le staging, mais vous ne voulez pas le commiter.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git restore --staged style.css
+</span></code></pre></div>
+<p>Vérification :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git status
+</span></code></pre></div>
+<p>Le fichier passe de "Changes to be committed" à "Changes not staged for commit". Les modifications dans le fichier ne sont <strong>pas perdues</strong>, elles restent dans votre répertoire de travail.</p>
+<p>Pour retirer <strong>tous</strong> les fichiers du staging :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git restore --staged .
+</span></code></pre></div>
+<h2 id="annuler-les-modifications-dun-fichier">Annuler les modifications d'un fichier</h2>
+<p>Section intitulée « Annuler les modifications d'un fichier »</p>
+<p>Vous avez modifié un fichier et vous voulez abandonner ces modifications. La commande est <code>git restore</code>, et sa subtilité tient en une phrase : <strong>elle restaure depuis l'index, pas depuis le dernier commit</strong>. Tant que vous n'avez rien mis dans l'<strong>index</strong>, les deux portent la même version et la nuance ne se voit pas. Dès que vous faites un <code>git add</code>, elle décide du résultat.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git restore style.css
+</span></code></pre></div>
+<p>Vérification :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>git diff style.css
+</span></code></pre></div>
+<p>Aucune sortie signifie que le fichier est désormais <strong>identique à l'index</strong>. C'est exactement ce que compare <code>git diff</code> sans argument : le répertoire de travail et l'index, pas le répertoire de travail et le dernier commit.</p>
+<p>Pour restaurer <strong>tous</strong> les fichiers modifiés :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git restore .
+</span></code></pre></div>
+<h3 id="dou-vient-le-contenu-restaure">D'où vient le contenu restauré</h3>
+<p>Section intitulée « D'où vient le contenu restauré »</p>
+<p>La démonstration tient en quelques commandes. On met trois versions différentes dans les <strong>trois arbres</strong> de Git, puis on regarde laquelle <code>git restore</code> ramène :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git show HEAD:style.css   # ce que porte le dernier commit
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>git show :style.css       # ce que porte l'index
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>cat style.css             # ce que porte le répertoire de travail
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>version COMMITEE
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>version INDEXEE
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>version TRAVAIL
+</span></code></pre></div>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>git restore style.css
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>cat style.css
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>version INDEXEE
+</span></code></pre></div>
+<p>Le fichier revient à la version <strong>indexée</strong>, pas à celle du commit. Si vous vouliez celle du commit, il faut la demander.</p>
+<h3 id="le-triptyque-restore">Le triptyque <code>restore</code></h3>
+<p>Section intitulée « Le triptyque restore »</p>
+<p>Chaque forme dit d'où vient le contenu et où il va. C'est le seul modèle à retenir, il rend les trois commandes évidentes :</p>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Source</th>
+<th>Destination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git restore style.css</code></td>
+<td>l'index</td>
+<td>le répertoire de travail</td>
+</tr>
+<tr>
+<td><code>git restore --staged style.css</code></td>
+<td>le dernier commit</td>
+<td>l'index</td>
+</tr>
+<tr>
+<td><code>git restore --source=HEAD --staged --worktree style.css</code></td>
+<td>le dernier commit</td>
+<td>l'index <strong>et</strong> le répertoire de travail</td>
+</tr>
+</tbody>
+</table>
+<p>La troisième forme est celle qui correspond vraiment à « remettre ce fichier comme au dernier commit ». Les deux premières sont des demi-tours partiels, ce qui est souvent ce qu'on veut, à condition de le savoir.</p>
+<h3 id="restaurer-depuis-un-commit-specifique">Restaurer depuis un commit spécifique</h3>
+<p>Section intitulée « Restaurer depuis un commit spécifique »</p>
+<p>Vous pouvez restaurer un fichier depuis n'importe quel commit :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>git restore --source=a1b2c3d style.css
+</span></code></pre></div>
+<p>Le fichier est restauré avec le contenu qu'il avait dans le commit <code>a1b2c3d</code>. La modification est placée dans votre répertoire de travail, prête à être commitée.</p>
+<h2 id="corriger-le-dernier-commit">Corriger le dernier commit</h2>
+<p>Section intitulée « Corriger le dernier commit »</p>
+<h3 id="modifier-le-message">Modifier le message</h3>
+<p>Section intitulée « Modifier le message »</p>
+<p>Vous avez fait une faute de frappe dans votre message de commit :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>git commit --amend -m "Message corrigé"
+</span></code></pre></div>
+<h3 id="ajouter-des-fichiers-oublies">Ajouter des fichiers oubliés</h3>
+<p>Section intitulée « Ajouter des fichiers oubliés »</p>
+<p>Vous avez oublié d'inclure un fichier dans le dernier commit :</p>
+<ol>
+<li>Ajoutez le fichier oublié au staging</li>
+</ol>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>git add fichier-oublie.css
+</span></code></pre></div>
+<ol>
+<li>Corrigez le commit en conservant le même message</li>
+</ol>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>git commit --amend --no-edit
+</span></code></pre></div>
+<p>Le résultat est un <strong>seul commit</strong> contenant toutes les modifications. L'ancien commit est remplacé par le nouveau (SHA différent).</p>
+<h2 id="inverser-un-commit-publie-avec-git-revert">Inverser un commit publié avec <code>git revert</code></h2>
+<p>Section intitulée « Inverser un commit publié avec git revert »</p>
+<p>Quand un commit a déjà été poussé et partagé avec d'autres développeurs, on ne réécrit pas l'historique. On crée un <strong>nouveau commit qui annule</strong> les modifications du commit fautif :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>git revert a1b2c3d
+</span></code></pre></div>
+<p>Git ouvre l'éditeur pour le message. Le message par défaut est <code>Revert "Message du commit original"</code>. Vous pouvez le modifier si besoin, puis sauvegarder.</p>
+<p>Vérification :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>git log --oneline -3
+</span></code></pre></div>
+<p>Sortie attendue :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>f8e7d6c Revert "Message du commit original"
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>a1b2c3d Message du commit original
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>9a8b7c6 Commit précédent
+</span></code></pre></div>
+<p>Le commit <code>a1b2c3d</code> est toujours dans l'historique, <code>git revert</code> ne l'efface pas. Il crée un nouveau commit (<code>f8e7d6c</code>) qui applique les modifications inverses.</p>
+<h3 id="revert-sans-ouvrir-lediteur">Revert sans ouvrir l'éditeur</h3>
+<p>Section intitulée « Revert sans ouvrir l'éditeur »</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>git revert --no-edit a1b2c3d
+</span></code></pre></div>
+<h3 id="revert-plusieurs-commits">Revert plusieurs commits</h3>
+<p>Section intitulée « Revert plusieurs commits »</p>
+<p>Pour inverser une série de commits :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>git revert --no-edit a1b2c3d..e5f6a7b
+</span></code></pre></div>
+<p>Cela crée un commit de revert pour chaque commit de la plage, du plus récent au plus ancien.</p>
+<h2 id="resume-choisir-la-bonne-commande">Résumé : choisir la bonne commande</h2>
+<p>Section intitulée « Résumé : choisir la bonne commande »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>J'ai fait git add par erreur ?
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>  └─→ git restore --staged &lt;fichier&gt;
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>Je veux abandonner mes modifications locales ?
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>  └─→ git restore &lt;fichier&gt;  (IRRÉVERSIBLE) (source : l'index)
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>Je veux vraiment revenir au dernier commit ?
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>  └─→ git restore --source=HEAD --staged --worktree &lt;fichier&gt;
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>Mon dernier commit a un problème ? (pas encore poussé)
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>  └─→ git commit --amend
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>Mon commit est déjà poussé/partagé ?
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>  └─→ git revert &lt;SHA&gt;
+</span></code></pre></div>
+<h2 id="depannage-problemes-courants">Dépannage : problèmes courants</h2>
+<p>Section intitulée « Dépannage : problèmes courants »</p>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git restore</code> ne fait rien</td>
+<td>Le fichier est déjà identique à l'index, sa source par défaut</td>
+<td>Vérifiez avec <code>git status</code> et <code>git diff</code></td>
+</tr>
+<tr>
+<td><code>git restore</code> ne ramène pas la version attendue</td>
+<td>Le fichier avait été indexé : c'est l'index qui est restauré, pas le commit</td>
+<td><code>git restore --source=HEAD --staged --worktree &lt;fichier&gt;</code></td>
+</tr>
+<tr>
+<td><code>error: could not revert</code></td>
+<td>Conflit lors du revert</td>
+<td>Résolvez le conflit, puis <code>git revert --continue</code></td>
+</tr>
+<tr>
+<td><code>--amend</code> a modifié le mauvais commit</td>
+<td>Vous aviez des commits non poussés entre</td>
+<td><code>git reflog</code> pour retrouver l'ancien SHA, puis <code>git reset --soft SHA</code></td>
+</tr>
+<tr>
+<td>Modifications perdues après <code>git restore</code></td>
+<td>Comportement normal, les modifications non commitées sont supprimées</td>
+<td>Commitez souvent pour éviter les pertes</td>
+</tr>
+<tr>
+<td><code>git revert HEAD~3..HEAD</code> ne revert pas ce que j'attendais</td>
+<td>La syntaxe de plage exclut la borne gauche</td>
+<td>Utilisez <code>HEAD~3^..HEAD</code> ou revertissez un par un</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li><strong><code>git restore --staged</code></strong> retire un fichier du staging sans le modifier : il copie le dernier commit dans l'index</li>
+<li><strong><code>git restore</code></strong> copie l'<strong>index</strong> dans le répertoire de travail, pas le dernier commit. Pour viser le commit, il faut <code>--source=HEAD --staged --worktree</code> (irréversible dans les deux cas)</li>
+<li><strong><code>git commit --amend</code></strong> corrige le dernier commit local (message ou contenu)</li>
+<li><strong><code>git revert</code></strong> crée un commit inverse, sûr pour les commits partagés</li>
+<li><strong>Règle d'or</strong> : <code>--amend</code> pour le local, <code>revert</code> pour le partagé</li>
+<li><strong>Commitez souvent</strong>, c'est la meilleure protection contre les pertes</li>
+</ul>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>10</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4078 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/PYTHON/BASES/dictionnaire/">
+      
+      
+        <link rel="prev" href="../set/">
+      
+      
+        <link rel="next" href="../slicing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Les dictionnaires - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dictionnaires-dict-creer-ajouter-parcourir" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Les dictionnaires
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quest-ce-quun-dictionnaire-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qu'est-ce qu'un dictionnaire Python ?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Qu&#39;est-ce qu&#39;un dictionnaire Python ?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-structure-cle-valeur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La structure clé-valeur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-utiliser-un-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi utiliser un dictionnaire ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creer-un-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un dictionnaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Créer un dictionnaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-avec-accolades-recommandee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe avec accolades (recommandée)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-avec-dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe avec dict()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#types-de-cles-autorises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types de clés autorisés
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceder-aux-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux valeurs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Accéder aux valeurs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#acces-direct-avec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accès direct avec []
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acces-securise-avec-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accès sécurisé avec get()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifier-lexistence-dune-cle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier l'existence d'une clé
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modifier-un-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier un dictionnaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modifier un dictionnaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-une-cle-a-un-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter une clé à un dictionnaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-plusieurs-elements-avec-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter plusieurs éléments avec update()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definir-une-valeur-par-defaut-avec-setdefault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définir une valeur par défaut avec setdefault()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supprimer-des-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer des éléments
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Supprimer des éléments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-et-recuperer-avec-pop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer et récupérer avec pop()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-avec-del" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer avec del
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-le-dernier-element-avec-popitem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer le dernier élément avec popitem()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vider-le-dictionnaire-avec-clear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vider le dictionnaire avec clear()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parcourir-un-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir un dictionnaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parcourir un dictionnaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-les-cles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir les clés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-les-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir les valeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-les-paires-cle-valeur-recommande" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir les paires clé-valeur (recommandé)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprehensions-de-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compréhensions de dictionnaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compréhensions de dictionnaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-de-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe de base
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avec-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avec condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transformer-un-dictionnaire-existant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformer un dictionnaire existant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inverser-cles-et-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inverser clés et valeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creer-a-partir-de-deux-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer à partir de deux listes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dictionnaires-imbriques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dictionnaires imbriqués
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dictionnaires imbriqués">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cas-dusage-typiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cas d'usage typiques
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creation-et-acces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Création et accès
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifier-un-element-imbrique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier un élément imbriqué
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-un-dictionnaire-imbrique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir un dictionnaire imbriqué
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acces-securise-aux-structures-imbriquees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accès sécurisé aux structures imbriquées
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fusionner-des-dictionnaires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fusionner des dictionnaires
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fusionner des dictionnaires">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#avec-update-modifie-en-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avec update() (modifie en place)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avec-loperateur-cree-un-nouveau-dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avec l'opérateur ** (crée un nouveau dict)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avec-loperateur-python-39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avec l'opérateur | (Python 3.9+)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methodes-essentielles-recapitulatif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthodes essentielles : récapitulatif
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonnes-pratiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonnes pratiques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bonnes pratiques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-utilisez-des-cles-descriptives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Utilisez des clés descriptives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-preferez-get-pour-les-donnees-externes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Préférez get() pour les données externes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-ne-modifiez-pas-un-dict-pendant-son-parcours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Ne modifiez pas un dict pendant son parcours
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-utilisez-les-comprehensions-pour-les-transformations-simples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Utilisez les compréhensions pour les transformations simples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-evitez-limbrication-excessive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Évitez l'imbrication excessive
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercices-pratiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercices pratiques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercices pratiques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mise-en-pratique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mise en pratique
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lancer des commandes système
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/2_POO_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/3_POO_avance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO avancée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/4_decorateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les décorateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/5_generateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les générateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/6_context_managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le contexte manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/7_exceptions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/8_le_fonctionnel_utile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fonctionnel utile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quest-ce-quun-dictionnaire-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qu'est-ce qu'un dictionnaire Python ?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Qu&#39;est-ce qu&#39;un dictionnaire Python ?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-structure-cle-valeur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La structure clé-valeur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-utiliser-un-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi utiliser un dictionnaire ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creer-un-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un dictionnaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Créer un dictionnaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-avec-accolades-recommandee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe avec accolades (recommandée)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-avec-dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe avec dict()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#types-de-cles-autorises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types de clés autorisés
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceder-aux-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux valeurs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Accéder aux valeurs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#acces-direct-avec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accès direct avec []
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acces-securise-avec-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accès sécurisé avec get()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifier-lexistence-dune-cle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier l'existence d'une clé
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modifier-un-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier un dictionnaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modifier un dictionnaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-une-cle-a-un-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter une clé à un dictionnaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-plusieurs-elements-avec-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter plusieurs éléments avec update()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definir-une-valeur-par-defaut-avec-setdefault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définir une valeur par défaut avec setdefault()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supprimer-des-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer des éléments
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Supprimer des éléments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-et-recuperer-avec-pop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer et récupérer avec pop()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-avec-del" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer avec del
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-le-dernier-element-avec-popitem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer le dernier élément avec popitem()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vider-le-dictionnaire-avec-clear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vider le dictionnaire avec clear()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parcourir-un-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir un dictionnaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parcourir un dictionnaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-les-cles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir les clés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-les-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir les valeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-les-paires-cle-valeur-recommande" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir les paires clé-valeur (recommandé)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprehensions-de-dictionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compréhensions de dictionnaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compréhensions de dictionnaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-de-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe de base
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avec-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avec condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transformer-un-dictionnaire-existant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformer un dictionnaire existant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inverser-cles-et-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inverser clés et valeurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creer-a-partir-de-deux-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer à partir de deux listes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dictionnaires-imbriques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dictionnaires imbriqués
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dictionnaires imbriqués">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cas-dusage-typiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cas d'usage typiques
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creation-et-acces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Création et accès
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifier-un-element-imbrique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier un élément imbriqué
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-un-dictionnaire-imbrique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir un dictionnaire imbriqué
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acces-securise-aux-structures-imbriquees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accès sécurisé aux structures imbriquées
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fusionner-des-dictionnaires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fusionner des dictionnaires
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fusionner des dictionnaires">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#avec-update-modifie-en-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avec update() (modifie en place)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avec-loperateur-cree-un-nouveau-dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avec l'opérateur ** (crée un nouveau dict)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avec-loperateur-python-39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avec l'opérateur | (Python 3.9+)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methodes-essentielles-recapitulatif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthodes essentielles : récapitulatif
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonnes-pratiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonnes pratiques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bonnes pratiques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-utilisez-des-cles-descriptives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Utilisez des clés descriptives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-preferez-get-pour-les-donnees-externes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Préférez get() pour les données externes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-ne-modifiez-pas-un-dict-pendant-son-parcours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Ne modifiez pas un dict pendant son parcours
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-utilisez-les-comprehensions-pour-les-transformations-simples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Utilisez les compréhensions pour les transformations simples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-evitez-limbrication-excessive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Évitez l'imbrication excessive
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercices-pratiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercices pratiques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercices pratiques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mise-en-pratique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mise en pratique
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="dictionnaires-dict-creer-ajouter-parcourir">Dictionnaires (dict) : créer, ajouter, parcourir</h1>
+<hr />
+<p>Vous avez une liste de 1000 utilisateurs et vous cherchez celui dont l'email est "<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#106;&#111;&#104;&#110;&#46;&#100;&#111;&#101;&#64;&#102;&#111;&#117;&#112;&#111;&#117;&#100;&#97;&#118;&#46;&#110;&#101;&#116;">&#106;&#111;&#104;&#110;&#46;&#100;&#111;&#101;&#64;&#102;&#111;&#117;&#112;&#111;&#117;&#100;&#97;&#118;&#46;&#110;&#101;&#116;</a>". Avec une liste classique, vous devez parcourir chaque élément un par un. Avec un <strong>dictionnaire</strong>, l'accès est <strong>instantané</strong> : <code>users["john.doe@foupoudav.net"]</code>.</p>
+<p>Un <strong>dictionnaire Python</strong> (type <strong><code>dict</code></strong>) est une structure de données qui stocke des paires <strong>clé-valeur</strong>, créée avec des accolades : <code>utilisateur = {'nom': 'John', 'age': 30}</code>. Contrairement aux listes où vous accédez aux éléments par leur position (index 0, 1, 2...), les dictionnaires vous permettent d'accéder aux données par un <strong>nom significatif</strong> : <code>utilisateur['nom']</code>. </p>
+<p>C'est la structure idéale pour représenter des objets du monde réel : un utilisateur avec son nom, email et âge ; une configuration avec ses paramètres ; ou une réponse d'API au format JSON.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<div class="admonition question">
+<p class="admonition-title">Comment ?</p>
+<ul>
+<li><strong>Créer des dictionnaires</strong> vides ou pré-remplis, la base pour stocker vos données structurées</li>
+<li><strong>Accéder aux valeurs</strong> de manière sécurisée avec <code>get()</code>, éviter les crashs sur des clés manquantes</li>
+<li><strong>Ajouter, modifier et supprimer</strong> des éléments, les opérations CRUD quotidiennes</li>
+<li><strong>Parcourir</strong> les clés, valeurs ou les deux ensemble, traiter vos données efficacement</li>
+<li><strong>Transformer des données</strong> avec les compréhensions de dictionnaire, écrire du code concis et pythonique</li>
+<li><strong>Gérer des structures imbriquées</strong> (dictionnaires dans des dictionnaires), manipuler des données JSON et API</li>
+<li><strong>Appliquer les bonnes pratiques</strong> pour un code robuste, éviter les pièges classiques</li>
+</ul>
+</div>
+<h2 id="quest-ce-quun-dictionnaire-python">Qu'est-ce qu'un dictionnaire Python ?</h2>
+<h3 id="la-structure-cle-valeur">La structure clé-valeur</h3>
+<p>Un dictionnaire est une collection <strong>non ordonnée</strong> (depuis Python 3.7, l'ordre d'insertion est préservé) de paires <strong>clé-valeur</strong>. Chaque clé est <strong>unique</strong> et pointe vers une valeur.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># Un dictionnaire simple</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="n">personne</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a>    <span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a>    <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a>    <span class="s2">"ville"</span><span class="p">:</span> <span class="s2">"Paris"</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="p">}</span>
+</span></code></pre></div></td></tr></table></div>
+<p><img alt="Structure d'un dictionnaire Python : clés uniques (nom, age, email) pointant vers leurs valeurs" src="../../../asset/python-dict-structure.Bi3yyWxy_Z99CYC.svg" /></p>
+<p>Chaque dictionnaire se compose de trois éléments fondamentaux que vous manipulerez constamment :</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Description</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clé</strong></td>
+<td>Identifiant unique (immuable)</td>
+<td><code>"nom"</code>, <code>"age"</code>, <code>42</code></td>
+</tr>
+<tr>
+<td><strong>Valeur</strong></td>
+<td>Donnée associée (tout type)</td>
+<td><code>"John"</code>, <code>30</code>, <code>[1, 2, 3]</code></td>
+</tr>
+<tr>
+<td><strong>Paire</strong></td>
+<td>Association clé → valeur</td>
+<td><code>"nom": "John"</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>La clé</strong> joue le rôle d'étiquette : elle doit être <strong>unique</strong> dans le dictionnaire (impossible d'avoir deux clés identiques) et <strong>immuable</strong> (les chaînes, nombres et tuples fonctionnent, mais pas les listes).</p>
+</li>
+<li>
+<p><strong>La valeur</strong> peut être de <strong>n'importe quel type</strong> Python : une chaîne, un nombre, une liste, un autre dictionnaire, ou même une fonction. Cette flexibilité fait des dictionnaires une structure de données extrêmement polyvalente.</p>
+</li>
+<li>
+<p><strong>La paire clé-valeur</strong> est la brique de base : vous écrivez <code>clé: valeur</code> séparées par deux-points, et chaque paire est séparée des autres par une virgule.</p>
+</li>
+</ul>
+<h3 id="pourquoi-utiliser-un-dictionnaire">Pourquoi utiliser un dictionnaire ?</h3>
+<p>Les listes et les dictionnaires sont les deux structures de données les plus utilisées en Python. Comprendre leurs différences vous permet de choisir la bonne structure selon votre besoin :</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Liste</th>
+<th>Dictionnaire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accéder par position</td>
+<td>Oui : <code>liste[0]</code></td>
+<td>Non prévu pour ça</td>
+</tr>
+<tr>
+<td>Accéder par nom/identifiant</td>
+<td>Non : parcours nécessaire</td>
+<td>Oui : <code>dict["nom"]</code></td>
+</tr>
+<tr>
+<td>Stocker des données hétérogènes nommées</td>
+<td>Peu lisible</td>
+<td>Idéal</td>
+</tr>
+<tr>
+<td>Représenter un objet</td>
+<td>Difficile</td>
+<td>Naturel</td>
+</tr>
+<tr>
+<td>Performance d'accès</td>
+<td>O(n)</td>
+<td>O(1) en moyenne</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Comparaison Liste vs Dictionnaire : l'index numérique de la liste ne donne pas de sens à la valeur, contrairement à la clé nommée du dictionnaire" src="../../../asset/python-list-vs-dict.DEzEvAON_P3TxC.svg" /></p>
+<p>Concrètement, voici comment ces différences se manifestent dans le code :</p>
+<ul>
+<li>
+<p><strong>Accès par position vs par nom</strong> : avec une liste <code>["John", 30, "Paris"]</code>, vous devez vous souvenir que l'index 1 correspond à l'âge. Avec un dictionnaire, <code>utilisateur["age"]</code> est explicite.</p>
+</li>
+<li>
+<p><strong>Performance</strong> : pour une liste de 10 000 éléments, trouver une valeur peut nécessiter de parcourir les 10 000 éléments (complexité O(n)). Un dictionnaire accède directement à la valeur via sa clé, quelle que soit la taille (complexité O(1)).</p>
+</li>
+<li>
+<p><strong>Données hétérogènes</strong> : un dictionnaire exprime naturellement qu'un utilisateur a un nom (texte), un âge (nombre) et un statut actif (booléen). Une liste mélange ces types sans contexte.</p>
+</li>
+</ul>
+<h2 id="creer-un-dictionnaire">Créer un dictionnaire</h2>
+<h3 id="syntaxe-avec-accolades-recommandee">Syntaxe avec accolades (recommandée)</h3>
+<p>La méthode la plus courante et la plus lisible utilise des <strong>accolades</strong> <code>{}</code> : vous listez les paires <code>clé: valeur</code> séparées par des virgules.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Dictionnaire vide</label><label for="__tabbed_1_2">Dictionnaire avec des données</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="n">config</span> <span class="o">=</span> <span class="p">{}</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span>
+<span class="normal"><a href="#__codelineno-2-5">5</a></span>
+<span class="normal"><a href="#__codelineno-2-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a>    <span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a>    <span class="s2">"email"</span><span class="p">:</span> <span class="s2">"john.doe@foupoudav.net"</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a>    <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a>    <span class="s2">"actif"</span><span class="p">:</span> <span class="kc">True</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="p">}</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<h3 id="syntaxe-avec-dict">Syntaxe avec <code>dict()</code></h3>
+<p>Le constructeur <strong><code>dict()</code></strong> crée un dictionnaire à partir d'<strong>arguments nommés</strong>, d'une liste de <strong>tuples</strong>, ou de deux séquences combinées avec <code>zip()</code>. Pratique quand les données viennent déjà sous forme de paires.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">À partir de mots-clés</label><label for="__tabbed_2_2">À partir de tuples</label><label for="__tabbed_2_3">À partir de deux listes avec zip()</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">nom</span><span class="o">=</span><span class="s2">"John"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">"john.doe@foupoudav.net"</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([(</span><span class="s2">"nom"</span><span class="p">,</span> <span class="s2">"John"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"email"</span><span class="p">,</span> <span class="s2">"john.doe@foupoudav.net"</span><span class="p">)])</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="n">cles</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"nom"</span><span class="p">,</span> <span class="s2">"email"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">]</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="n">valeurs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"John"</span><span class="p">,</span> <span class="s2">"john.doe@foupoudav.net"</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">cles</span><span class="p">,</span> <span class="n">valeurs</span><span class="p">))</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<h3 id="types-de-cles-autorises">Types de clés autorisés</h3>
+<p>Les clés doivent être <strong>immuables</strong> (non modifiables). Pourquoi cette contrainte ? Python utilise un mécanisme appelé <strong>hachage</strong> pour retrouver instantanément une valeur à partir de sa clé. Si la clé pouvait changer après son insertion, Python ne saurait plus où retrouver la valeur associée.</p>
+<p><strong>Types immuables utilisables comme clés :</strong></p>
+<div class="admonition success">
+<p class="admonition-title">clés valides</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">4</a></span>
+<span class="normal"><a href="#__codelineno-6-5">5</a></span>
+<span class="normal"><a href="#__codelineno-6-6">6</a></span>
+<span class="normal"><a href="#__codelineno-6-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="n">valide</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="s2">"texte"</span><span class="p">:</span> <span class="s2">"valeur"</span><span class="p">,</span>      <span class="c1"># str - le plus courant</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="mi">42</span><span class="p">:</span> <span class="s2">"valeur"</span><span class="p">,</span>           <span class="c1"># int - utile pour les ID numériques</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="mf">3.14</span><span class="p">:</span> <span class="s2">"valeur"</span><span class="p">,</span>         <span class="c1"># float - rare mais possible</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span> <span class="s2">"valeur"</span><span class="p">,</span>       <span class="c1"># tuple - utile pour les coordonnées</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="kc">True</span><span class="p">:</span> <span class="s2">"valeur"</span>          <span class="c1"># bool - peu recommandé (collision avec 1)</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="p">}</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Types mutables interdits</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span>
+<span class="normal"><a href="#__codelineno-7-3">3</a></span>
+<span class="normal"><a href="#__codelineno-7-4">4</a></span>
+<span class="normal"><a href="#__codelineno-7-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="c1"># Clés invalides (TypeError: unhashable type)</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="c1"># invalide = {  </span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="c1">#     [1, 2]: "valeur",     # liste → utilisez un tuple (1, 2)</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="c1">#     {"a": 1}: "valeur"    # dict → utilisez un tuple de tuples</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="c1"># }</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<h2 id="acceder-aux-valeurs">Accéder aux valeurs</h2>
+<h3 id="acces-direct-avec">Accès direct avec <code>[]</code></h3>
+<p>L'<strong>accès direct</strong> par crochets renvoie la valeur associée à une clé. C'est la syntaxe la plus rapide, mais elle lève une <strong><code>KeyError</code></strong> si la clé est absente.</p>
+<div class="admonition success">
+<p class="admonition-title">Accès simple</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="n">nom</span> <span class="o">=</span> <span class="n">utilisateur</span><span class="p">[</span><span class="s2">"nom"</span><span class="p">]</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">nom</span><span class="p">)</span>  <span class="c1"># John</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Erreur si la clé n'existe pas</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="n">ville</span> <span class="o">=</span> <span class="n">utilisateur</span><span class="p">[</span><span class="s2">"ville"</span><span class="p">]</span>  <span class="c1"># KeyError: 'ville'</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<h3 id="acces-securise-avec-get">Accès sécurisé avec <code>get()</code></h3>
+<p>La méthode <code>get()</code> évite les erreurs <code>KeyError</code> :</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Retourne None si la clé n'existe pas</label><label for="__tabbed_3_2">Retourne une valeur par défaut</label><label for="__tabbed_3_3">La clé existe : retourne sa valeur</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span>
+<span class="normal"><a href="#__codelineno-10-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="n">ville</span> <span class="o">=</span> <span class="n">utilisateur</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ville"</span><span class="p">)</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ville</span><span class="p">)</span>  <span class="c1"># None</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span>
+<span class="normal"><a href="#__codelineno-11-2">2</a></span>
+<span class="normal"><a href="#__codelineno-11-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2"></a><span class="n">ville</span> <span class="o">=</span> <span class="n">utilisateur</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ville"</span><span class="p">,</span> <span class="s2">"Non renseignée"</span><span class="p">)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ville</span><span class="p">)</span>  <span class="c1"># Non renseignée</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span>
+<span class="normal"><a href="#__codelineno-12-2">2</a></span>
+<span class="normal"><a href="#__codelineno-12-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="n">nom</span> <span class="o">=</span> <span class="n">utilisateur</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"nom"</span><span class="p">,</span> <span class="s2">"Inconnu"</span><span class="p">)</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">nom</span><span class="p">)</span>  <span class="c1"># John</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<h3 id="verifier-lexistence-dune-cle">Vérifier l'existence d'une clé</h3>
+<p>L'opérateur <strong><code>in</code></strong> teste si une clé est présente <strong>avant</strong> d'y accéder ou d'en ajouter une, ce qui évite les erreurs et les écrasements involontaires.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Avec 'in'</label><label for="__tabbed_4_2">Avec 'not in'</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">1</a></span>
+<span class="normal"><a href="#__codelineno-13-2">2</a></span>
+<span class="normal"><a href="#__codelineno-13-3">3</a></span>
+<span class="normal"><a href="#__codelineno-13-4">4</a></span>
+<span class="normal"><a href="#__codelineno-13-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2"></a><span class="k">if</span> <span class="s2">"email"</span> <span class="ow">in</span> <span class="n">utilisateur</span><span class="p">:</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">utilisateur</span><span class="p">[</span><span class="s2">"email"</span><span class="p">])</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Email non renseigné"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1">1</a></span>
+<span class="normal"><a href="#__codelineno-14-2">2</a></span>
+<span class="normal"><a href="#__codelineno-14-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2"></a><span class="k">if</span> <span class="s2">"ville"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">utilisateur</span><span class="p">:</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3"></a>    <span class="n">utilisateur</span><span class="p">[</span><span class="s2">"ville"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Paris"</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<h2 id="modifier-un-dictionnaire">Modifier un dictionnaire</h2>
+<p>Une fois le dictionnaire créé, vous <strong>ajoutez</strong>, <strong>modifiez</strong> ou <strong>supprimez</strong> des éléments à tout moment : un dictionnaire est <strong>mutable</strong>. Les opérations ci-dessous couvrent les cas les plus fréquents, de l'ajout d'une clé unique à la mise à jour groupée.</p>
+<h3 id="ajouter-une-cle-a-un-dictionnaire">Ajouter une clé à un dictionnaire</h3>
+<p>Pour <strong>ajouter une clé</strong>, affectez-lui une valeur : si la clé n'existe pas, elle est créée ; si elle existe déjà, sa valeur est remplacée.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Ajouter une nouvelle clé</label><label for="__tabbed_5_2">Modifier une clé existante</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span>
+<span class="normal"><a href="#__codelineno-15-2">2</a></span>
+<span class="normal"><a href="#__codelineno-15-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">}</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="n">utilisateur</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"john.doe@foupoudav.net"</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">utilisateur</span><span class="p">)</span>  <span class="c1"># {'nom': 'John', 'email': 'john.doe@foupoudav.net'}</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span>
+<span class="normal"><a href="#__codelineno-16-2">2</a></span>
+<span class="normal"><a href="#__codelineno-16-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">}</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="n">utilisateur</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"johon.doe.pro@foupoudav.net"</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">utilisateur</span><span class="p">)</span>  <span class="c1"># {'nom': 'John', 'email': 'alice.durand.pro@laposte.net'}</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<h3 id="ajouter-plusieurs-elements-avec-update">Ajouter plusieurs éléments avec <code>update()</code></h3>
+<p>La méthode <strong><code>update()</code></strong> ajoute ou met à jour <strong>plusieurs clés en une seule opération</strong>, à partir d'un autre dictionnaire. Les clés déjà présentes sont écrasées.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-17-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-17-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-17-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-17-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-17-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-17-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-17-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-17-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-17-10">10</a></span>
+<span class="normal"><a href="#__codelineno-17-11">11</a></span>
+<span class="normal"><a href="#__codelineno-17-12">12</a></span>
+<span class="normal"><a href="#__codelineno-17-13">13</a></span>
+<span class="normal"><a href="#__codelineno-17-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">}</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="c1"># Ajouter plusieurs clés</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4"></a><span class="n">utilisateur</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5"></a>    <span class="s2">"email"</span><span class="p">:</span> <span class="s2">"john.doe@foupoudav.net"</span><span class="p">,</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6"></a>    <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7"></a>    <span class="s2">"ville"</span><span class="p">:</span> <span class="s2">"Paris"</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8"></a><span class="p">})</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">utilisateur</span><span class="p">)</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10"></a><span class="c1"># {'nom': 'John', 'email': 'john.doe@foupoudav.net', 'age': 30, 'ville': 'Paris'}</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11"></a>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12"></a><span class="c1"># update() écrase les valeurs existantes</span>
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13"></a><span class="n">utilisateur</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"age"</span><span class="p">:</span> <span class="mi">31</span><span class="p">})</span>
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">utilisateur</span><span class="p">[</span><span class="s2">"age"</span><span class="p">])</span>  <span class="c1"># 31</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="definir-une-valeur-par-defaut-avec-setdefault">Définir une valeur par défaut avec <code>setdefault()</code></h3>
+<p><code>setdefault()</code> ajoute une clé <strong>seulement si elle n'existe pas</strong> :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1">1</a></span>
+<span class="normal"><a href="#__codelineno-18-2">2</a></span>
+<span class="normal"><a href="#__codelineno-18-3">3</a></span>
+<span class="normal"><a href="#__codelineno-18-4">4</a></span>
+<span class="normal"><a href="#__codelineno-18-5">5</a></span>
+<span class="normal"><a href="#__codelineno-18-6">6</a></span>
+<span class="normal"><a href="#__codelineno-18-7">7</a></span>
+<span class="normal"><a href="#__codelineno-18-8">8</a></span>
+<span class="normal"><a href="#__codelineno-18-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">}</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3"></a><span class="c1"># La clé n'existe pas → elle est ajoutée</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4"></a><span class="n">utilisateur</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"ville"</span><span class="p">,</span> <span class="s2">"Paris"</span><span class="p">)</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">utilisateur</span><span class="p">)</span>  <span class="c1"># {'nom': 'John', 'ville': 'Paris'}</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6"></a>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7"></a><span class="c1"># La clé existe déjà → rien ne change</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8"></a><span class="n">utilisateur</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"ville"</span><span class="p">,</span> <span class="s2">"Lyon"</span><span class="p">)</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">utilisateur</span><span class="p">)</span>  <span class="c1"># {'nom': 'John', 'ville': 'Paris'}</span>
+</span></code></pre></div></td></tr></table></div>
+<h2 id="supprimer-des-elements">Supprimer des éléments</h2>
+<h3 id="supprimer-et-recuperer-avec-pop">Supprimer et récupérer avec <code>pop()</code></h3>
+<p>La méthode <strong><code>pop()</code></strong> supprime une clé et <strong>retourne sa valeur</strong>, ce qui permet de la récupérer au passage. Un second argument sert de valeur de repli si la clé est absente, pour éviter la <code>KeyError</code>.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-19-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-19-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-19-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-19-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-19-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-19-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-19-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-19-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-19-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"email"</span><span class="p">:</span> <span class="s2">"john.doe@foupoudav.net"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3"></a><span class="c1"># Supprimer et récupérer la valeur</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4"></a><span class="n">email</span> <span class="o">=</span> <span class="n">utilisateur</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"email"</span><span class="p">)</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">email</span><span class="p">)</span>       <span class="c1"># john.doe@foupoudav.net</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">utilisateur</span><span class="p">)</span> <span class="c1"># {'nom': 'John', 'age': 30}</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7"></a>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8"></a><span class="c1"># Valeur par défaut si la clé n'existe pas</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9"></a><span class="n">ville</span> <span class="o">=</span> <span class="n">utilisateur</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"ville"</span><span class="p">,</span> <span class="s2">"Aucune"</span><span class="p">)</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">ville</span><span class="p">)</span>  <span class="c1"># Aucune (pas d'erreur)</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="supprimer-avec-del">Supprimer avec <code>del</code></h3>
+<p>L'instruction <strong><code>del</code></strong> supprime une clé <strong>sans renvoyer sa valeur</strong>. Elle lève une <code>KeyError</code> si la clé n'existe pas : utilisez-la quand vous êtes sûr de sa présence.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1">1</a></span>
+<span class="normal"><a href="#__codelineno-20-2">2</a></span>
+<span class="normal"><a href="#__codelineno-20-3">3</a></span>
+<span class="normal"><a href="#__codelineno-20-4">4</a></span>
+<span class="normal"><a href="#__codelineno-20-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"email"</span><span class="p">:</span> <span class="s2">"john.doe@foupoudav.net"</span><span class="p">}</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2"></a>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3"></a><span class="c1"># Supprimer une clé</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4"></a><span class="k">del</span> <span class="n">utilisateur</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">utilisateur</span><span class="p">)</span>  <span class="c1"># {'nom': 'John'}</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition failure">
+<p class="admonition-title">KeyError : si la clé n'existe pas</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">del</span> <span class="n">utilisateur</span><span class="p">[</span><span class="s2">"ville"</span><span class="p">]</span>  <span class="c1"># KeyError</span>
+</span></code></pre></div>
+</div>
+<h3 id="supprimer-le-dernier-element-avec-popitem">Supprimer le dernier élément avec <code>popitem()</code></h3>
+<p>La méthode <strong><code>popitem()</code></strong> retire et retourne la <strong>dernière paire insérée</strong>, sous forme de tuple <code>(clé, valeur)</code>. Utile pour vider un dictionnaire comme une pile (dernier entré, premier sorti).</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1">1</a></span>
+<span class="normal"><a href="#__codelineno-22-2">2</a></span>
+<span class="normal"><a href="#__codelineno-22-3">3</a></span>
+<span class="normal"><a href="#__codelineno-22-4">4</a></span>
+<span class="normal"><a href="#__codelineno-22-5">5</a></span>
+<span class="normal"><a href="#__codelineno-22-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"email"</span><span class="p">:</span> <span class="s2">"john.doe@foupoudav.net"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2"></a>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3"></a><span class="c1"># Supprime et retourne la dernière paire ajoutée</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4"></a><span class="n">derniere</span> <span class="o">=</span> <span class="n">utilisateur</span><span class="o">.</span><span class="n">popitem</span><span class="p">()</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">derniere</span><span class="p">)</span>     <span class="c1"># ('age', 30)</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">utilisateur</span><span class="p">)</span>  <span class="c1"># {'nom': 'John', 'email': 'john.doe@foupoudav.net'}</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="vider-le-dictionnaire-avec-clear">Vider le dictionnaire avec <code>clear()</code></h3>
+<p>La méthode <strong><code>clear()</code></strong> retire <strong>toutes les clés</strong> d'un coup tout en conservant le même objet en mémoire. Les autres variables qui référencent ce dictionnaire voient donc aussi le vidage.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-23-1">1</a></span>
+<span class="normal"><a href="#__codelineno-23-2">2</a></span>
+<span class="normal"><a href="#__codelineno-23-3">3</a></span>
+<span class="normal"><a href="#__codelineno-23-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2"></a>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3"></a><span class="n">utilisateur</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">utilisateur</span><span class="p">)</span>  <span class="c1"># {}</span>
+</span></code></pre></div></td></tr></table></div>
+<h2 id="parcourir-un-dictionnaire">Parcourir un dictionnaire</h2>
+<p>Contrairement aux listes où vous parcourez simplement les éléments dans l'ordre, un dictionnaire offre <strong>trois façons de le parcourir</strong> selon ce dont vous avez besoin.</p>
+<div class="grid cards">
+<ul>
+<li><strong><code>les clés seules</code></strong></li>
+<li><strong><code>les valeurs seules</code></strong></li>
+<li><strong><code>les deux ensemble</code></strong></li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">info</p>
+<p>Choisir la bonne méthode rend votre code plus clair et plus efficace.</p>
+</div>
+<h3 id="parcourir-les-cles">Parcourir les clés</h3>
+<p>Quand vous avez besoin uniquement des <strong>identifiants</strong> (par exemple, pour vérifier quelles clés existent ou pour construire une liste de noms de champs) :</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Par défaut : les clés</label><label for="__tabbed_6_2">Explicitement avec keys()</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-24-1">1</a></span>
+<span class="normal"><a href="#__codelineno-24-2">2</a></span>
+<span class="normal"><a href="#__codelineno-24-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"ville"</span><span class="p">:</span> <span class="s2">"Paris"</span><span class="p">}</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2"></a><span class="k">for</span> <span class="n">cle</span> <span class="ow">in</span> <span class="n">utilisateur</span><span class="p">:</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">cle</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-25-1">1</a></span>
+<span class="normal"><a href="#__codelineno-25-2">2</a></span>
+<span class="normal"><a href="#__codelineno-25-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"ville"</span><span class="p">:</span> <span class="s2">"Paris"</span><span class="p">}</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2"></a><span class="k">for</span> <span class="n">cle</span> <span class="ow">in</span> <span class="n">utilisateur</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">cle</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title"><strong>Cas d'usage</strong></p>
+<p>lister les champs d'une configuration, vérifier la présence de certaines clés, générer des rapports sur la structure des données.</p>
+</div>
+<h3 id="parcourir-les-valeurs">Parcourir les valeurs</h3>
+<p>Quand vous n'avez pas besoin de savoir <strong>d'où vient</strong> chaque valeur (par exemple, pour calculer une somme ou trouver un maximum) :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">values()</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1">1</a></span>
+<span class="normal"><a href="#__codelineno-26-2">2</a></span>
+<span class="normal"><a href="#__codelineno-26-3">3</a></span>
+<span class="normal"><a href="#__codelineno-26-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"ville"</span><span class="p">:</span> <span class="s2">"Paris"</span><span class="p">}</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2"></a>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3"></a><span class="k">for</span> <span class="n">valeur</span> <span class="ow">in</span> <span class="n">utilisateur</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">valeur</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title"><strong>Cas d'usage</strong></p>
+<p>calculer la somme des valeurs numériques, compter les occurrences, vérifier si une valeur particulière existe.
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">calculer le total des scores</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1">1</a></span>
+<span class="normal"><a href="#__codelineno-27-2">2</a></span>
+<span class="normal"><a href="#__codelineno-27-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1"></a><span class="n">scores</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"John"</span><span class="p">:</span> <span class="mi">85</span><span class="p">,</span> <span class="s2">"Bob"</span><span class="p">:</span> <span class="mi">92</span><span class="p">,</span> <span class="s2">"Charlie"</span><span class="p">:</span> <span class="mi">78</span><span class="p">}</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2"></a><span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total: </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># Total: 255</span>
+</span></code></pre></div></td></tr></table></div></p>
+</div>
+<h3 id="parcourir-les-paires-cle-valeur-recommande">Parcourir les paires clé-valeur (recommandé)</h3>
+<p>C'est la méthode la plus courante car vous avez généralement besoin de <strong>contexte</strong> (la clé) pour traiter chaque valeur :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-28-1">1</a></span>
+<span class="normal"><a href="#__codelineno-28-2">2</a></span>
+<span class="normal"><a href="#__codelineno-28-3">3</a></span>
+<span class="normal"><a href="#__codelineno-28-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"ville"</span><span class="p">:</span> <span class="s2">"Paris"</span><span class="p">}</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2"></a>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3"></a><span class="k">for</span> <span class="n">cle</span><span class="p">,</span> <span class="n">valeur</span> <span class="ow">in</span> <span class="n">utilisateur</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cle</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">valeur</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title"><strong>Cas d'usage</strong></p>
+<p>afficher un rapport formaté, transformer les données, filtrer selon des critères, exporter vers un autre format.
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">formater pour l&#x27;affichage</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-29-1">1</a></span>
+<span class="normal"><a href="#__codelineno-29-2">2</a></span>
+<span class="normal"><a href="#__codelineno-29-3">3</a></span>
+<span class="normal"><a href="#__codelineno-29-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1"></a><span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"host"</span><span class="p">:</span> <span class="s2">"localhost"</span><span class="p">,</span> <span class="s2">"port"</span><span class="p">:</span> <span class="mi">5432</span><span class="p">,</span> <span class="s2">"debug"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Configuration:"</span><span class="p">)</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3"></a><span class="k">for</span> <span class="n">param</span><span class="p">,</span> <span class="n">valeur</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  • </span><span class="si">{</span><span class="n">param</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">valeur</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div></p>
+</div>
+<h2 id="comprehensions-de-dictionnaire">Compréhensions de dictionnaire</h2>
+<p>Les <strong>compréhensions</strong> permettent de créer des dictionnaires de manière concise et expressive. C'est l'une des fonctionnalités les plus élégantes de Python : une seule ligne remplace souvent 4-5 lignes de boucle.</p>
+<h3 id="syntaxe-de-base">Syntaxe de base</h3>
+<p>La syntaxe suit le pattern <code>{clé: valeur for élément in iterable}</code>. Lisez-la de droite à gauche : <strong>pour chaque élément dans l'iterable, crée une paire clé-valeur</strong>.</p>
+<div class="admonition info">
+<p class="admonition-title"><strong>Décomposition</strong> : <code>{clé: valeur for élément in iterable}</code></p>
+<ul>
+<li><code>for élément in itérable</code> → parcourt de iterable pour chaque élément</li>
+<li><code>clé: valeur</code> → pour chaque clé, crée la paire (clé, valeur)</li>
+<li><code>{}</code> → le tout dans un dictionnaire</li>
+</ul>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Version longue avec boucle</label><label for="__tabbed_7_2">Version compréhension (équivalente)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Version longue avec boucle</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-30-1">1</a></span>
+<span class="normal"><a href="#__codelineno-30-2">2</a></span>
+<span class="normal"><a href="#__codelineno-30-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1"></a><span class="n">carres</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2"></a><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3"></a>    <span class="n">carres</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Version compréhension (équivalente)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-31-1">1</a></span>
+<span class="normal"><a href="#__codelineno-31-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1"></a><span class="n">carres</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)}</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">carres</span><span class="p">)</span>  <span class="c1"># {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<h3 id="avec-condition">Avec condition</h3>
+<p>Une <strong>condition <code>if</code></strong> placée en fin de compréhension agit comme un filtre : seuls les éléments qui la satisfont produisent une paire dans le dictionnaire final.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Garder seulement les nombres pairs</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-32-1">1</a></span>
+<span class="normal"><a href="#__codelineno-32-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1"></a><span class="n">carres_pairs</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">}</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">carres_pairs</span><span class="p">)</span>  <span class="c1"># {2: 4, 4: 16, 6: 36, 8: 64, 10: 100}</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="transformer-un-dictionnaire-existant">Transformer un dictionnaire existant</h3>
+<p>Une compréhension qui itère sur <strong><code>items()</code></strong> applique un calcul à chaque valeur (ou clé) pour produire un <strong>nouveau dictionnaire</strong>, sans modifier l'original.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-33-1">1</a></span>
+<span class="normal"><a href="#__codelineno-33-2">2</a></span>
+<span class="normal"><a href="#__codelineno-33-3">3</a></span>
+<span class="normal"><a href="#__codelineno-33-4">4</a></span>
+<span class="normal"><a href="#__codelineno-33-5">5</a></span>
+<span class="normal"><a href="#__codelineno-33-6">6</a></span>
+<span class="normal"><a href="#__codelineno-33-7">7</a></span>
+<span class="normal"><a href="#__codelineno-33-8">8</a></span>
+<span class="normal"><a href="#__codelineno-33-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1"></a><span class="n">prix_euros</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"pomme"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span> <span class="s2">"banane"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s2">"orange"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">}</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2"></a>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3"></a><span class="c1"># Convertir en dollars (taux 1.1)</span>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4"></a><span class="hll"><span class="n">prix_dollars</span> <span class="o">=</span> <span class="p">{</span><span class="n">fruit</span><span class="p">:</span> <span class="n">prix</span> <span class="o">*</span> <span class="mf">1.1</span> <span class="k">for</span> <span class="n">fruit</span><span class="p">,</span> <span class="n">prix</span> <span class="ow">in</span> <span class="n">prix_euros</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</span></span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">prix_dollars</span><span class="p">)</span>  <span class="c1"># {'pomme': 1.65, 'banane': 0.88, 'orange': 2.2}</span>
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6"></a>
+</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7"></a><span class="c1"># Filtrer les produits chers</span>
+</span><span id="__span-33-8"><a id="__codelineno-33-8" name="__codelineno-33-8"></a><span class="hll"><span class="n">produits_chers</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="p">:</span> <span class="n">p</span> <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">prix_euros</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">p</span> <span class="o">&gt;=</span> <span class="mf">1.5</span><span class="p">}</span>
+</span></span><span id="__span-33-9"><a id="__codelineno-33-9" name="__codelineno-33-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">produits_chers</span><span class="p">)</span>  <span class="c1"># {'pomme': 1.5, 'orange': 2.0}</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="inverser-cles-et-valeurs">Inverser clés et valeurs</h3>
+<p>En échangeant <code>k</code> et <code>v</code> dans la compréhension, vous <strong>inversez</strong> le dictionnaire (les valeurs deviennent des clés). </p>
+<div class="admonition danger">
+<p class="admonition-title">Attention</p>
+<p>Des valeurs en double provoqueraient des collisions de clés.</p>
+</div>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-34-1">1</a></span>
+<span class="normal"><a href="#__codelineno-34-2">2</a></span>
+<span class="normal"><a href="#__codelineno-34-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1"></a><span class="n">original</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2"></a><span class="n">inverse</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">original</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">inverse</span><span class="p">)</span>  <span class="c1"># {1: 'a', 2: 'b', 3: 'c'}</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="creer-a-partir-de-deux-listes">Créer à partir de deux listes</h3>
+<p>La fonction <strong><code>zip()</code></strong> associe deux listes position par position ; la compréhension transforme ensuite ces couples en paires clé-valeur.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">zip() et compréhension</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-35-1">1</a></span>
+<span class="normal"><a href="#__codelineno-35-2">2</a></span>
+<span class="normal"><a href="#__codelineno-35-3">3</a></span>
+<span class="normal"><a href="#__codelineno-35-4">4</a></span>
+<span class="normal"><a href="#__codelineno-35-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1"></a><span class="n">noms</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"John"</span><span class="p">,</span> <span class="s2">"Bob"</span><span class="p">,</span> <span class="s2">"Charlie"</span><span class="p">]</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2"></a><span class="n">ages</span> <span class="o">=</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">35</span><span class="p">]</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3"></a>
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4"></a><span class="n">personnes</span> <span class="o">=</span> <span class="p">{</span><span class="n">nom</span><span class="p">:</span> <span class="n">age</span> <span class="k">for</span> <span class="n">nom</span><span class="p">,</span> <span class="n">age</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">noms</span><span class="p">,</span> <span class="n">ages</span><span class="p">)}</span>
+</span><span id="__span-35-5"><a id="__codelineno-35-5" name="__codelineno-35-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">personnes</span><span class="p">)</span>  <span class="c1"># {'John': 30, 'Bob': 25, 'Charlie': 35}</span>
+</span></code></pre></div></td></tr></table></div>
+<h2 id="dictionnaires-imbriques">Dictionnaires imbriqués</h2>
+<p>Les dictionnaires peuvent contenir d'autres dictionnaires, ce qui permet de représenter des structures de données complexes. C'est exactement ce que vous recevez quand vous interrogez une API REST ou lisez un fichier JSON.</p>
+<h3 id="cas-dusage-typiques">Cas d'usage typiques</h3>
+<ul>
+<li><strong>Réponses d'API</strong> : <code>{"status": "ok", "data": {"user": {...}, "permissions": [...]}}</code></li>
+<li><strong>Configuration</strong> : <code>{"database": {"host": "...", "port": 5432}, "cache": {...}}</code></li>
+<li><strong>Données relationnelles</strong> : employés par département, produits par catégorie</li>
+</ul>
+<h3 id="creation-et-acces">Création et accès</h3>
+<p>Voici un exemple concret : une base de données d'employés où chaque ID pointe vers les informations de l'employé.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-36-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-36-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-36-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-36-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-36-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-36-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-36-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-36-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-36-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-36-10">10</a></span>
+<span class="normal"><a href="#__codelineno-36-11">11</a></span>
+<span class="normal"><a href="#__codelineno-36-12">12</a></span>
+<span class="normal"><a href="#__codelineno-36-13">13</a></span>
+<span class="normal"><a href="#__codelineno-36-14">14</a></span>
+<span class="normal"><a href="#__codelineno-36-15">15</a></span>
+<span class="normal"><a href="#__codelineno-36-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1"></a><span class="n">employes</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2"></a>    <span class="s2">"E001"</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3"></a>        <span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span>
+</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4"></a>        <span class="s2">"poste"</span><span class="p">:</span> <span class="s2">"Développeuse"</span><span class="p">,</span>
+</span><span id="__span-36-5"><a id="__codelineno-36-5" name="__codelineno-36-5"></a>        <span class="s2">"salaire"</span><span class="p">:</span> <span class="mi">45000</span>
+</span><span id="__span-36-6"><a id="__codelineno-36-6" name="__codelineno-36-6"></a>    <span class="p">},</span>
+</span><span id="__span-36-7"><a id="__codelineno-36-7" name="__codelineno-36-7"></a>    <span class="s2">"E002"</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-36-8"><a id="__codelineno-36-8" name="__codelineno-36-8"></a>        <span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"Bob"</span><span class="p">,</span>
+</span><span id="__span-36-9"><a id="__codelineno-36-9" name="__codelineno-36-9"></a>        <span class="s2">"poste"</span><span class="p">:</span> <span class="s2">"Designer"</span><span class="p">,</span>
+</span><span id="__span-36-10"><a id="__codelineno-36-10" name="__codelineno-36-10"></a>        <span class="s2">"salaire"</span><span class="p">:</span> <span class="mi">40000</span>
+</span><span id="__span-36-11"><a id="__codelineno-36-11" name="__codelineno-36-11"></a>    <span class="p">}</span>
+</span><span id="__span-36-12"><a id="__codelineno-36-12" name="__codelineno-36-12"></a><span class="p">}</span>
+</span><span id="__span-36-13"><a id="__codelineno-36-13" name="__codelineno-36-13"></a>
+</span><span id="__span-36-14"><a id="__codelineno-36-14" name="__codelineno-36-14"></a><span class="c1"># Accéder à une valeur imbriquée</span>
+</span><span id="__span-36-15"><a id="__codelineno-36-15" name="__codelineno-36-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">employes</span><span class="p">[</span><span class="s2">"E001"</span><span class="p">][</span><span class="s2">"nom"</span><span class="p">])</span>     <span class="c1"># John</span>
+</span><span id="__span-36-16"><a id="__codelineno-36-16" name="__codelineno-36-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">employes</span><span class="p">[</span><span class="s2">"E002"</span><span class="p">][</span><span class="s2">"salaire"</span><span class="p">])</span> <span class="c1"># 40000</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="modifier-un-element-imbrique">Modifier un élément imbriqué</h3>
+<p>Pour modifier une valeur profonde, <strong>chaînez les crochets</strong> jusqu'au niveau voulu. Une affectation sur une clé absente à ce niveau la <strong>crée</strong> au passage.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-37-1">1</a></span>
+<span class="normal"><a href="#__codelineno-37-2">2</a></span>
+<span class="normal"><a href="#__codelineno-37-3">3</a></span>
+<span class="normal"><a href="#__codelineno-37-4">4</a></span>
+<span class="normal"><a href="#__codelineno-37-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1"></a><span class="c1"># Augmenter le salaire d'John</span>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2"></a><span class="n">employes</span><span class="p">[</span><span class="s2">"E001"</span><span class="p">][</span><span class="s2">"salaire"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">48000</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3"></a>
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4"></a><span class="c1"># Ajouter un nouvel attribut</span>
+</span><span id="__span-37-5"><a id="__codelineno-37-5" name="__codelineno-37-5"></a><span class="n">employes</span><span class="p">[</span><span class="s2">"E001"</span><span class="p">][</span><span class="s2">"departement"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"IT"</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="parcourir-un-dictionnaire-imbrique">Parcourir un dictionnaire imbriqué</h3>
+<p>Deux <strong>boucles imbriquées</strong> suffisent : la première parcourt chaque enregistrement, la seconde ses attributs internes.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-38-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-38-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-38-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-38-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-38-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-38-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-38-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-38-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-38-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-38-10">10</a></span>
+<span class="normal"><a href="#__codelineno-38-11">11</a></span>
+<span class="normal"><a href="#__codelineno-38-12">12</a></span>
+<span class="normal"><a href="#__codelineno-38-13">13</a></span>
+<span class="normal"><a href="#__codelineno-38-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1"></a><span class="k">for</span> <span class="n">id_employe</span><span class="p">,</span> <span class="n">infos</span> <span class="ow">in</span> <span class="n">employes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">id_employe</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3"></a>    <span class="k">for</span> <span class="n">attribut</span><span class="p">,</span> <span class="n">valeur</span> <span class="ow">in</span> <span class="n">infos</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">attribut</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">valeur</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5"></a>
+</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6"></a><span class="c1"># E001:</span>
+</span><span id="__span-38-7"><a id="__codelineno-38-7" name="__codelineno-38-7"></a><span class="c1">#   nom: John</span>
+</span><span id="__span-38-8"><a id="__codelineno-38-8" name="__codelineno-38-8"></a><span class="c1">#   poste: Développeuse</span>
+</span><span id="__span-38-9"><a id="__codelineno-38-9" name="__codelineno-38-9"></a><span class="c1">#   salaire: 48000</span>
+</span><span id="__span-38-10"><a id="__codelineno-38-10" name="__codelineno-38-10"></a><span class="c1">#   departement: IT</span>
+</span><span id="__span-38-11"><a id="__codelineno-38-11" name="__codelineno-38-11"></a><span class="c1"># E002:</span>
+</span><span id="__span-38-12"><a id="__codelineno-38-12" name="__codelineno-38-12"></a><span class="c1">#   nom: Bob</span>
+</span><span id="__span-38-13"><a id="__codelineno-38-13" name="__codelineno-38-13"></a><span class="c1">#   poste: Designer</span>
+</span><span id="__span-38-14"><a id="__codelineno-38-14" name="__codelineno-38-14"></a><span class="c1">#   salaire: 40000</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="acces-securise-aux-structures-imbriquees">Accès sécurisé aux structures imbriquées</h3>
+<p>Enchaîner des <strong><code>get()</code></strong> avec un dictionnaire vide <code>{}</code> comme valeur par défaut évite la <code>KeyError</code> lorsqu'un <strong>niveau intermédiaire</strong> est absent.</p>
+<div class="admonition failure">
+<p class="admonition-title">si une clé intermédiaire n'existe pas</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="c1"># ville = employes["E003"]["adresse"]["ville"]  # KeyError</span>
+</span></code></pre></div>
+</div>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Accès sécurisé chaîné</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-40-1">1</a></span>
+<span class="normal"><a href="#__codelineno-40-2">2</a></span>
+<span class="normal"><a href="#__codelineno-40-3">3</a></span>
+<span class="normal"><a href="#__codelineno-40-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1"></a><span class="n">employe</span> <span class="o">=</span> <span class="n">employes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"E003"</span><span class="p">,</span> <span class="p">{})</span>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2"></a><span class="n">adresse</span> <span class="o">=</span> <span class="n">employe</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"adresse"</span><span class="p">,</span> <span class="p">{})</span>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3"></a><span class="n">ville</span> <span class="o">=</span> <span class="n">adresse</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ville"</span><span class="p">,</span> <span class="s2">"Non renseignée"</span><span class="p">)</span>
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">ville</span><span class="p">)</span>  <span class="c1"># Non renseignée</span>
+</span></code></pre></div></td></tr></table></div>
+<h2 id="fusionner-des-dictionnaires">Fusionner des dictionnaires</h2>
+<p>Fusionner des dictionnaires est une opération courante : combiner des configurations par défaut avec des options utilisateur, enrichir des données avec des informations complémentaires, ou consolider des résultats partiels.</p>
+<p>Python propose <strong>trois</strong> syntaxes selon vos besoins.</p>
+<h3 id="avec-update-modifie-en-place">Avec <code>update()</code> (modifie en place)</h3>
+<p>Utilisez <code>update()</code> quand vous voulez <strong>modifier le dictionnaire original</strong>. C'est efficace en mémoire pour les gros dictionnaires.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-41-1">1</a></span>
+<span class="normal"><a href="#__codelineno-41-2">2</a></span>
+<span class="normal"><a href="#__codelineno-41-3">3</a></span>
+<span class="normal"><a href="#__codelineno-41-4">4</a></span>
+<span class="normal"><a href="#__codelineno-41-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1"></a><span class="n">base</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2"></a><span class="n">extra</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ville"</span><span class="p">:</span> <span class="s2">"Paris"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">31</span><span class="p">}</span>
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3"></a>
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4"></a><span class="n">base</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">extra</span><span class="p">)</span>
+</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>  <span class="c1"># {'nom': 'John', 'age': 31, 'ville': 'Paris'}</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition danger">
+<p class="admonition-title">Attention</p>
+<p>'age' est écrasé par la valeur de 'extra'</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title"><strong>Cas d'usage</strong></p>
+<p>Appliquer des options utilisateur sur une configuration par défaut.</p>
+</div>
+<h3 id="avec-loperateur-cree-un-nouveau-dict">Avec l'opérateur <code>**</code> (crée un nouveau dict)</h3>
+<p>Le <strong>dépaquetage <code>**</code></strong> rassemble plusieurs dictionnaires dans un <strong>nouveau</strong> dictionnaire, sans modifier les originaux. Compatible avec toutes les versions de Python 3.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-42-1">1</a></span>
+<span class="normal"><a href="#__codelineno-42-2">2</a></span>
+<span class="normal"><a href="#__codelineno-42-3">3</a></span>
+<span class="normal"><a href="#__codelineno-42-4">4</a></span>
+<span class="normal"><a href="#__codelineno-42-5">5</a></span>
+<span class="normal"><a href="#__codelineno-42-6">6</a></span>
+<span class="normal"><a href="#__codelineno-42-7">7</a></span>
+<span class="normal"><a href="#__codelineno-42-8">8</a></span>
+<span class="normal"><a href="#__codelineno-42-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1"></a><span class="n">base</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2"></a><span class="n">extra</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ville"</span><span class="p">:</span> <span class="s2">"Paris"</span><span class="p">,</span> <span class="s2">"email"</span><span class="p">:</span> <span class="s2">"john.doe@foupoudav.net"</span><span class="p">}</span>
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3"></a>
+</span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4"></a><span class="n">fusionne</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">base</span><span class="p">,</span> <span class="o">**</span><span class="n">extra</span><span class="p">}</span>
+</span><span id="__span-42-5"><a id="__codelineno-42-5" name="__codelineno-42-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">fusionne</span><span class="p">)</span>
+</span><span id="__span-42-6"><a id="__codelineno-42-6" name="__codelineno-42-6"></a><span class="c1"># {'nom': 'John', 'age': 30, 'ville': 'Paris', 'email': 'john.doe@foupoudav.net'}</span>
+</span><span id="__span-42-7"><a id="__codelineno-42-7" name="__codelineno-42-7"></a>
+</span><span id="__span-42-8"><a id="__codelineno-42-8" name="__codelineno-42-8"></a><span class="c1"># Les dicts originaux ne sont pas modifiés</span>
+</span><span id="__span-42-9"><a id="__codelineno-42-9" name="__codelineno-42-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>  <span class="c1"># {'nom': 'John', 'age': 30}</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="avec-loperateur-python-39">Avec l'opérateur <code>|</code> (Python 3.9+)</h3>
+<p>Depuis <strong>Python 3.9</strong>, l'opérateur <strong><code>|</code></strong> fusionne deux dictionnaires en un nouveau, et <strong><code>|=</code></strong> réalise la fusion <strong>en place</strong>. C'est la syntaxe la plus lisible quand elle est disponible.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-43-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-43-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-43-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-43-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-43-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-43-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-43-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-43-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-43-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-43-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1"></a><span class="n">base</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2"></a><span class="n">extra</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ville"</span><span class="p">:</span> <span class="s2">"Paris"</span><span class="p">}</span>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3"></a>
+</span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4"></a><span class="c1"># Union (nouveau dictionnaire)</span>
+</span><span id="__span-43-5"><a id="__codelineno-43-5" name="__codelineno-43-5"></a><span class="n">fusionne</span> <span class="o">=</span> <span class="n">base</span> <span class="o">|</span> <span class="n">extra</span>
+</span><span id="__span-43-6"><a id="__codelineno-43-6" name="__codelineno-43-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">fusionne</span><span class="p">)</span>  <span class="c1"># {'nom': 'John', 'age': 30, 'ville': 'Paris'}</span>
+</span><span id="__span-43-7"><a id="__codelineno-43-7" name="__codelineno-43-7"></a>
+</span><span id="__span-43-8"><a id="__codelineno-43-8" name="__codelineno-43-8"></a><span class="c1"># Union en place</span>
+</span><span id="__span-43-9"><a id="__codelineno-43-9" name="__codelineno-43-9"></a><span class="n">base</span> <span class="o">|=</span> <span class="n">extra</span>
+</span><span id="__span-43-10"><a id="__codelineno-43-10" name="__codelineno-43-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>  <span class="c1"># {'nom': 'John', 'age': 30, 'ville': 'Paris'}</span>
+</span></code></pre></div></td></tr></table></div>
+<h2 id="methodes-essentielles-recapitulatif">Méthodes essentielles : récapitulatif</h2>
+<p>Voici les 10 méthodes que vous utiliserez le plus souvent. Gardez ce tableau sous le coude comme référence rapide :</p>
+<table>
+<thead>
+<tr>
+<th>Méthode</th>
+<th>Description</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get(clé, défaut)</code></td>
+<td>Accès sécurisé</td>
+<td><code>d.get("x", 0)</code></td>
+</tr>
+<tr>
+<td><code>keys()</code></td>
+<td>Vue des clés</td>
+<td><code>for k in d.keys()</code></td>
+</tr>
+<tr>
+<td><code>values()</code></td>
+<td>Vue des valeurs</td>
+<td><code>for v in d.values()</code></td>
+</tr>
+<tr>
+<td><code>items()</code></td>
+<td>Vue des paires</td>
+<td><code>for k, v in d.items()</code></td>
+</tr>
+<tr>
+<td><code>pop(clé, défaut)</code></td>
+<td>Supprime et retourne</td>
+<td><code>d.pop("x", None)</code></td>
+</tr>
+<tr>
+<td><code>popitem()</code></td>
+<td>Supprime la dernière paire</td>
+<td><code>d.popitem()</code></td>
+</tr>
+<tr>
+<td><code>update(autre)</code></td>
+<td>Fusionne</td>
+<td><code>d.update({"a": 1})</code></td>
+</tr>
+<tr>
+<td><code>setdefault(clé, val)</code></td>
+<td>Ajoute si absent</td>
+<td><code>d.setdefault("x", 0)</code></td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>Vide le dict</td>
+<td><code>d.clear()</code></td>
+</tr>
+<tr>
+<td><code>copy()</code></td>
+<td>Copie superficielle</td>
+<td><code>d2 = d.copy()</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Les plus utilisées au quotidien :</strong></p>
+<ul>
+<li>
+<p><strong><code>get()</code></strong> : indispensable pour éviter les crashs quand vous traitez des données externes (API, fichiers JSON, formulaires). Toujours préférer <code>d.get("clé", valeur_defaut)</code> à <code>d["clé"]</code> quand la clé peut être absente.</p>
+</li>
+<li>
+<p><strong><code>items()</code></strong> : la méthode de parcours standard. Dans 90% des cas où vous parcourez un dictionnaire, vous avez besoin à la fois de la clé et de la valeur.</p>
+</li>
+<li>
+<p><strong><code>update()</code></strong> : parfait pour fusionner des configurations ou enrichir des données. Attention : les clés existantes sont <strong>écrasées</strong> par les nouvelles valeurs.</p>
+</li>
+<li>
+<p><strong><code>pop()</code></strong> : utile pour extraire une valeur tout en la supprimant du dictionnaire (pattern courant dans les files de traitement).</p>
+</li>
+</ul>
+<h2 id="bonnes-pratiques">Bonnes pratiques</h2>
+<p>Ces recommandations viennent de l'expérience collective de la communauté Python. Elles vous éviteront des bugs subtils et rendront votre code plus facile à maintenir.</p>
+<h3 id="1-utilisez-des-cles-descriptives">1. Utilisez des clés descriptives</h3>
+<p>Les abréviations font gagner quelques caractères mais rendent le code obscur. Dans 6 mois, vous ne vous souviendrez plus ce que signifie <code>"n"</code> ou <code>"a"</code>.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-44-1">1</a></span>
+<span class="normal"><a href="#__codelineno-44-2">2</a></span>
+<span class="normal"><a href="#__codelineno-44-3">3</a></span>
+<span class="normal"><a href="#__codelineno-44-4">4</a></span>
+<span class="normal"><a href="#__codelineno-44-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1"></a><span class="c1"># Peu lisible - économie de caractères mal placée</span>
+</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2"></a><span class="n">u</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"e"</span><span class="p">:</span> <span class="s2">"john.doe@foupoudav.net"</span><span class="p">}</span>
+</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3"></a>
+</span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4"></a><span class="c1"># Clair et maintenable - le code se lit comme de la prose</span>
+</span><span id="__span-44-5"><a id="__codelineno-44-5" name="__codelineno-44-5"></a><span class="n">utilisateur</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nom"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"email"</span><span class="p">:</span> <span class="s2">"john.doe@foupoudav.net"</span><span class="p">}</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition tips">
+<p class="admonition-title">Astuce</p>
+<p>Utilisez des noms qui répondent à la question "qu'est-ce que cette valeur représente ?" plutôt que des raccourcis cryptiques.</p>
+</div>
+<h3 id="2-preferez-get-pour-les-donnees-externes">2. Préférez <code>get()</code> pour les données externes</h3>
+<p>Avec des données venues d'une <strong>API</strong>, d'un fichier ou d'un formulaire, une clé peut manquer sans que ce soit un bug. <strong><code>get()</code></strong> renvoie alors une valeur de repli plutôt que de faire planter le programme.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Données venant d&#x27;une API ou d&#x27;un fichier</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-45-1">1</a></span>
+<span class="normal"><a href="#__codelineno-45-2">2</a></span>
+<span class="normal"><a href="#__codelineno-45-3">3</a></span>
+<span class="normal"><a href="#__codelineno-45-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1"></a><span class="n">reponse</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"user"</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">}}</span>
+</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2"></a>
+</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3"></a><span class="c1"># Robuste face aux champs manquants</span>
+</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4"></a><span class="n">user</span> <span class="o">=</span> <span class="n">reponse</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"user"</span><span class="p">,</span> <span class="s2">"Inconnu"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="3-ne-modifiez-pas-un-dict-pendant-son-parcours">3. Ne modifiez pas un dict pendant son parcours</h3>
+<p>Supprimer ou ajouter des clés <strong>pendant</strong> l'itération change la taille du dictionnaire en cours de route et déclenche une <strong><code>RuntimeError</code></strong>. Itérez plutôt sur une copie des clés.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-46-1">1</a></span>
+<span class="normal"><a href="#__codelineno-46-2">2</a></span>
+<span class="normal"><a href="#__codelineno-46-3">3</a></span>
+<span class="normal"><a href="#__codelineno-46-4">4</a></span>
+<span class="normal"><a href="#__codelineno-46-5">5</a></span>
+<span class="normal"><a href="#__codelineno-46-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1"></a><span class="n">scores</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"John"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"Bob"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"Charlie"</span><span class="p">:</span> <span class="mi">15</span><span class="p">}</span>
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2"></a>
+</span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3"></a><span class="c1"># Créez une copie ou une liste des clés</span>
+</span><span id="__span-46-4"><a id="__codelineno-46-4" name="__codelineno-46-4"></a><span class="k">for</span> <span class="n">nom</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">keys</span><span class="p">()):</span>
+</span><span id="__span-46-5"><a id="__codelineno-46-5" name="__codelineno-46-5"></a>    <span class="k">if</span> <span class="n">scores</span><span class="p">[</span><span class="n">nom</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+</span><span id="__span-46-6"><a id="__codelineno-46-6" name="__codelineno-46-6"></a>        <span class="k">del</span> <span class="n">scores</span><span class="p">[</span><span class="n">nom</span><span class="p">]</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition failure">
+<p class="admonition-title">RuntimeError possible</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-47-1">1</a></span>
+<span class="normal"><a href="#__codelineno-47-2">2</a></span>
+<span class="normal"><a href="#__codelineno-47-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1"></a><span class="k">for</span> <span class="n">nom</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">:</span>
+</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2"></a>    <span class="k">if</span> <span class="n">scores</span><span class="p">[</span><span class="n">nom</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+</span><span id="__span-47-3"><a id="__codelineno-47-3" name="__codelineno-47-3"></a>        <span class="k">del</span> <span class="n">scores</span><span class="p">[</span><span class="n">nom</span><span class="p">]</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<h3 id="4-utilisez-les-comprehensions-pour-les-transformations-simples">4. Utilisez les compréhensions pour les transformations simples</h3>
+<p>Pour une transformation directe, une <strong>compréhension</strong> remplace une boucle de plusieurs lignes par une seule expression lisible. Réservez la boucle classique aux logiques complexes.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-48-1">1</a></span>
+<span class="normal"><a href="#__codelineno-48-2">2</a></span>
+<span class="normal"><a href="#__codelineno-48-3">3</a></span>
+<span class="normal"><a href="#__codelineno-48-4">4</a></span>
+<span class="normal"><a href="#__codelineno-48-5">5</a></span>
+<span class="normal"><a href="#__codelineno-48-6">6</a></span>
+<span class="normal"><a href="#__codelineno-48-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1"></a><span class="c1"># Verbeux</span>
+</span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2"></a><span class="n">resultat</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3"></a><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+</span><span id="__span-48-4"><a id="__codelineno-48-4" name="__codelineno-48-4"></a>    <span class="n">resultat</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span id="__span-48-5"><a id="__codelineno-48-5" name="__codelineno-48-5"></a>
+</span><span id="__span-48-6"><a id="__codelineno-48-6" name="__codelineno-48-6"></a><span class="c1"># Concis et expressif</span>
+</span><span id="__span-48-7"><a id="__codelineno-48-7" name="__codelineno-48-7"></a><span class="n">resultat</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)}</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="5-evitez-limbrication-excessive">5. Évitez l'imbrication excessive</h3>
+<p>Au-delà de deux ou trois niveaux, un dictionnaire imbriqué devient difficile à lire et à maintenir. Une <strong><code>dataclass</code></strong> ou une structure aplatie exprime souvent mieux l'intention.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-49-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-49-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-49-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-49-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-49-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-49-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-49-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-49-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-49-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-49-10">10</a></span>
+<span class="normal"><a href="#__codelineno-49-11">11</a></span>
+<span class="normal"><a href="#__codelineno-49-12">12</a></span>
+<span class="normal"><a href="#__codelineno-49-13">13</a></span>
+<span class="normal"><a href="#__codelineno-49-14">14</a></span>
+<span class="normal"><a href="#__codelineno-49-15">15</a></span>
+<span class="normal"><a href="#__codelineno-49-16">16</a></span>
+<span class="normal"><a href="#__codelineno-49-17">17</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1"></a><span class="c1"># Difficile à maintenir</span>
+</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2"></a><span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3"></a>    <span class="s2">"niveau1"</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4"></a>        <span class="s2">"niveau2"</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-49-5"><a id="__codelineno-49-5" name="__codelineno-49-5"></a>            <span class="s2">"niveau3"</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-49-6"><a id="__codelineno-49-6" name="__codelineno-49-6"></a>                <span class="s2">"valeur"</span><span class="p">:</span> <span class="mi">42</span>
+</span><span id="__span-49-7"><a id="__codelineno-49-7" name="__codelineno-49-7"></a>            <span class="p">}</span>
+</span><span id="__span-49-8"><a id="__codelineno-49-8" name="__codelineno-49-8"></a>        <span class="p">}</span>
+</span><span id="__span-49-9"><a id="__codelineno-49-9" name="__codelineno-49-9"></a>    <span class="p">}</span>
+</span><span id="__span-49-10"><a id="__codelineno-49-10" name="__codelineno-49-10"></a><span class="p">}</span>
+</span><span id="__span-49-11"><a id="__codelineno-49-11" name="__codelineno-49-11"></a>
+</span><span id="__span-49-12"><a id="__codelineno-49-12" name="__codelineno-49-12"></a><span class="c1"># Envisagez des classes ou aplatissez la structure</span>
+</span><span id="__span-49-13"><a id="__codelineno-49-13" name="__codelineno-49-13"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+</span><span id="__span-49-14"><a id="__codelineno-49-14" name="__codelineno-49-14"></a>
+</span><span id="__span-49-15"><a id="__codelineno-49-15" name="__codelineno-49-15"></a><span class="nd">@dataclass</span>
+</span><span id="__span-49-16"><a id="__codelineno-49-16" name="__codelineno-49-16"></a><span class="k">class</span><span class="w"> </span><span class="nc">Config</span><span class="p">:</span>
+</span><span id="__span-49-17"><a id="__codelineno-49-17" name="__codelineno-49-17"></a>    <span class="n">valeur</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span>
+</span></code></pre></div></td></tr></table></div>
+<h2 id="a-retenir">À retenir</h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ces règles couvrent 90% des situations que vous rencontrerez avec les dictionnaires.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">A retenir</p>
+<ul>
+<li><strong>Dictionnaire = paires clé-valeur</strong>, accès par nom, pas par position. Idéal pour représenter des objets.</li>
+<li><strong>Clés uniques et immuables</strong>, utilisez des strings, int, tuple. Jamais de listes ou dicts comme clés.</li>
+<li><strong><code>get()</code> pour l'accès sécurisé</strong>, évite les <code>KeyError</code> quand la clé peut être absente.</li>
+<li><strong><code>items()</code> pour parcourir</strong>, donne accès à la clé ET la valeur en même temps.</li>
+<li><strong>Compréhensions pour transformer</strong>, <code>{k: v*2 for k, v in d.items()}</code> est plus concis qu'une boucle.</li>
+<li><strong>Ne jamais modifier pendant le parcours</strong>, créez une copie des clés avec <code>list(d.keys())</code>.</li>
+</ul>
+</div>
+<h2 id="exercices-pratiques">Exercices pratiques</h2>
+<h3 id="mise-en-pratique">Mise en pratique</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> La manipulation de types de données (les Dictionnaires).</li>
+</ul>
+<p>Veuillez réaliser le TP dont l'ennoncé se trouve <a href="TP_3.md">ici</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../set/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Les set">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Les set
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../slicing/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Le slicing">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Le slicing
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

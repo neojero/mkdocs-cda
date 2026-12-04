@@ -1,0 +1,2276 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Dépassez les tests par l'exemple avec Hypothesis : property-based testing, shrinking du contre-exemple, invariants, fixtures et couverture. Exemples testés.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/PYTHON/AVANCE/Volet_4_industrialiser/1_tests_avanc%C3%A9s/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Tests avancés en Python : property-based avec Hypothesis - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tests-avances-en-python-property-based-avec-hypothesis" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tests avancés en Python : property-based avec Hypothesis
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lancer des commandes système
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../POO/2_POO_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../POO/3_POO_avance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO avancée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../POO/4_decorateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les décorateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../POO/5_generateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les générateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../POO/6_context_managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le contexte manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../POO/7_exceptions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../POO/8_le_fonctionnel_utile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fonctionnel utile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#des-tests-par-lexemple-aux-tests-par-propriete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Des tests par l'exemple aux tests par propriété
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#un-bug-subtil-une-compression-rle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un bug subtil : une compression RLE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ecrire-la-premiere-propriete-avec-given" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Écrire la première propriété avec @given
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hypothesis-trouve-le-contre-exemple-minimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hypothesis trouve le contre-exemple minimal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hypothesis trouve le contre-exemple minimal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-le-shrinking-change-tout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi le shrinking change tout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-strategies-generer-les-bonnes-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les stratégies : générer les bonnes données
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#corriger-le-bug-et-confirmer-la-propriete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corriger le bug et confirmer la propriété
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tester-des-invariants-au-dela-du-round-trip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tester des invariants au-delà du round-trip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-stateful-testing-pour-les-systemes-a-etat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le stateful testing pour les systèmes à état
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixtures-pytest-avancees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixtures pytest avancées
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mesurer-la-couverture-avec-pytest-cov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mesurer la couverture avec pytest-cov
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mutation-testing-qui-teste-vos-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutation testing : qui teste vos tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="tests-avances-en-python-property-based-avec-hypothesis">Tests avancés en Python : property-based avec Hypothesis</h1>
+<p><img alt="Photo de Stéphane Robert" src="/stephane-robert-avatar.png" /></p>
+<p><a href="/docs/equipe/">Stéphane Robert </a>DevOps Engineer</p>
+<p>Mis à jour le 8 septembre 2026 Publié le 17 juillet 2026</p>
+<p>Glossaire : activé</p>
+<p>50 min de lecture</p>
+<p><img alt="logo python" src="/_astro/logo-python.BBifYTul_ZTiPsy.webp" /></p>
+<p><strong>Le property-based testing génère des centaines d'entrées aléatoires pour vérifier une propriété de votre code, puis réduit automatiquement toute entrée qui casse la propriété jusqu'au contre-exemple minimal.</strong> Avec la bibliothèque <strong>Hypothesis</strong>, vous décrivez une <strong>règle générale</strong> (« décoder ce qui a été encodé redonne l'original ») plutôt qu'une poignée d'exemples choisis à la main, et l'outil trouve les cas limites que vous n'auriez jamais tapés. Ce guide s'adresse aux développeuses et développeurs qui maîtrisent déjà <strong>pytest</strong> et veulent une couche de tests plus <strong>robuste</strong> : nous partons d'une fonction avec un <strong>bug subtil</strong>, écrivons une <strong>propriété</strong>, laissons Hypothesis exhiber le <strong>contre-exemple</strong>, puis corrigeons. Les exemples ont été exécutés avec <strong><a href="/docs/developper/programmation/python/">Python</a> 3.12</strong> et <strong>Hypothesis 6.167.1</strong>.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Écrire une propriété</strong> avec <code>@given</code> au lieu d'empiler des exemples.</li>
+<li>Comprendre le <strong>shrinking</strong> : la réduction automatique au contre-exemple minimal.</li>
+<li>Choisir les <strong>stratégies</strong> de génération (<code>st.integers</code>, <code>st.text</code>, <code>st.lists</code>).</li>
+<li>Tester des <strong>invariants</strong> comme le round-trip <code>decoder(encoder(x)) == x</code>.</li>
+<li>Exploiter les <strong>fixtures pytest avancées</strong> (paramétrage, <code>scope</code>, factory).</li>
+<li>Mesurer la <strong>couverture</strong> avec <code>pytest-cov</code> et découvrir le <strong>mutation testing</strong>.</li>
+</ul>
+<h2 id="des-tests-par-lexemple-aux-tests-par-propriete">Des tests par l'exemple aux tests par propriété</h2>
+<p>Section intitulée « Des tests par l'exemple aux tests par propriété »</p>
+<p>Un test unitaire classique fige un <strong>exemple</strong> : vous appelez la fonction avec une entrée connue et comparez la sortie à un résultat attendu. C'est lisible, mais vous ne testez que les cas <strong>auxquels vous avez pensé</strong>. Or les bugs vivent presque toujours dans les cas <strong>auxquels personne n'a pensé</strong> : la chaîne vide, le nombre à deux chiffres, le caractère accentué, la liste géante.</p>
+<p>Le <strong>property-based testing</strong> renverse la logique. Au lieu d'écrire « pour l'entrée A j'attends B », vous décrivez une <strong>propriété</strong> qui doit rester vraie <strong>quelle que soit l'entrée</strong> : un tri produit toujours une liste triée de même longueur, une sérialisation suivie d'une désérialisation redonne l'objet initial, une addition reste <strong>commutative</strong>. <strong>Hypothesis</strong> génère alors une centaine d'entrées par test (100 par défaut), dont les valeurs <strong>piégeuses</strong> qu'il connaît par expérience, et cherche à <strong>falsifier</strong> votre propriété.</p>
+<h2 id="un-bug-subtil-une-compression-rle">Un bug subtil : une compression RLE</h2>
+<p>Section intitulée « Un bug subtil : une compression RLE »</p>
+<p>Pour rendre la démonstration concrète, prenons une <strong>compression RLE</strong> (run-length encoding, codage par plages). L'idée est simple : remplacer une suite de caractères identiques par le caractère suivi de son <strong>nombre de répétitions</strong>. La chaîne <code>"aaab"</code> devient <code>"a3b1"</code>. C'est un algorithme réel, utilisé dans les formats d'image anciens et les protocoles simples.</p>
+<p>Voici une implémentation qui <strong>paraît correcte</strong> et passe une revue de code rapide. L'encodeur parcourt le texte, compte les répétitions et concatène chaque <strong>caractère</strong> avec son <strong>compteur</strong>.</p>
+<p>rle.py</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>def encoder(texte: str) -&gt; str:
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    if not texte:
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        return ""
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    resultat = []
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    precedent = texte[0]
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    compte = 1
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    for caractere in texte[1:]:
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        if caractere == precedent:
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>            compte += 1
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        else:
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>            resultat.append(f"{precedent}{compte}")
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>            precedent = caractere
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>            compte = 1
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    resultat.append(f"{precedent}{compte}")
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    return "".join(resultat)
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>def decoder(code: str) -&gt; str:
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    resultat = []
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    i = 0
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    while i &lt; len(code):
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        caractere = code[i]
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        compte = int(code[i + 1])   # bug : un seul chiffre lu
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        resultat.append(caractere * compte)
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>        i += 2
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    return "".join(resultat)
+</span></code></pre></div>
+<p>Le <strong>décodeur</strong> lit un caractère, puis <strong>un seul chiffre</strong> pour le compteur, et avance de deux positions. Sur <code>"a3b1"</code> tout va bien. Le <strong>piège</strong> est ailleurs : dès qu'une plage dépasse <strong>neuf répétitions</strong>, le compteur s'écrit sur <strong>deux chiffres</strong> (<code>"a10"</code>), et le décodeur ne lit que le premier. Ce <strong>cas limite</strong> est exactement ce qu'un test par l'exemple oublie.</p>
+<h2 id="ecrire-la-premiere-propriete-avec-given">Écrire la première propriété avec @given</h2>
+<p>Section intitulée « Écrire la première propriété avec @given »</p>
+<p>La propriété la plus naturelle pour une paire encodeur/décodeur est le <strong>round-trip</strong> : décoder ce qui a été encodé doit <strong>rendre l'original</strong>. En notation compacte, <code>decoder(encoder(x)) == x</code> pour <strong>tout</strong> texte. C'est un <strong>invariant</strong>, une affirmation vraie sur la totalité du domaine d'entrée, pas sur un échantillon.</p>
+<p>Le décorateur <strong><code>@given</code></strong> transforme une fonction de test ordinaire en test par propriété. Son argument est une <strong>stratégie</strong>, un objet qui décrit <strong>comment fabriquer</strong> les entrées. Comme la RLE traite des <strong>plages</strong>, générer directement du texte aléatoire produit rarement dix caractères identiques d'affilée ; on décrit donc chaque plage comme un couple caractère plus nombre de répétitions, puis on reconstitue le texte.</p>
+<p>test_rle.py</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>from hypothesis import given, strategies as st
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>from rle import encoder, decoder
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a># Une plage : un caractere minuscule repete entre 1 et 20 fois.
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>repetition = st.tuples(
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    st.characters(min_codepoint=97, max_codepoint=122),
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    st.integers(min_value=1, max_value=20),
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>)
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>@given(st.lists(repetition, min_size=1))
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>def test_round_trip(repetitions: list[tuple[str, int]]) -&gt; None:
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    texte = "".join(caractere * nombre for caractere, nombre in repetitions)
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    assert decoder(encoder(texte)) == texte
+</span></code></pre></div>
+<p>La fonction ne prend <strong>aucune valeur en dur</strong> : Hypothesis lui injecte à chaque exécution une <strong>liste de plages</strong> différente. On construit le <strong>texte</strong> à tester à partir de ces plages, on l'encode, on le décode et on vérifie l'<strong>égalité</strong>. Une seule assertion, mais évaluée sur une centaine d'entrées à chaque exécution.</p>
+<h2 id="hypothesis-trouve-le-contre-exemple-minimal">Hypothesis trouve le contre-exemple minimal</h2>
+<p>Section intitulée « Hypothesis trouve le contre-exemple minimal »</p>
+<p>Lancez le test avec <strong>pytest</strong> comme n'importe quel autre. Aucune configuration supplémentaire n'est nécessaire une fois <code>hypothesis</code> installé dans l'environnement.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip install hypothesis pytest pytest-cov
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pytest test_rle.py
+</span></code></pre></div>
+<p>Le test <strong>échoue</strong>, et c'est la sortie qui rend Hypothesis précieux. L'outil ne se contente pas de dire « ça casse » : il affiche l'entrée exacte qui <strong>falsifie</strong> la propriété, après l'avoir <strong>réduite</strong> au plus petit cas possible.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>+-+---------------- 1 ----------------
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  | ValueError: invalid literal for int() with base 10: 'b'
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>  | Failing test case: test_round_trip(
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  |     repetitions=[('a', 10), ('b', 17)],
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>  | )
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>+---------------- 2 ----------------
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>  | IndexError: string index out of range
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>  | Failing test case: test_round_trip(
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>  |     repetitions=[(
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>  |          'a',  # or any other generated value
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>  |          10,
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>  |      )],
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>  | )
+</span></code></pre></div>
+<p>Le contre-exemple minimal est <strong><code>repetitions=[('a', 10)]</code></strong>, c'est-à-dire le texte <strong><code>"aaaaaaaaaa"</code></strong> (dix <code>a</code>). L'encodeur produit <code>"a10"</code>, mais le décodeur lit <code>code[1]</code> (le <code>1</code>), s'arrête, puis tombe en dehors de la chaîne : d'où l'<strong><code>IndexError</code></strong>. Le commentaire <strong><code># or any other generated value</code></strong> signale la lettre indifférente : seule la longueur de dix compte. L'autre cas, <code>[('a', 10), ('b', 17)]</code>, déclenche une <strong><code>ValueError</code></strong> parce que le décodeur essaie de convertir un <strong>caractère</strong> en entier. Hypothesis a isolé <strong>deux familles de bugs</strong> en un seul run.</p>
+<h3 id="pourquoi-le-shrinking-change-tout">Pourquoi le shrinking change tout</h3>
+<p>Section intitulée « Pourquoi le shrinking change tout »</p>
+<p>Sans réduction, Hypothesis aurait pu vous présenter un texte de trois cents caractères mélangeant lettres et longues plages : illisible, impossible à déboguer. Le <strong>shrinking</strong> est le mécanisme qui, une fois une entrée fautive trouvée, la <strong>simplifie</strong> pas à pas (moins d'éléments, valeurs plus petites, caractères plus proches de <code>a</code>) tant que la propriété <strong>reste fausse</strong>. Vous recevez donc le <strong>plus petit</strong> déclencheur du bug, celui qui pointe droit sur la cause.</p>
+<h2 id="les-strategies-generer-les-bonnes-donnees">Les stratégies : générer les bonnes données</h2>
+<p>Section intitulée « Les stratégies : générer les bonnes données »</p>
+<p>Une <strong>stratégie</strong> décrit l'ensemble des valeurs qu'Hypothesis peut produire, et surtout <strong>comment</strong> il les explore et les réduit. Le module <code>hypothesis.strategies</code>, importé sous l'alias <strong><code>st</code></strong> par convention, fournit des briques pour tous les types courants. Bien choisir sa stratégie, c'est cibler l'<strong>espace des entrées</strong> qui compte vraiment.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>st.integers(min_value=0, max_value=255)   # un octet
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>st.text(min_size=1)                        # une chaine non vide
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>st.lists(st.floats(allow_nan=False))       # une liste de flottants finis
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>st.dictionaries(st.text(), st.integers())  # un dictionnaire
+</span></code></pre></div>
+<p>Les stratégies se <strong>combinent</strong>. On les assemble avec <code>st.tuples</code> et <code>st.lists</code>, on les transforme avec <strong><code>.map()</code></strong> (appliquer une fonction au résultat), on les restreint avec <strong><code>.filter()</code></strong> (rejeter les valeurs indésirables), et on les enchaîne avec <strong><code>.flatmap()</code></strong> quand une valeur générée en pilote une autre. C'est exactement ce que nous avons fait plus haut : <code>st.tuples</code> pour une plage, <code>st.lists</code> pour une suite de plages.</p>
+<h2 id="corriger-le-bug-et-confirmer-la-propriete">Corriger le bug et confirmer la propriété</h2>
+<p>Section intitulée « Corriger le bug et confirmer la propriété »</p>
+<p>Le contre-exemple nous a montré la cause : le décodeur ne lit <strong>qu'un chiffre</strong>. La correction consiste à lire <strong>tous les chiffres consécutifs</strong> du compteur avant de reconstituer la plage. On avance un curseur tant que le caractère courant est un <strong>chiffre</strong>, puis on convertit la tranche entière.</p>
+<p>rle_fixed.py</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>def decoder(code: str) -&gt; str:
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    resultat = []
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    i = 0
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    while i &lt; len(code):
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        caractere = code[i]
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        j = i + 1
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        while j &lt; len(code) and code[j].isdigit():
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>            j += 1
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        compte = int(code[i + 1:j])   # lit un compteur multi-chiffres
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>        resultat.append(caractere * compte)
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>        i = j
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    return "".join(resultat)
+</span></code></pre></div>
+<p>On relance la propriété, en ajoutant au passage une seconde version qui génère du <strong>texte brut</strong> de lettres minuscules, pour couvrir les entrées ordinaires en plus des longues plages. Les deux propriétés passent : Hypothesis n'a <strong>plus trouvé</strong> de contre-exemple sur les centaines d'entrées essayées.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>..                                                                       [100%]
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>2 passed in 0.27s
+</span></code></pre></div>
+<p>Ce « 2 passed » a plus de valeur qu'un test par l'exemple qui passe : il signifie que la propriété a <strong>résisté</strong> à des entrées adverses, y compris celles qui cassaient la version précédente. La correction est <strong>validée par la même machine</strong> qui a révélé le bug.</p>
+<h2 id="tester-des-invariants-au-dela-du-round-trip">Tester des invariants au-delà du round-trip</h2>
+<p>Section intitulée « Tester des invariants au-delà du round-trip »</p>
+<p>Le round-trip <code>decoder(encoder(x)) == x</code> est l'invariant le plus rentable, mais il en existe d'autres familles très utiles. Repérer un <strong>invariant</strong> correct est le vrai travail du property-based testing ; une fois trouvé, l'écrire est trivial.</p>
+<ul>
+<li><strong>Idempotence</strong> : appliquer deux fois donne le même résultat qu'une fois, par exemple <code>normaliser(normaliser(x)) == normaliser(x)</code>.</li>
+<li><strong>Cohérence avec une référence</strong> : votre implémentation rapide doit renvoyer le <strong>même</strong> résultat qu'une version lente mais évidemment correcte.</li>
+<li><strong>Propriété structurelle</strong> : la sortie d'un tri a la <strong>même longueur</strong> que l'entrée et est <strong>ordonnée</strong>, quelle que soit la liste.</li>
+<li><strong>Oracle métier</strong> : le total d'une facture reste <strong>égal</strong> à la somme des lignes après remise.</li>
+</ul>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>@given(st.text())
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>def test_normalisation_idempotente(brut: str) -&gt; None:
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    une_fois = brut.strip().lower()
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    deux_fois = une_fois.strip().lower()
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    assert deux_fois == une_fois
+</span></code></pre></div>
+<p>L'invariant de <strong>cohérence</strong> est particulièrement puissant en <strong>refactoring</strong> : vous gardez l'ancienne fonction comme oracle, écrivez la nouvelle, et une propriété affirme qu'elles renvoient toujours la même chose. Hypothesis se charge de trouver l'entrée où elles <strong>divergent</strong>, s'il y en a une.</p>
+<h2 id="le-stateful-testing-pour-les-systemes-a-etat">Le stateful testing pour les systèmes à état</h2>
+<p>Section intitulée « Le stateful testing pour les systèmes à état »</p>
+<p>Le round-trip teste une fonction <strong>pure</strong>. Beaucoup de bugs vivent pourtant dans des objets à <strong>état</strong> : un cache, une file, un modèle qui accumule des opérations. Le <strong>stateful testing</strong> d'Hypothesis génère non pas une entrée, mais une <strong>séquence d'appels</strong> de méthodes, et vérifie qu'un invariant tient après <strong>chaque</strong> appel.</p>
+<p>On décrit le système avec une classe qui hérite de <strong><code>RuleBasedStateMachine</code></strong>. Chaque méthode décorée par <strong><code>@rule</code></strong> est une action possible, et Hypothesis en <strong>enchaîne</strong> des combinaisons aléatoires, puis réduit la séquence fautive comme il réduit une valeur.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>from hypothesis.stateful import RuleBasedStateMachine, rule, invariant
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>class FileTest(RuleBasedStateMachine):
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    def __init__(self) -&gt; None:
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        super().__init__()
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        self.modele: list[int] = []
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        self.file = MaFile()   # le composant reel a tester
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    @rule(valeur=st.integers())
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    def enfiler(self, valeur: int) -&gt; None:
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>        self.modele.append(valeur)
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>        self.file.enfiler(valeur)
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    @invariant()
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    def meme_taille(self) -&gt; None:
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>        assert len(self.modele) == self.file.taille()
+</span></code></pre></div>
+<p>Pour que pytest exécute la machine, exposez sa classe de test générée avec <code>TestFile = FileTest.TestCase</code> en fin de module. L'intérêt est de reproduire des <strong>scénarios d'usage</strong> qu'aucun test scénarisé à la main n'aurait couverts : enfiler, défiler, vider, réenfiler dans un ordre imprévu. Le stateful testing est plus coûteux à mettre en place, on le réserve donc aux <strong>composants critiques</strong> dont l'état est difficile à raisonner.</p>
+<h2 id="fixtures-pytest-avancees">Fixtures pytest avancées</h2>
+<p>Section intitulée « Fixtures pytest avancées »</p>
+<p>Les propriétés Hypothesis s'appuient sur le même socle <strong>pytest</strong> que vos autres tests, et les <strong>fixtures</strong> avancées de pytest restent pleinement disponibles. Une fixture prépare un <strong>contexte</strong> (base temporaire, client HTTP, jeu de données) et le fournit proprement à chaque test.</p>
+<p>Le <strong>paramétrage</strong> avec <code>@pytest.mark.parametrize</code> rejoue un test sur plusieurs jeux de valeurs choisis, complémentaire des entrées aléatoires d'Hypothesis pour verrouiller des cas <strong>précis</strong> connus.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>import pytest
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>@pytest.mark.parametrize("brut,attendu", [
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    ("", ""),
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    ("a", "a1"),
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    ("aaa", "a3"),
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>])
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>def test_exemples_connus(brut: str, attendu: str) -&gt; None:
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    assert encoder(brut) == attendu
+</span></code></pre></div>
+<p>Le paramètre <strong><code>scope</code></strong> contrôle la durée de vie d'une fixture : <code>function</code> la recrée à chaque test (isolation maximale), tandis que <code>module</code> ou <code>session</code> la <strong>partagent</strong> pour éviter de reconstruire un objet coûteux comme une connexion. Enfin, le motif <strong>factory-as-fixture</strong> renvoie une <strong>fonction</strong> au lieu d'une valeur, ce qui laisse chaque test fabriquer autant d'objets qu'il veut, avec des paramètres différents.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>@pytest.fixture(scope="session")
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>def fabrique_utilisateur():
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    def _creer(nom: str, role: str = "lecteur") -&gt; dict:
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>        return {"nom": nom, "role": role, "actif": True}
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    return _creer
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>def test_deux_utilisateurs(fabrique_utilisateur) -&gt; None:
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    admin = fabrique_utilisateur("Camille", role="admin")
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    invite = fabrique_utilisateur("Sacha")
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    assert admin["role"] != invite["role"]
+</span></code></pre></div>
+<p>La fixture <strong>factory</strong> est idéale pour les tests qui ont besoin de <strong>plusieurs instances</strong> d'un même objet : elle évite de multiplier les fixtures presque identiques et garde chaque test lisible. Combinée à un <code>scope</code> bien choisi, elle réduit le temps d'exécution sans sacrifier l'<strong>isolation</strong>.</p>
+<h2 id="mesurer-la-couverture-avec-pytest-cov">Mesurer la couverture avec pytest-cov</h2>
+<p>Section intitulée « Mesurer la couverture avec pytest-cov »</p>
+<p>Écrire des propriétés ne garantit pas d'avoir <strong>exercé</strong> tout le code. La <strong>couverture</strong> (coverage) mesure quelles lignes ont été exécutées pendant les tests. Le greffon <strong><code>pytest-cov</code></strong> l'intègre directement dans la commande pytest, et l'option <code>--cov-report=term-missing</code> liste les lignes <strong>jamais atteintes</strong>.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>pytest test_rle_fixed.py --cov=rle_fixed --cov-report=term-missing
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Name           Stmts   Miss  Cover   Missing
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>--------------------------------------------
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>rle_fixed.py      26      0   100%
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>--------------------------------------------
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>TOTAL             26      0   100%
+</span></code></pre></div>
+<p>Ici, la colonne <strong><code>Miss</code></strong> vaut zéro et la couverture atteint <strong>100%</strong> : chaque ligne de l'encodeur et du décodeur a été franchie. Attention au piège classique : <strong>100% de couverture ne veut pas dire zéro bug</strong>. Notre décodeur bogué initial pouvait très bien afficher une couverture totale tout en cassant sur <code>"aaaaaaaaaa"</code>. La couverture répond à « quelles lignes tournent », pas à « le comportement est-il correct ». Les deux mesures sont <strong>complémentaires</strong>.</p>
+<h2 id="mutation-testing-qui-teste-vos-tests">Mutation testing : qui teste vos tests</h2>
+<p>Section intitulée « Mutation testing : qui teste vos tests »</p>
+<p>La couverture dit qu'une ligne a été <strong>exécutée</strong>, jamais que votre test <strong>remarquerait</strong> un changement dans cette ligne. Le <strong>mutation testing</strong> comble ce trou : un outil comme <strong>mutmut</strong> introduit de petites <strong>mutations</strong> dans votre code (remplacer <code>+</code> par <code>-</code>, <code>==</code> par <code>!=</code>, <code>&lt;</code> par <code>&lt;=</code>), relance vos tests et vérifie qu'au moins un test <strong>échoue</strong>. Une mutation <strong>survivante</strong> signale un test aveugle.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pip install mutmut
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>mutmut run
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>mutmut results
+</span></code></pre></div>
+<p>Si mutmut transforme votre condition et que <strong>tous les tests passent encore</strong>, c'est que rien ne vérifiait ce comportement : votre suite a un <strong>angle mort</strong>, malgré une couverture flatteuse. Le mutation testing est <strong>plus lent</strong> que la couverture, car il rejoue la suite pour chaque mutation ; on le lance donc plutôt en <strong>nocturne</strong> ou sur les modules <strong>sensibles</strong>, pas à chaque commit. C'est le juge de paix de la <strong>qualité réelle</strong> d'une suite de tests.</p>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li>Le <strong>property-based testing</strong> vérifie une <strong>règle générale</strong> sur des centaines d'entrées générées, au lieu d'exemples choisis à la main.</li>
+<li><strong><code>@given</code></strong> transforme un test pytest en test par propriété ; son argument est une <strong>stratégie</strong> de génération.</li>
+<li>Le <strong>shrinking</strong> réduit toute entrée fautive au <strong>contre-exemple minimal</strong>, ici <code>"aaaaaaaaaa"</code> pour notre bug RLE.</li>
+<li>Le <strong>round-trip</strong> <code>decoder(encoder(x)) == x</code> est l'invariant le plus rentable ; idempotence et cohérence avec un oracle en sont d'autres.</li>
+<li>Les <strong>stratégies</strong> (<code>st.integers</code>, <code>st.text</code>, <code>st.lists</code>) se combinent avec <code>.map()</code>, <code>.filter()</code> et <code>st.tuples</code>.</li>
+<li>Le <strong>stateful testing</strong> (<code>RuleBasedStateMachine</code>) enchaîne des appels pour tester les objets à <strong>état</strong>.</li>
+<li><strong><code>pytest-cov</code></strong> mesure la couverture, mais <strong>100%</strong> ne prouve pas l'absence de bug.</li>
+<li>Le <strong>mutation testing</strong> avec <strong>mutmut</strong> vérifie que vos tests <strong>détecteraient</strong> un changement de comportement.</li>
+</ul>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/tests/mock/">Simuler avec les mocks</a> : isoler une dépendance externe pour rendre une propriété reproductible.</li>
+<li><a href="/docs/developper/programmation/python/tests/tox/">Automatiser avec tox</a> : rejouer la suite de tests sur plusieurs versions de Python.</li>
+<li><a href="/docs/developper/programmation/python/type-hints/">Type hints en Python</a> : annoter le code pour que mypy attrape une autre classe de bugs avant l'exécution.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

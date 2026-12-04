@@ -1,0 +1,2569 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Installer pyenv et gérer plusieurs versions de Python sur une machine : version globale, locale, changement rapide et environnements virtuels avec pyenv-virtualenv.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/PYTHON/OUTILS/2_pyenv/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>pyenv : installer et gérer les versions de Python - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pyenv-installer-et-gerer-les-versions-de-python" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              pyenv : installer et gérer les versions de Python
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lancer des commandes système
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/2_POO_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/3_POO_avance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO avancée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/4_decorateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les décorateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/5_generateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les générateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/6_context_managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le contexte manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/7_exceptions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/8_le_fonctionnel_utile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fonctionnel utile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fonctionnalites-de-pyenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonctionnalités de Pyenv
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-avoir-plusieurs-versions-de-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi avoir plusieurs versions de Python ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation-de-pyenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation de Pyenv
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gestion-des-versions-de-python-avec-pyenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestion des versions de Python avec Pyenv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gestion des versions de Python avec Pyenv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lister-les-versions-disponibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lister les versions disponibles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installer-une-version-specifique-de-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer une version spécifique de Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definir-une-version-globale-de-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définir une version globale de Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utiliser-une-version-locale-specifique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser une version locale spécifique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changement-rapide-entre-les-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changement rapide entre les versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#utilisation-des-versions-locales-de-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisation des versions locales de Python
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Utilisation des versions locales de Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuration-dune-version-locale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration d'une version locale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#travailler-avec-plusieurs-projets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Travailler avec plusieurs projets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temporairement-ignorer-la-version-locale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temporairement ignorer la version locale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suppression-de-la-version-locale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suppression de la version locale
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gestion-des-environnements-virtuels-avec-pyenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestion des environnements virtuels avec Pyenv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gestion des environnements virtuels avec Pyenv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installation-de-pyenv-virtualenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation de pyenv-virtualenv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creation-dun-environnement-virtuel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Création d'un environnement virtuel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activation-et-desactivation-dun-environnement-virtuel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activation et désactivation d'un environnement virtuel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestion-des-environnements-multiples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestion des environnements multiples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suppression-dun-environnement-virtuel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suppression d'un environnement virtuel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mise-a-jour-et-desinstallation-de-versions-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mise à jour et désinstallation de versions Python
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mise à jour et désinstallation de versions Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mise-a-jour-de-pyenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mise à jour de Pyenv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mise-a-jour-des-versions-de-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mise à jour des versions de Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desinstallation-dune-version-de-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Désinstallation d'une version de Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nettoyage-des-environnements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage des environnements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depannage-et-resolution-des-erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dépannage et résolution des erreurs courantes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dépannage et résolution des erreurs courantes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#erreurs-de-compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs de compilation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conflits-de-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conflits de versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problemes-de-chemin-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problèmes de chemin (PATH)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnostic-avec-pyenv-doctor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostic avec pyenv-doctor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-questions-frequentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ : questions fréquentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ressources-supplementaires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ressources supplémentaires
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="pyenv-installer-et-gerer-les-versions-de-python">pyenv : installer et gérer les versions de Python</h1>
+<p><img alt="Photo de Stéphane Robert" src="/stephane-robert-avatar.png" /></p>
+<p><a href="/docs/equipe/">Stéphane Robert </a>DevOps Engineer</p>
+<p>Mis à jour le 1 juillet 2026 Publié le 22 septembre 2024</p>
+<p>Glossaire : activé</p>
+<p>45 min de lecture</p>
+<p><img alt="logo python" src="/_astro/logo-python.BBifYTul_ZTiPsy.webp" /></p>
+<p>Dans le développement logiciel, il est fréquent de devoir <strong>gérer plusieurs versions de <a href="/docs/developper/programmation/python/">Python</a></strong> sur une même machine. Cela peut être nécessaire pour maintenir des projets hérités, tester des fonctionnalités sur des versions plus récentes, ou simplement collaborer avec des équipes utilisant des environnements différents. <strong>Pyenv</strong> est un outil puissant qui simplifie cette gestion en permettant l’installation, la mise à jour et la sélection de versions spécifiques de <a href="/docs/developper/programmation/python/">Python</a>. Grâce à Pyenv, vous pouvez <strong>basculer aisément entre différentes versions</strong> de Python, tout en gardant votre environnement de développement propre et organisé.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Installer pyenv</strong> et configurer votre shell</li>
+<li><strong>Lister et installer</strong> des versions de Python à la demande</li>
+<li><strong>Définir une version</strong> globale (<code>pyenv global</code>), locale (<code>pyenv local</code>) ou de session (<code>pyenv shell</code>)</li>
+<li><strong>Créer des environnements virtuels</strong> avec le plugin <code>pyenv-virtualenv</code></li>
+<li><strong>Mettre à jour et désinstaller</strong> des versions proprement</li>
+<li><strong>Dépanner</strong> les erreurs de compilation et de <code>PATH</code></li>
+</ul>
+<h2 id="fonctionnalites-de-pyenv">Fonctionnalités de Pyenv</h2>
+<p>Section intitulée « Fonctionnalités de Pyenv »</p>
+<p>Pyenv offre une variété de fonctionnalités qui le rendent indispensable pour gérer les versions de <strong>Python</strong> :</p>
+<ul>
+<li><strong>Installation de versions multiples</strong> : Installez et gérez facilement plusieurs versions de Python côte à côte sur votre machine.</li>
+<li><strong>Définition de versions globales et locales</strong> : Choisissez une version globale de Python pour l'ensemble du système, ou définissez une version spécifique pour un projet particulier avec <code>pyenv local</code>.</li>
+<li><strong>Isolation des environnements</strong> : Créez des environnements virtuels isolés avec <code>pyenv virtualenv</code> pour des projets distincts.</li>
+<li><strong>Compatibilité avec les plugins</strong> : Étendez les fonctionnalités de Pyenv avec des plugins comme <code>pyenv-virtualenv</code> pour une gestion avancée des environnements virtuels.</li>
+<li><strong>Mise à jour et désinstallation facile</strong> : Mettez à jour les versions de Python ou désinstallez celles qui ne sont plus nécessaires avec des commandes simples.</li>
+<li><strong>Support des builds personnalisés</strong> : Compilez des versions spécifiques de Python avec des options de configuration personnalisées pour répondre à des besoins particuliers.</li>
+</ul>
+<p>Ces fonctionnalités permettent aux développeurs de personnaliser et de contrôler leur environnement Python de manière flexible, adaptée aux besoins spécifiques de chaque projet.</p>
+<h2 id="pourquoi-avoir-plusieurs-versions-de-python">Pourquoi avoir plusieurs versions de Python ?</h2>
+<p>Section intitulée « Pourquoi avoir plusieurs versions de Python ? »</p>
+<p>Dans un environnement <a href="/docs/devops/fondamentaux/culture-devops/"><strong>DevOps</strong></a>, la capacité à gérer plusieurs versions de Python sur un même poste de développeur est essentielle pour plusieurs raisons :</p>
+<ul>
+<li><strong>Compatibilité des projets</strong> : Différents projets peuvent nécessiter différentes versions de Python en fonction des bibliothèques ou des frameworks utilisés. Par exemple, un projet plus ancien peut fonctionner uniquement avec <strong>Python 2.7</strong>, tandis qu'un nouveau projet exploite les dernières fonctionnalités de <strong>Python 3.12</strong>.</li>
+<li><strong>Tests et intégration continue</strong> : Dans le cadre des pipelines <strong>CI/CD</strong>, il est important de tester le code sur plusieurs versions de Python pour garantir sa compatibilité et éviter les régressions. En utilisant Pyenv, un développeur peut facilement passer d'une version à l'autre pour reproduire des environnements de test.</li>
+<li><strong>Migrations et mises à jour</strong> : Lors de la mise à jour d'une application vers une nouvelle version de Python, il est nécessaire de tester progressivement pour identifier et corriger les problèmes potentiels. Avoir plusieurs versions disponibles permet de migrer les applications en douceur sans perturber les environnements de production.</li>
+<li><strong>Conformité avec les équipes et les environnements de production</strong> : En <a href="/docs/devops/fondamentaux/culture-devops/">DevOps</a>, il est fréquent de synchroniser l'environnement local avec celui des serveurs de production. Si la production utilise une version spécifique de Python, les développeurs doivent pouvoir configurer la même version pour éviter les problèmes de déploiement.</li>
+</ul>
+<h2 id="installation-de-pyenv">Installation de Pyenv</h2>
+<p>Section intitulée « Installation de Pyenv »</p>
+<p>Pyenv est un outil incontournable pour les développeurs souhaitant gérer plusieurs versions de Python sur une même machine. Avant de l'installer, vous devez préparer votre système en installant quelques dépendances essentielles. Ces dépendances permettent à Pyenv de compiler Python à partir des sources, assurant ainsi une compatibilité optimale avec votre environnement.</p>
+<p>Pour les systèmes basés sur <strong>Ubuntu</strong> ou <strong>Debian</strong>, les dépendances nécessaires peuvent être installées avec la commande suivante :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo apt install -y make build-essential libssl-dev zlib1g-dev \
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm \
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>libncurses5-dev libncursesw5-dev xz-utils tk-dev libffi-dev \
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>liblzma-dev python3-openssl
+</span></code></pre></div>
+<blockquote>
+<p>Si vous ne maitrisez pas le gestionnaire de paquets <strong>apt</strong>, je vous recommande de lire mon guide sur <a href="/docs/admin-serveurs/linux/maintenir/paquets/apt/"><strong>apt</strong></a> pour mieux comprendre son fonctionnement.</p>
+</blockquote>
+<p>Les utilisateurs de <strong>Fedora</strong>, <strong>CentOS</strong> ou <strong>RHEL</strong> utiliseront cette commande :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo yum install -y zlib-devel bzip2 bzip2-devel readline-devel \
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sqlite sqlite-devel openssl-devel xz xz-devel libffi-devel gcc make
+</span></code></pre></div>
+<p>Pour <strong>Alpine <a href="/docs/admin-serveurs/linux/">Linux</a></strong>, la commande suivante est recommandée :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>apk add libffi-dev ncurses-dev openssl-dev readline-dev \
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>tk-dev xz-dev zlib-dev
+</span></code></pre></div>
+<blockquote>
+<p>Si vous ne maitrisez pas le gestionnaire de paquets <strong>apk</strong>, je vous recommande de lire mon guide sur <a href="/docs/admin-serveurs/linux/maintenir/paquets/apk/"><strong>apk</strong></a> pour mieux comprendre son fonctionnement.</p>
+</blockquote>
+<p>Une fois ces dépendances installées, vous pouvez procéder à l'installation de Pyenv en utilisant un script fourni par les mainteneurs du projet :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a># Télécharger le script officiel, le relire, puis l'exécuter
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>curl -fsSL https://pyenv.run -o pyenv-install.sh
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>less pyenv-install.sh
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>bash pyenv-install.sh
+</span></code></pre></div>
+<p>Ce script télécharge et installe Pyenv, ainsi que les plugins <code>pyenv-virtualenv</code> et <code>pyenv-doctor</code>, qui ajoutent des fonctionnalités supplémentaires pour la gestion des environnements virtuels et le diagnostic des installations.</p>
+<p>Après l'installation, vous devez configurer votre environnement en ajoutant les lignes suivantes à votre fichier de configuration de shell (<code>.bashrc</code>, <code>.zshrc</code>, etc.) :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>export PYENV_ROOT="$HOME/.pyenv"
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>command -v pyenv &gt;/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>eval "$(pyenv init --path)"
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>eval "$(pyenv init -)"
+</span></code></pre></div>
+<p>Ces commandes garantissent que Pyenv est disponible chaque fois que vous ouvrez un nouveau terminal. Vous pouvez vérifier que Pyenv est correctement installé en exécutant :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pyenv --version
+</span></code></pre></div>
+<p>Si tout est en ordre, vous êtes prêt à commencer à utiliser Pyenv pour gérer vos versions de Python.</p>
+<h2 id="gestion-des-versions-de-python-avec-pyenv">Gestion des versions de Python avec Pyenv</h2>
+<p>Section intitulée « Gestion des versions de Python avec Pyenv »</p>
+<p>Pyenv simplifie la gestion des différentes versions de Python sur une seule machine, offrant ainsi une flexibilité maximale pour le développement.</p>
+<h3 id="lister-les-versions-disponibles">Lister les versions disponibles</h3>
+<p>Section intitulée « Lister les versions disponibles »</p>
+<p>Pour commencer, vous pouvez lister toutes les versions de Python disponibles à l'installation avec la commande suivante :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pyenv install --list
+</span></code></pre></div>
+<p>Cette commande affiche une liste exhaustive des versions de Python que vous pouvez installer, y compris les versions stables, les versions de développement et même les versions spécifiques à <strong><a href="/docs/mlops/conda/">Anaconda</a></strong>.</p>
+<h3 id="installer-une-version-specifique-de-python">Installer une version spécifique de Python</h3>
+<p>Section intitulée « Installer une version spécifique de Python »</p>
+<p>Une fois la version désirée identifiée, vous pouvez l'installer avec une commande simple. Par exemple, pour installer <strong>Python 3.12.0</strong> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pyenv install 3.12.0
+</span></code></pre></div>
+<p>L'installation est totalement isolée, ce qui signifie que vous pouvez installer plusieurs versions sans qu'elles ne se chevauchent ou n'entrent en conflit.</p>
+<h3 id="definir-une-version-globale-de-python">Définir une version globale de Python</h3>
+<p>Section intitulée « Définir une version globale de Python »</p>
+<p>Après avoir installé plusieurs versions de Python, vous pouvez définir une version globale qui sera utilisée par défaut sur tout le système :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>pyenv global 3.12.0
+</span></code></pre></div>
+<p>Cela met à jour le lien symbolique de Python dans votre environnement pour pointer vers cette version. Si vous avez besoin de revenir à une autre version globale, vous pouvez simplement changer la version par défaut avec la même commande.</p>
+<h3 id="utiliser-une-version-locale-specifique">Utiliser une version locale spécifique</h3>
+<p>Section intitulée « Utiliser une version locale spécifique »</p>
+<p>Si vous travaillez sur un projet particulier qui nécessite une version spécifique de Python, vous pouvez configurer Pyenv pour utiliser cette version uniquement dans le répertoire du projet :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>pyenv local 3.10.8
+</span></code></pre></div>
+<p>Cela crée un fichier <code>.python-version</code> dans le répertoire, indiquant à Pyenv de basculer automatiquement vers la version spécifiée lorsque vous travaillez dans ce dossier.</p>
+<h3 id="changement-rapide-entre-les-versions">Changement rapide entre les versions</h3>
+<p>Section intitulée « Changement rapide entre les versions »</p>
+<p>Vous pouvez facilement passer d'une version de Python à une autre avec la commande :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>pyenv shell 3.8.10
+</span></code></pre></div>
+<p>Cette commande modifie la version active de Python pour la session en cours uniquement, sans affecter les paramètres globaux ou locaux.</p>
+<h2 id="utilisation-des-versions-locales-de-python">Utilisation des versions locales de Python</h2>
+<p>Section intitulée « Utilisation des versions locales de Python »</p>
+<p>Pyenv permet de définir une version spécifique de Python pour un répertoire ou un projet donné, ce qui est particulièrement utile lorsque vous travaillez sur des projets nécessitant des versions différentes. Cette fonctionnalité garantit que chaque projet utilise la version exacte de Python pour laquelle il a été conçu, sans interférer avec d'autres projets ou la version globale de Python installée sur votre machine.</p>
+<h3 id="configuration-dune-version-locale">Configuration d'une version locale</h3>
+<p>Section intitulée « Configuration d'une version locale »</p>
+<p>Pour définir une version locale de Python dans un répertoire spécifique, utilisez la commande suivante :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>pyenv local 3.10.8
+</span></code></pre></div>
+<p>Cette commande crée un fichier caché nommé <code>.python-version</code> dans le répertoire courant. Ce fichier contient simplement le numéro de version de Python que Pyenv doit utiliser chaque fois que vous êtes dans ce répertoire. Par exemple, si vous définissez <strong>Python 3.10.8</strong> comme version locale, chaque fois que vous exécutez une commande Python ou <strong>pip</strong> dans ce répertoire, Pyenv activera automatiquement la version 3.10.8.</p>
+<h3 id="travailler-avec-plusieurs-projets">Travailler avec plusieurs projets</h3>
+<p>Section intitulée « Travailler avec plusieurs projets »</p>
+<p>Si vous avez plusieurs projets nécessitant des versions différentes de Python, Pyenv facilite la gestion en assurant que chaque projet utilise sa propre version définie localement. Il vous suffit de naviguer vers le répertoire de votre projet et Pyenv utilisera la version locale configurée :</p>
+<ul>
+<li>Projet A : <strong>Python 3.8.10</strong> (<code>pyenv local 3.8.10</code>)</li>
+<li>Projet B : <strong>Python 3.10.8</strong> (<code>pyenv local 3.10.8</code>)</li>
+</ul>
+<p>Cela élimine les risques de conflit entre les versions, car chaque projet fonctionne dans un environnement parfaitement adapté à ses besoins.</p>
+<h3 id="temporairement-ignorer-la-version-locale">Temporairement ignorer la version locale</h3>
+<p>Section intitulée « Temporairement ignorer la version locale »</p>
+<p>Si vous devez temporairement ignorer la version locale de Python et utiliser une autre version pour une tâche spécifique, vous pouvez le faire en utilisant la commande <code>pyenv shell</code> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pyenv shell 3.12.0
+</span></code></pre></div>
+<p>Cela force Pyenv à utiliser <strong>Python 3.12.0</strong> pour la session en cours, sans modifier les paramètres locaux ou globaux définis.</p>
+<h3 id="suppression-de-la-version-locale">Suppression de la version locale</h3>
+<p>Section intitulée « Suppression de la version locale »</p>
+<p>Si vous n'avez plus besoin d'une version locale pour un projet, vous pouvez simplement supprimer le fichier <code>.python-version</code> du répertoire. Cela permettra à Pyenv de revenir à la version globale par défaut ou à la version définie dans un répertoire parent, si applicable.</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>rm .python-version
+</span></code></pre></div>
+<h2 id="gestion-des-environnements-virtuels-avec-pyenv">Gestion des environnements virtuels avec Pyenv</h2>
+<p>Section intitulée « Gestion des environnements virtuels avec Pyenv »</p>
+<p>Pyenv ne se limite pas à la gestion des versions de Python ; il offre également une puissante fonctionnalité pour la gestion des environnements virtuels grâce au plugin <strong>pyenv-virtualenv</strong>. Un environnement virtuel permet de créer un espace isolé où vous pouvez installer des bibliothèques et des dépendances spécifiques à un projet, sans interférer avec d'autres projets ou la configuration globale de votre système.</p>
+<h3 id="installation-de-pyenv-virtualenv">Installation de pyenv-virtualenv</h3>
+<p>Section intitulée « Installation de pyenv-virtualenv »</p>
+<p>Si ce n'est pas déjà fait, vous pouvez installer <strong>pyenv-virtualenv</strong> avec <strong><a href="/docs/outils/systeme/homebrew/">Homebrew</a></strong> (pour macOS) ou en clonant le dépôt GitHub directement dans le répertoire des plugins de Pyenv :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>git clone https://github.com/pyenv/pyenv-virtualenv.git $(pyenv root)/plugins/pyenv-virtualenv
+</span></code></pre></div>
+<p>Après l'installation, assurez-vous que les lignes de configuration nécessaires pour <strong>pyenv-virtualenv</strong> sont présentes dans votre fichier <code>.bashrc</code> ou <code>.zshrc</code> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>eval "$(pyenv init --path)"
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>eval "$(pyenv virtualenv-init -)"
+</span></code></pre></div>
+<p>Ces lignes garantissent que <strong>pyenv-virtualenv</strong> est activé chaque fois que vous ouvrez un nouveau terminal.</p>
+<h3 id="creation-dun-environnement-virtuel">Création d'un environnement virtuel</h3>
+<p>Section intitulée « Création d'un environnement virtuel »</p>
+<p>Pour créer un nouvel environnement virtuel, il suffit d'utiliser la commande suivante :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>pyenv virtualenv 3.12.0 myenv-3.12
+</span></code></pre></div>
+<p>Cette commande crée un environnement virtuel nommé <code>myenv-3.12</code> basé sur <strong>Python 3.12.0</strong>. Vous pouvez utiliser un nom plus descriptif pour refléter le projet ou l'objectif spécifique de cet environnement.</p>
+<h3 id="activation-et-desactivation-dun-environnement-virtuel">Activation et désactivation d'un environnement virtuel</h3>
+<p>Section intitulée « Activation et désactivation d'un environnement virtuel »</p>
+<p>Une fois l'environnement virtuel créé, vous pouvez l'activer avec la commande suivante :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>pyenv activate myenv-3.12
+</span></code></pre></div>
+<p>Cela vous permet de travailler dans cet environnement isolé, où toutes les installations de packages se feront dans cet espace sans affecter le reste de votre système. Pour désactiver l'environnement et revenir à la version de Python précédemment active, il suffit d'exécuter :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>pyenv deactivate
+</span></code></pre></div>
+<h3 id="gestion-des-environnements-multiples">Gestion des environnements multiples</h3>
+<p>Section intitulée « Gestion des environnements multiples »</p>
+<p>Vous pouvez créer et gérer autant d'environnements virtuels que nécessaire pour vos différents projets. Pyenv vous permet de basculer rapidement entre eux, ce qui est particulièrement utile lorsque vous travaillez sur plusieurs projets en parallèle nécessitant des configurations distinctes.</p>
+<h3 id="suppression-dun-environnement-virtuel">Suppression d'un environnement virtuel</h3>
+<p>Section intitulée « Suppression d'un environnement virtuel »</p>
+<p>Lorsque vous n'avez plus besoin d'un environnement virtuel, vous pouvez le supprimer avec la commande suivante :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>pyenv uninstall myenv-3.12
+</span></code></pre></div>
+<p>Cela libère de l'espace sur votre disque et vous aide à garder votre système organisé.</p>
+<h2 id="mise-a-jour-et-desinstallation-de-versions-python">Mise à jour et désinstallation de versions Python</h2>
+<p>Section intitulée « Mise à jour et désinstallation de versions Python »</p>
+<p>Pyenv rend les opérations de mise à jour et de désinstallation des versions de Python simples et efficaces, vous permettant de maintenir un environnement de développement à jour et bien organisé.</p>
+<h3 id="mise-a-jour-de-pyenv">Mise à jour de Pyenv</h3>
+<p>Section intitulée « Mise à jour de Pyenv »</p>
+<p>Avant de mettre à jour les versions de Python, il est recommandé de vérifier que Pyenv lui-même est à jour.</p>
+<p>Si vous avez installé Pyenv manuellement, vous pouvez le mettre à jour en exécutant les commandes suivantes dans le répertoire de Pyenv :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>cd $(pyenv root)
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>git pull
+</span></code></pre></div>
+<p>Cela vous garantit d'avoir accès aux dernières fonctionnalités et corrections de bugs.</p>
+<h3 id="mise-a-jour-des-versions-de-python">Mise à jour des versions de Python</h3>
+<p>Section intitulée « Mise à jour des versions de Python »</p>
+<p>Pour mettre à jour une version spécifique de Python, il vous suffit de la réinstaller en utilisant la commande <code>pyenv install</code> avec la version la plus récente souhaitée. Par exemple, pour mettre à jour vers <strong>Python 3.12.1</strong> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>pyenv install 3.12.1
+</span></code></pre></div>
+<p>Si vous avez un environnement virtuel basé sur une version plus ancienne que vous souhaitez mettre à jour, vous devrez créer un nouvel environnement avec la version mise à jour et réinstaller les dépendances nécessaires.</p>
+<h3 id="desinstallation-dune-version-de-python">Désinstallation d'une version de Python</h3>
+<p>Section intitulée « Désinstallation d'une version de Python »</p>
+<p>Lorsque vous n'avez plus besoin d'une version spécifique de Python, vous pouvez la désinstaller pour libérer de l'espace et réduire l'encombrement. Pour ce faire, utilisez la commande suivante :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>pyenv uninstall 3.10.8
+</span></code></pre></div>
+<p>Cette commande supprimera complètement la version spécifiée, y compris toutes les bibliothèques installées associées.</p>
+<h3 id="nettoyage-des-environnements">Nettoyage des environnements</h3>
+<p>Section intitulée « Nettoyage des environnements »</p>
+<p>Après avoir désinstallé une version de Python, il peut être utile de vérifier et de nettoyer les anciens environnements virtuels qui ne sont plus nécessaires. Cela garantit que votre système reste organisé et que vous ne conservez pas de fichiers inutiles.</p>
+<h2 id="depannage-et-resolution-des-erreurs-courantes">Dépannage et résolution des erreurs courantes</h2>
+<p>Section intitulée « Dépannage et résolution des erreurs courantes »</p>
+<p>Malgré la puissance et la flexibilité de Pyenv, il est possible de rencontrer des problèmes lors de l'installation ou de l'utilisation de différentes versions de Python. Voici quelques erreurs courantes et leurs solutions.</p>
+<h3 id="erreurs-de-compilation">Erreurs de compilation</h3>
+<p>Section intitulée « Erreurs de compilation »</p>
+<p>Lorsque vous installez une version de Python avec Pyenv, vous pouvez rencontrer des erreurs de compilation dues à des dépendances manquantes ou obsolètes.</p>
+<h3 id="conflits-de-versions">Conflits de versions</h3>
+<p>Section intitulée « Conflits de versions »</p>
+<p>Il est possible de rencontrer des conflits entre les versions globales et locales de Python. Par exemple, si vous définissez une version locale, mais que Pyenv continue à utiliser une autre version, assurez-vous que le fichier <code>.python-version</code> est présent dans le répertoire et qu'il contient bien la version souhaitée. Vous pouvez également forcer Pyenv à réinitialiser les versions actives en utilisant :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>pyenv rehash
+</span></code></pre></div>
+<p>Cela régénère tous les fichiers d'exécution pour les versions installées, assurant que les bonnes versions sont appelées.</p>
+<h3 id="problemes-de-chemin-path">Problèmes de chemin (PATH)</h3>
+<p>Section intitulée « Problèmes de chemin (PATH) »</p>
+<p>Si Pyenv ne semble pas fonctionner correctement, il se peut que votre configuration de shell ne soit pas correctement configurée pour charger Pyenv au démarrage. Assurez-vous que les lignes suivantes sont bien présentes dans votre fichier <code>.bashrc</code>, <code>.zshrc</code>, ou <code>.bash_profile</code> :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>export PATH="$PYENV_ROOT/bin:$PATH"
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>eval "$(pyenv init --path)"
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>eval "$(pyenv init -)"
+</span></code></pre></div>
+<p>Après avoir ajouté ces lignes, rechargez votre shell avec la commande <code>source ~/.bashrc</code> (ou le fichier approprié) ou redémarrez votre terminal.</p>
+<h3 id="diagnostic-avec-pyenv-doctor">Diagnostic avec pyenv-doctor</h3>
+<p>Section intitulée « Diagnostic avec pyenv-doctor »</p>
+<p>Pour une analyse plus approfondie, Pyenv propose un plugin appelé <code>pyenv-doctor</code> qui vérifie la configuration de votre environnement. Il est déjà installé si vous avez utilisé le script <code>pyenv.run</code> ; exécutez simplement :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>pyenv doctor
+</span></code></pre></div>
+<p>Cela vous donnera une liste de vérifications et de recommandations pour corriger tout problème détecté.</p>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li><strong>pyenv installe plusieurs versions de Python</strong> côte à côte, compilées depuis les sources (d'où les dépendances de build à installer d'abord).</li>
+<li><strong><code>pyenv install &lt;version&gt;</code></strong> installe une version ; <strong><code>pyenv install --list</code></strong> liste celles disponibles.</li>
+<li><strong>Trois portées</strong> : <code>pyenv global</code> (système), <code>pyenv local</code> (crée <code>.python-version</code> dans le projet), <code>pyenv shell</code> (session courante).</li>
+<li><strong><code>pyenv-virtualenv</code></strong> crée des environnements virtuels isolés (<code>pyenv virtualenv</code>, <code>pyenv activate</code>).</li>
+<li><strong><code>pyenv rehash</code></strong> régénère les raccourcis après une installation ; <strong><code>pyenv doctor</code></strong> diagnostique la configuration.</li>
+<li><strong>Alternative moderne</strong> : <strong>uv</strong> gère les versions Python sans compilation, en plus des dépendances et des environnements.</li>
+</ul>
+<h2 id="faq-questions-frequentes">FAQ : questions fréquentes</h2>
+<p>Section intitulée « FAQ : questions fréquentes »</p>
+<p>Les réponses courtes ci-dessous couvrent les questions les plus recherchées sur <strong>pyenv</strong>. Les commandes suivent la documentation officielle du projet.</p>
+<p>C'est quoi pyenv en Python ?</p>
+<p>pyenv est un gestionnaire de versions de Python : il installe et fait cohabiter plusieurs versions sur une même machine, puis permet de choisir laquelle utiliser globalement, par projet ou par session. Il ne gère pas les dépendances, seulement les versions de l'interpréteur.</p>
+<p>Comment installer pyenv ?</p>
+<p>Installez d'abord les dépendances de compilation (make, build-essential, libssl-dev, etc.), car pyenv compile Python depuis les sources. Puis lancez le script pyenv.run, ou brew install pyenv sur macOS. Ajoutez enfin l'initialisation de pyenv à votre .bashrc ou .zshrc.</p>
+<p>Quelle différence entre pyenv global, local et shell ?</p>
+<p>pyenv global fixe la version par défaut de tout le système. pyenv local crée un fichier .python-version dans le dossier courant : pyenv y bascule automatiquement. pyenv shell force une version pour la session de terminal en cours seulement. La portée va donc du système au dossier, puis à la session.</p>
+<p>Comment changer la version de Python utilisée avec pyenv ?</p>
+<p>Choisissez la portée : pyenv global \<version> change le défaut système, pyenv local \<version> le fait pour le projet courant. Vérifiez avec pyenv version. Si le changement ne prend pas, lancez pyenv rehash et assurez-vous que eval pyenv init figure dans votre configuration de shell.</p>
+<p>Quelle différence entre pyenv et venv ?</p>
+<p>pyenv gère les versions de l'interpréteur (installer 3.10, 3.12, basculer). venv crée un environnement virtuel isolant les dépendances d'un projet. Ils sont complémentaires : pyenv choisit la version, venv isole les paquets ; pyenv-virtualenv combine les deux.</p>
+<p>Faut-il utiliser pyenv ou uv aujourd'hui ?</p>
+<p>uv (Astral) installe les versions de Python sans compilation et gère aussi dépendances et environnements virtuels : pour un nouveau projet, il remplace à lui seul pyenv, virtualenv et pip. pyenv reste pertinent si vous voulez un gestionnaire de versions dédié, indépendant de la gestion de projet.</p>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/uv/">uv : projets et versions Python</a> : gérez versions, dépendances et environnements avec un seul outil moderne.</li>
+<li><a href="/docs/developper/programmation/python/poetry/">Poetry</a> : gérez les dépendances et le packaging d'un projet Python.</li>
+</ul>
+<h2 id="ressources-supplementaires">Ressources supplémentaires</h2>
+<p>Section intitulée « Ressources supplémentaires »</p>
+<p>Pour approfondir vos connaissances et tirer le meilleur parti de Pyenv, consultez les ressources suivantes :</p>
+<ul>
+<li><a href="https://github.com/pyenv/pyenv/wiki"><strong>La Documentation</strong></a></li>
+<li><a href="https://github.com/pyenv/pyenv"><strong>Le projet</strong></a></li>
+<li><a href="https://github.com/pyenv/pyenv/wiki/Plugins"><strong>Page des plugins Pyenv sur GitHub</strong></a>.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

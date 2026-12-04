@@ -1,0 +1,2955 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/PYTHON/BASES/formatage_string/">
+      
+      
+        <link rel="prev" href="../string/">
+      
+      
+        <link rel="next" href="../regex/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Le formatage - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#formater-une-chaine-f-strings-format-et" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Le formatage
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#presentation-des-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Présentation des f-strings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Présentation des f-strings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-de-base-des-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe de base des f-strings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expressions-dans-les-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expressions dans les f-strings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appels-de-fonctions-dans-les-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appels de fonctions dans les f-strings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deboguer-avec-la-syntaxe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Déboguer avec la syntaxe =
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#melanger-des-types-dans-une-f-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mélanger des types dans une f-string
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formatage-de-valeurs-numeriques-avec-les-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatage de valeurs numériques avec les f-strings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Formatage de valeurs numériques avec les f-strings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arrondir-des-nombres-a-un-certain-nombre-de-decimales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arrondir des nombres à un certain nombre de décimales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-des-separateurs-de-milliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter des séparateurs de milliers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formatage-des-nombres-avec-des-zeros-de-remplissage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatage des nombres avec des zéros de remplissage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formatage-des-pourcentages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatage des pourcentages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alignement-et-largeur-minimale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alignement et largeur minimale
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#avantages-des-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avantages des f-strings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Avantages des f-strings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-compacte-et-simple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe compacte et simple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lisibilite-accrue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisibilité accrue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance-amelioree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance améliorée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prise-en-charge-des-types-complexes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prise en charge des types complexes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flexibilite-et-dynamisme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flexibilité et dynamisme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limites-des-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limites des f-strings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limites des f-strings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pas-devaluation-differee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pas d'évaluation différée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#incompatibilite-avec-certaines-bibliotheques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incompatibilité avec certaines bibliothèques
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#impossible-de-contenir-des-accolades-non-echappees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impossible de contenir des accolades non échappées
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pas-de-formatage-avance-des-chaines-multilignes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pas de formatage avancé des chaînes multilignes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compatibilite-avec-les-versions-de-python-anterieures-a-36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibilité avec les versions de Python antérieures à 3.6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pas-de-mise-en-forme-conditionnelle-sophistiquee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pas de mise en forme conditionnelle sophistiquée
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-les-versions-recentes-ont-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que les versions récentes ont changé
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ce que les versions récentes ont changé">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pep-701-des-f-strings-plus-souples-python-312" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PEP 701 : des f-strings plus souples (Python 3.12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-strings-le-formatage-differe-et-sur-python-314" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        t-strings : le formatage différé et sûr (Python 3.14)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lancer des commandes système
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/2_POO_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/3_POO_avance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO avancée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/4_decorateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les décorateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/5_generateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les générateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/6_context_managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le contexte manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/7_exceptions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/8_le_fonctionnel_utile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fonctionnel utile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#presentation-des-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Présentation des f-strings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Présentation des f-strings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-de-base-des-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe de base des f-strings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expressions-dans-les-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expressions dans les f-strings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appels-de-fonctions-dans-les-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appels de fonctions dans les f-strings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deboguer-avec-la-syntaxe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Déboguer avec la syntaxe =
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#melanger-des-types-dans-une-f-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mélanger des types dans une f-string
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formatage-de-valeurs-numeriques-avec-les-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatage de valeurs numériques avec les f-strings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Formatage de valeurs numériques avec les f-strings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arrondir-des-nombres-a-un-certain-nombre-de-decimales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arrondir des nombres à un certain nombre de décimales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-des-separateurs-de-milliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter des séparateurs de milliers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formatage-des-nombres-avec-des-zeros-de-remplissage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatage des nombres avec des zéros de remplissage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formatage-des-pourcentages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatage des pourcentages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alignement-et-largeur-minimale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alignement et largeur minimale
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#avantages-des-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avantages des f-strings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Avantages des f-strings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-compacte-et-simple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe compacte et simple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lisibilite-accrue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisibilité accrue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance-amelioree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance améliorée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prise-en-charge-des-types-complexes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prise en charge des types complexes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flexibilite-et-dynamisme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flexibilité et dynamisme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limites-des-f-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limites des f-strings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limites des f-strings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pas-devaluation-differee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pas d'évaluation différée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#incompatibilite-avec-certaines-bibliotheques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incompatibilité avec certaines bibliothèques
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#impossible-de-contenir-des-accolades-non-echappees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impossible de contenir des accolades non échappées
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pas-de-formatage-avance-des-chaines-multilignes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pas de formatage avancé des chaînes multilignes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compatibilite-avec-les-versions-de-python-anterieures-a-36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibilité avec les versions de Python antérieures à 3.6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pas-de-mise-en-forme-conditionnelle-sophistiquee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pas de mise en forme conditionnelle sophistiquée
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-les-versions-recentes-ont-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que les versions récentes ont changé
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ce que les versions récentes ont changé">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pep-701-des-f-strings-plus-souples-python-312" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PEP 701 : des f-strings plus souples (Python 3.12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#t-strings-le-formatage-differe-et-sur-python-314" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        t-strings : le formatage différé et sûr (Python 3.14)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="formater-une-chaine-f-strings-format-et">Formater une chaîne : f-strings, format et %</h1>
+<hr />
+<p><strong>En Python, la façon moderne de formater une chaîne est la f-string : on préfixe la chaîne par <code>f</code> et on insère variables et expressions entre accolades</strong>, comme <code>f"Bonjour {nom}"</code>.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<div class="admonition question">
+<p class="admonition-title">Comment ?</p>
+<ul>
+<li>Écrire une <strong>f-string</strong> avec variables, expressions et appels de fonction.</li>
+<li><strong>Formater des nombres</strong> : décimales (<code>.2f</code>), milliers, pourcentages, alignement.</li>
+<li><strong>Formater des dates</strong> avec le module <code>datetime</code>.</li>
+<li><strong>Déboguer</strong> rapidement avec la syntaxe <code>f"{variable=}"</code>.</li>
+<li>Quand préférer <strong><code>.format()</code></strong> ou <strong><code>%</code></strong>, et à quoi servent les <strong>t-strings</strong>.</li>
+</ul>
+</div>
+<h2 id="presentation-des-f-strings">Présentation des f-strings</h2>
+<p>Les f-strings, ou <strong>formatted string literals</strong>, ont été introduites avec Python 3.6 pour simplifier la façon dont on formate des chaînes de caractères. La syntaxe est simple : il suffit de préfixer la chaîne par un <code>f</code> (ou un <code>F</code>), puis d’insérer les variables ou les expressions à l’intérieur d’accolades <code>{}</code>. Cela permet d'intégrer directement des valeurs dans une chaîne, sans avoir à recourir à des méthodes comme <code>.format()</code> ou à l’opérateur <code>%</code>. </p>
+<h3 id="syntaxe-de-base-des-f-strings">Syntaxe de base des f-strings</h3>
+<p>La structure d’une f-string est très intuitive. Vous pouvez intégrer des variables et des expressions à l’intérieur des accolades <code>{}</code>. Par exemple :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="n">nom</span> <span class="o">=</span> <span class="s2">"Alice"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Je m'appelle </span><span class="si">{</span><span class="n">nom</span><span class="si">}</span><span class="s2"> et j'ai </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> ans"</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>La variable <code>nom</code> et la variable <code>age</code> sont directement insérées dans la chaîne de caractères. Inutile d’utiliser une méthode externe ou d’écrire du code additionnel pour formater cette chaîne.</p>
+</div>
+<h3 id="expressions-dans-les-f-strings">Expressions dans les f-strings</h3>
+<p>L’un des avantages des f-strings est qu’on peut y insérer non seulement des variables, mais aussi des expressions. Par exemple, vous pouvez effectuer des opérations mathématiques directement dans la chaîne de caractères :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="n">largeur</span> <span class="o">=</span> <span class="mi">5</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="n">hauteur</span> <span class="o">=</span> <span class="mi">10</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"L'aire du rectangle est </span><span class="si">{</span><span class="n">largeur</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">hauteur</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>L’expression <code>{largeur * hauteur}</code> est évaluée et son résultat est inséré directement dans la chaîne. Cela rend le code plus fluide et évite de devoir créer des variables intermédiaires juste pour afficher une valeur calculée.</p>
+</div>
+<h3 id="appels-de-fonctions-dans-les-f-strings">Appels de fonctions dans les f-strings</h3>
+<p>En plus des expressions simples, vous pouvez aussi appeler des fonctions à l’intérieur des accolades d’une f-string. Par exemple, vous pouvez formater du texte en appelant la méthode <code>.upper()</code> pour mettre une chaîne en majuscules :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="n">nom</span> <span class="o">=</span> <span class="s2">"Alice"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Bonjour </span><span class="si">{</span><span class="n">nom</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Le résultat de <code>nom.upper()</code> est directement inséré dans la chaîne, transformant le nom en majuscules. Cela montre la flexibilité des f-strings, qui peuvent évaluer n’importe quelle expression Python.</p>
+</div>
+<h3 id="deboguer-avec-la-syntaxe">Déboguer avec la syntaxe <code>=</code></h3>
+<p>Depuis <strong>Python 3.8</strong>, ajouter un signe <strong><code>=</code></strong> après une expression dans une f-string affiche à la fois le <strong>nom</strong> et sa <strong>valeur</strong>. C'est un raccourci de débogage bien plus pratique qu'un <code>print</code> manuel :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="n">prix</span> <span class="o">=</span> <span class="mf">123.456</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prix</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>         <span class="c1"># prix=123.456</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prix</span><span class="si">=:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>     <span class="c1"># prix=123.46</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Cette forme <strong>self-documenting</strong> évite de répéter le nom de la variable, et elle respecte le format demandé après les deux-points. Deux <strong>conversions</strong> complètent l'affichage : <strong><code>!r</code></strong> applique <code>repr()</code> (utile pour voir les guillemets d'une chaîne) et <strong><code>!s</code></strong> force <code>str()</code>.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="n">nom</span> <span class="o">=</span> <span class="s2">"Alice"</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nom</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>         <span class="c1"># 'Alice'</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="melanger-des-types-dans-une-f-string">Mélanger des types dans une f-string</h3>
+<p>Les f-strings gèrent automatiquement les conversions de type. Si vous avez un entier ou un float dans votre variable, vous n’avez pas besoin de le convertir en chaîne de caractères avant de l'insérer.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"J'ai </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> ans"</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Vous n'avez pas besoin d'utiliser <code>str(age)</code> pour convertir l’entier en chaîne, car Python s’en occupe automatiquement à l’intérieur de la f-string. Cela rend le code plus compact et facile à lire.</p>
+</div>
+<h3 id="formatage-de-valeurs-numeriques-avec-les-f-strings">Formatage de valeurs numériques avec les f-strings</h3>
+<p>Les f-strings ne se limitent pas à l'insertion simple de variables dans des chaînes de caractères. Elles permettent également de <strong>formater des valeurs numériques</strong> de manière précise, ce qui est extrêmement utile lorsque vous manipulez des nombres avec des exigences spécifiques, comme le nombre de décimales, l'alignement des valeurs ou encore l'ajout de symboles comme les pourcentages ou les zéros.</p>
+<h4 id="arrondir-des-nombres-a-un-certain-nombre-de-decimales">Arrondir des nombres à un certain nombre de décimales</h4>
+<p>Lorsque vous travaillez avec des <strong>nombres à virgule flottante</strong> (les floats), il est souvent nécessaire de contrôler le nombre de décimales affichées. Grâce aux f-strings, vous pouvez facilement le faire en ajoutant un format spécifique après les deux points <code>:</code> à l'intérieur des accolades.</p>
+<p>Par exemple, pour afficher un nombre avec <strong>deux chiffres après la virgule</strong>, vous utiliseriez la syntaxe suivante :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="n">pi</span> <span class="o">=</span> <span class="mf">3.14159</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Le nombre pi arrondi à deux décimales est </span><span class="si">{</span><span class="n">pi</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p><code>:.2f</code> indique que vous souhaitez formater la valeur de <code>pi</code> avec deux chiffres après la virgule. </p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Résultat</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="n">Le</span> <span class="n">nombre</span> <span class="n">pi</span> <span class="n">arrondi</span> <span class="n">à</span> <span class="n">deux</span> <span class="n">décimales</span> <span class="n">est</span> <span class="mf">3.14</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cette méthode est particulièrement pratique pour les rapports financiers ou scientifiques, où il est essentiel de <strong>contrôler la précision</strong> des nombres affichés.</p>
+</div>
+<h4 id="ajouter-des-separateurs-de-milliers">Ajouter des séparateurs de milliers</h4>
+<p>Il est également possible d’insérer automatiquement des <strong>séparateurs de milliers</strong> pour rendre les grands nombres plus lisibles. Cela se fait simplement en ajoutant une virgule dans le format de l’accolade.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="n">nombre</span> <span class="o">=</span> <span class="mi">1234567890</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Le nombre avec des séparateurs de milliers est </span><span class="si">{</span><span class="n">nombre</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Le résultat affichera le nombre avec des <strong>espaces</strong> ou des <strong>virgules</strong> selon la configuration locale, comme ceci :</p>
+<div class="admonition success">
+<p class="admonition-title">Résultat</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="n">Le</span> <span class="n">nombre</span> <span class="n">avec</span> <span class="n">des</span> <span class="n">séparateurs</span> <span class="n">de</span> <span class="n">milliers</span> <span class="n">est</span> <span class="mi">1</span><span class="p">,</span><span class="mi">234</span><span class="p">,</span><span class="mi">567</span><span class="p">,</span><span class="mi">890</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cela est utile pour afficher des <strong>sommes d'argent</strong> ou des <strong>statistiques</strong> où la lisibilité des nombres est indispensable.</p>
+</div>
+<h4 id="formatage-des-nombres-avec-des-zeros-de-remplissage">Formatage des nombres avec des zéros de remplissage</h4>
+<p>Si vous devez afficher un nombre en garantissant un certain nombre de chiffres, vous pouvez utiliser les <strong>zéros de remplissage</strong>. Cela est souvent utilisé dans des cas où l'alignement est important, par exemple dans les numéros de série ou les identifiants. Voici un exemple simple où vous souhaitez afficher un entier sur <strong>4 chiffres</strong>, en complétant avec des zéros à gauche si nécessaire :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span>
+<span class="normal"><a href="#__codelineno-10-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="n">numero</span> <span class="o">=</span> <span class="mi">42</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Le numéro avec zéros de remplissage est </span><span class="si">{</span><span class="n">numero</span><span class="si">:</span><span class="s2">04</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition success">
+<p class="admonition-title">Résultat</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="n">Le</span> <span class="n">numéro</span> <span class="n">avec</span> <span class="n">zéros</span> <span class="n">de</span> <span class="n">remplissage</span> <span class="n">est</span> <span class="mi">0042</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cela garantit que le nombre aura toujours <strong>au moins quatre chiffres</strong>, même si la valeur est plus petite.</p>
+</div>
+<h4 id="formatage-des-pourcentages">Formatage des pourcentages</h4>
+<p>Les f-strings permettent également de formater des valeurs sous forme de <strong>pourcentages</strong>. Cela est particulièrement utile dans les rapports où vous devez exprimer des ratios ou des proportions. Vous pouvez ajouter le symbole <code>%</code> dans le format après les deux points <code>:</code> pour indiquer que la valeur doit être multipliée par 100 et suivie du symbole pourcentage.</p>
+<p>Par exemple, pour afficher une proportion sous forme de pourcentage avec <strong>une seule décimale</strong> :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span>
+<span class="normal"><a href="#__codelineno-12-2">2</a></span>
+<span class="normal"><a href="#__codelineno-12-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="n">proportion</span> <span class="o">=</span> <span class="mf">0.756</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Le pourcentage est </span><span class="si">{</span><span class="n">proportion</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition success">
+<p class="admonition-title">Résultat</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="n">Le</span> <span class="n">pourcentage</span> <span class="n">est</span> <span class="mf">75.6</span><span class="o">%</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cela permet de convertir directement des fractions en pourcentages tout en contrôlant le nombre de <strong>chiffres significatifs</strong>.</p>
+</div>
+<h4 id="alignement-et-largeur-minimale">Alignement et largeur minimale</h4>
+<p>Les f-strings offrent également des options pour <strong>aligner les valeurs</strong> dans une chaîne de caractères. C’est utile lorsque vous voulez générer des tableaux ou des rapports où les nombres doivent être <strong>bien alignés</strong>. Vous pouvez spécifier une <strong>largeur minimale</strong> pour les valeurs et les aligner à gauche (<code>&lt;</code>), à droite (<code>&gt;</code>) ou au centre (<code>^</code>).</p>
+<p>Par exemple, si vous souhaitez aligner plusieurs nombres à droite dans une colonne de 10 caractères :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1">1</a></span>
+<span class="normal"><a href="#__codelineno-14-2">2</a></span>
+<span class="normal"><a href="#__codelineno-14-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2"></a>    <span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Le nombre est : </span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition success">
+<p class="admonition-title">Rsultat</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span>
+<span class="normal"><a href="#__codelineno-15-2">2</a></span>
+<span class="normal"><a href="#__codelineno-15-3">3</a></span>
+<span class="normal"><a href="#__codelineno-15-4">4</a></span>
+<span class="normal"><a href="#__codelineno-15-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="n">Le</span> <span class="n">nombre</span> <span class="n">est</span> <span class="p">:</span>          <span class="mi">1</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="n">Le</span> <span class="n">nombre</span> <span class="n">est</span> <span class="p">:</span>          <span class="mi">2</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3"></a><span class="n">Le</span> <span class="n">nombre</span> <span class="n">est</span> <span class="p">:</span>          <span class="mi">3</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4"></a><span class="n">Le</span> <span class="n">nombre</span> <span class="n">est</span> <span class="p">:</span>          <span class="mi">4</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5"></a><span class="n">Le</span> <span class="n">nombre</span> <span class="n">est</span> <span class="p">:</span>          <span class="mi">5</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cela garantit que tous les nombres seront <strong>alignés à droite</strong> dans un espace de 10 caractères, ce qui est utile pour générer des rapports lisibles et bien structurés.</p>
+</div>
+<h2 id="avantages-des-f-strings">Avantages des f-strings</h2>
+<p>Les f-strings sont rapidement devenues l'outil préféré des développeurs en Python pour le formatage des chaînes de caractères. Elles offrent plusieurs avantages par rapport aux méthodes plus anciennes, comme l’opérateur <code>%</code> ou la méthode <code>.format()</code>. </p>
+<h3 id="syntaxe-compacte-et-simple">Syntaxe compacte et simple</h3>
+<p>L'un des principaux atouts des f-strings est leur <strong>simplicité</strong>. Au lieu d'utiliser des structures complexes ou de devoir appeler des méthodes externes, vous pouvez simplement insérer des variables ou des expressions à l'intérieur des accolades <code>{}</code>. Cela réduit considérablement le nombre de lignes de code et améliore la lisibilité.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Exemple</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span>
+<span class="normal"><a href="#__codelineno-16-2">2</a></span>
+<span class="normal"><a href="#__codelineno-16-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="n">nom</span> <span class="o">=</span> <span class="s2">"Alice"</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Je m'appelle </span><span class="si">{</span><span class="n">nom</span><span class="si">}</span><span class="s2"> et j'ai </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> ans"</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Cette syntaxe concise réduit les risques d’erreurs et permet une écriture plus rapide.</p>
+<h3 id="lisibilite-accrue">Lisibilité accrue</h3>
+<p>Les f-strings rendent le lien entre les variables et leur place dans la chaîne clair et direct. Contrairement à <code>.format()</code> ou <code>%</code>, elles permettent d'insérer des expressions directement dans la chaîne, ce qui simplifie la compréhension du code.</p>
+<h3 id="performance-amelioree">Performance améliorée</h3>
+<p>Les f-strings sont évaluées au moment de la compilation, ce qui les rend légèrement plus performantes que <code>.format()</code> ou <code>%</code>. Cela est particulièrement utile dans des boucles ou des traitements à grande échelle.</p>
+<h3 id="prise-en-charge-des-types-complexes">Prise en charge des types complexes</h3>
+<p>Les f-strings gèrent automatiquement les conversions de types, qu'il s'agisse d’un entier, d’un float ou même d’un objet plus complexe. Par exemple :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1">1</a></span>
+<span class="normal"><a href="#__codelineno-17-2">2</a></span>
+<span class="normal"><a href="#__codelineno-17-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2"></a><span class="n">pi</span> <span class="o">=</span> <span class="mf">3.14159</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"J'ai </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> ans et pi vaut </span><span class="si">{</span><span class="n">pi</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="flexibilite-et-dynamisme">Flexibilité et dynamisme</h3>
+<p>Les f-strings permettent d'insérer des expressions dynamiques ou des appels de fonctions directement dans les accolades, offrant une grande flexibilité pour manipuler les données en temps réel.</p>
+<h2 id="limites-des-f-strings">Limites des f-strings</h2>
+<p>Bien que les f-strings en Python soient un outil puissant et flexible pour formater les chaînes de caractères, elles ont aussi certaines <strong>limites</strong>. Les connaître évite des erreurs et indique dans quels cas une autre méthode de formatage est plus adaptée. Bonne nouvelle : plusieurs de ces limites ont été levées par la suite, et les <strong>t-strings</strong> de Python 3.14 répondent aux plus gênantes.</p>
+<h3 id="pas-devaluation-differee">Pas d'évaluation différée</h3>
+<p>Les f-strings sont <strong>évaluées au moment de la compilation</strong>, ce qui signifie qu'elles ne peuvent pas être modifiées après leur création. Contrairement à d’autres méthodes de formatage, comme les templates ou les chaînes de substitution classiques, vous ne pouvez pas retarder l’évaluation des valeurs à insérer dans une f-string.</p>
+<p>Voici un exemple qui ne fonctionne pas :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1">1</a></span>
+<span class="normal"><a href="#__codelineno-18-2">2</a></span>
+<span class="normal"><a href="#__codelineno-18-3">3</a></span>
+<span class="normal"><a href="#__codelineno-18-4">4</a></span>
+<span class="normal"><a href="#__codelineno-18-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="n">nom</span> <span class="o">=</span> <span class="s2">"Alice"</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2"></a><span class="c1"># Ceci provoque une erreur, car f"..." est évalué directement à la création</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3"></a><span class="n">template</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Bonjour </span><span class="si">{</span><span class="n">nom</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4"></a><span class="n">nom</span> <span class="o">=</span> <span class="s2">"Bob"</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">template</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Le résultat sera toujours <code>Bonjour Alice</code>, même si <code>nom</code> a été modifié après la création de la f-string. L’évaluation est immédiate et vous ne pouvez pas la retarder, contrairement à l’opérateur <code>%</code> ou à <code>.format()</code>, qui évaluent au moment où vous les appelez.</p>
+<h3 id="incompatibilite-avec-certaines-bibliotheques">Incompatibilité avec certaines bibliothèques</h3>
+<p>Certains environnements ou bibliothèques ne permettent pas l’utilisation directe des f-strings, surtout dans des contextes où des chaînes de formatage doivent être générées dynamiquement. Par exemple, certaines bibliothèques de <strong>traduction</strong> ou de <strong>localisation</strong> nécessitent des chaînes de format spécifiques avec des clés ou des variables, ce qui peut poser problème avec les f-strings.</p>
+<p>Prenons un exemple avec une chaîne traduite :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1">1</a></span>
+<span class="normal"><a href="#__codelineno-19-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1"></a><span class="c1"># Imaginons une bibliothèque de traduction où les variables sont définies dans les chaînes</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Hello, </span><span class="si">{</span><span class="n">nom</span><span class="si">}</span><span class="s2">"</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Dans ce cas, vous ne pouvez pas utiliser directement des f-strings car la variable doit être remplacée plus tard, après que la traduction a été générée. Les f-strings ne permettent pas de conserver un "gabarit" de chaîne pour une évaluation ultérieure.</p>
+<h3 id="impossible-de-contenir-des-accolades-non-echappees">Impossible de contenir des accolades non échappées</h3>
+<p>Les f-strings utilisent les <strong>accolades <code>{}</code></strong> pour insérer des expressions ou des variables dans une chaîne. Cela signifie que si vous voulez afficher des accolades littérales dans une f-string, vous devez les <strong>échapper</strong> en doublant les accolades. Cela peut être source de confusion, surtout si vous travaillez avec des langages de programmation ou des formats de données qui utilisent aussi les accolades, comme le <strong>JSON</strong> ou d’autres formats de configuration.</p>
+<p>Par exemple :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1">1</a></span>
+<span class="normal"><a href="#__codelineno-20-2">2</a></span>
+<span class="normal"><a href="#__codelineno-20-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="c1"># Si je veux afficher des accolades, je dois les doubler</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Voici une accolade </span><span class="se">{{}}</span><span class="s2">"</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition success">
+<p class="admonition-title">Résultat</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="n">Voici</span> <span class="n">une</span> <span class="n">accolade</span> <span class="p">{}</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Si vous ne doublez pas les accolades, Python tentera d’évaluer ce qui se trouve à l’intérieur, ce qui provoquera une erreur si ce n’est pas une expression valide.</p>
+</div>
+<h3 id="pas-de-formatage-avance-des-chaines-multilignes">Pas de formatage avancé des chaînes multilignes</h3>
+<p>Les f-strings fonctionnent très bien pour formater des chaînes <strong>simples</strong>, mais dès que vous essayez de manipuler des <strong>chaînes multilignes</strong> ou des blocs de texte complexes, elles peuvent devenir peu pratiques. Vous pouvez toujours utiliser des triples guillemets pour gérer plusieurs lignes, mais les f-strings ne gèrent pas nativement des blocs complexes avec indentation.</p>
+<p>Par exemple, si vous essayez d'insérer des variables dans un texte multilignes :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1">1</a></span>
+<span class="normal"><a href="#__codelineno-22-2">2</a></span>
+<span class="normal"><a href="#__codelineno-22-3">3</a></span>
+<span class="normal"><a href="#__codelineno-22-4">4</a></span>
+<span class="normal"><a href="#__codelineno-22-5">5</a></span>
+<span class="normal"><a href="#__codelineno-22-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1"></a><span class="n">nom</span> <span class="o">=</span> <span class="s2">"Alice"</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3"></a><span class="s2">Bonjour </span><span class="si">{</span><span class="n">nom</span><span class="si">}</span><span class="s2">,</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4"></a><span class="s2">Bienvenue dans notre programme. Nous espérons que vous apprécierez votre expérience.</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5"></a><span class="s2">"""</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ce code fonctionne, mais si vous devez manipuler des blocs de texte plus complexes, d’autres méthodes comme <code>.format()</code> ou l’utilisation d’un système de <strong>template</strong> peuvent être plus adaptées pour un meilleur contrôle de l’affichage.</p>
+</div>
+<h3 id="compatibilite-avec-les-versions-de-python-anterieures-a-36">Compatibilité avec les versions de Python antérieures à 3.6</h3>
+<p>Les f-strings ne sont disponibles qu'à partir de <strong>Python 3.6</strong>. Si vous devez écrire du code compatible avec des versions plus anciennes de Python, vous ne pourrez pas utiliser cette fonctionnalité. Dans ce cas, vous devriez revenir aux anciennes méthodes comme <code>.format()</code> ou l'opérateur <code>%</code>.</p>
+<p>Par exemple, ce code ne fonctionnera pas sous <strong>Python 2.7</strong> :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-23-1">1</a></span>
+<span class="normal"><a href="#__codelineno-23-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1"></a><span class="n">nom</span> <span class="o">=</span> <span class="s2">"Alice"</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Bonjour </span><span class="si">{</span><span class="n">nom</span><span class="si">}</span><span class="s2">"</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Pour assurer la compatibilité, vous devriez écrire :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-24-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1"></a><span class="n">message</span> <span class="o">=</span> <span class="s2">"Bonjour </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">nom</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<p>C'est un point important à considérer si vous devez maintenir du code qui doit tourner sur des environnements Python plus anciens.</p>
+<h3 id="pas-de-mise-en-forme-conditionnelle-sophistiquee">Pas de mise en forme conditionnelle sophistiquée</h3>
+<p>Les f-strings ne permettent pas de gérer des <strong>formatages conditionnels complexes</strong> directement dans les accolades. Bien que vous puissiez écrire des conditions simples dans les f-strings (comme montré précédemment), des scénarios plus avancés nécessitent une préparation plus poussée en dehors de la chaîne.</p>
+<p>Par exemple, si vous voulez changer dynamiquement le format en fonction d’une condition :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-25-1">1</a></span>
+<span class="normal"><a href="#__codelineno-25-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1"></a><span class="n">condition</span> <span class="o">=</span> <span class="kc">True</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2"></a><span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Valeur: </span><span class="si">{</span><span class="mi">10</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">condition</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"Valeur: </span><span class="si">{</span><span class="mi">10</span><span class="si">}</span><span class="s2">"</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Ce type de condition fonctionne, mais dès que les règles de formatage deviennent plus complexes, il vaut mieux gérer cela en dehors de la f-string pour ne pas compliquer la lecture du code.</p>
+<h2 id="ce-que-les-versions-recentes-ont-change">Ce que les versions récentes ont changé</h2>
+<p>Le formatage de chaînes a continué d'évoluer après Python 3.6. Deux évolutions valent d'être connues.</p>
+<h3 id="pep-701-des-f-strings-plus-souples-python-312">PEP 701 : des f-strings plus souples (Python 3.12)</h3>
+<p>Jusqu'à Python 3.11, les f-strings imposaient plusieurs <strong>restrictions</strong> : impossible de réutiliser à l'intérieur le <strong>même type de guillemets</strong> que ceux qui délimitent la chaîne, ni d'y placer un <strong>antislash</strong>. <strong>Python 3.12</strong> (PEP 701) a <strong>levé</strong> ces limites. On peut désormais écrire sans jongler avec les guillemets :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1">1</a></span>
+<span class="normal"><a href="#__codelineno-26-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1"></a><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ville"</span><span class="p">:</span> <span class="s2">"Lyon"</span><span class="p">}</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ville : </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="s2">"ville"</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>   <span class="c1"># valide depuis 3.12</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Auparavant, il fallait alterner guillemets simples et doubles. Sur du code destiné à des versions plus anciennes, gardez l'ancienne prudence.</p>
+<h3 id="t-strings-le-formatage-differe-et-sur-python-314">t-strings : le formatage différé et sûr (Python 3.14)</h3>
+<p>La principale limite des f-strings est qu'elles produisent <strong>immédiatement</strong> une chaîne : impossible de traiter les valeurs avant qu'elles ne soient fusionnées dans le texte. C'est précisément ce que résolvent les <strong>t-strings</strong> (template strings), introduites par la <strong>PEP 750</strong> en <strong>Python 3.14</strong>.</p>
+<p>Une t-string se préfixe par <strong><code>t</code></strong> et produit non pas une <code>str</code>, mais un objet <strong><code>Template</code></strong> :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1">1</a></span>
+<span class="normal"><a href="#__codelineno-27-2">2</a></span>
+<span class="normal"><a href="#__codelineno-27-3">3</a></span>
+<span class="normal"><a href="#__codelineno-27-4">4</a></span>
+<span class="normal"><a href="#__codelineno-27-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">string.templatelib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Interpolation</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2"></a>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3"></a><span class="n">nom</span> <span class="o">=</span> <span class="s2">"Alice"</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4"></a><span class="n">template</span> <span class="o">=</span> <span class="sa">t</span><span class="s2">"Bonjour </span><span class="si">{</span><span class="n">nom</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5"></a><span class="nb">type</span><span class="p">(</span><span class="n">template</span><span class="p">)</span>          <span class="c1"># string.templatelib.Template</span>
+</span></code></pre></div></td></tr></table></div>
+<p>L'intérêt : on accède <strong>séparément</strong> aux <strong>parties statiques</strong> et aux <strong>interpolations</strong>, pour appliquer un traitement adapté avant le rendu. C'est la base d'un <strong>échappement contextuel sûr</strong>, par exemple pour neutraliser une injection <strong>HTML</strong> ou <strong>SQL</strong> :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-28-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-28-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-28-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-28-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-28-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-28-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-28-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-28-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-28-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-28-10">10</a></span>
+<span class="normal"><a href="#__codelineno-28-11">11</a></span>
+<span class="normal"><a href="#__codelineno-28-12">12</a></span>
+<span class="normal"><a href="#__codelineno-28-13">13</a></span>
+<span class="normal"><a href="#__codelineno-28-14">14</a></span>
+<span class="normal"><a href="#__codelineno-28-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">html</span><span class="w"> </span><span class="kn">import</span> <span class="n">escape</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">string.templatelib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Interpolation</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3"></a>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">rendre_html</span><span class="p">(</span><span class="n">template</span><span class="p">):</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5"></a>    <span class="n">parties</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6"></a>    <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">template</span><span class="p">:</span>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7"></a>        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">Interpolation</span><span class="p">):</span>
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8"></a>            <span class="n">parties</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">escape</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">value</span><span class="p">)))</span>   <span class="c1"># valeur échappée</span>
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10"></a>            <span class="n">parties</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>                       <span class="c1"># texte statique</span>
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11"></a>    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parties</span><span class="p">)</span>
+</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12"></a>
+</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13"></a><span class="n">saisie</span> <span class="o">=</span> <span class="s1">'&lt;script&gt;alert("xss")&lt;/script&gt;'</span>
+</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">rendre_html</span><span class="p">(</span><span class="sa">t</span><span class="s2">"&lt;p&gt;</span><span class="si">{</span><span class="n">saisie</span><span class="si">}</span><span class="s2">&lt;/p&gt;"</span><span class="p">))</span>
+</span><span id="__span-28-15"><a id="__codelineno-28-15" name="__codelineno-28-15"></a><span class="c1"># &lt;p&gt;&amp;lt;script&amp;gt;alert(&amp;quot;xss&amp;quot;)&amp;lt;/script&amp;gt;&lt;/p&gt;</span>
+</span></code></pre></div></td></tr></table></div>
+<h2 id="a-retenir">À retenir</h2>
+<div class="admonition example">
+<p class="admonition-title">A retenir</p>
+<ul>
+<li>La f-string (<code>f"..."</code>, Python 3.6+) est la méthode moderne : on insère variables et expressions entre <strong>accolades</strong>.</li>
+<li>Le <strong>format</strong> se place après les deux-points : <strong><code>:.2f</code></strong> (décimales), <strong><code>:,</code></strong> (milliers), <strong><code>:.1%</code></strong> (pourcentage), <strong><code>:&gt;10</code></strong> (alignement).</li>
+<li>On formate un objet <strong><code>datetime</code></strong> directement dans la f-string avec les codes <code>%d/%m/%Y %H:%M</code>.</li>
+<li><strong><code>f"{x=}"</code></strong> (Python 3.8) affiche nom et valeur : un raccourci de <strong>débogage</strong> précieux.</li>
+<li><strong><code>.format()</code></strong> garde son intérêt quand le <strong>gabarit</strong> précède les valeurs ; <strong><code>%</code></strong> est l'ancienne méthode, à éviter sur du code neuf.</li>
+<li><strong>Python 3.12</strong> (PEP 701) a <strong>assoupli</strong> les f-strings ; <strong>Python 3.14</strong> ajoute les <strong>t-strings</strong> pour un formatage <strong>différé</strong> et <strong>sûr</strong>.</li>
+<li>Les f-strings sont évaluées <strong>immédiatement</strong> : elles ne conviennent pas à un gabarit réutilisé ou à l'i18n, où l'on passe aux t-strings.</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../string/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Les String">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Les String
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../regex/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Les regex">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Les regex
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

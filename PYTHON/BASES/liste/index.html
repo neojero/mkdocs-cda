@@ -1,0 +1,3574 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/PYTHON/BASES/liste/">
+      
+      
+        <link rel="prev" href="../fonction/">
+      
+      
+        <link rel="next" href="../tuple/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Les listes - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#listes-creer-parcourir-trier" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Les listes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-utiliser-les-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi utiliser les listes ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creer-et-initialiser-une-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer et initialiser une liste
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceder-aux-elements-dune-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments d’une liste
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Accéder aux éléments d’une liste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extraire-une-sous-liste-avec-le-slicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extraire une sous-liste avec le slicing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ajouter-et-supprimer-des-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter et supprimer des éléments
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ajouter et supprimer des éléments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-un-element-avec-append" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter un élément avec append()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inserer-un-element-a-une-position-specifique-avec-insert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Insérer un élément à une position spécifique avec insert()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-plusieurs-elements-avec-extend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter plusieurs éléments avec extend()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-un-element-avec-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer un élément avec remove()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-un-element-avec-pop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer un élément avec pop()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-un-element-avec-del" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer un élément avec del
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modifier-les-elements-dune-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier les éléments d’une liste
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modifier les éléments d’une liste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modifier-un-element-specifique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier un élément spécifique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifier-plusieurs-elements-avec-le-slicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier plusieurs éléments avec le slicing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-ou-supprimer-des-elements-avec-le-slicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter ou supprimer des éléments avec le slicing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fonctions-integrees-utiles-pour-les-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonctions intégrées utiles pour les listes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fonctions intégrées utiles pour les listes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#longueur-de-la-liste-avec-len" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Longueur de la liste avec len()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trouver-la-position-dun-element-avec-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trouver la position d'un élément avec index()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifier-la-presence-dun-element-avec-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier la présence d'un élément avec in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compter-les-occurrences-dun-element-avec-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compter les occurrences d'un élément avec count()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trier-une-liste-avec-sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trier une liste avec sort()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inverser-une-liste-avec-reverse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inverser une liste avec reverse()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boucles-et-iterations-sur-une-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boucles et itérations sur une liste
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Boucles et itérations sur une liste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-une-liste-avec-une-boucle-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir une liste avec une boucle for
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utiliser-enumerate-pour-obtenir-les-index-et-les-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser enumerate() pour obtenir les index et les éléments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-une-liste-avec-une-boucle-while" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir une liste avec une boucle while
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#listes-imbriquees-listes-de-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listes imbriquées (listes de listes)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Listes imbriquées (listes de listes)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creer-une-liste-imbriquee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer une liste imbriquée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceder-aux-elements-dune-liste-imbriquee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments d'une liste imbriquée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-une-liste-imbriquee-avec-des-boucles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir une liste imbriquée avec des boucles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utiliser-des-comprehensions-de-liste-avec-des-listes-imbriquees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser des compréhensions de liste avec des listes imbriquées
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-comprehensions-de-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les compréhensions de liste
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les compréhensions de liste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-de-base-des-comprehensions-de-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe de base des compréhensions de liste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utiliser-des-conditions-dans-les-comprehensions-de-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser des conditions dans les compréhensions de liste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprehensions-de-liste-imbriquees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compréhensions de liste imbriquées
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methodes-avancees-sur-les-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthodes avancées sur les listes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonnes-pratiques-pour-travailler-avec-les-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonnes pratiques pour travailler avec les listes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bonnes pratiques pour travailler avec les listes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#privilegiez-les-comprehensions-de-liste-pour-les-operations-simples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privilégiez les compréhensions de liste pour les opérations simples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evitez-de-modifier-une-liste-pendant-son-parcours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Évitez de modifier une liste pendant son parcours
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilisez-les-copies-de-liste-pour-preserver-lintegrite-de-la-liste-dorigine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisez les copies de liste pour préserver l'intégrité de la liste d'origine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attention-aux-listes-imbriquees-et-aux-copies-profondes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attention aux listes imbriquées et aux copies profondes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimisez-les-operations-couteuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optimisez les opérations coûteuses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitez-les-conversions-entre-listes-et-autres-types-de-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitez les conversions entre listes et autres types de données
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilisez-join-pour-assembler-des-listes-de-chaines-de-caracteres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisez join() pour assembler des listes de chaînes de caractères
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercices-pratiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercices pratiques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercices pratiques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1er-tp-de-mise-en-pratique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1er TP de mise en pratique
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lancer des commandes système
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/2_POO_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/3_POO_avance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO avancée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/4_decorateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les décorateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/5_generateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les générateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/6_context_managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le contexte manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/7_exceptions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/8_le_fonctionnel_utile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fonctionnel utile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-utiliser-les-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi utiliser les listes ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creer-et-initialiser-une-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer et initialiser une liste
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceder-aux-elements-dune-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments d’une liste
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Accéder aux éléments d’une liste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extraire-une-sous-liste-avec-le-slicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extraire une sous-liste avec le slicing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ajouter-et-supprimer-des-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter et supprimer des éléments
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ajouter et supprimer des éléments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-un-element-avec-append" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter un élément avec append()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inserer-un-element-a-une-position-specifique-avec-insert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Insérer un élément à une position spécifique avec insert()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-plusieurs-elements-avec-extend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter plusieurs éléments avec extend()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-un-element-avec-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer un élément avec remove()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-un-element-avec-pop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer un élément avec pop()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supprimer-un-element-avec-del" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer un élément avec del
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modifier-les-elements-dune-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier les éléments d’une liste
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modifier les éléments d’une liste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modifier-un-element-specifique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier un élément spécifique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifier-plusieurs-elements-avec-le-slicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifier plusieurs éléments avec le slicing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ajouter-ou-supprimer-des-elements-avec-le-slicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajouter ou supprimer des éléments avec le slicing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fonctions-integrees-utiles-pour-les-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fonctions intégrées utiles pour les listes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fonctions intégrées utiles pour les listes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#longueur-de-la-liste-avec-len" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Longueur de la liste avec len()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trouver-la-position-dun-element-avec-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trouver la position d'un élément avec index()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifier-la-presence-dun-element-avec-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier la présence d'un élément avec in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compter-les-occurrences-dun-element-avec-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compter les occurrences d'un élément avec count()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trier-une-liste-avec-sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trier une liste avec sort()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inverser-une-liste-avec-reverse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inverser une liste avec reverse()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boucles-et-iterations-sur-une-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boucles et itérations sur une liste
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Boucles et itérations sur une liste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-une-liste-avec-une-boucle-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir une liste avec une boucle for
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utiliser-enumerate-pour-obtenir-les-index-et-les-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser enumerate() pour obtenir les index et les éléments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-une-liste-avec-une-boucle-while" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir une liste avec une boucle while
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#listes-imbriquees-listes-de-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listes imbriquées (listes de listes)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Listes imbriquées (listes de listes)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creer-une-liste-imbriquee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer une liste imbriquée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceder-aux-elements-dune-liste-imbriquee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accéder aux éléments d'une liste imbriquée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir-une-liste-imbriquee-avec-des-boucles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir une liste imbriquée avec des boucles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utiliser-des-comprehensions-de-liste-avec-des-listes-imbriquees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser des compréhensions de liste avec des listes imbriquées
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-comprehensions-de-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les compréhensions de liste
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les compréhensions de liste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntaxe-de-base-des-comprehensions-de-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntaxe de base des compréhensions de liste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utiliser-des-conditions-dans-les-comprehensions-de-liste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utiliser des conditions dans les compréhensions de liste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprehensions-de-liste-imbriquees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compréhensions de liste imbriquées
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methodes-avancees-sur-les-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthodes avancées sur les listes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonnes-pratiques-pour-travailler-avec-les-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonnes pratiques pour travailler avec les listes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bonnes pratiques pour travailler avec les listes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#privilegiez-les-comprehensions-de-liste-pour-les-operations-simples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privilégiez les compréhensions de liste pour les opérations simples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evitez-de-modifier-une-liste-pendant-son-parcours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Évitez de modifier une liste pendant son parcours
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilisez-les-copies-de-liste-pour-preserver-lintegrite-de-la-liste-dorigine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisez les copies de liste pour préserver l'intégrité de la liste d'origine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attention-aux-listes-imbriquees-et-aux-copies-profondes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attention aux listes imbriquées et aux copies profondes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimisez-les-operations-couteuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optimisez les opérations coûteuses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitez-les-conversions-entre-listes-et-autres-types-de-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitez les conversions entre listes et autres types de données
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utilisez-join-pour-assembler-des-listes-de-chaines-de-caracteres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisez join() pour assembler des listes de chaînes de caractères
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercices-pratiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercices pratiques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercices pratiques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1er-tp-de-mise-en-pratique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1er TP de mise en pratique
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="listes-creer-parcourir-trier">Listes : créer, parcourir, trier</h1>
+<hr />
+<p><strong>Une liste en Python est une collection ordonnée et modifiable d'éléments, créée avec des crochets : <code>courses = ["pain", "lait", "oeufs"]</code>.</strong></p>
+<p>Elle stocke plusieurs valeurs dans une seule variable, de n'importe quel type (nombres, chaînes, objets, voire d'autres listes), et vous pouvez à tout moment <strong>ajouter</strong>, <strong>supprimer</strong> ou <strong>modifier</strong> ses éléments. <strong>C'est la structure de données la plus utilisée en Python.</strong></p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<div class="admonition question">
+<p class="admonition-title">Comment ?</p>
+<ul>
+<li><strong>Créer une liste</strong> vide, pré-remplie ou générée avec <code>range()</code></li>
+<li><strong>Accéder aux éléments</strong> par index, index négatif et slicing</li>
+<li><strong>Ajouter et supprimer</strong> avec <code>append</code>, <code>insert</code>, <code>extend</code>, <code>remove</code>, <code>pop</code>, <code>del</code></li>
+<li><strong>Parcourir</strong> une liste avec <code>for</code>, <code>enumerate()</code> et <code>while</code></li>
+<li><strong>Trouver, compter et trier</strong> avec <code>index</code>, <code>count</code>, <code>sort</code> et <code>sorted</code></li>
+<li><strong>Transformer</strong> une liste avec les compréhensions et gérer les listes imbriquées</li>
+</ul>
+</div>
+<h2 id="pourquoi-utiliser-les-listes">Pourquoi utiliser les listes ?</h2>
+<p>Les <strong>listes</strong> sont idéales pour stocker des séquences d'éléments liés entre eux, comme des informations de suivi pour un projet, une <strong>liste</strong> de courses, ou encore des données de capteurs dans une application IoT.</p>
+<p>En Python, les listes sont simples à manipuler et intuitives, ce qui en fait un choix privilégié pour les développeurs de tous niveaux.</p>
+<h2 id="creer-et-initialiser-une-liste">Créer et initialiser une liste</h2>
+<p>La création d’une liste en Python est très simple. Les listes se définissent en entourant les éléments par des <strong>crochets <code>[]</code></strong>. Ces éléments peuvent être de tout type : entiers, chaînes de caractères, booléens, voire d'autres listes, rendant les listes Python très flexibles.</p>
+<div class="grid cards">
+<ul>
+<li><strong><code>Créer une liste vide</code></strong> : Pour créer une liste sans élément, utilisez simplement des crochets vides <code>[]</code>.</li>
+<li><strong><code>Créer une liste avec des valeurs initiales</code></strong> : Vous pouvez également initialiser une liste avec des valeurs prédéfinies.</li>
+<li><strong><code>Créer une liste avec des éléments de types différents</code></strong> : Une liste en <strong>Python</strong> peut contenir des éléments de types variés, ce qui permet d'imbriquer des données de différents types dans une même collection.</li>
+<li><strong><code>Générer avec</code> <code>range()</code></strong> : Si vous avez besoin d'une séquence de nombres, vous pouvez utiliser la fonction <code>range()</code>, souvent en combinaison avec <code>list()</code>.</li>
+</ul>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">liste vide</label><label for="__tabbed_1_2">Avec des valeurs initiales</label><label for="__tabbed_1_3">Avec des éléments différents</label><label for="__tabbed_1_4">Liste avec <code>range()</code></label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">liste vide</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="hll"><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># (1)!</span>
+</span></span></code></pre></div></td></tr></table></div>
+<ol>
+<li>Cela initialise une liste vide, prête à être remplie. Une liste vide peut être utile dans de nombreux contextes, par exemple lorsque l’on souhaite collecter des éléments au fur et à mesure dans une boucle.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">valeurs initiales</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="hll"><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span> <span class="c1"># (1)!</span>
+</span></span></code></pre></div></td></tr></table></div>
+<ol>
+<li>Dans cet exemple, <code>ma_liste</code> contient cinq éléments de type entier. Cette méthode est idéale pour les cas où vous connaissez déjà les éléments à ajouter.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">éléments différents</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="hll"><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"texte"</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="mf">3.14</span><span class="p">]</span> <span class="c1"># (1)!</span>
+</span></span></code></pre></div></td></tr></table></div>
+<ol>
+<li>Ici, la liste contient un entier, une chaîne de caractères, un booléen et un nombre à virgule flottante. Cette flexibilité permet de regrouper des données diverses dans une seule variable.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">avec range()</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="hll"><span class="n">ma_liste</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span> <span class="c1"># (1)!</span>
+</span></span></code></pre></div></td></tr></table></div>
+<ol>
+<li>La fonction <code>range()</code> génère une séquence de nombres de 0 à 9 que <code>list()</code> convertit en liste. </li>
+</ol>
+</div>
+</div>
+</div>
+<h2 id="acceder-aux-elements-dune-liste">Accéder aux éléments d’une liste</h2>
+<p>Une fois qu'une liste est créée, vous devez savoir comment accéder à ses éléments pour les utiliser ou les modifier. Les listes Python utilisent l'<strong>indexation</strong> pour accéder à chaque élément.</p>
+<ul>
+<li>Les listes sont des séquences <strong>indexées</strong> en Python, ce qui signifie que chaque élément possède une position dans la liste, appelée <strong>index</strong>. L’indexation commence à <code>0</code>, donc le premier élément d’une liste est situé à l’index <code>0</code>, le deuxième à l’index <code>1</code> et ainsi de suite.</li>
+<li>Python permet aussi d’accéder aux éléments d’une liste en utilisant des <strong>indices négatifs</strong>, ce qui est particulièrement utile pour accéder aux éléments depuis la fin de la liste. L'index <code>-1</code> correspond au dernier élément, <code>-2</code> à l'avant-dernier et ainsi de suite.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Indexation de base</label><label for="__tabbed_2_2">Utilisation de l'indexation négative</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">base</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span>
+<span class="normal"><a href="#__codelineno-4-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="hll"><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># Affiche 10</span>
+</span></span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="hll"><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># Affiche 30</span>
+</span></span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Négative</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="hll"><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># Affiche 50</span>
+</span></span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="hll"><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># Affiche 40</span>
+</span></span></code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<h3 id="extraire-une-sous-liste-avec-le-slicing">Extraire une sous-liste avec le slicing</h3>
+<p>Le <a href="7_slicing.md"><strong>slicing</strong></a> permet de sélectionner une partie de la liste (une sous-liste) (voir cours dédié). Cette technique est particulièrement utile pour obtenir une série d'éléments situés à des indices consécutifs.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>un cours est dédié au slicing est disponible pour vous permettre d'appronfondir cette notion de Python.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Slicing</label><label for="__tabbed_3_2">Utilisation du pas</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Slicing de base</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="n">sous_liste</span> <span class="o">=</span> <span class="n">ma_liste</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">sous_liste</span><span class="p">)</span>  <span class="c1"># Affiche [20, 30, 40]</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Slicing avec pas</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="n">sous_liste</span> <span class="o">=</span> <span class="n">ma_liste</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">5</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">sous_liste</span><span class="p">)</span>  <span class="c1"># (1)!</span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li>En ajoutant un troisième argument au slicing, vous pouvez spécifier un <strong>pas</strong> pour sauter des éléments. Avec le slicing <code>ma_liste[0:5:2]</code>, on sélectionne les éléments de la liste en sautant un élément sur deux.</li>
+</ol>
+</div>
+</div>
+</div>
+<h2 id="ajouter-et-supprimer-des-elements">Ajouter et supprimer des éléments</h2>
+<p>Python offre différentes méthodes pour <strong>ajouter</strong> ou <strong>supprimer</strong> des éléments d’une liste, rendant la modification de listes très flexible.</p>
+<h3 id="ajouter-un-element-avec-append">Ajouter un élément avec <code>append()</code></h3>
+<p>La méthode <code>append()</code> ajoute un <strong>élément à la fin</strong> de la liste :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="n">ma_liste</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [10, 20, 30, 40, 50, 60]</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="inserer-un-element-a-une-position-specifique-avec-insert">Insérer un élément à une position spécifique avec <code>insert()</code></h3>
+<p>Pour insérer un élément à une position précise, utilisez <code>insert(index, élément)</code> :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="n">ma_liste</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [10, 15, 20, 30, 40, 50, 60]</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="ajouter-plusieurs-elements-avec-extend">Ajouter plusieurs éléments avec <code>extend()</code></h3>
+<p>Pour ajouter plusieurs éléments en une fois, <code>extend()</code> est idéal :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="n">ma_liste</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">70</span><span class="p">,</span> <span class="mi">80</span><span class="p">])</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [10, 15, 20, 30, 40, 50, 60, 70, 80]</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="supprimer-un-element-avec-remove">Supprimer un élément avec <code>remove()</code></h3>
+<p>La méthode <code>remove()</code> supprime la <strong>première occurrence</strong> d'un élément :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span>
+<span class="normal"><a href="#__codelineno-11-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="n">ma_liste</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [10, 20, 30, 40, 50, 60, 70, 80]</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="supprimer-un-element-avec-pop">Supprimer un élément avec <code>pop()</code></h3>
+<p><code>pop()</code> supprime un élément à une <strong>position donnée</strong> et le retourne. Si aucun index n'est précisé, il retire et retourne le dernier élément :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span>
+<span class="normal"><a href="#__codelineno-12-2">2</a></span>
+<span class="normal"><a href="#__codelineno-12-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="n">dernier_element</span> <span class="o">=</span> <span class="n">ma_liste</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">dernier_element</span><span class="p">)</span>  <span class="c1"># Affiche 80</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>         <span class="c1"># Affiche [10, 20, 30, 40, 50, 60, 70]</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="supprimer-un-element-avec-del">Supprimer un élément avec <code>del</code></h3>
+<p>L’instruction <code>del</code> permet de supprimer un élément par son index, ou même un groupe d'éléments avec le slicing :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">1</a></span>
+<span class="normal"><a href="#__codelineno-13-2">2</a></span>
+<span class="normal"><a href="#__codelineno-13-3">3</a></span>
+<span class="normal"><a href="#__codelineno-13-4">4</a></span>
+<span class="normal"><a href="#__codelineno-13-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="k">del</span> <span class="n">ma_liste</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [20, 30, 40, 50, 60, 70]</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3"></a>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4"></a><span class="k">del</span> <span class="n">ma_liste</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [20, 50, 60, 70]</span>
+</span></code></pre></div></td></tr></table></div>
+<h2 id="modifier-les-elements-dune-liste">Modifier les éléments d’une liste</h2>
+<p>Les listes en Python sont <strong>modifiables</strong> (ou mutables), ce qui signifie que vous pouvez changer la valeur des éléments existants.</p>
+<h3 id="modifier-un-element-specifique">Modifier un élément spécifique</h3>
+<p>Pour modifier un élément, accédez à sa position avec son index et assignez-lui une nouvelle valeur :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1">1</a></span>
+<span class="normal"><a href="#__codelineno-14-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="n">ma_liste</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">45</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [20, 45, 60, 70]</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="modifier-plusieurs-elements-avec-le-slicing">Modifier plusieurs éléments avec le slicing</h3>
+<p>Vous pouvez utiliser le slicing pour modifier plusieurs éléments à la fois :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span>
+<span class="normal"><a href="#__codelineno-15-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="n">ma_liste</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">35</span><span class="p">,</span> <span class="mi">55</span><span class="p">]</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [20, 35, 55, 70]</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="ajouter-ou-supprimer-des-elements-avec-le-slicing">Ajouter ou supprimer des éléments avec le slicing</h3>
+<p>Le slicing permet également d’ajouter ou de supprimer des éléments en une opération :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span>
+<span class="normal"><a href="#__codelineno-16-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="n">ma_liste</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span> <span class="c1"># (1)!</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [20, 35, 40, 50, 55, 70]</span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li>Ici, <code>40</code> et <code>50</code> sont insérés à l’index <code>2</code>.</li>
+</ol>
+<h2 id="fonctions-integrees-utiles-pour-les-listes">Fonctions intégrées utiles pour les listes</h2>
+<p>Python propose de nombreuses <strong>fonctions intégrées</strong> pour manipuler les listes de manière efficace. Ces fonctions permettent d’obtenir des informations sur une liste ou d’effectuer des opérations courantes comme le comptage, le tri ou l'inversion des éléments.</p>
+<h3 id="longueur-de-la-liste-avec-len">Longueur de la liste avec <code>len()</code></h3>
+<p>La fonction <code>len()</code> est utilisée pour obtenir le <strong>nombre d'éléments</strong> présents dans une liste, ce qui peut être pratique dans des boucles ou pour vérifier si une liste est vide :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1">1</a></span>
+<span class="normal"><a href="#__codelineno-17-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span> <span class="c1"># (1)!</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">))</span>  <span class="c1"># Affiche 5</span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li>Ici, <code>len(ma_liste)</code> renvoie <code>5</code> car la liste contient cinq éléments.</li>
+</ol>
+<h3 id="trouver-la-position-dun-element-avec-index">Trouver la position d'un élément avec <code>index()</code></h3>
+<p>La méthode <code>index()</code> permet de <strong>trouver la première position</strong> d'un élément spécifique dans une liste. Si l'élément n'est pas trouvé, Python génère une erreur <code>ValueError</code> :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1">1</a></span>
+<span class="normal"><a href="#__codelineno-18-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="n">position</span> <span class="o">=</span> <span class="n">ma_liste</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span> <span class="c1"># (1)!</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>  <span class="c1"># Affiche 2</span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li><code>index()</code> renvoie <code>2</code> car l'élément <code>30</code> se trouve à l’index <code>2</code> dans la liste.</li>
+</ol>
+<h3 id="verifier-la-presence-dun-element-avec-in">Vérifier la présence d'un élément avec <code>in</code></h3>
+<p>Vous pouvez utiliser l'opérateur <strong><code>in</code></strong> pour vérifier si un élément existe dans une liste. Cela renvoie <code>True</code> si l'élément est trouvé et <code>False</code> sinon :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1">1</a></span>
+<span class="normal"><a href="#__codelineno-19-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1"></a><span class="nb">print</span><span class="p">(</span><span class="mi">20</span> <span class="ow">in</span> <span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche True</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2"></a><span class="nb">print</span><span class="p">(</span><span class="mi">60</span> <span class="ow">in</span> <span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche False</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="compter-les-occurrences-dun-element-avec-count">Compter les occurrences d'un élément avec <code>count()</code></h3>
+<p>La méthode <code>count()</code> permet de <strong>compter le nombre d'occurrences</strong> d'un élément spécifique dans la liste. Cela peut être utile pour analyser des données ou trouver les doublons :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1">1</a></span>
+<span class="normal"><a href="#__codelineno-20-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span> <span class="c1"># (1)!</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>  <span class="c1"># Affiche 3</span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li><code>count()</code> retourne <code>3</code> car le nombre <code>20</code> apparaît trois fois dans la liste <code>ma_liste</code>.</li>
+</ol>
+<h3 id="trier-une-liste-avec-sort">Trier une liste avec <code>sort()</code></h3>
+<p>La méthode <code>sort()</code> trie les éléments d'une liste dans <strong>l'ordre croissant</strong> par défaut, mais elle peut également trier en ordre décroissant en utilisant l’argument <code>reverse=True</code> :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1">1</a></span>
+<span class="normal"><a href="#__codelineno-21-2">2</a></span>
+<span class="normal"><a href="#__codelineno-21-3">3</a></span>
+<span class="normal"><a href="#__codelineno-21-4">4</a></span>
+<span class="normal"><a href="#__codelineno-21-5">5</a></span>
+<span class="normal"><a href="#__codelineno-21-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">]</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2"></a><span class="n">ma_liste</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [10, 20, 30, 40, 50]</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4"></a>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5"></a><span class="n">ma_liste</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [50, 40, 30, 20, 10]</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title">Attention</p>
+<p>Le tri est fait en place, ce qui signifie que la liste d'origine est modifiée. Si vous souhaitez conserver la liste initiale, utilisez la fonction <code>sorted()</code> pour créer une nouvelle liste triée.</p>
+</div>
+<h3 id="inverser-une-liste-avec-reverse">Inverser une liste avec <code>reverse()</code></h3>
+<p>La méthode <code>reverse()</code> permet d’<strong>inverser l'ordre des éléments</strong> dans une liste. Contrairement à <code>sort()</code>, cette méthode ne trie pas mais retourne simplement les éléments dans l'ordre opposé :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1">1</a></span>
+<span class="normal"><a href="#__codelineno-22-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1"></a><span class="n">ma_liste</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [10, 20, 30, 40, 50] dans l’ordre inverse</span>
+</span></code></pre></div></td></tr></table></div>
+<h2 id="boucles-et-iterations-sur-une-liste">Boucles et itérations sur une liste</h2>
+<p>Parcourir les éléments d’une liste est une opération fréquente en Python, notamment pour appliquer des opérations à chaque élément. Cette section vous montre comment utiliser les boucles pour <strong>itérer</strong> sur les éléments d’une liste.</p>
+<h3 id="parcourir-une-liste-avec-une-boucle-for">Parcourir une liste avec une boucle <code>for</code></h3>
+<p>La manière la plus simple et la plus courante de parcourir une liste est d’utiliser une boucle <code>for</code>. Elle vous permet d’accéder à chaque élément de la liste :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-23-1">1</a></span>
+<span class="normal"><a href="#__codelineno-23-2">2</a></span>
+<span class="normal"><a href="#__codelineno-23-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2"></a><span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">ma_liste</span><span class="p">:</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">element</span><span class="p">)</span> <span class="c1"># (1)!</span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li>chaque élément de <code>ma_liste</code> est affiché un par un. C’est la méthode privilégiée pour des opérations simples.</li>
+</ol>
+<h3 id="utiliser-enumerate-pour-obtenir-les-index-et-les-elements">Utiliser <code>enumerate()</code> pour obtenir les index et les éléments</h3>
+<p>Parfois, vous avez besoin de l’<strong>index</strong> de chaque élément en plus de sa valeur. Dans ce cas, utilisez la fonction <code>enumerate()</code> qui vous permet de récupérer à la fois l'index et l'élément :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-24-1">1</a></span>
+<span class="normal"><a href="#__codelineno-24-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1"></a><span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">element</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">):</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Index </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">element</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>enumerate()</code> renvoie des couples <code>index, valeur</code> pour chaque élément de la liste, ce qui est pratique dans les cas où la position de l’élément est importante pour le traitement.</p>
+</div>
+<h3 id="parcourir-une-liste-avec-une-boucle-while">Parcourir une liste avec une boucle <code>while</code></h3>
+<p>Une autre méthode pour parcourir une liste est d’utiliser une boucle <code>while</code>. Elle peut être utile si vous voulez parcourir la liste jusqu’à ce qu’une condition spécifique soit remplie :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-25-1">1</a></span>
+<span class="normal"><a href="#__codelineno-25-2">2</a></span>
+<span class="normal"><a href="#__codelineno-25-3">3</a></span>
+<span class="normal"><a href="#__codelineno-25-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1"></a><span class="n">index</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2"></a><span class="k">while</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">):</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4"></a>    <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span> <span class="c1"># (1)!</span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li>Nous utilisons un <strong>compteur</strong> <code>index</code> pour accéder aux éléments de <code>ma_liste</code> jusqu'à ce que tous les éléments aient été parcourus.</li>
+</ol>
+<h2 id="listes-imbriquees-listes-de-listes">Listes imbriquées (listes de listes)</h2>
+<p>Les <strong>listes imbriquées</strong> sont des listes qui contiennent d'autres listes comme éléments. Elles permettent de créer des structures de données plus complexes, comme des matrices ou des tableaux multidimensionnels.</p>
+<h3 id="creer-une-liste-imbriquee">Créer une liste imbriquée</h3>
+<p>Pour créer une liste imbriquée, il suffit d'inclure des sous-listes au sein d'une liste principale :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]]</span> <span class="c1"># (1)!</span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li>Ici, <code>ma_liste</code> est une liste de trois sous-listes, chacune contenant trois éléments.</li>
+</ol>
+<h3 id="acceder-aux-elements-dune-liste-imbriquee">Accéder aux éléments d'une liste imbriquée</h3>
+<p>Pour accéder aux éléments d'une liste imbriquée, vous utiliserez deux niveaux d'indexation. Le premier index sélectionne la sous-liste, le second sélectionne l'élément dans cette sous-liste.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1">1</a></span>
+<span class="normal"><a href="#__codelineno-27-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>      <span class="c1"># (1)! </span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>   <span class="c1"># (2)!</span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li><code>ma_liste[0]</code> renvoie la première sous-liste <code>[1, 2, 3]</code></li>
+<li><code>ma_liste[0][1]</code> renvoie le deuxième élément de cette sous-liste, soit <code>2</code>.</li>
+</ol>
+<h3 id="parcourir-une-liste-imbriquee-avec-des-boucles">Parcourir une liste imbriquée avec des boucles</h3>
+<p>Pour parcourir tous les éléments d'une liste imbriquée, utilisez des <strong>boucles imbriquées</strong> : une première boucle pour parcourir les sous-listes et une seconde pour parcourir les éléments de chaque sous-liste.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-28-1">1</a></span>
+<span class="normal"><a href="#__codelineno-28-2">2</a></span>
+<span class="normal"><a href="#__codelineno-28-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1"></a><span class="k">for</span> <span class="n">sous_liste</span> <span class="ow">in</span> <span class="n">ma_liste</span><span class="p">:</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2"></a>    <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">sous_liste</span><span class="p">:</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>    <span class="c1"># (1)! </span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li>Chaque <code>sous_liste</code> est parcourue dans la boucle externe et chaque <code>element</code> dans la boucle interne.</li>
+</ol>
+<h3 id="utiliser-des-comprehensions-de-liste-avec-des-listes-imbriquees">Utiliser des compréhensions de liste avec des listes imbriquées</h3>
+<p>Les <strong>compréhensions de liste</strong> peuvent être imbriquées pour manipuler des listes imbriquées de manière concise.</p>
+<p>Par exemple, pour aplatir une liste imbriquée en une liste simple, on peut s'y prendre de maniere basique ou par les <strong>compréhensions de liste</strong>. Dans cet exemple, chaque <code>element</code> est extrait de chaque <code>sous_liste</code> pour créer une liste aplanie, <code>aplatie</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Basique</label><label for="__tabbed_4_2">compréhensions de liste</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Basique</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-29-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-29-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-29-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-29-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-29-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-29-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-29-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-29-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-29-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-29-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1"></a><span class="n">aplatie</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2"></a>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3"></a><span class="k">for</span> <span class="n">sous_liste</span> <span class="ow">in</span> <span class="n">ma_liste_imbriquee</span><span class="p">:</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4"></a>    <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">sous_liste</span><span class="p">:</span>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5"></a>        <span class="n">aplatie</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6"></a>
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7"></a><span class="c1"># Explication :</span>
+</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8"></a><span class="c1">#    On initialise une liste vide aplatie.</span>
+</span><span id="__span-29-9"><a id="__codelineno-29-9" name="__codelineno-29-9"></a><span class="c1">#    On parcourt chaque sous_liste de ma_liste_imbriquee.</span>
+</span><span id="__span-29-10"><a id="__codelineno-29-10" name="__codelineno-29-10"></a><span class="c1">#    On ajoute chaque element à aplatie avec .append().</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-30-1">1</a></span>
+<span class="normal"><a href="#__codelineno-30-2">2</a></span>
+<span class="normal"><a href="#__codelineno-30-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1"></a><span class="n">ma_liste_imbriquee</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">]]</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2"></a><span class="hll"><span class="n">aplatie</span> <span class="o">=</span> <span class="p">[</span><span class="n">element</span> <span class="k">for</span> <span class="n">sous_liste</span> <span class="ow">in</span> <span class="n">ma_liste_imbriquee</span> <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">sous_liste</span><span class="p">]</span>
+</span></span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">aplatie</span><span class="p">)</span>  <span class="c1"># Affiche [1, 2, 3, 4, 5, 6, 7, 8]</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<h2 id="les-comprehensions-de-liste">Les compréhensions de liste</h2>
+<p>Les <strong>compréhensions de liste</strong> permettent de créer de nouvelles listes de manière concise et lisible. Elles sont particulièrement utiles pour effectuer des transformations ou des filtrages rapides.</p>
+<h3 id="syntaxe-de-base-des-comprehensions-de-liste">Syntaxe de base des compréhensions de liste</h3>
+<p>La syntaxe de base d'une compréhension de liste consiste en une <strong>expression</strong> suivie d'une boucle <code>for</code>.</p>
+<p>Par exemple, pour créer une liste des carrés des éléments d’une liste existante :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-31-1">1</a></span>
+<span class="normal"><a href="#__codelineno-31-2">2</a></span>
+<span class="normal"><a href="#__codelineno-31-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2"></a><span class="hll"><span class="n">carres</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ma_liste</span><span class="p">]</span>
+</span></span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">carres</span><span class="p">)</span>  <span class="c1"># Affiche [1, 4, 9, 16, 25]</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="utiliser-des-conditions-dans-les-comprehensions-de-liste">Utiliser des conditions dans les compréhensions de liste</h3>
+<p>Les compréhensions de liste peuvent inclure des <strong>conditions</strong> pour filtrer les éléments :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-32-1">1</a></span>
+<span class="normal"><a href="#__codelineno-32-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1"></a><span class="hll"><span class="n">pairs</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ma_liste</span> <span class="k">if</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="c1"># (1)!</span>
+</span></span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span>  <span class="c1"># Affiche [2, 4]</span>
+</span></code></pre></div></td></tr></table></div>
+<ol>
+<li>Ici, seuls les éléments pairs de <code>ma_liste</code> sont inclus dans la nouvelle liste <code>pairs</code>.</li>
+</ol>
+<h3 id="comprehensions-de-liste-imbriquees">Compréhensions de liste imbriquées</h3>
+<p>Les compréhensions de liste imbriquées permettent de manipuler les listes imbriquées de manière concise.</p>
+<p>Par exemple, pour obtenir les carrés des éléments d’une liste imbriquée :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-33-1">1</a></span>
+<span class="normal"><a href="#__codelineno-33-2">2</a></span>
+<span class="normal"><a href="#__codelineno-33-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1"></a><span class="n">ma_liste_imbriquee</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2"></a><span class="n">carres</span> <span class="o">=</span> <span class="p">[[</span><span class="n">x</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">sous_liste</span><span class="p">]</span> <span class="k">for</span> <span class="n">sous_liste</span> <span class="ow">in</span> <span class="n">ma_liste_imbriquee</span><span class="p">]</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">carres</span><span class="p">)</span>  <span class="c1"># Affiche [[1, 4], [9, 16]]</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition success">
+<p class="admonition-title">Résultat</p>
+<p>Chaque sous-liste est parcourue pour calculer les carrés des éléments.</p>
+</div>
+<h2 id="methodes-avancees-sur-les-listes">Méthodes avancées sur les listes</h2>
+<p>Enfin, Python propose des méthodes avancées pour copier, fusionner et transformer les listes de manière efficace, notamment avec <code>map()</code> et <code>filter()</code>.</p>
+<div class="grid cards">
+<ul>
+<li><strong><code>Copier une liste</code></strong> : Pour créer une copie d’une liste, vous pouvez utiliser <code>copy()</code> ou le slicing <code>[:]</code></li>
+<li><strong><code>Fusionner des listes</code></strong> : Pour fusionner deux listes, utilisez l'opérateur <code>+</code> ou la méthode <code>extend()</code>. La différence est importante : <code>+</code> construit une <strong>nouvelle liste</strong> et laisse les deux originales intactes, alors que <code>extend()</code> modifie la liste sur laquelle vous l'appelez.</li>
+<li><strong><code>map()</code></strong> : applique une fonction à chaque élément d’une liste</li>
+<li><strong><code>filter()</code></strong> : sélectionne les éléments répondant à une condition</li>
+</ul>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:3"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><input id="__tabbed_5_3" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Copier une liste</label><label for="__tabbed_5_2">Fusionner des listes</label><label for="__tabbed_5_3">Utiliser <code>map()</code> et <code>filter()</code></label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-34-1">1</a></span>
+<span class="normal"><a href="#__codelineno-34-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2"></a><span class="n">copie</span> <span class="o">=</span> <span class="n">ma_liste</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-35-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1"></a><span class="n">fusion</span> <span class="o">=</span> <span class="n">liste1</span> <span class="o">+</span> <span class="n">liste2</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Tant que</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-36-1">1</a></span>
+<span class="normal"><a href="#__codelineno-36-2">2</a></span>
+<span class="normal"><a href="#__codelineno-36-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2"></a><span class="hll"><span class="n">carres</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">ma_liste</span><span class="p">))</span>
+</span></span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3"></a><span class="n">pairs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ma_liste</span><span class="p">))</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<h2 id="bonnes-pratiques-pour-travailler-avec-les-listes">Bonnes pratiques pour travailler avec les listes</h2>
+<p>Travailler avec des listes en Python de manière efficace implique de suivre certaines <strong>bonnes pratiques</strong> pour garantir un code optimisé, lisible et évitant les erreurs courantes. Ces pratiques vous aident à écrire un code plus sûr et plus performant.</p>
+<h3 id="privilegiez-les-comprehensions-de-liste-pour-les-operations-simples">Privilégiez les compréhensions de liste pour les opérations simples</h3>
+<p>Les compréhensions de liste sont non seulement plus concises, mais souvent plus rapides que les boucles traditionnelles pour créer ou transformer des listes. Par exemple, pour obtenir une liste de carrés :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-37-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1"></a><span class="n">carres</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)]</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cette syntaxe est plus claire et plus efficace que de créer une liste avec une boucle <code>for</code>.</p>
+</div>
+<h3 id="evitez-de-modifier-une-liste-pendant-son-parcours">Évitez de modifier une liste pendant son parcours</h3>
+<p>La modification d'une liste pendant son parcours peut causer des comportements inattendus, en particulier lors de la suppression d'éléments. Si vous avez besoin de transformer une liste, il est souvent préférable de créer une nouvelle liste plutôt que de modifier la liste d'origine :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-38-1">1</a></span>
+<span class="normal"><a href="#__codelineno-38-2">2</a></span>
+<span class="normal"><a href="#__codelineno-38-3">3</a></span>
+<span class="normal"><a href="#__codelineno-38-4">4</a></span>
+<span class="normal"><a href="#__codelineno-38-5">5</a></span>
+<span class="normal"><a href="#__codelineno-38-6">6</a></span>
+<span class="normal"><a href="#__codelineno-38-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1"></a><span class="c1"># Mauvaise pratique</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2"></a><span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">ma_liste</span><span class="p">:</span>
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3"></a>    <span class="k">if</span> <span class="n">element</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4"></a>        <span class="n">ma_liste</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5"></a>
+</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6"></a><span class="c1"># Bonne pratique : utiliser une compréhension de liste pour filtrer</span>
+</span><span id="__span-38-7"><a id="__codelineno-38-7" name="__codelineno-38-7"></a><span class="n">nouvelle_liste</span> <span class="o">=</span> <span class="p">[</span><span class="n">element</span> <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">ma_liste</span> <span class="k">if</span> <span class="n">element</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">]</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="utilisez-les-copies-de-liste-pour-preserver-lintegrite-de-la-liste-dorigine">Utilisez les copies de liste pour préserver l'intégrité de la liste d'origine</h3>
+<p>Si vous devez conserver la liste d’origine intacte tout en la modifiant temporairement, créez une copie à l'aide de <code>copy()</code> ou du slicing <code>[:]</code> :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-39-1">1</a></span>
+<span class="normal"><a href="#__codelineno-39-2">2</a></span>
+<span class="normal"><a href="#__codelineno-39-3">3</a></span>
+<span class="normal"><a href="#__codelineno-39-4">4</a></span>
+<span class="normal"><a href="#__codelineno-39-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2"></a><span class="n">copie</span> <span class="o">=</span> <span class="n">ma_liste</span><span class="p">[:]</span>  <span class="c1"># Ou bien ma_liste.copy()</span>
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3"></a><span class="n">copie</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Affiche [1, 2, 3]</span>
+</span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">copie</span><span class="p">)</span>     <span class="c1"># Affiche [1, 2, 3, 4]</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cette pratique est particulièrement importante lorsque vous passez des listes à des fonctions, car Python passe les listes par référence, ce qui peut entraîner des modifications inattendues de la liste originale.</p>
+</div>
+<h3 id="attention-aux-listes-imbriquees-et-aux-copies-profondes">Attention aux listes imbriquées et aux copies profondes</h3>
+<p>Si vous travaillez avec des listes imbriquées, il est important de savoir que <code>copy()</code> ou le slicing <code>[:]</code> ne créent qu’une <strong>copie peu profonde</strong> (shallow copy). Cela signifie que les sous-listes ne sont pas copiées indépendamment. Pour créer une <strong>copie profonde</strong> (deep copy) d’une liste imbriquée, utilisez le module <code>copy</code> et sa fonction <code>deepcopy()</code> :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-40-1">1</a></span>
+<span class="normal"><a href="#__codelineno-40-2">2</a></span>
+<span class="normal"><a href="#__codelineno-40-3">3</a></span>
+<span class="normal"><a href="#__codelineno-40-4">4</a></span>
+<span class="normal"><a href="#__codelineno-40-5">5</a></span>
+<span class="normal"><a href="#__codelineno-40-6">6</a></span>
+<span class="normal"><a href="#__codelineno-40-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2"></a>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3"></a><span class="n">ma_liste_imbriquee</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]</span>
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4"></a><span class="n">copie_profonde</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">ma_liste_imbriquee</span><span class="p">)</span>
+</span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5"></a><span class="n">copie_profonde</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">9</span>
+</span><span id="__span-40-6"><a id="__codelineno-40-6" name="__codelineno-40-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste_imbriquee</span><span class="p">)</span>  <span class="c1"># Affiche [[1, 2], [3, 4]]</span>
+</span><span id="__span-40-7"><a id="__codelineno-40-7" name="__codelineno-40-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">copie_profonde</span><span class="p">)</span>      <span class="c1"># Affiche [[9, 2], [3, 4]]</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>La copie profonde crée des duplicatas de toutes les sous-listes, préservant ainsi la liste d’origine.</p>
+</div>
+<h3 id="optimisez-les-operations-couteuses">Optimisez les opérations coûteuses</h3>
+<p>Certaines opérations comme le tri (<code>sort()</code>) ou l’inversion (<code>reverse()</code>) modifient la liste en place. Si vous souhaitez obtenir une version triée ou inversée sans modifier la liste d'origine, utilisez les fonctions <code>sorted()</code> et <code>reversed()</code> :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-41-1">1</a></span>
+<span class="normal"><a href="#__codelineno-41-2">2</a></span>
+<span class="normal"><a href="#__codelineno-41-3">3</a></span>
+<span class="normal"><a href="#__codelineno-41-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2"></a><span class="n">tri_inverse</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>       <span class="c1"># Affiche [3, 1, 4, 2]</span>
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tri_inverse</span><span class="p">)</span>    <span class="c1"># Affiche [4, 3, 2, 1]</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>En utilisant <code>sorted()</code> et <code>reversed()</code>, vous pouvez obtenir une nouvelle version triée ou inversée sans toucher à la liste originale.</p>
+</div>
+<h3 id="limitez-les-conversions-entre-listes-et-autres-types-de-donnees">Limitez les conversions entre listes et autres types de données</h3>
+<p>Python vous permet de convertir des listes en d'autres types, comme des tuples ou des ensembles, mais chaque conversion utilise des ressources. Limitez les conversions inutiles et assurez-vous que la conversion est vraiment nécessaire pour optimiser les performances de votre code :</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-42-1">1</a></span>
+<span class="normal"><a href="#__codelineno-42-2">2</a></span>
+<span class="normal"><a href="#__codelineno-42-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1"></a><span class="n">ma_liste</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2"></a><span class="n">ensemble</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">ma_liste</span><span class="p">)</span>  <span class="c1"># Conversion pour supprimer les doublons</span>
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ensemble</span><span class="p">)</span>  <span class="c1"># Affiche {1, 2, 3}</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>la conversion est justifiée pour supprimer les doublons, mais une conversion inutile peut ralentir le programme.</p>
+</div>
+<h3 id="utilisez-join-pour-assembler-des-listes-de-chaines-de-caracteres">Utilisez <code>join()</code> pour assembler des listes de chaînes de caractères</h3>
+<p>Si vous travaillez avec des listes de chaînes de caractères que vous devez assembler, <code>join()</code> est beaucoup plus performant que de faire des concaténations successives.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-43-1">1</a></span>
+<span class="normal"><a href="#__codelineno-43-2">2</a></span>
+<span class="normal"><a href="#__codelineno-43-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1"></a><span class="n">mots</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"est"</span><span class="p">,</span> <span class="s2">"génial"</span><span class="p">]</span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2"></a><span class="n">phrase</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">mots</span><span class="p">)</span>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">phrase</span><span class="p">)</span>  <span class="c1"># Affiche "Python est génial"</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition success">
+<p class="admonition-title">Avec ces bonnes pratiques</p>
+<p>Vous pourrez manipuler les listes en Python de manière optimale. Les listes sont un outil puissant et en suivant ces conseils, vous réduirez les risques d’erreurs tout en maximisant les performances de votre code. Les listes permettent une gestion flexible des données, et ces règles couvrent l'essentiel de ce qu'il faut savoir pour les manipuler sans mauvaise surprise.</p>
+</div>
+<h2 id="a-retenir">À retenir</h2>
+<div class="admonition example">
+<p class="admonition-title">A retenir</p>
+<ul>
+<li><strong>Création avec des crochets</strong> : <code>[]</code> pour une liste vide, <code>[1, 2, 3]</code> avec des valeurs, <code>list(range(10))</code> pour une séquence.</li>
+<li><strong>Accès par index</strong> à partir de <strong>0</strong> ; <code>-1</code> est le dernier élément ; le <strong>slicing</strong> <code>[1:4]</code> extrait une sous-liste.</li>
+<li><strong>Ajouter/supprimer</strong> : <code>append</code>, <code>insert</code>, <code>extend</code> ; <code>remove</code>, <code>pop</code>, <code>del</code>.</li>
+<li><strong>Parcourir</strong> avec <code>for element in ma_liste</code> ; <code>enumerate()</code> donne l'index et la valeur.</li>
+<li><strong><code>sort()</code> trie en place</strong>, <code>sorted()</code> renvoie une nouvelle liste triée sans modifier l'originale.</li>
+<li><strong>Compréhension de liste</strong> : <code>[x**2 for x in ma_liste]</code> remplace une boucle par une expression concise.</li>
+<li><strong>Copie</strong> : <code>[:]</code> ou <code>copy()</code> font une copie superficielle ; <code>copy.deepcopy()</code> pour les listes imbriquées.</li>
+</ul>
+</div>
+<h2 id="exercices-pratiques">Exercices pratiques</h2>
+<h3 id="1er-tp-de-mise-en-pratique">1er TP de mise en pratique</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> La création de scripts Python avec un shebang.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> L'utilisation de commentaires pour documenter le code.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> La manipulation de variables et de types de données (les listes).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> L'utilisation d'opérations mathématiques et logiques de base.</li>
+</ul>
+<p>Veuillez réaliser le TP dont l'ennoncé se trouve <a href="TP_1.md">ici</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../fonction/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Les fonctions">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Les fonctions
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../tuple/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Les tuples">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Les tuples
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

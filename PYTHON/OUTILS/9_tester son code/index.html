@@ -1,0 +1,2229 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apprenez à tester votre code Python : pourquoi tester, types de tests, TDD, et les outils unittest et pytest. Le point de départ pour des projets fiables.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/PYTHON/OUTILS/9_tester%20son%20code/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Tester son code Python : unittest, pytest et TDD - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tester-son-code-python-unittest-pytest-et-tdd" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tester son code Python : unittest, pytest et TDD
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/dataclasses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dataclasses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lancer des commandes système
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - la POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - la POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/2_POO_bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/3_POO_avance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La POO avancée
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/4_decorateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les décorateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/5_generateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les générateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/6_context_managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le contexte manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/7_exceptions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POO/8_le_fonctionnel_utile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fonctionnel utile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limportance-des-tests-dans-le-devops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'importance des tests dans le DevOps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L&#39;importance des tests dans le DevOps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-les-tests-sont-essentiels-en-devops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi les tests sont essentiels en DevOps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-tests-dans-le-workflow-devops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les tests dans le workflow DevOps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-bases-des-tests-logiciels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les bases des tests logiciels
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les bases des tests logiciels">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-differents-types-de-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les différents types de test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-preferer-les-tests-automatises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi préférer les tests automatisés ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-test-driven-development-tdd-une-philosophie-de-developpement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le Test-Driven Development (TDD) : une philosophie de développement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Le Test-Driven Development (TDD) : une philosophie de développement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quest-ce-que-le-tdd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qu’est-ce que le TDD ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-avantages-du-tdd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les avantages du TDD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-limites-du-tdd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les limites du TDD
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les limites du TDD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-adopter-le-tdd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi adopter le TDD ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decouverte-des-outils-unittest-et-pytest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Découverte des outils : unittest et pytest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Découverte des outils : unittest et pytest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unittest-le-classique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unittest : le classique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pytest-la-simplicite-moderne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pytest : la simplicité moderne
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unittest-ou-pytest-que-choisir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unittest ou pytest : que choisir ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-tester-en-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ : tester en Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="tester-son-code-python-unittest-pytest-et-tdd">Tester son code Python : unittest, pytest et TDD</h1>
+<p><img alt="Photo de Stéphane Robert" src="/stephane-robert-avatar.png" /></p>
+<p><a href="/docs/equipe/">Stéphane Robert </a>DevOps Engineer</p>
+<p>Mis à jour le 21 septembre 2026 Publié le 3 novembre 2024</p>
+<p>Glossaire : activé</p>
+<p>20 min de lecture</p>
+<p><img alt="logo python" src="/_astro/logo-python.BBifYTul_ZTiPsy.webp" /></p>
+<p><strong>Tester son code <a href="/docs/developper/programmation/python/">Python</a>, c'est vérifier automatiquement qu'il fait ce qu'on attend, et qu'il continue à le faire après chaque modification.</strong> Un <strong>test automatisé</strong> est un petit programme qui exécute votre code avec des entrées connues et compare le résultat à la valeur attendue. Cette page pose les bases : <strong>pourquoi</strong> tester, les grands <strong>types de tests</strong>, la méthode <strong>TDD</strong>, et les deux outils phares, <strong>unittest</strong>, intégré à Python, et <strong>pytest</strong>, de très loin le plus répandu dans l'écosystème. Elle sert de point d'entrée vers les guides pratiques.</p>
+<p>Elle s'adresse aux débutants qui n'ont jamais écrit de test comme à celles et ceux qui veulent intégrer les tests dans un pipeline <strong>CI/CD</strong>. Les <strong>tests automatisés</strong> agissent comme des fondations : ils garantissent que votre code fonctionne dès le départ et <strong>reste stable</strong> après chaque changement, sans repasser tout à la main.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Pourquoi</strong> les tests automatisés sont indispensables, en développement comme en <a href="/docs/devops/fondamentaux/">DevOps</a>.</li>
+<li>Distinguer les <strong>types de tests</strong> : unitaires, intégration, fonctionnels.</li>
+<li>Le principe du <strong>TDD</strong> (développement piloté par les tests).</li>
+<li>Choisir entre <strong>unittest</strong> et <strong>pytest</strong> selon votre contexte.</li>
+<li>Par où <strong>continuer</strong> pour écrire vos premiers tests.</li>
+</ul>
+<h2 id="limportance-des-tests-dans-le-devops">L'importance des tests dans le DevOps</h2>
+<p>Section intitulée « L'importance des tests dans le DevOps »</p>
+<p>Dans un environnement <strong>DevOps</strong>, les tests ne sont pas seulement une étape du développement, mais un élément central du processus. Pourquoi ? Parce que l'un des piliers du DevOps est de livrer des applications rapidement et de manière fiable. Sans tests solides, chaque modification de code devient une prise de risque.</p>
+<h3 id="pourquoi-les-tests-sont-essentiels-en-devops">Pourquoi les tests sont essentiels en DevOps</h3>
+<p>Section intitulée « Pourquoi les tests sont essentiels en DevOps »</p>
+<ol>
+<li>
+<p><strong>Détection rapide des erreurs</strong> Les tests automatisés permettent d’identifier les bugs dès les premières phases de développement, avant qu'ils ne se propagent aux environnements de staging ou, pire, de production. Une erreur détectée tôt coûte toujours moins cher à corriger.</p>
+</li>
+<li>
+<p><strong>Sécurité des déploiements continus</strong> Dans un pipeline <strong>CI/CD</strong> (Intégration Continue / Déploiement Continu), chaque commit de code déclenche une série de tests automatisés. Ces tests agissent comme une vérification systématique pour s’assurer que la nouvelle version est stable et fonctionnelle avant qu’elle ne soit déployée.</p>
+</li>
+<li>
+<p><strong>Confiance dans les modifications</strong> Les développeurs sont souvent réticents à modifier du code critique par peur d’introduire des bugs. Une suite de tests complète et fiable supprime cette incertitude, car elle garantit que chaque modification est validée automatiquement.</p>
+</li>
+<li>
+<p><strong>Réduction des interventions manuelles</strong> Tester manuellement est non seulement fastidieux, mais aussi sujet aux erreurs. Les tests automatisés réduisent ces efforts humains tout en assurant une couverture uniforme.</p>
+</li>
+</ol>
+<h3 id="les-tests-dans-le-workflow-devops">Les tests dans le workflow DevOps</h3>
+<p>Section intitulée « Les tests dans le workflow DevOps »</p>
+<p>Un bon pipeline DevOps intègre plusieurs types de tests pour garantir une qualité constante :</p>
+<ul>
+<li><strong>Tests unitaires</strong> : Vérifient que chaque fonction ou module individuel fonctionne correctement.</li>
+<li><strong>Tests d’intégration</strong> : Assurent que les différents modules interagissent bien ensemble.</li>
+<li><strong>Tests de bout en bout (E2E)</strong> : Simulent les scénarios réels pour valider l’expérience utilisateur globale.</li>
+</ul>
+<p>Ces tests sont exécutés automatiquement à chaque exécution du pipeline, réduisant ainsi le risque d’introduire des régressions ou des problèmes inattendus.</p>
+<h2 id="les-bases-des-tests-logiciels">Les bases des tests logiciels</h2>
+<p>Section intitulée « Les bases des tests logiciels »</p>
+<p>Quand on parle de <strong>tests logiciels</strong>, on évoque une méthode simple, mais redoutablement efficace pour valider que votre code fonctionne comme prévu. Mais attention, il ne s'agit pas uniquement de s'assurer que "ça marche". Les tests permettent aussi de garantir que tout continuera à fonctionner même après avoir modifié ou étendu votre code.</p>
+<h3 id="les-differents-types-de-test">Les différents types de test</h3>
+<p>Section intitulée « Les différents types de test »</p>
+<p>Les tests peuvent être divisés en plusieurs catégories. Voici les plus courants :</p>
+<ol>
+<li>
+<p><strong>Tests unitaires</strong> Ce sont les tests les plus simples. Ils se concentrent sur une petite unité de code, comme une fonction ou une méthode. Par exemple, si vous avez une fonction qui additionne deux nombres, vous testerez qu’elle renvoie bien 4 pour 2 + 2.</p>
+</li>
+<li>
+<p><strong>Tests d'intégration</strong> Ils vérifient que plusieurs composants de votre code fonctionnent bien ensemble. Par exemple, tester qu’une fonction interagit correctement avec une base de données.</p>
+</li>
+<li>
+<p><strong>Tests fonctionnels</strong> Ces tests évaluent une fonctionnalité complète telle qu'elle serait utilisée par un utilisateur. Par exemple, vérifier qu’un formulaire de connexion accepte les bons identifiants et rejette les mauvais.</p>
+</li>
+</ol>
+<h3 id="pourquoi-preferer-les-tests-automatises">Pourquoi préférer les tests automatisés ?</h3>
+<p>Section intitulée « Pourquoi préférer les tests automatisés ? »</p>
+<p>Si tester à la main peut sembler plus rapide au début, imaginez devoir refaire ces vérifications chaque fois que vous modifiez votre code. Ça devient vite une perte de temps énorme. Les tests automatisés, eux, peuvent être relancés des centaines de fois sans effort, garantissant que votre code reste fonctionnel sans vous épuiser.</p>
+<p>Section intitulée « Comment débuter ? »</p>
+<p>Tester, c’est comme apprendre à cuisiner : il vaut mieux commencer par des recettes simples. Voici quelques principes à garder en tête :</p>
+<ul>
+<li><strong>Un test = un objectif précis</strong>. Ne testez pas tout en même temps.</li>
+<li><strong>Gardez vos tests clairs et indépendants</strong>. Si un test échoue, vous saurez exactement d’où vient le problème.</li>
+<li><strong>Soyez méthodique</strong>. Testez les cas normaux, les erreurs possibles et même les scénarios absurdes.</li>
+</ul>
+<p>Les tests logiciels sont une forme d'<strong>assurance</strong> : ils protègent votre code et permettent de le modifier sans crainte. L'effort initial est vite rentabilisé dès qu'un projet grossit ou qu'une équipe travaille dessus.</p>
+<h2 id="le-test-driven-development-tdd-une-philosophie-de-developpement">Le Test-Driven Development (TDD) : une philosophie de développement</h2>
+<p>Section intitulée « Le Test-Driven Development (TDD) : une philosophie de développement »</p>
+<p>Si je devais vous parler d'une méthode qui change complètement la façon d'aborder le développement logiciel, ce serait le <strong>Test-Driven Development (TDD)</strong>. Cette approche, largement adoptée par les développeurs soucieux de la qualité, consiste à écrire les tests <strong>avant même</strong> d’écrire le code. Oui, vous avez bien lu : avant de coder quoi que ce soit.</p>
+<h3 id="quest-ce-que-le-tdd">Qu’est-ce que le TDD ?</h3>
+<p>Section intitulée « Qu’est-ce que le TDD ? »</p>
+<p>Le <strong>TDD</strong>, ou <strong>développement piloté par les tests</strong>, repose sur un cycle simple mais puissant : écrire un test, écrire juste assez de code pour que le test passe, puis améliorer le code tout en vérifiant que le test reste valide. Ce processus, souvent appelé <em>Red-Green-Refactor</em>, est au cœur de cette méthode.</p>
+<ol>
+<li>
+<p><strong>Red</strong> : Vous commencez par écrire un test qui échoue (normal, le code n’existe pas encore). L’échec confirme que le test est bien en place et détecte l’absence de la fonctionnalité.</p>
+</li>
+<li>
+<p><strong>Green</strong> : Vous écrivez le code minimal pour faire passer le test. Pas de perfection ici, juste ce qu’il faut pour transformer l’échec en succès.</p>
+</li>
+<li>
+<p><strong>Refactor</strong> : Une fois le test réussi, vous améliorez le code pour qu’il soit plus propre, tout en garantissant que le test continue à passer.</p>
+</li>
+</ol>
+<h3 id="les-avantages-du-tdd">Les avantages du TDD</h3>
+<p>Section intitulée « Les avantages du TDD »</p>
+<p>Adopter le TDD, c’est un peu comme s’offrir un copilote attentif qui vous guide et vérifie votre route à chaque étape. Voici pourquoi tant de développeurs en sont fans :</p>
+<ul>
+<li><strong>Conception claire</strong> : En écrivant d'abord les tests, vous définissez ce que votre code doit faire avant de le créer. Cela encourage une réflexion approfondie sur la logique et les objectifs.</li>
+<li><strong>Réduction des bugs</strong> : Les tests écrits à l’avance capturent immédiatement les erreurs. Le risque d’introduire des bugs diminue drastiquement.</li>
+<li><strong>Documentation vivante</strong> : Les tests servent de documentation sur les fonctionnalités de votre code. Vous (ou vos collègues) pouvez voir exactement ce que chaque partie est censée faire.</li>
+<li><strong>Confiance accrue</strong> : Modifier du code existant devient moins effrayant. Avec une suite de tests exhaustive, vous êtes alerté immédiatement si quelque chose casse.</li>
+</ul>
+<h3 id="les-limites-du-tdd">Les limites du TDD</h3>
+<p>Section intitulée « Les limites du TDD »</p>
+<p>Cela dit, soyons honnêtes, le TDD n’est pas toujours une solution miracle :</p>
+<ul>
+<li><strong>Investissement initial</strong> : Écrire des tests avant d’avoir du code fonctionnel peut sembler fastidieux, surtout au début.</li>
+<li><strong>Complexité pour les juniors</strong> : Si vous débutez, il peut être difficile de visualiser ce que votre test doit couvrir.</li>
+<li><strong>Pas adapté à tout</strong> : Dans des projets exploratoires ou très créatifs, où les besoins évoluent rapidement, le TDD peut ralentir l’avancée.</li>
+</ul>
+<h4 id="pourquoi-adopter-le-tdd">Pourquoi adopter le TDD ?</h4>
+<p>Section intitulée « Pourquoi adopter le TDD ? »</p>
+<p>À mon avis, le TDD est un outil redoutable pour améliorer à la fois votre code et votre manière de travailler. Cela demande un peu de discipline et une phase d’apprentissage, mais les bénéfices à long terme en valent largement la peine. Même si vous ne l’appliquez pas systématiquement, comprendre cette approche enrichira vos compétences de développeur.</p>
+<p>Si vous êtes intrigué par cette méthode, je vous encourage à essayer, même sur un petit projet ou une fonctionnalité simple. Une fois adopté, le TDD peut transformer votre manière de coder pour de bon !</p>
+<h2 id="decouverte-des-outils-unittest-et-pytest">Découverte des outils : unittest et pytest</h2>
+<p>Section intitulée « Découverte des outils : unittest et pytest »</p>
+<p>Pour tester efficacement en <strong>Python</strong>, deux outils sont incontournables : <strong>unittest</strong> et <strong>pytest</strong>. Si vous ne les connaissez pas encore, rassurez-vous, ils sont faciles à prendre en main. L’un est intégré directement dans Python, et l’autre offre une grande simplicité et flexibilité. Voyons ce qu’ils ont dans le ventre !</p>
+<h3 id="unittest-le-classique">unittest : le classique</h3>
+<p>Section intitulée « unittest : le classique »</p>
+<p><strong>unittest</strong> est une bibliothèque standard de Python, ce qui signifie qu’elle est prête à l’emploi dès que Python est installé. Elle suit une approche traditionnelle, inspirée de frameworks comme JUnit (Java). Avec <strong>unittest</strong>, vous structurez vos tests dans des classes et utilisez des méthodes spécifiques pour valider vos attentes.</p>
+<p>Voici un petit exemple pour illustrer :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>import unittest
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>def addition(a, b):
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    return a + b
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>class TestMathOperations(unittest.TestCase):
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    def test_addition(self):
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        self.assertEqual(addition(2, 3), 5)
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        self.assertEqual(addition(-1, 1), 0)
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>if __name__ == '__main__':
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    unittest.main()
+</span></code></pre></div>
+<p>Lancez ce script et <strong>unittest</strong> exécutera automatiquement les tests.</p>
+<h3 id="pytest-la-simplicite-moderne">pytest : la simplicité moderne</h3>
+<p>Section intitulée « pytest : la simplicité moderne »</p>
+<p>Si vous préférez une solution plus légère et intuitive, <strong>pytest</strong> est votre meilleur allié. Ce framework, bien que non intégré par défaut, est extrêmement populaire pour sa flexibilité et sa syntaxe simplifiée. Pas besoin de classes, vous écrivez directement des fonctions pour tester votre code.</p>
+<p>Voici un exemple avec pytest :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>def addition(a, b):
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    return a + b
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>def test_addition():
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    assert addition(2, 3) == 5
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    assert addition(-1, 1) == 0
+</span></code></pre></div>
+<p>Pour exécuter vos tests, installez <strong>pytest</strong> dans un <strong>environnement virtuel</strong>, puis lancez la commande :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python3 -m venv .venv
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>source .venv/bin/activate
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>pip install pytest
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>pytest
+</span></code></pre></div>
+<p><strong>L'environnement virtuel n'est pas une précaution de style.</strong> Depuis la <strong>PEP 668</strong>, une distribution peut déclarer son Python <strong>« externally managed »</strong> pour empêcher <code>pip</code> d'écraser des paquets gérés par <code>apt</code> ou <code>dnf</code>, et c'est le cas de Debian 12 et suivantes, d'Ubuntu 23.04 et suivantes et de Fedora récent. Un <code>pip install pytest</code> lancé hors environnement virtuel y répond :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>error: externally-managed-environment
+</span></code></pre></div>
+<p>Sur une <strong>Debian 13</strong> neuve, le scénario complet est même plus abrupt : <code>pip</code> n'est pas installé du tout, et <code>python3 -m pip</code> répond d'abord <code>No module named pip</code>. Créer un environnement virtuel règle les deux cas d'un coup, et isole vos dépendances de test du reste du système.</p>
+<h3 id="unittest-ou-pytest-que-choisir">unittest ou pytest : que choisir ?</h3>
+<p>Section intitulée « unittest ou pytest : que choisir ? »</p>
+<ul>
+<li>Utilisez <strong>unittest</strong> si vous travaillez sur un projet qui suit les normes classiques ou si vous ne voulez pas installer de bibliothèque supplémentaire.</li>
+<li>Optez pour <strong>pytest</strong> si vous recherchez un outil moderne, rapide à écrire et à lire.</li>
+</ul>
+<p>Personnellement, j’ai une préférence pour <strong>pytest</strong> : il est plus intuitif et me fait gagner un temps fou. Mais dans certains cas, <strong>unittest</strong> reste un excellent choix, surtout si vous travaillez en équipe avec des développeurs habitués à des structures plus formelles.</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li>Un <strong>test automatisé</strong> exécute votre code avec des entrées connues et vérifie le résultat attendu.</li>
+<li>Les tests <strong>détectent les régressions tôt</strong> et sécurisent chaque modification, en développement comme en <strong>CI/CD</strong>.</li>
+<li>On distingue les tests <strong>unitaires</strong> (une fonction), d'<strong>intégration</strong> (plusieurs composants) et <strong>fonctionnels</strong> (une fonctionnalité complète).</li>
+<li>Le <strong>TDD</strong> écrit le test avant le code, selon le cycle <strong>Red-Green-Refactor</strong>.</li>
+<li><strong>unittest</strong> est intégré à Python ; <strong>pytest</strong> est plus concis et <strong>très largement adopté</strong>, sans être pour autant une norme du langage.</li>
+<li>pytest <strong>exécute aussi</strong> les tests unittest, la migration peut être progressive.</li>
+</ul>
+<h2 id="faq-tester-en-python">FAQ : tester en Python</h2>
+<p>Section intitulée « FAQ : tester en Python »</p>
+<p>Pourquoi écrire des tests pour son code Python ?</p>
+<p>Les tests automatisés vérifient que le code fait ce qu'on attend et le prouvent à nouveau après chaque modification. Ils détectent les régressions tôt, sécurisent les changements, servent de documentation vivante et sont indispensables en CI/CD où chaque commit doit être validé avant déploiement.</p>
+<p>Quelle différence entre test unitaire, d'intégration et fonctionnel ?</p>
+<p>Un test unitaire vérifie une seule unité isolée, comme une fonction. Un test d'intégration vérifie que plusieurs composants fonctionnent ensemble, par exemple une fonction et sa base de données. Un test fonctionnel valide une fonctionnalité complète du point de vue de l'utilisateur.</p>
+<p>unittest ou pytest : lequel choisir en Python ?</p>
+<p>unittest est intégré à Python et structure les tests en classes ; pytest s'installe mais se contente de fonctions et du mot-clé assert. Pour un nouveau projet, pytest est recommandé car plus concis. Il exécute aussi les tests unittest, ce qui facilite la transition.</p>
+<p>Qu'est-ce que le TDD (Test-Driven Development) ?</p>
+<p>Le TDD, ou développement piloté par les tests, consiste à écrire le test avant le code. Le cycle Red-Green-Refactor enchaîne un test qui échoue, le code minimal pour le faire passer, puis l'amélioration du code sans casser le test. Cela clarifie la conception et réduit les bugs.</p>
+<p>Comment lancer ses tests en Python ?</p>
+<p>Avec pytest, lancez la commande pytest à la racine : elle découvre et exécute tous les fichiers test_*.py. Avec unittest, lancez python -m unittest ou python -m unittest discover. Dans un pipeline CI/CD, cette même commande est exécutée automatiquement à chaque commit pour valider le code.</p>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/tests/unittest-1/">Les tests unitaires avec unittest</a> : Le framework intégré à Python, en classes, sans dépendance externe.</li>
+<li><a href="/docs/developper/programmation/python/tests/mock/">Simuler des dépendances avec les mocks</a> : Isoler vos tests des API et bases de données avec <code>unittest.mock</code>.</li>
+<li><a href="/docs/developper/programmation/python/tests/tox/">Tox : tester sur plusieurs versions</a> : Lancer automatiquement vos tests sur plusieurs versions de Python.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
