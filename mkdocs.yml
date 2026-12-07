@@ -19,13 +19,12 @@ nav:
         - Les String: ./PYTHON/BASES/string.md
         - Le formatage: ./PYTHON/BASES/formatage_string.md
         - Les regex: ./PYTHON/BASES/regex.md
-    - Les dates et heures: ./PYTHON/BASES/date_et_heure.md  
-    - Les dataclasses: ./PYTHON/BASES/dataclasses.md
-    - Les enums: ./PYTHON/BASES/enums.md
     - Travaux pratiques:
       - TP1: ./PYTHON/BASES/TP/TP_1.md
       - TP2: ./PYTHON/BASES/TP/TP_2.md
       - TP3: ./PYTHON/BASES/TP/TP_3.md
+    - Les dates et heures: ./PYTHON/BASES/date_et_heure.md    
+    - Les enums: ./PYTHON/BASES/enums.md
  - Python - compléments aux bases:
     - Les fichiers: 
       - Les fichiers: ./PYTHON/BASES+/fichiers.md
@@ -42,6 +41,7 @@ nav:
     - Les logs: ./PYTHON/BASES+/log.md
     - Appeler une API REST: ./PYTHON/BASES+/api_request.md 
 # - Python - la POO :
+#     - Les dataclasses: ./PYTHON/BASES/dataclasses.md
 #     - La POO: ./PYTHON/POO/2_POO_bases.md
 #     - La POO avancée: ./PYTHON/POO/3_POO_avance.md
 #     - Les décorateurs: ./PYTHON/POO/4_decorateur.md
