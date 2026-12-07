@@ -62,5 +62,5 @@ Etudiant1:
 - Demandez à l'utilisateur de saisir une note minimale.
 - Parcourez `classe` et affichez les informations de tous les étudiants ayant une note finale supérieure ou égale à cette valeur.
 
-!!! success "Félicitions"
+!!! success "Félicitations"
     Cet exercice vous a permis d'explorer la manipulation des **tuples** et leur utilisation pour stocker des informations immuables. En créant et gérant une classe d'étudiants avec des tuples, vous avez appris à organiser et traiter des données sans modifier leur structure initiale.

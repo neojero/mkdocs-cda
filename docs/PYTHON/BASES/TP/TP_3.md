@@ -81,8 +81,6 @@ for k in list(d.keys()):
 
 ## Checklist
 
-Section intitulée « Checklist »
-
 Utilisez cette checklist pour valider votre maîtrise des dictionnaires. Cochez chaque point une fois que vous êtes capable de le faire **sans consulter la documentation**. Si un point vous bloque, revenez à la section correspondante du guide.
 
 ### Bases

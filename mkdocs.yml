@@ -3,6 +3,7 @@ site_url: https://mydomain.org/mysite
 
 nav:
  - Home: index.html
+ - Algo et programmation: ./Principes/principes_algorithmie_programmation.md
  - Python: 
     - Les bases: ./PYTHON/BASES/bases.md
     - Environnement virtuel: ./PYTHON/BASES/env_virtuel.md
@@ -31,23 +32,23 @@ nav:
       - Exercice: ./PYTHON/BASES+/TP/enonce.md
       - Correction: ./PYTHON/BASES+/TP/correction.md
     - type Hints: ./PYTHON/BASES+/type_hints.md  
-    - Les Exceptions: ./PYTHON/BASES+/exceptions.md
-    - les arguments des scripts: ./PYTHON/BASES+/argument.md
-    - Lancer des commandes système: ./PYTHON/BASES+/subprocess.md
-    - Manipuler les chemins: ./PYTHON/BASES+/pathlib.md
+    - Les exceptions (try...except): ./PYTHON/BASES+/exceptions.md
+    - les arguments des scripts (argparse): ./PYTHON/BASES+/argument.md
+    - Exécuter des commandes système (subprocess): ./PYTHON/BASES+/subprocess.md
+    - Manipuler les chemins (pathlib): ./PYTHON/BASES+/pathlib.md
     - Les modules et packages: ./PYTHON/BASES+/modules_packages.md
     - JSON: ./PYTHON/BASES+/manip_JSON.md
     - YAML: ./PYTHON/BASES+/manip_YAML.md
     - Les logs: ./PYTHON/BASES+/log.md
     - Appeler une API REST: ./PYTHON/BASES+/api_request.md 
- - Python - la POO :
-    - La POO: ./PYTHON/POO/2_POO_bases.md
-    - La POO avancée: ./PYTHON/POO/3_POO_avance.md
-    - Les décorateurs: ./PYTHON/POO/4_decorateur.md
-    - Les générateurs: ./PYTHON/POO/5_generateur.md
-    - Le contexte manager: ./PYTHON/POO/6_context_managers.md
-    - Les exceptions: ./PYTHON/POO/7_exceptions.md
-    - Le fonctionnel utile: ./PYTHON/POO/8_le_fonctionnel_utile.md
+# - Python - la POO :
+#     - La POO: ./PYTHON/POO/2_POO_bases.md
+#     - La POO avancée: ./PYTHON/POO/3_POO_avance.md
+#     - Les décorateurs: ./PYTHON/POO/4_decorateur.md
+#     - Les générateurs: ./PYTHON/POO/5_generateur.md
+#     - Le contexte manager: ./PYTHON/POO/6_context_managers.md
+#     - Les exceptions: ./PYTHON/POO/7_exceptions.md
+#     - Le fonctionnel utile: ./PYTHON/POO/8_le_fonctionnel_utile.md
  - About: about.md
 
 theme: 

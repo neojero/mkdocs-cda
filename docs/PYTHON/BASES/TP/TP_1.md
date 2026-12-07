@@ -4,8 +4,6 @@
 
 Cet exercice réunit toutes les notions précédentes dans un seul programme : création, `append`, `remove`, `index`, parcours avec `enumerate()` et découpage en **fonctions**.
 
-Écrivez votre version avant de lire la solution, l'intérêt de l'exercice tient à cette tentative.
-
 ### Énoncé
 
 Cet exercice vous guide pas à pas dans la création d’un programme Python qui permet de gérer une **liste de courses**. Vous allez apprendre à utiliser les opérations de base sur les listes, les boucles, les conditions et les fonctions pour créer une petite application en ligne de commande.
@@ -82,5 +80,5 @@ Tout ce qui vient de `input()` est imprévisible. Un article inconnu ou un choix
 1. Créez des fonctions pour chaque action (par exemple : `afficher_liste()`, `ajouter_article()`, `supprimer_article()`, etc.).
 2. Modifiez votre programme pour qu’il utilise ces fonctions, ce qui le rendra plus lisible et organisé.
 
-!!! success "Félicittions"
+!!! success "Félicitations"
     Cet exercice vous a permis d'explorer les différentes scructures de Python, ainsi que la structures de données : les listes.
