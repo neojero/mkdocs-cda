@@ -1,34 +1,4 @@
----
-title: Gestion des branches Git
-description: "Organiser ses branches Git : conventions de nommage, branches fusionnées ou abandonnées à repérer, nettoyage local et distant pour garder un dépôt lisible."
-url: https://www.stephane-robert.info/docs/developper/version/git/gestion-branches/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.3.5
-author: Stéphane Robert
-publish_date: 2026-03-28T00:00:00.000Z
----
-
-Aller au contenu
-
 # Gestion des branches Git
-
-* 30 min
-* Quiz · 10 questions
-
-Par [Stéphane Robert](/docs/equipe/) mis à jour le 1 octobre 2026
-
-Glossaire : activé désactivé
-
-Améliorer cette page
-
-Que voulez-vous signaler ?
-
-* [**Erreur dans la page** Une commande fausse, une explication inexacte](https://github.com/stephrobert/blog-roadmap/issues/new?template=page-error.yml\&title=%5BPage%5D+Gestion+des+branches+Git\&page-title=Gestion+des+branches+Git\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fgestion-branches%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fgestion-branches\&locale=fr)
-* [**Contenu obsolète** Une version dépassée, un comportement qui a changé](https://github.com/stephrobert/blog-roadmap/issues/new?template=outdated-content.yml\&title=%5BObsol%C3%A8te%5D+Gestion+des+branches+Git\&page-title=Gestion+des+branches+Git\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fgestion-branches%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fgestion-branches\&locale=fr)
-* [**Lien cassé** Un lien qui ne répond plus](https://github.com/stephrobert/blog-roadmap/issues/new?template=broken-link.yml\&title=%5BLien%5D+Gestion+des+branches+Git\&page-title=Gestion+des+branches+Git\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fgestion-branches%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fgestion-branches\&locale=fr)
-* [**Amélioration** Le contenu est juste, la forme peut être meilleure](https://github.com/stephrobert/blog-roadmap/issues/new?template=improvement.yml\&title=%5BAm%C3%A9lioration%5D+Gestion+des+branches+Git\&page-title=Gestion+des+branches+Git\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fgestion-branches%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fgestion-branches\&locale=fr)
-
-L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.
 
 **Les branches s'accumulent vite dans un projet actif.** Sans convention de nommage ni nettoyage régulier, le dépôt devient illisible. Ce guide donne les commandes pour inspecter vos branches, une convention de nommage éprouvée, et un workflow de nettoyage.
 

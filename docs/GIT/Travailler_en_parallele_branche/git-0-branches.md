@@ -1,33 +1,4 @@
----
-title: "Les branches Git : travailler en parallèle"
-description: "Travailler en parallèle avec les branches Git : création, merge, rebase, cherry-pick et HEAD détaché, le module qui donne à Git toute sa puissance au quotidien."
-url: https://www.stephane-robert.info/docs/developper/version/git/branches-git/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.3.5
-author: Stéphane Robert
-publish_date: 2026-03-28T00:00:00.000Z
----
-
-Aller au contenu
-
 # Les branches Git : travailler en parallèle
-
-* 5 min
-
-Par [Stéphane Robert](/docs/equipe/) mis à jour le 13 octobre 2026
-
-Glossaire : activé désactivé
-
-Améliorer cette page
-
-Que voulez-vous signaler ?
-
-* [**Erreur dans la page** Une commande fausse, une explication inexacte](https://github.com/stephrobert/blog-roadmap/issues/new?template=page-error.yml\&title=%5BPage%5D+Les+branches+Git+%3A+travailler+en+parall%C3%A8le\&page-title=Les+branches+Git+%3A+travailler+en+parall%C3%A8le\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-git%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-git\&locale=fr)
-* [**Contenu obsolète** Une version dépassée, un comportement qui a changé](https://github.com/stephrobert/blog-roadmap/issues/new?template=outdated-content.yml\&title=%5BObsol%C3%A8te%5D+Les+branches+Git+%3A+travailler+en+parall%C3%A8le\&page-title=Les+branches+Git+%3A+travailler+en+parall%C3%A8le\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-git%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-git\&locale=fr)
-* [**Lien cassé** Un lien qui ne répond plus](https://github.com/stephrobert/blog-roadmap/issues/new?template=broken-link.yml\&title=%5BLien%5D+Les+branches+Git+%3A+travailler+en+parall%C3%A8le\&page-title=Les+branches+Git+%3A+travailler+en+parall%C3%A8le\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-git%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-git\&locale=fr)
-* [**Amélioration** Le contenu est juste, la forme peut être meilleure](https://github.com/stephrobert/blog-roadmap/issues/new?template=improvement.yml\&title=%5BAm%C3%A9lioration%5D+Les+branches+Git+%3A+travailler+en+parall%C3%A8le\&page-title=Les+branches+Git+%3A+travailler+en+parall%C3%A8le\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-git%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-git\&locale=fr)
-
-L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.
 
 **Les branches sont le super-pouvoir de [Git](/docs/developper/version/git/).** Elles permettent de travailler sur plusieurs fonctionnalités en parallèle, d'isoler un correctif urgent, ou d'expérimenter sans risque, le tout sans toucher au code stable. Cette section couvre la création de branches, la fusion (merge et rebase), et les techniques avancées (cherry-pick, HEAD détaché).
 

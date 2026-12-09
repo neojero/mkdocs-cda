@@ -1,34 +1,4 @@
----
-title: "Cherry-pick : récupérer un commit précis"
-description: "Appliquer un commit précis sur une autre branche avec git cherry-pick : backports, hotfixes et gestion des conflits, avec les pièges des commits dupliqués."
-url: https://www.stephane-robert.info/docs/developper/version/git/cherry-pick/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.3.5
-author: Stéphane Robert
-publish_date: 2026-03-28T00:00:00.000Z
----
-
-Aller au contenu
-
 # Cherry-pick : récupérer un commit précis
-
-* 30 min
-* Quiz · 10 questions
-
-Par [Stéphane Robert](/docs/equipe/) mis à jour le 1 octobre 2026
-
-Glossaire : activé désactivé
-
-Améliorer cette page
-
-Que voulez-vous signaler ?
-
-* [**Erreur dans la page** Une commande fausse, une explication inexacte](https://github.com/stephrobert/blog-roadmap/issues/new?template=page-error.yml\&title=%5BPage%5D+Cherry-pick+%3A+r%C3%A9cup%C3%A9rer+un+commit+pr%C3%A9cis\&page-title=Cherry-pick+%3A+r%C3%A9cup%C3%A9rer+un+commit+pr%C3%A9cis\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fcherry-pick%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fcherry-pick\&locale=fr)
-* [**Contenu obsolète** Une version dépassée, un comportement qui a changé](https://github.com/stephrobert/blog-roadmap/issues/new?template=outdated-content.yml\&title=%5BObsol%C3%A8te%5D+Cherry-pick+%3A+r%C3%A9cup%C3%A9rer+un+commit+pr%C3%A9cis\&page-title=Cherry-pick+%3A+r%C3%A9cup%C3%A9rer+un+commit+pr%C3%A9cis\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fcherry-pick%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fcherry-pick\&locale=fr)
-* [**Lien cassé** Un lien qui ne répond plus](https://github.com/stephrobert/blog-roadmap/issues/new?template=broken-link.yml\&title=%5BLien%5D+Cherry-pick+%3A+r%C3%A9cup%C3%A9rer+un+commit+pr%C3%A9cis\&page-title=Cherry-pick+%3A+r%C3%A9cup%C3%A9rer+un+commit+pr%C3%A9cis\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fcherry-pick%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fcherry-pick\&locale=fr)
-* [**Amélioration** Le contenu est juste, la forme peut être meilleure](https://github.com/stephrobert/blog-roadmap/issues/new?template=improvement.yml\&title=%5BAm%C3%A9lioration%5D+Cherry-pick+%3A+r%C3%A9cup%C3%A9rer+un+commit+pr%C3%A9cis\&page-title=Cherry-pick+%3A+r%C3%A9cup%C3%A9rer+un+commit+pr%C3%A9cis\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fcherry-pick%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fcherry-pick\&locale=fr)
-
-L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.
 
 **`git cherry-pick` copie un commit précis sur votre branche actuelle.** Au lieu de fusionner toute une branche, vous sélectionnez uniquement les commits dont vous avez besoin. C'est l'outil de prédilection pour les backports de correctifs et les hotfixes ciblés.
 

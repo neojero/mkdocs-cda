@@ -1,34 +1,4 @@
----
-title: Merge et résolution de conflits
-description: "Fusionner des branches Git : fast-forward, merge à trois voies, lecture des marqueurs de conflit et résolution pas à pas, pour fusionner en confiance."
-url: https://www.stephane-robert.info/docs/developper/version/git/merge-et-conflits/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.3.5
-author: Stéphane Robert
-publish_date: 2026-03-28T00:00:00.000Z
----
-
-Aller au contenu
-
 # Merge et résolution de conflits
-
-* 30 min
-* Quiz · 10 questions
-
-Par [Stéphane Robert](/docs/equipe/) mis à jour le 1 octobre 2026
-
-Glossaire : activé désactivé
-
-Améliorer cette page
-
-Que voulez-vous signaler ?
-
-* [**Erreur dans la page** Une commande fausse, une explication inexacte](https://github.com/stephrobert/blog-roadmap/issues/new?template=page-error.yml\&title=%5BPage%5D+Merge+et+r%C3%A9solution+de+conflits\&page-title=Merge+et+r%C3%A9solution+de+conflits\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fmerge-et-conflits%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fmerge-et-conflits\&locale=fr)
-* [**Contenu obsolète** Une version dépassée, un comportement qui a changé](https://github.com/stephrobert/blog-roadmap/issues/new?template=outdated-content.yml\&title=%5BObsol%C3%A8te%5D+Merge+et+r%C3%A9solution+de+conflits\&page-title=Merge+et+r%C3%A9solution+de+conflits\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fmerge-et-conflits%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fmerge-et-conflits\&locale=fr)
-* [**Lien cassé** Un lien qui ne répond plus](https://github.com/stephrobert/blog-roadmap/issues/new?template=broken-link.yml\&title=%5BLien%5D+Merge+et+r%C3%A9solution+de+conflits\&page-title=Merge+et+r%C3%A9solution+de+conflits\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fmerge-et-conflits%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fmerge-et-conflits\&locale=fr)
-* [**Amélioration** Le contenu est juste, la forme peut être meilleure](https://github.com/stephrobert/blog-roadmap/issues/new?template=improvement.yml\&title=%5BAm%C3%A9lioration%5D+Merge+et+r%C3%A9solution+de+conflits\&page-title=Merge+et+r%C3%A9solution+de+conflits\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fmerge-et-conflits%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fmerge-et-conflits\&locale=fr)
-
-L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.
 
 **`git merge` intègre le travail d'une branche dans une autre.** Deux cas : soit [Git](/docs/developper/version/git/) avance simplement le pointeur ([fast-forward](/docs/developper/version/git/vocabulaire-git/#fast-forward)), soit il crée un commit de fusion (3-way merge). Ce guide explique les deux mécanismes et vous montre comment résoudre les conflits quand ils surviennent.
 

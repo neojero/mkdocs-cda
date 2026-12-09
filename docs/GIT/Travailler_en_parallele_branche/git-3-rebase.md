@@ -1,34 +1,4 @@
----
-title: "Git rebase : réécrire proprement l'historique"
-description: "Comprendre git rebase : rejouer ses commits sur une autre base, quand le préférer au merge, et pourquoi ne jamais rebaser un historique déjà partagé."
-url: https://www.stephane-robert.info/docs/developper/version/git/rebase-fondamental/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.3.5
-author: Stéphane Robert
-publish_date: 2026-03-28T00:00:00.000Z
----
-
-Aller au contenu
-
 # Git rebase : réécrire proprement l'historique
-
-* 30 min
-* Quiz · 10 questions
-
-Par [Stéphane Robert](/docs/equipe/) mis à jour le 1 octobre 2026
-
-Glossaire : activé désactivé
-
-Améliorer cette page
-
-Que voulez-vous signaler ?
-
-* [**Erreur dans la page** Une commande fausse, une explication inexacte](https://github.com/stephrobert/blog-roadmap/issues/new?template=page-error.yml\&title=%5BPage%5D+Git+rebase+%3A+r%C3%A9%C3%A9crire+proprement+l%27historique\&page-title=Git+rebase+%3A+r%C3%A9%C3%A9crire+proprement+l%27historique\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Frebase-fondamental%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Frebase-fondamental\&locale=fr)
-* [**Contenu obsolète** Une version dépassée, un comportement qui a changé](https://github.com/stephrobert/blog-roadmap/issues/new?template=outdated-content.yml\&title=%5BObsol%C3%A8te%5D+Git+rebase+%3A+r%C3%A9%C3%A9crire+proprement+l%27historique\&page-title=Git+rebase+%3A+r%C3%A9%C3%A9crire+proprement+l%27historique\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Frebase-fondamental%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Frebase-fondamental\&locale=fr)
-* [**Lien cassé** Un lien qui ne répond plus](https://github.com/stephrobert/blog-roadmap/issues/new?template=broken-link.yml\&title=%5BLien%5D+Git+rebase+%3A+r%C3%A9%C3%A9crire+proprement+l%27historique\&page-title=Git+rebase+%3A+r%C3%A9%C3%A9crire+proprement+l%27historique\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Frebase-fondamental%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Frebase-fondamental\&locale=fr)
-* [**Amélioration** Le contenu est juste, la forme peut être meilleure](https://github.com/stephrobert/blog-roadmap/issues/new?template=improvement.yml\&title=%5BAm%C3%A9lioration%5D+Git+rebase+%3A+r%C3%A9%C3%A9crire+proprement+l%27historique\&page-title=Git+rebase+%3A+r%C3%A9%C3%A9crire+proprement+l%27historique\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Frebase-fondamental%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Frebase-fondamental\&locale=fr)
-
-L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.
 
 **`git rebase` rejoue vos commits sur une nouvelle base pour obtenir un historique linéaire.** Au lieu de créer un commit de fusion comme `git merge`, le rebase réécrit l'historique comme si vous aviez commencé votre travail depuis le dernier commit de la branche cible. Ce guide couvre le rebase interactif, la **règle d'or** à ne jamais enfreindre et le `rebase --onto` pour les déplacements avancés.
 

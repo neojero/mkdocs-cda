@@ -1,34 +1,4 @@
----
-title: Branches distantes et tracking
-description: Comprendre les branches distantes Git et le suivi d'une branche amont, distinguer git fetch de git pull, et synchroniser son travail avec le dépôt distant.
-url: https://www.stephane-robert.info/docs/developper/version/git/branches-distantes/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.3.5
-author: Stéphane Robert
-publish_date: 2026-03-28T00:00:00.000Z
----
-
-Aller au contenu
-
 # Branches distantes et tracking
-
-* 40 min
-* Quiz · 10 questions
-
-Par [Stéphane Robert](/docs/equipe/) mis à jour le 1 octobre 2026
-
-Glossaire : activé désactivé
-
-Améliorer cette page
-
-Que voulez-vous signaler ?
-
-* [**Erreur dans la page** Une commande fausse, une explication inexacte](https://github.com/stephrobert/blog-roadmap/issues/new?template=page-error.yml\&title=%5BPage%5D+Branches+distantes+et+tracking\&page-title=Branches+distantes+et+tracking\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-distantes%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-distantes\&locale=fr)
-* [**Contenu obsolète** Une version dépassée, un comportement qui a changé](https://github.com/stephrobert/blog-roadmap/issues/new?template=outdated-content.yml\&title=%5BObsol%C3%A8te%5D+Branches+distantes+et+tracking\&page-title=Branches+distantes+et+tracking\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-distantes%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-distantes\&locale=fr)
-* [**Lien cassé** Un lien qui ne répond plus](https://github.com/stephrobert/blog-roadmap/issues/new?template=broken-link.yml\&title=%5BLien%5D+Branches+distantes+et+tracking\&page-title=Branches+distantes+et+tracking\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-distantes%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-distantes\&locale=fr)
-* [**Amélioration** Le contenu est juste, la forme peut être meilleure](https://github.com/stephrobert/blog-roadmap/issues/new?template=improvement.yml\&title=%5BAm%C3%A9lioration%5D+Branches+distantes+et+tracking\&page-title=Branches+distantes+et+tracking\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-distantes%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-distantes\&locale=fr)
-
-L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.
 
 **`origin/main` n'est pas une branche distante : c'est un marqueur local mis à jour par `git fetch`.** Cette confusion est la source de nombreuses erreurs, branches qui « ne se mettent pas à jour », pushs rejetés, upstreams manquants. Ce guide vous explique la mécanique des **branches distantes**, vous montre comment les synchroniser, lire leur état et configurer vos upstreams correctement.
 

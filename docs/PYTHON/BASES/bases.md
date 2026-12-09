@@ -71,17 +71,39 @@ print(x, nom)
 
 Avant de commencer à programmer en Python, vous devez installer Python sur votre système. L'installation de Python dépend du système d'exploitation que vous utilisez. Voici comment installer Python sur Linux, Windows et macOS.
 
-### Installation de Python sur Windows
+=== "Sur Windows"
+    Sur Windows, il vous est possible d'utiliser [Winget](https://learn.microsoft.com/fr-fr/windows/package-manager/winget/) depuis un Powershell afin d'installer l'interpréteur Python.
 
-Sur Windows, il vous est possible d'utiliser [Winget](https://learn.microsoft.com/fr-fr/windows/package-manager/winget/) depuis un Powershell afin d'installer l'interpréteur Python.
+    ```sh linenums="1"
+    winget install python
+    ```
 
-```com linenums="1"
-winget install python
-```
+    !!! note "Note"
+        Cette commande téléchargera et installera Python sur votre système.
+        Vous pouvez également télécharger l'installateur depuis le site de [Python](https://www.python.org/downloads/windows/).
 
-!!! note "Note"
-    Cette commande téléchargera et installera Python sur votre système.
-    Vous pouvez également télécharger l'installateur depuis le site de [Python](https://www.python.org/downloads/windows/).
+=== "Sur Debian/Ubuntu"
+
+    ```sh linenums="1"
+    sudo apt update
+    sudo apt install python3
+    ```
+
+=== "Sur MacOs"
+    Téléchargez l'installeur officiel (fichier .pkg) depuis la page python.org/downloads/macos (par exemple python-3.15.2-macos11.pkg).
+
+    !!! warning "Attention"
+        Avant de l'ouvrir, vérifiez sa signature dans le terminal, en remplaçant le nom par celui de votre fichier :
+
+    ```sh linenums="1"
+    pkgutil --check-signature python-installeur.pkg
+    ```
+
+    !!! note "Note"
+        La réponse doit citer la Python Software Foundation comme signataire. Si ce n'est pas le cas, ne l'ouvrez pas et retéléchargez-le.
+
+    !!! note "Note"
+        Si Homebrew (un gestionnaire de paquets pour macOS) est déjà installé sur votre machine, brew install python convient aussi : cette formule par défaut (Python 3.15 en octobre 2026) installe la commande python3. Évitez pour débuter les formules versionnées comme python@3.14, qui n'installent que python3.14.
 
 ### Vérification de l'installation
 

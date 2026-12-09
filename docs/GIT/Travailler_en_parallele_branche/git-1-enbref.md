@@ -1,34 +1,4 @@
----
-title: Les branches Git en bref
-description: "Ce qu'est une branche Git et pourquoi elle coûte si peu : la créer, basculer dessus, la supprimer, et comprendre le pointeur HEAD qui suit votre travail."
-url: https://www.stephane-robert.info/docs/developper/version/git/branches-en-bref/
-site: Stéphane ROBERT - DevSecOps
-generator: Astro v7.3.5
-author: Stéphane Robert
-publish_date: 2026-03-28T00:00:00.000Z
----
-
-Aller au contenu
-
 # Les branches Git en bref
-
-* 30 min
-* Quiz · 10 questions
-
-Par [Stéphane Robert](/docs/equipe/) mis à jour le 1 octobre 2026
-
-Glossaire : activé désactivé
-
-Améliorer cette page
-
-Que voulez-vous signaler ?
-
-* [**Erreur dans la page** Une commande fausse, une explication inexacte](https://github.com/stephrobert/blog-roadmap/issues/new?template=page-error.yml\&title=%5BPage%5D+Les+branches+Git+en+bref\&page-title=Les+branches+Git+en+bref\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-en-bref%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-en-bref\&locale=fr)
-* [**Contenu obsolète** Une version dépassée, un comportement qui a changé](https://github.com/stephrobert/blog-roadmap/issues/new?template=outdated-content.yml\&title=%5BObsol%C3%A8te%5D+Les+branches+Git+en+bref\&page-title=Les+branches+Git+en+bref\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-en-bref%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-en-bref\&locale=fr)
-* [**Lien cassé** Un lien qui ne répond plus](https://github.com/stephrobert/blog-roadmap/issues/new?template=broken-link.yml\&title=%5BLien%5D+Les+branches+Git+en+bref\&page-title=Les+branches+Git+en+bref\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-en-bref%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-en-bref\&locale=fr)
-* [**Amélioration** Le contenu est juste, la forme peut être meilleure](https://github.com/stephrobert/blog-roadmap/issues/new?template=improvement.yml\&title=%5BAm%C3%A9lioration%5D+Les+branches+Git+en+bref\&page-title=Les+branches+Git+en+bref\&page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-en-bref%2F\&page-id=docs%2Fdevelopper%2Fversion%2Fgit%2Fbranches-en-bref\&locale=fr)
-
-L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.
 
 **Une branche [Git](/docs/developper/version/git/) est un simple pointeur mobile vers un commit.** Créer une branche ne copie rien : Git crée juste un fichier de 41 octets en SHA-1, le format par défaut aujourd'hui, contenant le hash du commit. C'est cette légèreté qui rend le branchement Git quasi instantané et encourage à créer des branches pour chaque fonctionnalité, correction ou expérimentation. Ce guide vous apprend à créer, basculer, fusionner et supprimer tes branches, avec les commandes essentielles et les pièges classiques à éviter.
 

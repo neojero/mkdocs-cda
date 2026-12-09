@@ -260,6 +260,7 @@ total, utilise, libre = shutil.disk_usage(racine)
 ---
 
 ## E1.4 : Parcourir des serveurs ★
+
 **Thème** : boucles (`for`, `while`, `range`)
 
 **À faire** : écrivez `exercices/e1_4_boucles.py`.

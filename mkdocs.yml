@@ -4,6 +4,33 @@ site_url: https://mydomain.org/mysite
 nav:
  - Home: index.html
  - Algo et programmation: ./Principes/principes_algorithmie_programmation.md
+ - Git:
+    - Introduction: ./GIT/git-0-base.md
+    - Fondement du versionning:
+#      - Comprendre Git: ./GIT/Les_fondements_du_versioning/git-1-comprendre.md
+#      - Pourquoi la gestion de version est vitale: ./GIT/Les_fondements_du_versioning/git-2-pourquoi.md
+#      - Historique du contrôle de version: ./GIT/Les_fondements_du_versioning/git-3-Historique.md
+      - Le modèle Git: ./GIT/Les_fondements_du_versioning/git-4-modele.md
+      - Installer et configurer Git: ./GIT/Les_fondements_du_versioning/git-5-Installer.md
+      - Obtenir de l'aide dans Git: ./GIT/Les_fondements_du_versioning/git-6-aide.md
+#      - Vocabulaire Git: ./GIT/Les_fondements_du_versioning/git-7-Vocabulaire.md
+    - Cycle de travail quotidien:
+      - Créer un dépôt Git: ./GIT/Le_cycle_de_travail_quotidien/git-1-Créer.md
+      - Enregistrer des modifications: ./GIT/Le_cycle_de_travail_quotidien/git-2-Enregistrer.md
+      - Le fichier .gitignore: ./GIT/Le_cycle_de_travail_quotidien/git-3-gitignore.md
+      - Consulter l'historique: ./GIT/Le_cycle_de_travail_quotidien/git-4-Consulter.md
+      - Annuler des modifications: ./GIT/Le_cycle_de_travail_quotidien/git-5-Annuler.md
+      - Tags Git: ./GIT/Le_cycle_de_travail_quotidien/git-6-Tags.md
+      - Alias Git: ./GIT/Le_cycle_de_travail_quotidien/git-7-AliasGit.md
+#    - Le système des branches:
+#      - travailler en parallèle: ./GIT/Travailler_en_parallele_branche/git-0-branches.md
+#      - Les branches Git en bref: ./GIT/Travailler_en_parallele_branche/git-1-enbref.md
+#      - Merge et résolution de conflits: ./GIT/Travailler_en_parallele_branche/git-2-Merge_et_conflits.md
+#      - Git rebase - réécrire proprement l'historique: ./GIT/Travailler_en_parallele_branche/git-3-rebase.md
+#      - Gestion des branches Git: ./GIT/Travailler_en_parallele_branche/git-4-Gestion.md
+#      - Branches distantes et tracking: ./GIT/Travailler_en_parallele_branche/git-5-Branches_distantes_et_tracking.md
+#      - Cherry-pick - récupérer un commit précis: ./GIT/Travailler_en_parallele_branche/git-6-Cherry-pick.md
+#      - HEAD détaché - naviguer sans branche: ./GIT/Travailler_en_parallele_branche/git-7-HEAD_detache.md
  - Python: 
     - Les bases: ./PYTHON/BASES/bases.md
     - Environnement virtuel: ./PYTHON/BASES/env_virtuel.md
@@ -39,7 +66,9 @@ nav:
     - JSON: ./PYTHON/BASES+/manip_JSON.md
     - YAML: ./PYTHON/BASES+/manip_YAML.md
     - Les logs: ./PYTHON/BASES+/log.md
-    - Appeler une API REST: ./PYTHON/BASES+/api_request.md 
+    - Les API REST: 
+      - Description: ./PYTHON/BASES+/api.md
+      - Appeler une API: ./PYTHON/BASES+/api_request.md 
 # - Python - la POO :
 #     - Les dataclasses: ./PYTHON/BASES/dataclasses.md
 #     - La POO: ./PYTHON/POO/2_POO_bases.md
