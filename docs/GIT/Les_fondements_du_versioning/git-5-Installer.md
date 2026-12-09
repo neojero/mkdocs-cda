@@ -20,20 +20,50 @@
 - macOS
 - Windows
 
-Sur Debian et Ubuntu, `apt` installe la version que livre votre distribution (Git 2.47.3 sur Debian 13) :
+=== "Linux (Debian/Ubuntu)"
+    Sur Debian et Ubuntu, `apt` installe la version que livre votre distribution (Git 2.47.3 sur Debian 13) :
 
-```sh
-sudo apt update
-sudo apt install git
-```
+    ```sh
+    sudo apt update
+    sudo apt install git
+    ```
 
-Sur Ubuntu uniquement, le PPA `git-core/ppa` fournit la dernière version stable de Git :
+    Sur Ubuntu uniquement, le PPA `git-core/ppa` fournit la dernière version stable de Git :
 
-```sh
-sudo add-apt-repository ppa:git-core/ppa
-sudo apt update
-sudo apt install git
-```
+    ```sh
+    sudo add-apt-repository ppa:git-core/ppa
+    sudo apt update
+    sudo apt install git
+    ```
+
+=== "Sur MacOs"
+    Sur macOS, Git est souvent préinstallé avec les Xcode Command Line Tools. Vérifiez d'abord s'il est déjà présent :
+    ```sh
+    brew install git
+    ```
+
+    S'il n'est pas installé, macOS vous proposera de l'installer. Vous pouvez aussi l'installer via Homebrew pour avoir la dernière version :
+    
+    ```sh
+    brew install git
+    ```
+
+=== "Sur Windows"
+    Téléchargez l'installeur depuis le site officiel : git-scm.com/download/win.
+
+    Lancez l'installeur et conservez les options par défaut. L'installation inclut Git Bash, un terminal qui vous permet d'utiliser les mêmes commandes que sur Linux.
+
+    Vous pouvez aussi installer Git via winget (Windows Package Manager) :
+    
+    ```sh
+    winget install --id Git.Git -e --source winget
+    ```
+
+    Quelle que soit votre plateforme, vérifiez que Git est correctement installé :
+
+    ```sh
+    git --version
+    ```
 
 ### Vérifier l'installation
 
