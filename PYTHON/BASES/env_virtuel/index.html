@@ -1,0 +1,3502 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/PYTHON/BASES/env_virtuel/">
+      
+      
+        <link rel="prev" href="../bases/">
+      
+      
+        <link rel="next" href="../structures/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Environnement virtuel - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#environnements-virtuels-python-isoler-vos-projets" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Environnement virtuel
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Principes/principes_algorithmie_programmation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algo et programmation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Git
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/git-0-base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fondement du versionning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fondement du versionning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Les_fondements_du_versioning/git-4-modele/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le modèle Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Les_fondements_du_versioning/git-5-Installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installer et configurer Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Les_fondements_du_versioning/git-6-aide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Obtenir de l'aide dans Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle de travail quotidien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cycle de travail quotidien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-1-Cr%C3%A9er/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Créer un dépôt Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-2-Enregistrer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enregistrer des modifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-3-gitignore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fichier .gitignore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-4-Consulter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulter l'historique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-5-Annuler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annuler des modifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-6-Tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tags Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-7-AliasGit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alias Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-utiliser-un-environnement-virtuel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi utiliser un environnement virtuel ?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pourquoi utiliser un environnement virtuel ?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-probleme-des-conflits-de-dependances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le problème des conflits de dépendances
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-solution-lisolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La solution : l'isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creer-un-environnement-virtuel-avec-venv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un environnement virtuel avec venv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Créer un environnement virtuel avec venv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-verifier-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Vérifier Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-creer-lenvironnement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Créer l'environnement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-verifier-la-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Vérifier la création
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activer-lenvironnement-virtuel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activer l'environnement virtuel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Activer l&#39;environnement virtuel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#commandes-dactivation-par-systeme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commandes d'activation par système
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desactiver-lenvironnement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Désactiver l'environnement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installer-des-packages-avec-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer des packages avec pip
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installer des packages avec pip">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installer-un-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer un package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installer-une-version-specifique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer une version spécifique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lister-les-packages-installes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lister les packages installés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mettre-a-jour-un-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettre à jour un package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desinstaller-un-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Désinstaller un package
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gerer-les-dependances-avec-requirementstxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gérer les dépendances avec requirements.txt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gérer les dépendances avec requirements.txt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exporter-les-dependances-actuelles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exporter les dépendances actuelles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installer-depuis-requirementstxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer depuis requirements.txt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bonnes-pratiques-pour-requirementstxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonnes pratiques pour requirements.txt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supprimer-un-environnement-virtuel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer un environnement virtuel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structure-dun-projet-python-typique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure d'un projet Python typique
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternatives-a-venv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives à venv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alternatives à venv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparatif-des-outils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparatif des outils
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virtualenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        virtualenv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pipenv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uv-recommande-pour-les-nouveaux-projets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uv (recommandé pour les nouveaux projets)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipx-installer-des-outils-cli-globaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pipx : installer des outils CLI globaux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depannage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dépannage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dépannage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lenvironnement-ne-sactive-pas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'environnement ne s'active pas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pip-installe-globalement-malgre-lactivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pip installe globalement malgré l'activation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conflit-de-versions-lors-de-linstallation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conflit de versions lors de l'installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lenvironnement-est-corrompu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'environnement est corrompu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions (try...except)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts (argparse)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exécuter des commandes système (subprocess)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins (pathlib)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_11" id="__nav_5_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les API REST
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les API REST
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-utiliser-un-environnement-virtuel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi utiliser un environnement virtuel ?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pourquoi utiliser un environnement virtuel ?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-probleme-des-conflits-de-dependances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le problème des conflits de dépendances
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-solution-lisolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La solution : l'isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creer-un-environnement-virtuel-avec-venv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Créer un environnement virtuel avec venv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Créer un environnement virtuel avec venv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-verifier-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Vérifier Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-creer-lenvironnement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Créer l'environnement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-verifier-la-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Vérifier la création
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activer-lenvironnement-virtuel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activer l'environnement virtuel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Activer l&#39;environnement virtuel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#commandes-dactivation-par-systeme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commandes d'activation par système
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desactiver-lenvironnement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Désactiver l'environnement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installer-des-packages-avec-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer des packages avec pip
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installer des packages avec pip">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installer-un-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer un package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installer-une-version-specifique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer une version spécifique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lister-les-packages-installes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lister les packages installés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mettre-a-jour-un-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettre à jour un package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desinstaller-un-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Désinstaller un package
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gerer-les-dependances-avec-requirementstxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gérer les dépendances avec requirements.txt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gérer les dépendances avec requirements.txt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exporter-les-dependances-actuelles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exporter les dépendances actuelles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installer-depuis-requirementstxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer depuis requirements.txt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bonnes-pratiques-pour-requirementstxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonnes pratiques pour requirements.txt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supprimer-un-environnement-virtuel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supprimer un environnement virtuel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structure-dun-projet-python-typique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure d'un projet Python typique
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alternatives-a-venv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives à venv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alternatives à venv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparatif-des-outils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparatif des outils
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virtualenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        virtualenv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pipenv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uv-recommande-pour-les-nouveaux-projets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uv (recommandé pour les nouveaux projets)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipx-installer-des-outils-cli-globaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pipx : installer des outils CLI globaux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depannage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dépannage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dépannage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lenvironnement-ne-sactive-pas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'environnement ne s'active pas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pip-installe-globalement-malgre-lactivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pip installe globalement malgré l'activation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conflit-de-versions-lors-de-linstallation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conflit de versions lors de l'installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lenvironnement-est-corrompu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'environnement est corrompu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="environnements-virtuels-python-isoler-vos-projets">Environnements virtuels Python : isoler vos projets</h1>
+<hr />
+<p>Vous travaillez sur deux projets Python : l'un utilise <strong>Django 3.2</strong>, l'autre <strong>Django 4.2</strong>. Sans isolation, installer la nouvelle version écraserait l'ancienne et casserait votre premier projet. Les <strong>environnements virtuels</strong> résolvent ce problème en créant un espace isolé pour chaque projet, avec ses propres versions de packages.</p>
+<p>Un <strong>environnement virtuel</strong> est un dossier contenant une copie de Python et un espace dédié pour les packages. Quand vous l'activez, toutes les commandes <code>pip install</code> n'affectent que cet environnement, votre système reste intact, vos autres projets aussi.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<div class="admonition question">
+<p class="admonition-title">Comment ?</p>
+<ul>
+<li><strong>Comprendre le problème</strong> des conflits de dépendances et pourquoi l'isolation est nécessaire</li>
+<li><strong>Créer un environnement virtuel</strong> avec <code>venv</code> en une commande</li>
+<li><strong>Activer et désactiver</strong> l'environnement selon votre système d'exploitation</li>
+<li><strong>Installer des packages</strong> de manière isolée avec <code>pip</code></li>
+<li><strong>Gérer les dépendances</strong> avec <code>requirements.txt</code> pour des environnements reproductibles</li>
+<li><strong>Choisir la bonne alternative</strong> entre venv, virtualenv, pipenv et uv</li>
+</ul>
+</div>
+<h2 id="pourquoi-utiliser-un-environnement-virtuel">Pourquoi utiliser un environnement virtuel ?</h2>
+<h3 id="le-probleme-des-conflits-de-dependances">Le problème des conflits de dépendances</h3>
+<p>Sans environnement virtuel, tous vos projets Python partagent les mêmes packages installés globalement. Voici ce qui peut mal tourner :</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Problème</th>
+<th>Conséquence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Projet A utilise <code>requests==2.25</code></td>
+<td>Projet B a besoin de <code>requests==2.31</code></td>
+<td>L'un des deux projets casse</td>
+</tr>
+<tr>
+<td>Vous testez une nouvelle version de Flask</td>
+<td>L'ancien projet n'est plus compatible</td>
+<td>Régression en production</td>
+</tr>
+<tr>
+<td>Vous collaborez avec un collègue</td>
+<td>Ses versions diffèrent des vôtres</td>
+<td>"Ça marche sur ma machine"</td>
+</tr>
+<tr>
+<td>Vous déployez en production</td>
+<td>Le serveur a d'autres versions</td>
+<td>Erreurs imprévisibles</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Schéma : sans environnement virtuel, tous les projets partagent les mêmes packages et créent des conflits" src="../../../asset/venv-probleme.Bsq82GQW.svg" /></p>
+<h3 id="la-solution-lisolation">La solution : l'isolation</h3>
+<p>Avec un environnement virtuel, chaque projet a son propre espace :</p>
+<p><img alt="Schéma : avec environnement virtuel, chaque projet a ses propres packages isolés" src="../../../asset/venv-solution.Bo8JZNTu.svg" /></p>
+<p><strong>Avantages concrets :</strong></p>
+<ul>
+<li><strong>Pas de conflits</strong>, chaque projet a ses propres versions de packages</li>
+<li><strong>Reproductibilité</strong>, exportez <code>requirements.txt</code> et recréez l'environnement identique ailleurs</li>
+<li><strong>Sécurité</strong>, tester une nouvelle version ne risque pas de casser d'autres projets</li>
+<li><strong>Propreté</strong>, supprimez un projet = supprimez son environnement, rien ne traîne</li>
+</ul>
+<h2 id="creer-un-environnement-virtuel-avec-venv">Créer un environnement virtuel avec venv</h2>
+<p>Le module <strong>venv</strong> est intégré à Python depuis la version 3.3. Pas besoin d'installer quoi que ce soit.</p>
+<h3 id="etape-1-verifier-python">Étape 1 : Vérifier Python</h3>
+<p>Avant de commencer, vérifiez que Python 3.3+ est installé :</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3<span class="w"> </span>--version
+</span></code></pre></div>
+<p><strong>Sortie attendue :</strong> <code>Python 3.11.6</code> (ou version supérieure)</p>
+<h3 id="etape-2-creer-lenvironnement">Étape 2 : Créer l'environnement</h3>
+<p>Dans le dossier de votre projet, exécutez :</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+</span></code></pre></div>
+<p>Cette commande crée un dossier <code>.venv</code> contenant :</p>
+<table>
+<thead>
+<tr>
+<th>Dossier/Fichier</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bin/</code> (<a href="/docs/admin-serveurs/linux/">Linux</a>/macOS) ou <code>Scripts/</code> (Windows)</td>
+<td>Exécutables Python et scripts d'activation</td>
+</tr>
+<tr>
+<td><code>lib/</code></td>
+<td>Packages installés dans cet environnement</td>
+</tr>
+<tr>
+<td><code>include/</code></td>
+<td>Fichiers d'en-tête pour les extensions C</td>
+</tr>
+<tr>
+<td><code>pyvenv.cfg</code></td>
+<td>Configuration de l'environnement</td>
+</tr>
+</tbody>
+</table>
+<h3 id="etape-3-verifier-la-creation">Étape 3 : Vérifier la création</h3>
+<p>Listez le contenu du dossier créé :</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ls<span class="w"> </span>-la<span class="w"> </span>.venv/
+</span></code></pre></div>
+<p>Vous devez voir les dossiers <code>bin/</code>, <code>lib/</code>, <code>include/</code> et le fichier <code>pyvenv.cfg</code>.</p>
+<h2 id="activer-lenvironnement-virtuel">Activer l'environnement virtuel</h2>
+<p>Créer l'environnement ne l'active pas automatiquement. L'<strong>activation</strong> modifie votre terminal pour utiliser le Python de l'environnement au lieu du Python global.</p>
+<h3 id="commandes-dactivation-par-systeme">Commandes d'activation par système</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / macOS</label><label for="__tabbed_1_2">Windows (PowerShell)</label><label for="__tabbed_1_3">Windows (cmd)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</span></code></pre></div>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>.<span class="w"> </span>.venv/bin/activate
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>.venv<span class="se">\S</span>cripts<span class="se">\A</span>ctivate.ps1
+</span></code></pre></div>
+<p>Si vous avez une erreur de politique d'exécution :</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Set-ExecutionPolicy<span class="w"> </span>-ExecutionPolicy<span class="w"> </span>RemoteSigned<span class="w"> </span>-Scope<span class="w"> </span>CurrentUser
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>.venv<span class="se">\S</span>cripts<span class="se">\a</span>ctivate.bat
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Après activation, votre prompt change pour afficher le nom de l'environnement :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Avant activation</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>user@machine:~/mon-projet$
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># Après activation</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="o">(</span>.venv<span class="o">)</span><span class="w"> </span>user@machine:~/mon-projet$
+</span></code></pre></div>
+<p><strong>Vérification supplémentaire :</strong> la commande <code>which python</code> (Linux/macOS) ou <code>where python</code> (Windows) doit pointer vers <code>.venv/bin/python</code> :</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">#/home/user/mon-projet/.venv/bin/python</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>which<span class="w"> </span>python
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Attention</p>
+<p>L'activation est locale au terminal
+L'activation ne concerne que le terminal actuel. Si vous ouvrez un nouveau terminal, vous devez réactiver l'environnement. Chaque session est indépendante.</p>
+</div>
+<h3 id="desactiver-lenvironnement">Désactiver l'environnement</h3>
+<p>Quand vous avez terminé de travailler sur le projet :</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>deactivate
+</span></code></pre></div>
+<p>Le prompt redevient normal et les commandes <code>python</code> et <code>pip</code> utilisent à nouveau l'installation globale.</p>
+<h2 id="installer-des-packages-avec-pip">Installer des packages avec pip</h2>
+<p>Une fois l'environnement activé, <strong>pip</strong> installe les packages uniquement dans cet environnement.</p>
+<h3 id="installer-un-package">Installer un package</h3>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>pip<span class="w"> </span>install<span class="w"> </span>requests
+</span></code></pre></div>
+<p>Cette commande :</p>
+<ol>
+<li>Télécharge le package <code>requests</code> depuis PyPI</li>
+<li>L'installe dans <code>.venv/lib/python3.x/site-packages/</code></li>
+<li>Installe automatiquement ses dépendances (<code>urllib3</code>, <code>certifi</code>, etc.)</li>
+</ol>
+<h3 id="installer-une-version-specifique">Installer une version spécifique</h3>
+<p>Pour garantir la compatibilité, spécifiez une version exacte :</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">requests</span><span class="o">==</span><span class="m">2</span>.31.0
+</span></code></pre></div>
+<p><strong>Syntaxes de version disponibles :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Syntaxe</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requests==2.31.0</code></td>
+<td>Version exacte</td>
+</tr>
+<tr>
+<td><code>requests&gt;=2.28.0</code></td>
+<td>Version minimale</td>
+</tr>
+<tr>
+<td><code>requests&gt;=2.28,&lt;3.0</code></td>
+<td>Plage de versions</td>
+</tr>
+<tr>
+<td><code>requests~=2.31.0</code></td>
+<td>Compatible avec 2.31.x</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lister-les-packages-installes">Lister les packages installés</h3>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pip<span class="w"> </span>list
+</span></code></pre></div>
+<div class="language-sh highlight"><span class="filename">Sortie exemple</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Package<span class="w">            </span>Version
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>------------------<span class="w"> </span>---------
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>certifi<span class="w">            </span><span class="m">2023</span>.11.17
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>charset-normalizer<span class="w"> </span><span class="m">3</span>.3.2
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>idna<span class="w">               </span><span class="m">3</span>.6
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>pip<span class="w">                </span><span class="m">23</span>.3.1
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>requests<span class="w">           </span><span class="m">2</span>.31.0
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>urllib3<span class="w">            </span><span class="m">2</span>.1.0
+</span></code></pre></div>
+<h3 id="mettre-a-jour-un-package">Mettre à jour un package</h3>
+<p>La mise à jour d'un package installe la <strong>dernière version disponible sur PyPI</strong> compatible avec votre version de Python, sans demander de confirmation. Elle touche aussi les <strong>dépendances transitives</strong> si la nouvelle version en exige d'autres. Sur un projet dont le <code>requirements.txt</code> est versionné, régénérez ce fichier juste après, sinon votre environnement local et celui de vos collègues divergent silencieusement.</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>requests
+</span></code></pre></div>
+<h3 id="desinstaller-un-package">Désinstaller un package</h3>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>pip<span class="w"> </span>uninstall<span class="w"> </span>requests
+</span></code></pre></div>
+<p>Confirmez avec <code>y</code> quand demandé.</p>
+<h2 id="gerer-les-dependances-avec-requirementstxt">Gérer les dépendances avec requirements.txt</h2>
+<p>Le fichier <code>requirements.txt</code> liste toutes les dépendances de votre projet. Il permet de <strong>recréer un environnement identique</strong> sur une autre machine.</p>
+<h3 id="exporter-les-dependances-actuelles">Exporter les dépendances actuelles</h3>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt
+</span></code></pre></div>
+<div class="language-sh highlight"><span class="filename">Contenu généré</span><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nv">certifi</span><span class="o">==</span><span class="m">2023</span>.11.17
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>charset-normalizer<span class="o">==</span><span class="m">3</span>.3.2
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="nv">idna</span><span class="o">==</span><span class="m">3</span>.6
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="nv">requests</span><span class="o">==</span><span class="m">2</span>.31.0
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="nv">urllib3</span><span class="o">==</span><span class="m">2</span>.1.0
+</span></code></pre></div>
+<h3 id="installer-depuis-requirementstxt">Installer depuis requirements.txt</h3>
+<p>Sur une nouvelle machine ou après avoir cloné un projet :</p>
+<ol>
+<li><strong>Créer un environnement virtuel</strong></li>
+</ol>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+</span></code></pre></div>
+<ol>
+<li><strong>Activer l'environnement</strong></li>
+</ol>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</span></code></pre></div>
+<ol>
+<li><strong>Installer les dépendances</strong></li>
+</ol>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</span></code></pre></div>
+<p>Toutes les dépendances sont installées avec les versions exactes spécifiées.</p>
+<h3 id="bonnes-pratiques-pour-requirementstxt">Bonnes pratiques pour requirements.txt</h3>
+<p><strong>1. Séparez les dépendances directes des indirectes</strong></p>
+<p>Créez deux fichiers :</p>
+<ul>
+<li><code>requirements.in</code>, packages que vous utilisez directement</li>
+<li><code>requirements.txt</code>, généré par <code>pip freeze</code>, inclut les dépendances transitives</li>
+</ul>
+<p><strong>2. Versionnez requirements.txt dans Git</strong></p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>git<span class="w"> </span>add<span class="w"> </span>requirements.txt
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Ajout des dépendances du projet"</span>
+</span></code></pre></div>
+<p><strong>3. Gardez les versions à jour</strong></p>
+<p>Périodiquement, vérifiez les mises à jour de sécurité :</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>pip<span class="w"> </span>list<span class="w"> </span>--outdated
+</span></code></pre></div>
+<h2 id="supprimer-un-environnement-virtuel">Supprimer un environnement virtuel</h2>
+<p>Un environnement virtuel est un simple dossier. Pour le supprimer :</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Linux / macOS</label><label for="__tabbed_2_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>.venv
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>rmdir<span class="w"> </span>/s<span class="w"> </span>/q<span class="w"> </span>.venv
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Avant de supprimer</p>
+<p>Exportez vos dépendances si vous ne l'avez pas fait : <code>pip freeze &gt; requirements.txt</code></p>
+<p>Vous pourrez recréer l'environnement plus tard.</p>
+</div>
+<h2 id="structure-dun-projet-python-typique">Structure d'un projet Python typique</h2>
+<p>Voici comment organiser un projet Python avec environnement virtuel :</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>mon-projet/
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>├──<span class="w"> </span>.venv/<span class="w">                  </span><span class="c1"># Environnement virtuel (exclu de Git)</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>├──<span class="w"> </span>.gitignore<span class="w">              </span><span class="c1"># Inclut .venv/</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>├──<span class="w"> </span>requirements.txt<span class="w">        </span><span class="c1"># Dépendances</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>├──<span class="w"> </span>src/<span class="w">                    </span><span class="c1"># Code source</span>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>│<span class="w">   </span>├──<span class="w"> </span>__init__.py
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a>│<span class="w">   </span>└──<span class="w"> </span>main.py
+</span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a>├──<span class="w"> </span>tests/<span class="w">                  </span><span class="c1"># Tests</span>
+</span><span id="__span-26-9"><a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a>│<span class="w">   </span>└──<span class="w"> </span>test_main.py
+</span><span id="__span-26-10"><a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a>└──<span class="w"> </span>README.md
+</span></code></pre></div>
+<p><strong>Contenu minimal de <code>.gitignore</code> :</strong></p>
+<div class="language-sh highlight"><span class="filename">depuis un ide</span><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># Environnement virtuel</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>.venv/
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>venv/
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>env/
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="c1"># Cache Python</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>__pycache__/
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>*.pyc
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>*.pyo
+</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a>
+</span><span id="__span-27-11"><a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="c1"># pip</span>
+</span><span id="__span-27-12"><a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a>pip-log.txt
+</span></code></pre></div>
+<h2 id="alternatives-a-venv">Alternatives à venv</h2>
+<p><strong>venv</strong> convient à la majorité des projets, mais d'autres outils offrent des fonctionnalités supplémentaires.</p>
+<h3 id="comparatif-des-outils">Comparatif des outils</h3>
+<p>Lisez ce tableau par la colonne <strong>Cas d'usage</strong> plutôt que par les points forts : ces outils ne se remplacent pas les uns les autres, ils répondent à des contraintes différentes. La ligne <strong><a href="/docs/mlops/conda/">conda</a></strong> est à part, c'est le seul de la liste qui installe aussi des <strong>bibliothèques système</strong> non Python (BLAS, CUDA, GDAL), ce que <code>pip</code> ne sait pas faire. Les quatre autres se limitent aux paquets Python et diffèrent surtout par la <strong>vitesse d'installation</strong> et par le format de verrouillage des versions.</p>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Points forts</th>
+<th>Cas d'usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>venv</strong></td>
+<td>Intégré à Python, simple</td>
+<td>Projets standards</td>
+</tr>
+<tr>
+<td><strong>virtualenv</strong></td>
+<td>Création plus rapide, options avancées</td>
+<td>CI/CD, projets multi-interpréteurs</td>
+</tr>
+<tr>
+<td><strong>pipenv</strong></td>
+<td>Pipfile.lock, gestion intégrée</td>
+<td>Équipes, reproductibilité</td>
+</tr>
+<tr>
+<td><strong>uv</strong></td>
+<td>Ultra-rapide (<a href="/docs/developper/programmation/rust/">Rust</a>), compatible pip</td>
+<td>Projets modernes, CI/CD</td>
+</tr>
+<tr>
+<td><strong>conda</strong></td>
+<td>Packages non-Python, data science</td>
+<td>ML, calcul scientifique</td>
+</tr>
+</tbody>
+</table>
+<h3 id="virtualenv">virtualenv</h3>
+<p>Plus ancien que <code>venv</code>, dont il est l'ancêtre direct, <code>virtualenv</code> crée les environnements plus vite parce qu'il embarque une copie de <code>pip</code> au lieu de la reconstruire à chaque fois. Attention à une idée reçue tenace : <strong>virtualenv ne crée plus d'environnements Python 2</strong> depuis la version 20.22.0 d'avril 2023, et depuis la 21.5.0 de juin 2026 il exige un interpréteur <strong>Python 3.9 ou supérieur</strong>, aussi bien pour tourner que pour la cible. Si vous devez encore servir du Python 2, il vous faut une <strong>ancienne version figée</strong> de virtualenv.</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>pip<span class="w"> </span>install<span class="w"> </span>virtualenv
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>virtualenv<span class="w"> </span>.venv
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</span></code></pre></div>
+<h3 id="pipenv">pipenv</h3>
+<p>Combine environnement virtuel et gestion des dépendances dans un seul outil. Utilise <code>Pipfile</code> au lieu de <code>requirements.txt</code>.</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pipenv
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>pipenv<span class="w"> </span>install<span class="w"> </span>requests<span class="w">    </span><span class="c1"># Crée l'env et installe le package</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>pipenv<span class="w"> </span>shell<span class="w">               </span><span class="c1"># Active l'environnement</span>
+</span></code></pre></div>
+<p><strong>Fichiers générés :</strong></p>
+<ul>
+<li><code>Pipfile</code>, dépendances lisibles</li>
+<li><code>Pipfile.lock</code>, versions exactes verrouillées</li>
+</ul>
+<h3 id="uv-recommande-pour-les-nouveaux-projets">uv (recommandé pour les nouveaux projets)</h3>
+<p>Outil moderne écrit en Rust, annoncé par son éditeur Astral comme <strong>10 à 100 fois plus rapide</strong> que pip pour l'installation de packages. L'installation ci-dessous récupère l'archive binaire publiée sur GitHub <strong>et</strong> le fichier d'empreinte associé, puis refuse de continuer si les deux ne concordent pas. La commande <code>sha256sum --check</code> doit répondre <code>OK</code> ; toute autre réponse signifie que l'archive a été altérée ou tronquée, n'extrayez rien dans ce cas.</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="c1"># Installation de uv par archive vérifiée (version testée : 0.11.31)</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="nv">UV_VERSION</span><span class="o">=</span><span class="m">0</span>.11.31
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="nv">BASE</span><span class="o">=</span><span class="s2">"https://github.com/astral-sh/uv/releases/download/</span><span class="si">${</span><span class="nv">UV_VERSION</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>curl<span class="w"> </span>-sSLO<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASE</span><span class="si">}</span><span class="s2">/uv-x86_64-unknown-linux-gnu.tar.gz"</span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>curl<span class="w"> </span>-sSLO<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASE</span><span class="si">}</span><span class="s2">/uv-x86_64-unknown-linux-gnu.tar.gz.sha256"</span>
+</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>sha256sum<span class="w"> </span>--check<span class="w"> </span>uv-x86_64-unknown-linux-gnu.tar.gz.sha256
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>uv-x86_64-unknown-linux-gnu.tar.gz
+</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>uv-x86_64-unknown-linux-gnu/uv<span class="w"> </span>~/.local/bin/uv
+</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>
+</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="c1"># Créer un environnement et installer des packages</span>
+</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a>uv<span class="w"> </span>venv
+</span><span id="__span-30-12"><a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</span><span id="__span-30-13"><a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>requests
+</span></code></pre></div>
+<p><strong>Avantages de uv :</strong></p>
+<ul>
+<li>Compatible avec <code>requirements.txt</code> et <code>pyproject.toml</code></li>
+<li>Résolution de dépendances déterministe</li>
+<li>Cache global partagé entre projets</li>
+</ul>
+<h2 id="pipx-installer-des-outils-cli-globaux">pipx : installer des outils CLI globaux</h2>
+<p>Certains outils Python sont des <strong>CLI globaux</strong> (black, flake8, httpie...) que vous voulez utiliser partout, pas dans un projet spécifique.</p>
+<p><strong>Problème :</strong> les installer avec <code>pip</code> globalement peut créer des conflits.</p>
+<p><strong>Solution :</strong> <strong><a href="/docs/developper/programmation/python/pipx/">pipx</a></strong> installe chaque outil dans son propre environnement isolé, tout en rendant la commande disponible globalement.</p>
+<p>Un détail d'installation piège les lecteurs sous <strong>Debian 12+</strong>, <strong>Ubuntu 23.04+</strong> et <strong>Fedora récentes</strong> : ces distributions marquent leur Python système comme <em>externally managed</em> (fichier <code>/usr/lib/python3.X/EXTERNALLY-MANAGED</code>, défini par la <strong>PEP 668</strong>), et <code>pip install</code> hors environnement virtuel y échoue avec <code>error: externally-managed-environment</code>. Passez donc par le paquet de la distribution.</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="c1"># Installer pipx (Debian / Ubuntu récents : le paquet système est la voie officielle)</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>pipx
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="c1"># Ailleurs, ou si le paquet n'existe pas :</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="c1"># python3 -m pip install --user pipx</span>
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>pipx<span class="w"> </span>ensurepath
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="c1"># Installer des outils globaux isolés</span>
+</span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a>pipx<span class="w"> </span>install<span class="w"> </span>black
+</span><span id="__span-31-9"><a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a>pipx<span class="w"> </span>install<span class="w"> </span>httpie
+</span><span id="__span-31-10"><a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a>pipx<span class="w"> </span>install<span class="w"> </span>poetry
+</span><span id="__span-31-11"><a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a>
+</span><span id="__span-31-12"><a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a><span class="c1"># Utiliser l'outil n'importe où</span>
+</span><span id="__span-31-13"><a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a>black<span class="w"> </span>--version
+</span><span id="__span-31-14"><a id="__codelineno-31-14" name="__codelineno-31-14" href="#__codelineno-31-14"></a>http<span class="w"> </span>https://api.github.com
+</span></code></pre></div>
+<h2 id="depannage">Dépannage</h2>
+<h3 id="lenvironnement-ne-sactive-pas">L'environnement ne s'active pas</h3>
+<p>Le script d'activation ne fait qu'une chose : modifier des variables du <strong>shell courant</strong>, dont <code>PATH</code> et <code>VIRTUAL_ENV</code>. C'est pour cela que la troisième ligne du tableau est trompeuse, un script d'activation lancé comme un programme (<code>./activate</code> au lieu de <code>source</code>) s'exécute dans un sous-shell qui disparaît aussitôt, sans erreur visible et sans effet. Vérifiez donc d'abord <strong>comment</strong> vous appelez le script avant de soupçonner l'environnement lui-même.</p>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source: not found</code></td>
+<td>Shell non compatible</td>
+<td>Utilisez <code>bash</code> ou <code>. .venv/bin/activate</code></td>
+</tr>
+<tr>
+<td>Erreur PowerShell</td>
+<td>Politique d'exécution</td>
+<td><code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</code></td>
+</tr>
+<tr>
+<td>Pas de changement de prompt</td>
+<td>Activation échouée silencieusement</td>
+<td>Vérifiez que <code>.venv/bin/activate</code> existe</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pip-installe-globalement-malgre-lactivation">pip installe globalement malgré l'activation</h3>
+<p>Deux causes couvrent la quasi-totalité des cas. La première est l'usage de <code>sudo</code>, qui remplace votre <code>PATH</code> par le <code>secure_path</code> défini dans <code>/etc/sudoers</code> : <code>sudo pip install</code> ignore donc systématiquement l'environnement actif et écrit dans les paquets système. La seconde est un <strong>environnement déplacé ou renommé</strong>. Le lanceur <code>.venv/bin/pip</code> est un script dont le <strong>shebang</strong> contient le chemin absolu de l'interpréteur, figé à la création ; déplacer le dossier du projet rend ce chemin invalide et produit un <code>cannot execute: required file not found</code>. Dans ce cas, recréez l'environnement, il n'est pas réparable. Le contrôle par le chemin complet ci-dessous distingue les deux situations sans dépendre du <code>PATH</code>.</p>
+<p>/chemin/vers/.venv/bin/pip</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c1"># Vérifier quel pip est utilisé</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>which<span class="w"> </span>pip
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="c1"># Si ce n'est pas le cas, utilisez explicitement</span>
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>requests
+</span></code></pre></div>
+<h3 id="conflit-de-versions-lors-de-linstallation">Conflit de versions lors de l'installation</h3>
+<p><code>pip check</code> ne s'exécute pas pendant l'installation, il <strong>relit après coup</strong> les métadonnées des paquets déjà présents et signale les exigences non satisfaites. C'est utile parce que <code>pip install</code> accepte de casser une dépendance existante : il affiche bien une ligne <code>ERROR: pip's dependency resolver does not currently take into account all the packages that are installed</code>, mais termine quand même par <code>Successfully installed</code> et <strong>rend le code de retour 0</strong>. Un pipeline CI qui se fie au seul code de retour ne voit donc rien. Lancez donc <code>pip check</code> après chaque série d'installations : une sortie <code>No broken requirements found.</code> est le seul résultat acceptable avant de figer un <code>requirements.txt</code>.</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="c1"># Voir les dépendances en conflit</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>pip<span class="w"> </span>check
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="c1"># Forcer la réinstallation des dépendances</span>
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>pip<span class="w"> </span>install<span class="w"> </span>--force-reinstall<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</span></code></pre></div>
+<h3 id="lenvironnement-est-corrompu">L'environnement est corrompu</h3>
+<p>Parfois, après une mise à jour de Python système, l'environnement ne fonctionne plus :</p>
+<div class="language-sh highlight"><span class="filename">Fenêtre de terminal</span><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="c1"># Solution : recréer l'environnement</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>rm<span class="w"> </span>-rf<span class="w"> </span>.venv
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</span><span id="__span-34-5"><a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</span></code></pre></div>
+<h2 id="a-retenir">À retenir</h2>
+<div class="admonition example">
+<p class="admonition-title">A retenir</p>
+<ol>
+<li><strong>Toujours utiliser un environnement virtuel</strong>, même pour un petit projet. C'est 10 secondes qui évitent des heures de débogage.</li>
+<li><strong>Convention <code>.venv</code></strong>, nommez votre environnement <code>.venv</code> dans le dossier du projet, il sera automatiquement ignoré par Git.</li>
+<li><strong>Activer avant d'installer</strong>, vérifiez que <code>(.venv)</code> apparaît dans votre prompt avant tout <code>pip install</code>.</li>
+<li><strong><code>requirements.txt</code> pour la reproductibilité</strong>, exportez avec <code>pip freeze &gt; requirements.txt</code> et versionnez ce fichier.</li>
+<li><strong><code>deactivate</code> pour sortir</strong>, simple mais souvent oublié. Votre prompt redevient normal.</li>
+<li><strong>Supprimer = supprimer le dossier</strong>, pas de désinstallation complexe, juste <code>rm -rf .venv</code>.</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../bases/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Les bases">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Les bases
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../structures/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Les structures de contrôle">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Les structures de contrôle
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

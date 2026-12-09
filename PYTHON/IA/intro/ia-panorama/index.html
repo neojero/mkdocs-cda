@@ -1,0 +1,2991 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Comprendre l'écosystème IA générative en 15 minutes : LLM, RAG, agents, MCP et tool calling. Vue d'ensemble pour savoir qui fait quoi avant de coder.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/PYTHON/IA/intro/ia-panorama/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Panorama IA : LLM, RAG, agents et MCP - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#panorama-ia-llm-rag-agents-et-mcp" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Panorama IA : LLM, RAG, agents et MCP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Principes/principes_algorithmie_programmation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algo et programmation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Git
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../GIT/git-0-base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fondement du versionning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fondement du versionning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../GIT/Les_fondements_du_versioning/git-4-modele/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le modèle Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../GIT/Les_fondements_du_versioning/git-5-Installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installer et configurer Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../GIT/Les_fondements_du_versioning/git-6-aide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Obtenir de l'aide dans Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle de travail quotidien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cycle de travail quotidien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../GIT/Le_cycle_de_travail_quotidien/git-1-Cr%C3%A9er/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Créer un dépôt Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../GIT/Le_cycle_de_travail_quotidien/git-2-Enregistrer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enregistrer des modifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../GIT/Le_cycle_de_travail_quotidien/git-3-gitignore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fichier .gitignore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../GIT/Le_cycle_de_travail_quotidien/git-4-Consulter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulter l'historique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../GIT/Le_cycle_de_travail_quotidien/git-5-Annuler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annuler des modifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../GIT/Le_cycle_de_travail_quotidien/git-6-Tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tags Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../GIT/Le_cycle_de_travail_quotidien/git-7-AliasGit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alias Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions (try...except)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts (argparse)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exécuter des commandes système (subprocess)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins (pathlib)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_11" id="__nav_5_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les API REST
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les API REST
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#llm-la-generation-de-texte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LLM : la génération de texte
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LLM : la génération de texte">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ce-quun-llm-sait-et-ne-sait-pas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'un LLM sait et ne sait pas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-principales-familles-de-llm-30-octobre-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les principales familles de LLM (30 octobre 2026)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rag-augmenter-le-llm-avec-vos-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG : augmenter le LLM avec vos données
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAG : augmenter le LLM avec vos données">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-principe-en-4-etapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le principe en 4 étapes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-rag-plutot-que-fine-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi RAG plutôt que fine-tuning ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-etapes-dun-pipeline-rag-expliquees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les étapes d'un pipeline RAG (expliquées)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ce-qui-fait-la-difference-en-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qui fait la différence en production
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-un-llm-qui-agit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent : un LLM qui agit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Agent : un LLM qui agit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-boucle-agent-expliquee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La boucle agent (expliquée)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-vs-chatbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent vs Chatbot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#patterns-dagents-courants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Patterns d'agents courants
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-calling-le-llm-appelle-des-fonctions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool calling : le LLM appelle des fonctions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mcp-le-standard-pour-connecter-les-outils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCP : le standard pour connecter les outils
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MCP : le standard pour connecter les outils">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-probleme-nm-avant-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le problème N×M (avant MCP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#architecture-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture MCP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-3-primitives-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les 3 primitives MCP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-concret-un-assistant-devops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple concret : un assistant DevOps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple concret : un assistant DevOps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-besoin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le besoin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-solution-brique-par-brique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La solution, brique par brique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#architecture-resultante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture résultante
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-frequentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs fréquentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<h1 id="panorama-ia-llm-rag-agents-et-mcp">Panorama IA : LLM, RAG, agents et MCP</h1>
+<ul>
+<li>45 min</li>
+<li>Quiz · 6 questions</li>
+</ul>
+<p>Par <a href="/docs/equipe/">Stéphane Robert</a> mis à jour le 30 octobre 2026</p>
+<p>Glossaire : activé désactivé</p>
+<p>Améliorer cette page</p>
+<p>Que voulez-vous signaler ?</p>
+<ul>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=page-error.yml\&amp;title=%5BPage%5D+Panorama+IA+%3A+LLM%2C+RAG%2C+agents+et+MCP\&amp;page-title=Panorama+IA+%3A+LLM%2C+RAG%2C+agents+et+MCP\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fprogrammation%2Fpython%2Fia-panorama%2F\&amp;page-id=docs%2Fdevelopper%2Fprogrammation%2Fpython%2Fia-panorama\&amp;locale=fr"><strong>Erreur dans la page</strong> Une commande fausse, une explication inexacte</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=outdated-content.yml\&amp;title=%5BObsol%C3%A8te%5D+Panorama+IA+%3A+LLM%2C+RAG%2C+agents+et+MCP\&amp;page-title=Panorama+IA+%3A+LLM%2C+RAG%2C+agents+et+MCP\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fprogrammation%2Fpython%2Fia-panorama%2F\&amp;page-id=docs%2Fdevelopper%2Fprogrammation%2Fpython%2Fia-panorama\&amp;locale=fr"><strong>Contenu obsolète</strong> Une version dépassée, un comportement qui a changé</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=broken-link.yml\&amp;title=%5BLien%5D+Panorama+IA+%3A+LLM%2C+RAG%2C+agents+et+MCP\&amp;page-title=Panorama+IA+%3A+LLM%2C+RAG%2C+agents+et+MCP\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fprogrammation%2Fpython%2Fia-panorama%2F\&amp;page-id=docs%2Fdevelopper%2Fprogrammation%2Fpython%2Fia-panorama\&amp;locale=fr"><strong>Lien cassé</strong> Un lien qui ne répond plus</a></li>
+<li><a href="https://github.com/stephrobert/blog-roadmap/issues/new?template=improvement.yml\&amp;title=%5BAm%C3%A9lioration%5D+Panorama+IA+%3A+LLM%2C+RAG%2C+agents+et+MCP\&amp;page-title=Panorama+IA+%3A+LLM%2C+RAG%2C+agents+et+MCP\&amp;page-url=https%3A%2F%2Fwww.stephane-robert.info%2Fdocs%2Fdevelopper%2Fprogrammation%2Fpython%2Fia-panorama%2F\&amp;page-id=docs%2Fdevelopper%2Fprogrammation%2Fpython%2Fia-panorama\&amp;locale=fr"><strong>Amélioration</strong> Le contenu est juste, la forme peut être meilleure</a></li>
+</ul>
+<p>L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.</p>
+<p>Vous voulez créer un assistant qui répond aux questions sur votre documentation interne, exécute des commandes sur vos serveurs et génère des rapports. Par où commencer ? Quelles briques utiliser ? Ce guide vous donne en 15 minutes une <strong>vue d'ensemble structurée</strong> de l'écosystème IA générative.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li>LLM : qu'est-ce qu'un modèle de langage et comment il génère du texte</li>
+<li>RAG : comment augmenter un LLM avec vos propres données</li>
+<li>Tool calling : comment un LLM appelle des fonctions</li>
+<li>Agents : comment un LLM peut agir sur le monde réel via des outils</li>
+<li>MCP : le standard qui connecte agents et outils</li>
+<li>Où se placent les outils : <a href="/docs/developper/programmation/python/litellm/">LiteLLM</a>, <a href="/docs/developper/programmation/python/ollama/">Ollama</a>, LangGraph dans l'architecture</li>
+</ul>
+<p>Section intitulée « Comment choisir (en 30 secondes) »</p>
+<p>Avant d'entrer dans le détail de chaque brique, ce tableau donne la correspondance directe entre un <strong>besoin</strong> et la <strong>technique</strong> adaptée. Lisez-le comme un aiguillage : identifiez d'abord ce que vous voulez faire, la colonne de droite vous renvoie vers la section qui l'explique. Les quatre lignes ne sont pas exclusives, un assistant complet combine souvent RAG, tool calling et une boucle d'agent.</p>
+<table>
+<thead>
+<tr>
+<th>Vous voulez...</th>
+<th>Utilisez...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Répondre sur vos docs internes</td>
+<td>RAG (recherche + injection de contexte)</td>
+</tr>
+<tr>
+<td>Déclencher une action externe (API, DB, shell)</td>
+<td>Tool calling</td>
+</tr>
+<tr>
+<td>Enchaîner plusieurs étapes / boucler jusqu'au résultat</td>
+<td>Agent (LangGraph, CrewAI...)</td>
+</tr>
+<tr>
+<td>Réutiliser vos outils dans Claude Desktop, <a href="/docs/developper/autres-outils/ide/visual-studio-code/">VS Code</a>, etc.</td>
+<td>MCP (standard d'interopérabilité)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="llm-la-generation-de-texte">LLM : la génération de texte</h2>
+<p>Section intitulée « LLM : la génération de texte »</p>
+<p>Un <strong>LLM (Large Language Model)</strong> est un programme qui prédit le <strong>token</strong> suivant dans une séquence. Un token n'est pas forcément un mot : c'est un morceau de texte (mot, partie de mot, ponctuation). À partir du texte déjà présent, le modèle calcule pour chaque token possible une probabilité d'être le suivant, choisit l'un d'eux, l'ajoute à la séquence, puis recommence. En répétant cette prédiction des milliers de fois, il produit des paragraphes entiers.</p>
+<p>Concrètement, un LLM peut :</p>
+<ul>
+<li>Générer du texte : articles, emails, code, scripts</li>
+<li>Répondre à des questions : en synthétisant ce qu'il a "appris"</li>
+<li>Résumer des documents : en extrayant l'essentiel</li>
+<li>Traduire : en transposant les patterns d'une langue à l'autre</li>
+<li>Reformuler : en changeant le style ou le niveau de complexité</li>
+</ul>
+<p>Section intitulée « Comment ça fonctionne concrètement »</p>
+<p>Le LLM a été <strong>entraîné sur des milliards de textes</strong> (livres, sites web, code source, conversations). Pendant cet entraînement, il a "appris" les patterns statistiques du langage : quels mots suivent quels autres, dans quel contexte.</p>
+<p><a href="/_astro/llm-prediction.NRbLrrNE.mmd">Source</a> · <a href="/_astro/llm-prediction.Q-XPd7AR.svg">SVG</a></p>
+<p>Le LLM choisit le token suivant selon des probabilités, puis répète le processus jusqu'à générer une réponse complète. Cette génération token par token explique pourquoi on parle de "coût par token" et de "context window" (fenêtre de contexte).</p>
+<h3 id="ce-quun-llm-sait-et-ne-sait-pas">Ce qu'un LLM sait et ne sait pas</h3>
+<p>Section intitulée « Ce qu'un LLM sait et ne sait pas »</p>
+<table>
+<thead>
+<tr>
+<th>Le LLM sait</th>
+<th>Le LLM ne sait pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La syntaxe du langage</td>
+<td>Les événements après sa date d'entraînement</td>
+</tr>
+<tr>
+<td>Les patterns courants</td>
+<td>Le contenu de vos documents internes</td>
+</tr>
+<tr>
+<td>Générer du code valide</td>
+<td>La vérité (il "hallucine" parfois)</td>
+</tr>
+<tr>
+<td>Suivre des instructions</td>
+<td>Agir sur le monde réel</td>
+</tr>
+</tbody>
+</table>
+<h3 id="les-principales-familles-de-llm-30-octobre-2026">Les principales familles de LLM (30 octobre 2026)</h3>
+<p>Section intitulée « Les principales familles de LLM (30 octobre 2026) »</p>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Exemples</th>
+<th>Particularité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT (OpenAI)</td>
+<td>GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna</td>
+<td>API cloud, gamme du plus capable au plus économe, raisonnement</td>
+</tr>
+<tr>
+<td>Claude (Anthropic)</td>
+<td>Claude Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5</td>
+<td>Contexte de 1M tokens, API et clouds partenaires</td>
+</tr>
+<tr>
+<td>Meta (Llama, Muse)</td>
+<td>Muse Spark Open</td>
+<td>Open-weights ; la page développeurs de Meta ne présente plus Llama parmi ses modèles courants</td>
+</tr>
+<tr>
+<td>Mistral</td>
+<td>Mistral Large 4, Medium 3.5, Small 4, Codestral 25.08</td>
+<td>Éditeur européen, plusieurs modèles open-weights à licences variées</td>
+</tr>
+<tr>
+<td>Gemini (Google)</td>
+<td>gemini-4-argon, gemini-3.8-flash</td>
+<td>Gamme texte, image, audio et temps réel</td>
+</tr>
+<tr>
+<td>Qwen (Alibaba)</td>
+<td>Qwen3.8 (27B, 2.4T-A95B)</td>
+<td>Poids publiés sur Hugging Face et ModelScope, licence à vérifier</td>
+</tr>
+</tbody>
+</table>
+<p>→ Approfondir : <a href="/docs/developper/programmation/python/llm/">Anatomie d'un LLM</a></p>
+<h2 id="rag-augmenter-le-llm-avec-vos-donnees">RAG : augmenter le LLM avec vos données</h2>
+<p>Section intitulée « RAG : augmenter le LLM avec vos données »</p>
+<p>Vous avez un LLM, mais il ne connaît pas vos documents internes. Comment lui faire répondre à "Quelle est notre politique de congés ?" ou "Comment déployer sur notre infrastructure ?" C'est là qu'intervient <strong>RAG (Retrieval-Augmented Generation)</strong>.</p>
+<h3 id="le-principe-en-4-etapes">Le principe en 4 étapes</h3>
+<p>Section intitulée « Le principe en 4 étapes »</p>
+<p>RAG tient en une idée : au lieu de demander au LLM ce qu'il « sait », on lui fournit les bons passages de vos documents au moment de la question, et on lui demande de répondre à partir de ce texte. Les quatre étapes ci-dessous se lisent dans l'ordre, mais deux se déroulent à des moments différents : l'indexation se fait <strong>une fois à l'avance</strong>, tandis que chercher, injecter et générer s'enchaînent à chaque question posée.</p>
+<ol>
+<li>Indexer : transformer vos documents en vecteurs numériques (détaillé plus bas)</li>
+<li>Chercher : quand une question arrive, trouver les passages pertinents</li>
+<li>Injecter : ajouter ces passages dans le prompt du LLM</li>
+<li>Générer : le LLM répond en se basant sur ce contexte</li>
+</ol>
+<p><a href="/_astro/rag-pipeline.Bx4hXPrh.mmd">Source</a> · <a href="/_astro/rag-pipeline.C9oGxXk5.svg">SVG</a></p>
+<h3 id="pourquoi-rag-plutot-que-fine-tuning">Pourquoi RAG plutôt que fine-tuning ?</h3>
+<p>Section intitulée « Pourquoi RAG plutôt que fine-tuning ? »</p>
+<table>
+<thead>
+<tr>
+<th>Approche</th>
+<th>Avantages</th>
+<th>Inconvénients</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAG</td>
+<td>Pas de réentraînement, données à jour, traçabilité (citations)</td>
+<td>Dépend de la qualité de la recherche</td>
+</tr>
+<tr>
+<td>Fine-tuning</td>
+<td>Comportement personnalisé, pas de latence de recherche</td>
+<td>Coûteux, données figées, risque d'oubli</td>
+</tr>
+</tbody>
+</table>
+<h3 id="les-etapes-dun-pipeline-rag-expliquees">Les étapes d'un pipeline RAG (expliquées)</h3>
+<p>Section intitulée « Les étapes d'un pipeline RAG (expliquées) »</p>
+<p>Voici le détail des six opérations qui transforment un tas de documents en réponses sourcées. Les quatre premières (extraction, chunking, embeddings, indexation) constituent la phase de <strong>préparation</strong>, exécutée une seule fois. Les deux dernières (retrieval, génération) forment la phase d'<strong>exécution</strong>, rejouée à chaque question. Repérez l'étape de <strong>chunking</strong> : la taille des morceaux qu'on y choisit conditionne à elle seule la pertinence de tout le reste.</p>
+<ol>
+<li>
+<p><strong>Extraction</strong> : Récupérer le contenu brut de vos sources (HTML, PDF, <a href="/docs/developper/autres-langages/markdown/">Markdown</a>). C'est le "web scraping" ou "parsing" de vos documents.</p>
+</li>
+<li>
+<p><strong>Chunking</strong> : Découper en morceaux de 500-1000 tokens. Pourquoi ? Parce que le LLM a une fenêtre de contexte limitée, et parce qu'un passage court est plus pertinent qu'un document entier.</p>
+</li>
+<li>
+<p><strong>Embeddings</strong> : Convertir chaque chunk en <strong>vecteur numérique</strong> (une liste de nombres). Chaque vecteur situe le chunk dans un espace à plusieurs centaines de dimensions où deux textes de sens proche obtiennent des coordonnées proches, ce qui rend leur similarité mesurable par un simple calcul de distance.</p>
+</li>
+<li>
+<p><strong>Indexation</strong> : Stocker ces vecteurs dans une <strong>base vectorielle</strong> (ChromaDB, FAISS). C'est une base de données optimisée pour chercher "le vecteur le plus proche".</p>
+</li>
+<li>
+<p><strong>Retrieval</strong> : Quand une question arrive, la convertir aussi en vecteur, puis chercher les chunks les plus proches. C'est la "recherche sémantique".</p>
+</li>
+<li>
+<p><strong>Génération</strong> : Injecter les chunks trouvés dans le prompt du LLM. Il répond en se basant sur ce contexte, pas sur sa mémoire.</p>
+</li>
+</ol>
+<h3 id="ce-qui-fait-la-difference-en-production">Ce qui fait la différence en production</h3>
+<p>Section intitulée « Ce qui fait la différence en production »</p>
+<p>Un RAG "démo" fonctionne vite. Un RAG <strong>production-ready</strong> nécessite 3 éléments supplémentaires :</p>
+<ol>
+<li>
+<p><strong>Métadonnées &amp; filtres</strong> : chaque chunk porte des infos (source, date, produit, ACL). Sinon impossible de filtrer par équipe, restreindre par droits, ou dater les réponses.</p>
+</li>
+<li>
+<p><strong>Hybrid retrieval + reranking</strong> : combiner recherche dense (embeddings) et lexicale (BM25), puis re-classer les résultats avec un modèle de reranking. Gain de pertinence significatif.</p>
+</li>
+<li>
+<p><strong>Citations / traçabilité</strong> : renvoyer à l'utilisateur les extraits utilisés avec leurs liens ou IDs. Sans ça, impossible de vérifier ni d'auditer.</p>
+</li>
+</ol>
+<p>→ Approfondir : <a href="/docs/developper/programmation/python/rag-introduction/">Introduction au RAG</a></p>
+<h2 id="agent-un-llm-qui-agit">Agent : un LLM qui agit</h2>
+<p>Section intitulée « Agent : un LLM qui agit »</p>
+<p>Jusqu'ici, le LLM ne fait que parler. Mais si vous voulez qu'il agisse, réserver un vol, déployer un service, envoyer un email, il lui faut des outils et une boucle de décision. C'est ce qu'on appelle un <strong>agent</strong>.</p>
+<p>Concrètement, un agent peut :</p>
+<ul>
+<li>Appeler des API : météo, Slack, GitHub, votre backend</li>
+<li>Exécuter du code : <a href="/docs/developper/programmation/python/">Python</a>, shell, SQL</li>
+<li>Lire/écrire des fichiers : logs, configs, rapports</li>
+<li>Interroger des bases de données : <a href="/docs/services/bdd/relationnelles/postgresql/">PostgreSQL</a>, MongoDB, Elasticsearch</li>
+<li>Naviguer sur le web : scraper, remplir des formulaires</li>
+</ul>
+<h3 id="la-boucle-agent-expliquee">La boucle agent (expliquée)</h3>
+<p>Section intitulée « La boucle agent (expliquée) »</p>
+<p>L'agent fonctionne en <strong>boucle</strong> jusqu'à ce que la tâche soit terminée :</p>
+<p><a href="/_astro/agent-loop.CdrIkDoY.mmd">Source</a> · <a href="/_astro/agent-loop.BXfl6MIZ.svg">SVG</a></p>
+<p>Chaque étape a un rôle précis :</p>
+<ol>
+<li>PERCEIVE : L'agent reçoit la demande ("Déploie la version 2.1 sur staging")</li>
+<li>THINK : Le LLM analyse la situation et décide quoi faire ("Je dois d'abord vérifier si staging est disponible")</li>
+<li>ACT : Il appelle un outil (<code>check_status("staging")</code>)</li>
+<li>OBSERVE : Il lit le résultat ("staging: OK, prêt")</li>
+<li>Recommencer ? : Si la tâche n'est pas finie, retour à THINK ("Maintenant je peux déployer")</li>
+</ol>
+<h3 id="agent-vs-chatbot">Agent vs Chatbot</h3>
+<p>Section intitulée « Agent vs Chatbot »</p>
+<table>
+<thead>
+<tr>
+<th>Chatbot simple</th>
+<th>Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Répond à une question</td>
+<td>Accomplit une tâche</td>
+</tr>
+<tr>
+<td>Une seule interaction LLM</td>
+<td>Plusieurs itérations</td>
+</tr>
+<tr>
+<td>Pas d'action externe</td>
+<td>Appelle des outils</td>
+</tr>
+<tr>
+<td>Déterministe</td>
+<td>Autonome (et risqué)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="patterns-dagents-courants">Patterns d'agents courants</h3>
+<p>Section intitulée « Patterns d'agents courants »</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use-case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReAct</td>
+<td>Raisonnement + Action alternés</td>
+<td>Tâches complexes multi-étapes</td>
+</tr>
+<tr>
+<td>Plan-Execute</td>
+<td>Planifier d'abord, exécuter ensuite</td>
+<td>Tâches avec dépendances</td>
+</tr>
+<tr>
+<td>Reflection</td>
+<td>Auto-critique et correction</td>
+<td>Améliorer la qualité</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>Orienter vers le bon sous-agent</td>
+<td>Spécialisation par domaine</td>
+</tr>
+</tbody>
+</table>
+<p>→ Approfondir : <a href="/docs/developper/programmation/python/agents-patterns/">Patterns agentiques : ReAct, Plan-and-Execute, Reflexion</a></p>
+<h2 id="tool-calling-le-llm-appelle-des-fonctions">Tool calling : le LLM appelle des fonctions</h2>
+<p>Section intitulée « Tool calling : le LLM appelle des fonctions »</p>
+<p>Vous vous demandez peut-être : "Comment le LLM sait-il appeler une API ?" La réponse : <strong>il ne le fait pas vraiment</strong>. Le LLM génère du texte structuré (JSON) qui décrit quelle fonction appeler et avec quels paramètres. C'est votre code qui exécute réellement l'action.</p>
+<p>C'est le <strong>tool calling</strong> (ou function calling) : une convention où le LLM "demande" d'appeler une fonction, et votre code l'exécute.</p>
+<p>Section intitulée « Comment ça fonctionne concrètement »</p>
+<ol>
+<li>Vous définissez des outils avec leurs schémas (nom, description, paramètres)</li>
+<li>L'utilisateur pose une question</li>
+<li>Le LLM décide quel outil appeler et avec quels paramètres</li>
+<li>Votre code exécute l'outil et retourne le résultat</li>
+<li>Le LLM intègre le résultat dans sa réponse</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a># Définition d'un outil
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>tools = [
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    {
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        "type": "function",
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        "function": {
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>            "name": "get_weather",
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>            "description": "Obtenir la météo d'une ville",
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>            "parameters": {
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>                "type": "object",
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>                "properties": {
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>                    "city": {"type": "string", "description": "Nom de la ville"},
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>                    "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>                },
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>                "required": ["city"]
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>            }
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        }
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    }
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>]
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a># Le LLM génère ceci (pas le résultat, juste l'appel) :
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a># {"name": "get_weather", "arguments": {"city": "Paris", "unit": "celsius"}}
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a># Votre code exécute get_weather("Paris", "celsius") → "18°C, nuageux"
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a># Le LLM répond : "Il fait 18°C à Paris, avec un ciel nuageux."
+</span></code></pre></div>
+<p>Ne confondez pas les deux briques :</p>
+<ul>
+<li>RAG : injecter du contexte statique (documents)</li>
+<li>Tool calling : déclencher des actions dynamiques (API, code)</li>
+</ul>
+<p>Les deux sont complémentaires : un agent peut utiliser RAG pour chercher des infos, puis tool calling pour agir.</p>
+<p>→ Approfondir : <a href="/docs/developper/programmation/python/agents-function-calling/">Function calling : connecter un LLM à de vrais outils</a></p>
+<h2 id="mcp-le-standard-pour-connecter-les-outils">MCP : le standard pour connecter les outils</h2>
+<p>Section intitulée « MCP : le standard pour connecter les outils »</p>
+<p>Vous avez créé un outil "get_weather" pour votre agent LangGraph. Super ! Mais maintenant vous voulez l'utiliser dans Claude Desktop, VS Code <a href="/docs/developper/autres-outils/ide/visual-studio-code/github-copilot/">Copilot</a> et votre chatbot Chainlit. Vous allez réécrire l'intégration 3 fois ? C'est exactement le problème que <strong>MCP (Model Context Protocol)</strong> résout.</p>
+<h3 id="le-probleme-nm-avant-mcp">Le problème N×M (avant MCP)</h3>
+<p>Section intitulée « Le problème N×M (avant MCP) »</p>
+<p>Sans standard commun, chaque application (Claude Desktop, VS Code, votre chatbot) doit être connectée à chaque outil par une intégration sur mesure. Avec N applications et M outils, cela fait <strong>N×M intégrations</strong> à écrire et à maintenir. Le schéma ci-dessous illustre ce que MCP change : en s'intercalant comme protocole commun, il ramène ce coût à <strong>N+M</strong>, chaque application et chaque outil ne parlant plus qu'à un seul interlocuteur standard.</p>
+<p><a href="/_astro/mcp-before-after.x2nlgAh3.d2">Source</a> · <a href="/_astro/mcp-before-after.D09z899-.svg">SVG</a></p>
+<h3 id="architecture-mcp">Architecture MCP</h3>
+<p>Section intitulée « Architecture MCP »</p>
+<p>MCP répartit les rôles en trois composants qu'il faut distinguer pour lire n'importe quelle documentation du protocole. Le point souvent mal compris est la place du <strong>client</strong> : il ne s'agit pas de l'utilisateur, mais d'une bibliothèque logée dans l'application hôte, dont le seul travail est de maintenir la connexion vers les serveurs qui exposent les outils.</p>
+<table>
+<thead>
+<tr>
+<th>Composant</th>
+<th>Rôle</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host</td>
+<td>L'application utilisateur</td>
+<td>Claude Desktop, VS Code, Chainlit</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>Maintient la connexion aux serveurs</td>
+<td>Bibliothèque MCP</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Expose ressources, outils, prompts</td>
+<td>Votre serveur MCP</td>
+</tr>
+</tbody>
+</table>
+<h3 id="les-3-primitives-mcp">Les 3 primitives MCP</h3>
+<p>Section intitulée « Les 3 primitives MCP »</p>
+<table>
+<thead>
+<tr>
+<th>Primitive</th>
+<th>Description</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resources</td>
+<td>Données contextuelles (read-only)</td>
+<td>Fichiers, entrées de DB</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Fonctions appelables par le LLM</td>
+<td><code>check_status()</code>, <code>deploy()</code></td>
+</tr>
+<tr>
+<td>Prompts</td>
+<td>Templates réutilisables</td>
+<td>"Résume cet incident"</td>
+</tr>
+</tbody>
+</table>
+<p>MCP a été annoncé le 25 novembre 2024 par <a href="https://www.anthropic.com/news/model-context-protocol">Anthropic</a>. C'est un <strong>protocole</strong> (pas un framework) qui s'appuie sur JSON Schema pour décrire les outils.</p>
+<p>L'écosystème évolue rapidement, consultez la <a href="https://modelcontextprotocol.io/specification/latest">spécification officielle</a> pour les dernières évolutions.</p>
+<p>→ Approfondir : <a href="/docs/developper/programmation/python/mcp/">Comprendre le Model Context Protocol (MCP)</a></p>
+<h2 id="exemple-concret-un-assistant-devops">Exemple concret : un assistant DevOps</h2>
+<p>Section intitulée « Exemple concret : un assistant DevOps »</p>
+<p>Pour bien comprendre comment tout s'assemble, prenons un <strong>assistant <a href="/docs/devops/fondamentaux/culture-devops/">DevOps</a></strong> complet :</p>
+<h3 id="le-besoin">Le besoin</h3>
+<p>Section intitulée « Le besoin »</p>
+<p>Vous voulez un assistant qui peut :</p>
+<ul>
+<li>Répondre aux questions sur votre documentation interne (procédures, <a href="/docs/documenter/concevoir/runbooks/">runbooks</a>)</li>
+<li>Vérifier l'état de vos services</li>
+<li>Récupérer des logs</li>
+<li>Créer des tickets d'incident</li>
+</ul>
+<h3 id="la-solution-brique-par-brique">La solution, brique par brique</h3>
+<p>Section intitulée « La solution, brique par brique »</p>
+<p>Ce tableau est la synthèse de tout le guide : chaque besoin de l'assistant se traduit par une brique vue précédemment. Lisez-le de haut en bas comme un plan de construction. Remarquez que le <strong>tool calling</strong> revient trois fois : dès que l'assistant doit agir sur un système réel (vérifier un service, lire des logs, créer un ticket), c'est toujours lui qui est à l'oeuvre, l'agent ne faisant qu'orchestrer ces appels. Côté inférence, <strong>LiteLLM</strong> est une bibliothèque open source qui appelle plus d'une centaine de LLM derrière une même interface : changer de fournisseur, ou passer à un modèle local servi par Ollama, ne demande pas de réécrire le code.</p>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Brique IA</th>
+<th>Implémentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Répondre sur la doc interne</td>
+<td>RAG</td>
+<td>ChromaDB avec vos runbooks indexés</td>
+</tr>
+<tr>
+<td>Vérifier l'état des services</td>
+<td>Tool calling</td>
+<td>Outil <code>check_status(service)</code></td>
+</tr>
+<tr>
+<td>Récupérer des logs</td>
+<td>Tool calling</td>
+<td>Outil <code>get_logs(service, lines)</code></td>
+</tr>
+<tr>
+<td>Créer un ticket</td>
+<td>Tool calling</td>
+<td>Outil <code>create_ticket(title, body)</code></td>
+</tr>
+<tr>
+<td>Orchestrer tout ça</td>
+<td>Agent</td>
+<td>LangGraph avec boucle de décision</td>
+</tr>
+<tr>
+<td>Standardiser les outils</td>
+<td>MCP</td>
+<td>Serveur MCP "devops-tools"</td>
+</tr>
+<tr>
+<td>Interface utilisateur</td>
+<td>-</td>
+<td>Chainlit ou Slack bot</td>
+</tr>
+<tr>
+<td>Inférence</td>
+<td>LLM</td>
+<td>un modèle OpenAI via LiteLLM (avec fallback Claude), ou un modèle open-weights servi par Ollama derrière le même LiteLLM</td>
+</tr>
+</tbody>
+</table>
+<h3 id="architecture-resultante">Architecture résultante</h3>
+<p>Section intitulée « Architecture résultante »</p>
+<p><a href="/_astro/devops-assistant.BMrBZAMc.d2">Source</a> · <a href="/_astro/devops-assistant.BXuV6qAj.svg">SVG</a></p>
+<h2 id="erreurs-frequentes">Erreurs fréquentes</h2>
+<p>Section intitulée « Erreurs fréquentes »</p>
+<p>Pour finir, voici quatre confusions courantes et la bonne approche pour chacune :</p>
+<table>
+<thead>
+<tr>
+<th>Erreur</th>
+<th>Pourquoi c'est faux</th>
+<th>Bonne approche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"RAG = fine-tuning"</td>
+<td>RAG injecte du contexte à la volée ; fine-tuning modifie les poids du modèle</td>
+<td>Utilisez RAG pour des données changeantes, fine-tuning pour un comportement personnalisé permanent</td>
+</tr>
+<tr>
+<td>"Un agent = un chatbot"</td>
+<td>Un chatbot répond ; un agent agit (boucle, outils, autonomie)</td>
+<td>Chatbot si Q\&amp;A simple, agent si tâches multi-étapes</td>
+</tr>
+<tr>
+<td>"MCP sécurise mes outils"</td>
+<td>MCP est un protocole d'interopérabilité, pas de sécurité</td>
+<td>Ajoutez sandbox, allowlist, audit par-dessus MCP</td>
+</tr>
+<tr>
+<td>"Le LLM appelle l'API"</td>
+<td>Le LLM génère du JSON ; votre code exécute l'appel</td>
+<td>Validez toujours le JSON avant exécution</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ol>
+<li>
+<p><strong>LLM = génération</strong> : prédit le token suivant. Base de tout. Mais ne sait que ce qu'il a appris.</p>
+</li>
+<li>
+<p><strong>RAG = contexte</strong> : augmente le LLM avec vos données. Recherche + injection dans le prompt.</p>
+</li>
+<li>
+<p><strong>Tool calling = interface</strong> : le LLM génère du JSON, votre code exécute. Validez toujours.</p>
+</li>
+<li>
+<p><strong>Agent = action</strong> : LLM + boucle + outils. Autonome mais risqué. Garde-fous obligatoires.</p>
+</li>
+<li>
+<p><strong>MCP = standard</strong> : connecte apps et outils. Évite le N×M. Resources, Tools, Prompts.</p>
+</li>
+</ol>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

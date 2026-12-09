@@ -1,0 +1,3194 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/PYTHON/POO/5_generateur/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Générateurs et yield : l'itération paresseuse en Python - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#generateurs-et-yield-literation-paresseuse-en-python" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Générateurs et yield : l'itération paresseuse en Python
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Principes/principes_algorithmie_programmation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algo et programmation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Git
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/git-0-base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fondement du versionning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fondement du versionning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Les_fondements_du_versioning/git-4-modele/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le modèle Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Les_fondements_du_versioning/git-5-Installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installer et configurer Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Les_fondements_du_versioning/git-6-aide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Obtenir de l'aide dans Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle de travail quotidien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cycle de travail quotidien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-1-Cr%C3%A9er/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Créer un dépôt Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-2-Enregistrer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enregistrer des modifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-3-gitignore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fichier .gitignore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-4-Consulter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulter l'historique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-5-Annuler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annuler des modifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-6-Tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tags Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-7-AliasGit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alias Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions (try...except)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts (argparse)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exécuter des commandes système (subprocess)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins (pathlib)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_11" id="__nav_5_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les API REST
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les API REST
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partons-de-ce-que-vous-connaissez-les-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partons de ce que vous connaissez : les listes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#votre-premiere-fonction-generatrice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Votre première fonction génératrice
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Votre première fonction génératrice">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yield-comme-return-mais-en-pause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        yield : comme return, mais en pause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-preuve-par-la-memoire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La preuve par la mémoire
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprendre-le-mecanisme-pas-a-pas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprendre le mécanisme pas à pas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comprendre le mécanisme pas à pas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-lappel-ne-lance-rien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : L'appel ne lance rien
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-next-lance-lexecution-jusquau-prochain-yield" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : next() lance l'exécution jusqu'au prochain yield
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-next-reprend-exactement-au-bon-endroit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : next() reprend exactement au bon endroit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-le-generateur-sepuise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Le générateur s'épuise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-boucle-for-fait-tout-ca-automatiquement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La boucle for fait tout ça automatiquement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparaison-return-vs-yield" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparaison return vs yield
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-concret-la-suite-de-fibonacci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple concret : la suite de Fibonacci
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-expressions-generatrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les expressions génératrices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les expressions génératrices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chainer-des-expressions-generatrices-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaîner des expressions génératrices (pipeline)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yield-from-deleguer-a-un-sous-generateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        yield from : déléguer à un sous-générateur
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="yield from : déléguer à un sous-générateur">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cas-pratique-parcourir-une-arborescence-de-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cas pratique : parcourir une arborescence de fichiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cas-pratiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cas pratiques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cas pratiques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lire-un-fichier-volumineux-sans-exploser-la-ram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lire un fichier volumineux sans exploser la RAM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-de-traitement-de-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline de traitement de logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#surveiller-un-fichier-en-temps-reel-tail-f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surveiller un fichier en temps réel (tail -f)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paginer-des-resultats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paginer des résultats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yield-et-les-context-managers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        yield et les context managers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yield-dans-textual-et-les-frameworks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        yield dans Textual et les frameworks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#piloter-un-generateur-send-throw-close" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Piloter un générateur : send(), throw(), close()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Piloter un générateur : send(), throw(), close()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#send-envoyer-une-valeur-dans-le-generateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        send() : envoyer une valeur dans le générateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#close-arreter-proprement-un-generateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        close() : arrêter proprement un générateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#throw-injecter-une-exception" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        throw() : injecter une exception
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonnes-pratiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonnes pratiques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bonnes pratiques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quand-utiliser-un-generateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand utiliser un générateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depannage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dépannage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq-generateurs-et-yield" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ : générateurs et yield
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="generateurs-et-yield-literation-paresseuse-en-python">Générateurs et yield : l'itération paresseuse en Python</h1>
+<hr />
+<p><strong>Un générateur, c'est une fonction qui produit des valeurs une par une au lieu de tout calculer d'un coup.</strong> Résultat concret : vous pouvez parcourir un fichier de logs de 10 Go avec seulement quelques kilo-octets de RAM. Le mot-clé <code>yield</code> rend ça possible en mettant la fonction en <strong>pause</strong> entre chaque valeur. Ce guide vous accompagne pas à pas, en partant de ce que vous connaissez déjà (les listes et les boucles <code>for</code>) jusqu'aux cas réels.</p>
+<div class="admonition warning">
+<p class="admonition-title">Prérequis</p>
+<p>savoir écrire une fonction Python avec <code>return</code>.</p>
+</div>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<ul>
+<li><strong>Créer</strong> une fonction génératrice avec <code>yield</code> et comprendre le mécanisme de pause.</li>
+<li><strong>Mesurer</strong> le gain mémoire d'un générateur face à une liste.</li>
+<li><strong>Écrire</strong> des expressions génératrices et les chaîner en <strong>pipeline</strong>.</li>
+<li><strong>Déléguer</strong> l'itération avec <code>yield from</code>, y compris en récursion.</li>
+<li><strong>Appliquer</strong> les générateurs à des cas réels : gros fichiers, flux infini, pagination.</li>
+<li><strong>Aller plus loin</strong> avec <code>send()</code>, <code>close()</code> et les context managers.</li>
+</ul>
+<h2 id="partons-de-ce-que-vous-connaissez-les-listes">Partons de ce que vous connaissez : les listes</h2>
+<p>Section intitulée « Partons de ce que vous connaissez : les listes »</p>
+<p>Vous savez déjà créer une liste et boucler dessus :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>nombres = [0, 1, 2, 3, 4]
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>for n in nombres:
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    print(n)
+</span></code></pre></div>
+<p>La boucle <code>for</code> parcourt la liste élément par élément. Ça fonctionne très bien pour 5 éléments. Mais que se passe-t-il si vous en avez <strong>un million</strong> ?</p>
+<p>On peut créer une liste en une seule ligne grâce à une <strong>compréhension de liste</strong> (<em>list compréhension</em>). La syntaxe <code>[expression for variable in itérable]</code> applique l'expression à chaque élément et range le résultat dans une liste :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a># Forme longue (boucle classique)
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>carres = []
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>for x in range(5):
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    carres.append(x ** 2)
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a># carres = [0, 1, 4, 9, 16]
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a># Forme courte (compréhension de liste), même résultat
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>carres = [x ** 2 for x in range(5)]
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a># carres = [0, 1, 4, 9, 16]
+</span></code></pre></div>
+<p>C'est une écriture <strong>compacte</strong> très courante en Python (voir le <a href="/docs/developper/programmation/python/liste/">guide sur les listes</a> pour plus de détails). Maintenant, que se passe-t-il si on l'utilise avec <strong>un million</strong> d'éléments ?</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>carres = [x ** 2 for x in range(1_000_000)]
+</span></code></pre></div>
+<p>Python construit <strong>toute la liste en mémoire</strong> avant que la boucle <code>for</code> ne commence. Mesurons la taille avec <code>sys.getsizeof()</code>, une fonction du module <code>sys</code> qui renvoie la <strong>taille en octets</strong> d'un objet en mémoire :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>import sys
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>carres_liste = [x ** 2 for x in range(1_000_000)]
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>print(sys.getsizeof(carres_liste))
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a># 8448728  → environ 8 Mo en RAM
+</span></code></pre></div>
+<p>Pour un million d'éléments, 8 Mo ça passe. Mais pour 100 millions ? 800 Mo. Pour un milliard ? 8 Go. Et si vous lisez un fichier de logs de 10 Go avec <code>readlines()</code>, c'est 10 Go de RAM consommés d'un coup.</p>
+<p><strong>La question est : est-ce qu'on a vraiment besoin de TOUS les éléments en même temps ?</strong> En général non : la boucle <code>for</code> ne traite qu'<strong>un seul élément à la fois</strong>. C'est exactement ce problème que les générateurs résolvent.</p>
+<h2 id="votre-premiere-fonction-generatrice">Votre première fonction génératrice</h2>
+<p>Section intitulée « Votre première fonction génératrice »</p>
+<h3 id="yield-comme-return-mais-en-pause"><code>yield</code> : comme <code>return</code>, mais en pause</h3>
+<p>Section intitulée « yield : comme return, mais en pause »</p>
+<p>Voici deux fonctions qui font presque la même chose. La première utilise <code>return</code>, la seconde utilise <code>yield</code> :</p>
+<ul>
+<li>Avec return</li>
+<li>Avec yield</li>
+</ul>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>def carres_liste(n):
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    """Calcule tous les carrés et renvoie une liste."""
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    resultat = []
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    for i in range(n):
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        resultat.append(i ** 2)
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    return resultat   # Renvoie TOUT d'un coup
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a># Utilisation
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>for carre in carres_liste(5):
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    print(carre)
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a># 0, 1, 4, 9, 16
+</span></code></pre></div>
+<p>Le résultat est le même. Mais la mécanique interne est radicalement différente.</p>
+<h3 id="la-preuve-par-la-memoire">La preuve par la mémoire</h3>
+<p>Section intitulée « La preuve par la mémoire »</p>
+<p>Mesurons la mémoire occupée par chacun avec <code>sys.getsizeof()</code> (qui renvoie la taille en octets). On affiche le résultat avec une <strong>f-string</strong>, une chaîne préfixée par <code>f</code> qui permet d'insérer des variables entre accolades <code>{}</code> (voir le <a href="/docs/developper/programmation/python/formatage-chaine/">guide sur le formatage de chaînes</a> pour approfondir) :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>import sys
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a># La version liste (définie plus haut)
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>resultat_liste = carres_liste(1_000_000)
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a># La version générateur (définie plus haut)
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>resultat_gen = carres_generateur(1_000_000)
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>taille_liste = sys.getsizeof(resultat_liste)
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>taille_gen   = sys.getsizeof(resultat_gen)
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>print(f"Liste :      {taille_liste} octets")   # → 8448728 (~8 Mo)
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>print(f"Générateur : {taille_gen} octets")      # → 200 octets
+</span></code></pre></div>
+<p><strong>La liste pèse 8 Mo, le générateur pèse 200 octets.</strong> C'est plus de 40 000 fois moins. Et cette taille reste constante, que vous génériez 1 000 ou 1 milliard d'éléments.</p>
+<h2 id="comprendre-le-mecanisme-pas-a-pas">Comprendre le mécanisme pas à pas</h2>
+<p>Section intitulée « Comprendre le mécanisme pas à pas »</p>
+<h3 id="etape-1-lappel-ne-lance-rien">Étape 1 : L'appel ne lance rien</h3>
+<p>Section intitulée « Étape 1 : L'appel ne lance rien »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>def compteur(maximum):
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    print("--- DÉMARRAGE ---")
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    n = 0
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    while n &lt; maximum:
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        print(f"  Je vais produire {n}")
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        yield n
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        print(f"  Je reprends après {n}")
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        n += 1
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    print("--- FIN ---")
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>gen = compteur(3)
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>print(type(gen))
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a># &lt;class 'generator'&gt;
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a># (Aucun print de la fonction n'apparaît !)
+</span></code></pre></div>
+<p>Quand vous appelez <code>compteur(3)</code>, Python <strong>ne lance pas</strong> le code. Il crée un <strong>objet générateur</strong> : une structure qui garde une référence vers la fonction et l'état de son exécution, initialement figé avant la première ligne. Le code ne commencera que quand vous demanderez la première valeur.</p>
+<h3 id="etape-2-next-lance-lexecution-jusquau-prochain-yield">Étape 2 : <code>next()</code> lance l'exécution jusqu'au prochain <code>yield</code></h3>
+<p>Section intitulée « Étape 2 : next() lance l'exécution jusqu'au prochain yield »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>valeur = next(gen)
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a># --- DÉMARRAGE ---          ← le code démarre enfin
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>#   Je vais produire 0       ← s'exécute normalement
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>#                             ← PAUSE sur yield
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>print(valeur)
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a># 0                          ← la valeur produite par yield
+</span></code></pre></div>
+<p>La fonction s'exécute depuis le début jusqu'au premier <code>yield</code>. Elle renvoie la valeur <code>0</code> et <strong>se fige</strong>. Toutes ses variables (<code>n = 0</code>, <code>maximum = 3</code>) restent intactes en mémoire.</p>
+<h3 id="etape-3-next-reprend-exactement-au-bon-endroit">Étape 3 : <code>next()</code> reprend exactement au bon endroit</h3>
+<p>Section intitulée « Étape 3 : next() reprend exactement au bon endroit »</p>
+<p>Le deuxième <code>next()</code> ne redémarre pas la fonction du début : il <strong>reprend juste après</strong> le <code>yield</code> où l'exécution s'était figée. Observez l'ordre des messages : le <code>Je reprends après 0</code> sort avant le <code>Je vais produire 1</code>. C'est cette reprise en place, avec toutes les variables locales conservées, qui distingue un générateur d'une fonction ordinaire.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>valeur = next(gen)
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>#   Je reprends après 0      ← reprend APRÈS le yield précédent
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>#   Je vais produire 1       ← continue la boucle
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>#                             ← PAUSE sur yield
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>print(valeur)
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a># 1
+</span></code></pre></div>
+<h3 id="etape-4-le-generateur-sepuise">Étape 4 : Le générateur s'épuise</h3>
+<p>Section intitulée « Étape 4 : Le générateur s'épuise »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>next(gen)
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>#   Je reprends après 1
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>#   Je vais produire 2
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a># → renvoie 2
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>next(gen)
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>#   Je reprends après 2
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a># --- FIN ---                ← la boucle while est terminée
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a># StopIteration              ← EXCEPTION ! Plus de valeurs.
+</span></code></pre></div>
+<p>Quand la fonction atteint sa fin (ou un <code>return</code> sans valeur), Python lève <code>StopIteration</code>. C'est le signal qui dit "c'est terminé, il n'y a plus rien à produire".</p>
+<h3 id="la-boucle-for-fait-tout-ca-automatiquement">La boucle <code>for</code> fait tout ça automatiquement</h3>
+<p>Section intitulée « La boucle for fait tout ça automatiquement »</p>
+<p>Vous n'avez pas besoin d'appeler <code>next()</code> manuellement. La boucle <code>for</code> le fait et gère <code>StopIteration</code> pour vous :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>for valeur in compteur(3):
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    print(f"Reçu : {valeur}")
+</span></code></pre></div>
+<p>C'est équivalent à ce code (que vous n'avez <strong>jamais</strong> besoin d'écrire) :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>gen = compteur(3)
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>while True:
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    try:
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>        valeur = next(gen)
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    except StopIteration:
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>        break
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    print(f"Reçu : {valeur}")
+</span></code></pre></div>
+<h2 id="comparaison-return-vs-yield">Comparaison <code>return</code> vs <code>yield</code></h2>
+<p>Section intitulée « Comparaison return vs yield »</p>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th><code>return</code></th>
+<th><code>yield</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ce qui se passe</strong></td>
+<td>La fonction s'exécute entièrement, puis renvoie le résultat</td>
+<td>La fonction se met en pause à chaque <code>yield</code> et renvoie une valeur</td>
+</tr>
+<tr>
+<td><strong>Mémoire</strong></td>
+<td>Tout le résultat est en mémoire (liste complète)</td>
+<td>Une seule valeur à la fois (taille constante)</td>
+</tr>
+<tr>
+<td><strong>Ce que vous récupérez</strong></td>
+<td>La valeur directement (liste, dict, string...)</td>
+<td>Un objet <code>generator</code> sur lequel vous itérez</td>
+</tr>
+<tr>
+<td><strong>Réutilisable ?</strong></td>
+<td>Oui, le résultat est une liste classique</td>
+<td>Non, le générateur est <strong>à usage unique</strong></td>
+</tr>
+<tr>
+<td><strong>Quand l'utiliser</strong></td>
+<td>Petit résultat, besoin d'index ou de <code>len()</code></td>
+<td>Gros volume, traitement séquentiel, flux infini</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exemple-concret-la-suite-de-fibonacci">Exemple concret : la suite de Fibonacci</h2>
+<p>Section intitulée « Exemple concret : la suite de Fibonacci »</p>
+<p>La suite de Fibonacci (0, 1, 1, 2, 3, 5, 8, 13, ...) est un cas d'école parfait : c'est une <strong>séquence potentiellement infinie</strong> où chaque valeur dépend des précédentes.</p>
+<ul>
+<li>Avec une liste (limité)</li>
+<li>Avec un générateur (infini possible)</li>
+</ul>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>def fibonacci_liste(n):
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    """Renvoie les n premiers nombres de Fibonacci."""
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    fib = []
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    a, b = 0, 1
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    for _ in range(n):
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>        fib.append(a)
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        a, b = b, a + b
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    return fib  # Toute la liste d'un coup
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>print(fibonacci_liste(10))
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a># [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+</span></code></pre></div>
+<p>La version liste <strong>doit</strong> savoir à l'avance combien d'éléments produire. Le générateur s'en fiche : il produit des valeurs à l'infini, et c'est <strong>l'appelant</strong> qui décide quand s'arrêter. Et quand il s'arrête, plus aucune mémoire n'est gaspillée.</p>
+<h2 id="les-expressions-generatrices">Les expressions génératrices</h2>
+<p>Section intitulée « Les expressions génératrices »</p>
+<p>Vous connaissez les <strong>list comprehensions</strong> (<code>[... for ... in ...]</code>). Les <strong>expressions génératrices</strong> utilisent la même syntaxe, mais avec des <strong>parenthèses</strong> au lieu de crochets :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a># List comprehension → construit toute la liste en mémoire
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>carres_liste = [x ** 2 for x in range(1_000_000)]
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a># Generator expression → produit les valeurs une par une
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>carres_gen = (x ** 2 for x in range(1_000_000))
+</span></code></pre></div>
+<p>La seule différence visible, c'est <code>[]</code> vs <code>()</code>. Mais côté mémoire, c'est le jour et la nuit (rappelez-vous : 8 Mo vs 200 octets).</p>
+<h3 id="chainer-des-expressions-generatrices-pipeline">Chaîner des expressions génératrices (pipeline)</h3>
+<p>Section intitulée « Chaîner des expressions génératrices (pipeline) »</p>
+<p>L'intérêt principal des expressions génératrices, c'est qu'elles se <strong>chaînent</strong> pour former un pipeline de traitement :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a># Pipeline : lire → nettoyer → filtrer → afficher
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>with open("/var/log/syslog") as f:
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    lignes     = (l.strip() for l in f)                  # 1. Nettoyer
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    erreurs    = (l for l in lignes if "ERROR" in l)      # 2. Filtrer
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    recentes   = (l for l in erreurs if "2026-02" in l)   # 3. Affiner
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    for erreur in recentes:   # 4. Traiter
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>        print(erreur)
+</span></code></pre></div>
+<p>Ici, <strong>aucune liste intermédiaire n'est créée</strong>. Le fichier est lu ligne par ligne, chaque ligne passe dans la chaîne, et seules les lignes qui correspondent sont affichées. Même un fichier de 50 Go est traité sans problème.</p>
+<h2 id="yield-from-deleguer-a-un-sous-generateur"><code>yield from</code> : déléguer à un sous-générateur</h2>
+<p>Section intitulée « yield from : déléguer à un sous-générateur »</p>
+<p>Quand un générateur doit produire les valeurs d'un <strong>autre</strong> itérable, vous pouvez écrire une boucle <code>for</code> + <code>yield</code>. Mais <code>yield from</code> est plus direct :</p>
+<ul>
+<li>Sans yield from</li>
+<li>Avec yield from</li>
+</ul>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>def tous_les_nombres():
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    for n in range(3):
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>        yield n
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    for n in range(10, 13):
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>        yield n
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>print(list(tous_les_nombres()))
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a># [0, 1, 2, 10, 11, 12]
+</span></code></pre></div>
+<p><code>yield from iterable</code> dit : "produis toutes les valeurs de cet itérable, une par une, comme si je les avais <code>yield</code> moi-même". C'est du sucre syntaxique, mais ça rend le code plus lisible.</p>
+<h3 id="cas-pratique-parcourir-une-arborescence-de-fichiers">Cas pratique : parcourir une arborescence de fichiers</h3>
+<p>Section intitulée « Cas pratique : parcourir une arborescence de fichiers »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>from pathlib import Path
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>def parcourir(dossier):
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    """Parcourt récursivement un dossier et produit chaque fichier."""
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    chemin = Path(dossier)
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    for item in sorted(chemin.iterdir()):
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>        if item.is_file():
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>            yield item
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        elif item.is_dir():
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>            yield from parcourir(item)  # Récursion via yield from
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a># Utilisation
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>for fichier in parcourir("/etc/nginx"):
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>    print(fichier)
+</span></code></pre></div>
+<p>Ici <code>yield from parcourir(item)</code> délègue la récursion au sous-dossier. Chaque fichier remonte directement à l'appelant, sans liste intermédiaire.</p>
+<h2 id="cas-pratiques">Cas pratiques</h2>
+<p>Section intitulée « Cas pratiques »</p>
+<h3 id="lire-un-fichier-volumineux-sans-exploser-la-ram">Lire un fichier volumineux sans exploser la RAM</h3>
+<p>Section intitulée « Lire un fichier volumineux sans exploser la RAM »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>def lire_fichier(chemin, encodage="utf-8"):
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    """Lit un fichier ligne par ligne sans tout charger en mémoire."""
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    with open(chemin, encoding=encodage) as f:
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>        for numero, ligne in enumerate(f, 1):
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>            yield numero, ligne.rstrip("\n")
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a># Chercher les erreurs dans un fichier de 10 Go
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>for num, ligne in lire_fichier("/var/log/syslog"):
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>    if "ERROR" in ligne:
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>        print(f"L{num}: {ligne}")
+</span></code></pre></div>
+<p>Le fichier n'est jamais entièrement chargé. Chaque ligne est lue, traitée, puis oubliée. Vous pourriez scanner un fichier de 100 Go avec 10 Mo de RAM.</p>
+<h3 id="pipeline-de-traitement-de-logs">Pipeline de traitement de logs</h3>
+<p>Section intitulée « Pipeline de traitement de logs »</p>
+<p>Un pipeline de générateurs connecte plusieurs étapes de traitement, chacune consommant les valeurs produites par la précédente et transmettant les siennes à la suivante :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>def lire_lignes(chemin):
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    """Étape 1 : lire le fichier ligne par ligne."""
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    with open(chemin) as f:
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>        yield from (l.rstrip("\n") for l in f)
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>def filtrer(lignes, mot_cle):
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    """Étape 2 : ne garder que les lignes contenant le mot-clé."""
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>    for ligne in lignes:
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>        if mot_cle in ligne:
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>            yield ligne
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>def extraire_ip(lignes):
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>    """Étape 3 : extraire l'adresse IP de chaque ligne."""
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>    import re
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>    pattern = re.compile(r"\d{1,3}(?:\.\d{1,3}){3}")
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>    for ligne in lignes:
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>        match = pattern.search(ligne)
+</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>        if match:
+</span><span id="__span-18-19"><a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>            yield match.group()
+</span><span id="__span-18-20"><a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>
+</span><span id="__span-18-21"><a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a># Assembler le pipeline (rien ne s'exécute encore !)
+</span><span id="__span-18-22"><a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>lignes = lire_lignes("/var/log/auth.log")
+</span><span id="__span-18-23"><a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>echecs = filtrer(lignes, "Failed password")
+</span><span id="__span-18-24"><a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>ips    = extraire_ip(echecs)
+</span><span id="__span-18-25"><a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>
+</span><span id="__span-18-26"><a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a># C'est seulement ici que tout se déclenche :
+</span><span id="__span-18-27"><a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a>from collections import Counter
+</span><span id="__span-18-28"><a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a>top_ips = Counter(ips).most_common(10)
+</span><span id="__span-18-29"><a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a>for ip, count in top_ips:
+</span><span id="__span-18-30"><a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a>    print(f"{ip:&gt;15} : {count} tentatives")
+</span></code></pre></div>
+<p>Ce pipeline lit le fichier, filtre les erreurs d'authentification, et extrait les IP, <strong>tout ça ligne par ligne</strong>, sans jamais charger le fichier entier.</p>
+<h3 id="surveiller-un-fichier-en-temps-reel-tail-f">Surveiller un fichier en temps réel (tail -f)</h3>
+<p>Section intitulée « Surveiller un fichier en temps réel (tail -f) »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>import time
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>def tail_follow(chemin):
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    """Suit un fichier comme la commande tail -f."""
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>    with open(chemin) as f:
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>        f.seek(0, 2)   # Se positionner à la fin du fichier
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>        while True:
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>            ligne = f.readline()
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>            if ligne:
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>                yield ligne.rstrip("\n")
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>            else:
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>                time.sleep(0.1)  # Attendre de nouvelles lignes
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a># Surveiller les connexions SSH en temps réel
+</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>for ligne in tail_follow("/var/log/auth.log"):
+</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>    if "Accepted" in ligne:
+</span><span id="__span-19-17"><a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a>        print(f"Connexion : {ligne}")
+</span></code></pre></div>
+<p>Ce générateur ne s'arrête <strong>jamais</strong> : il attend les nouvelles lignes et les produit au fur et à mesure. C'est un flux infini, et seul un générateur peut le modéliser proprement.</p>
+<h3 id="paginer-des-resultats">Paginer des résultats</h3>
+<p>Section intitulée « Paginer des résultats »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>def paginer(iterable, taille=10):
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    """Découpe un itérable en pages (lots) de N éléments."""
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    page = []
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    for item in iterable:
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>        page.append(item)
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>        if len(page) == taille:
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>            yield page
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>            page = []
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>    if page:
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>        yield page   # Dernière page (éventuellement incomplète)
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a># Déployer des serveurs par lots de 5
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>serveurs = ["web-1", "web-2", "db-1", "db-2", "cache-1",
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>            "web-3", "db-3", "cache-2", "monitor-1", "lb-1"]
+</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>
+</span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a>for i, lot in enumerate(paginer(serveurs, 5), 1):
+</span><span id="__span-20-17"><a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>    print(f"Lot {i} : {lot}")
+</span><span id="__span-20-18"><a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a># Lot 1 : ['web-1', 'web-2', 'db-1', 'db-2', 'cache-1']
+</span><span id="__span-20-19"><a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a># Lot 2 : ['web-3', 'db-3', 'cache-2', 'monitor-1', 'lb-1']
+</span></code></pre></div>
+<h2 id="yield-et-les-context-managers"><code>yield</code> et les context managers</h2>
+<p>Section intitulée « yield et les context managers »</p>
+<p>Vous pouvez utiliser <code>yield</code> pour créer des <strong>context managers</strong> (les blocs <code>with</code>) grâce au décorateur <code>@contextmanager</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>from contextlib import contextmanager
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>import time
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>@contextmanager
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>def chronometre(label):
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>    """Mesure le temps d'exécution d'un bloc de code."""
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>    debut = time.perf_counter()
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>    print(f"  {label} - début")
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>    yield                             # ← LE CODE DU BLOC with S'EXÉCUTE ICI
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>    duree = time.perf_counter() - debut
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>    print(f"  {label} - {duree:.3f}s")
+</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>
+</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a># Utilisation
+</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>with chronometre("Traitement des logs"):
+</span><span id="__span-21-15"><a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>    time.sleep(0.5)
+</span><span id="__span-21-16"><a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>    print("  Analyse en cours...")
+</span><span id="__span-21-17"><a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>
+</span><span id="__span-21-18"><a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a>#   Traitement des logs - début
+</span><span id="__span-21-19"><a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>#   Analyse en cours...
+</span><span id="__span-21-20"><a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>#   Traitement des logs - 0.502s
+</span></code></pre></div>
+<p>Le <code>yield</code> sépare le code d'<strong>entrée</strong> (avant) du code de <strong>sortie</strong> (après). Tout ce qui est dans le bloc <code>with</code> s'exécute "à la place" du <code>yield</code>.</p>
+<h2 id="yield-dans-textual-et-les-frameworks"><code>yield</code> dans Textual et les frameworks</h2>
+<p>Section intitulée « yield dans Textual et les frameworks »</p>
+<p>Si vous avez lu le guide sur Textual, vous avez vu <code>yield</code> dans la méthode <code>compose()</code> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>from textual.app import App, ComposeResult
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>from textual.widgets import Header, Footer, Static
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>class MonApp(App):
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>    def compose(self) -&gt; ComposeResult:
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>        yield Header()
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>        yield Static("Contenu principal")
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>        yield Footer()
+</span></code></pre></div>
+<p><code>compose()</code> est un générateur : Textual appelle <code>next()</code> dessus pour récupérer chaque widget <strong>un par un</strong>, dans l'ordre. Chaque <code>yield</code> correspond à un widget qui apparaît à l'écran. C'est plus lisible qu'un <code>return [Header(), Static(...), Footer()]</code> parce que les widgets sont déclarés dans l'ordre d'apparition, comme un plan de l'interface.</p>
+<h2 id="piloter-un-generateur-send-throw-close">Piloter un générateur : <code>send()</code>, <code>throw()</code>, <code>close()</code></h2>
+<p>Section intitulée « Piloter un générateur : send(), throw(), close() »</p>
+<h3 id="send-envoyer-une-valeur-dans-le-generateur"><code>send()</code> : envoyer une valeur dans le générateur</h3>
+<p>Section intitulée « send() : envoyer une valeur dans le générateur »</p>
+<p><code>yield</code> peut aussi <strong>recevoir</strong> une valeur depuis l'extérieur :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>def accumulateur():
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>    """Additionne les valeurs envoyées via send()."""
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    total = 0
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    while True:
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>        valeur = yield total     # ← produit total ET reçoit la prochaine valeur
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>        if valeur is None:
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>            break
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>        total += valeur
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>
+</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>gen = accumulateur()
+</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>next(gen)          # Amorcer le générateur → produit 0
+</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>gen.send(10)       # → 10   (total = 0 + 10)
+</span><span id="__span-23-13"><a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a>gen.send(25)       # → 35   (total = 10 + 25)
+</span><span id="__span-23-14"><a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a>gen.send(5)        # → 40   (total = 35 + 5)
+</span></code></pre></div>
+<p>Le <code>yield</code> joue un double rôle : il <strong>envoie</strong> <code>total</code> vers l'extérieur, et <strong>reçoit</strong> la valeur passée par <code>send()</code>.</p>
+<h3 id="close-arreter-proprement-un-generateur"><code>close()</code> : arrêter proprement un générateur</h3>
+<p>Section intitulée « close() : arrêter proprement un générateur »</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>def flux_infini():
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>    n = 0
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    try:
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>        while True:
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>            yield n
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>            n += 1
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>    except GeneratorExit:
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>        print("Générateur fermé proprement")
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>gen = flux_infini()
+</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>print(next(gen))   # 0
+</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a>print(next(gen))   # 1
+</span><span id="__span-24-13"><a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a>gen.close()        # Générateur fermé proprement
+</span></code></pre></div>
+<p><code>close()</code> lève <code>GeneratorExit</code> à l'intérieur du générateur, ce qui permet d'exécuter du code de nettoyage dans un bloc <code>try/except</code>.</p>
+<h3 id="throw-injecter-une-exception"><code>throw()</code> : injecter une exception</h3>
+<p>Section intitulée « throw() : injecter une exception »</p>
+<p><code>throw()</code> lève une exception <strong>à l'endroit exact</strong> où le générateur est en pause, c'est-à-dire sur la ligne <code>yield</code>. Le générateur peut l'attraper dans un <code>try/except</code> et poursuivre, ou la laisser remonter. Cette mécanique sert surtout à signaler une condition d'erreur à une coroutine sans l'interrompre brutalement.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>def generateur_robust():
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>    while True:
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>        try:
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>            valeur = yield
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>            print(f"Reçu : {valeur}")
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>        except ValueError as e:
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>            print(f"Erreur gérée : {e}")
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>gen = generateur_robust()
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>next(gen)                                    # Amorcer
+</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a>gen.send("ok")                               # Reçu : ok
+</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a>gen.throw(ValueError("donnée invalide"))     # Erreur gérée : donnée invalide
+</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a>gen.send("reprise")                          # Reçu : reprise
+</span></code></pre></div>
+<h2 id="bonnes-pratiques">Bonnes pratiques</h2>
+<p>Section intitulée « Bonnes pratiques »</p>
+<h3 id="quand-utiliser-un-generateur">Quand utiliser un générateur</h3>
+<p>Section intitulée « Quand utiliser un générateur »</p>
+<p>Ce tableau tranche les cas d'usage réels. Lisez-le à l'envers pour éviter le piège le plus courant : un générateur <strong>ne se laisse ni indexer ni mesurer avec <code>len()</code></strong>. Dès que votre code a besoin de <code>resultat[42]</code>, de connaître le nombre d'éléments à l'avance, ou de reparcourir les données plusieurs fois, un <code>return</code> classique renvoyant une liste reste le bon choix.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Générateur ?</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fichier volumineux (&gt; 100 Mo)</td>
+<td><strong>Oui</strong></td>
+<td>Évite l'explosion mémoire</td>
+</tr>
+<tr>
+<td>Flux de données infini (logs en temps réel)</td>
+<td><strong>Oui</strong></td>
+<td>Impossible de tout stocker, le flux ne s'arrête jamais</td>
+</tr>
+<tr>
+<td>Pipeline de transformations (lire → filtrer → transformer)</td>
+<td><strong>Oui</strong></td>
+<td>Mémoire stable, code lisible et composable</td>
+</tr>
+<tr>
+<td>Petit résultat (&lt; 1 000 éléments)</td>
+<td><strong>Non</strong></td>
+<td><code>return</code> est plus simple et le résultat est réutilisable</td>
+</tr>
+<tr>
+<td>Besoin d'accès par index (<code>resultat[42]</code>)</td>
+<td><strong>Non</strong></td>
+<td>Un générateur ne supporte <strong>pas</strong> l'indexation</td>
+</tr>
+<tr>
+<td>Besoin de <code>len()</code> sur le résultat</td>
+<td><strong>Non</strong></td>
+<td><code>len()</code> ne fonctionne pas sur un générateur</td>
+</tr>
+</tbody>
+</table>
+<h3 id="erreurs-courantes">Erreurs courantes</h3>
+<p>Section intitulée « Erreurs courantes »</p>
+<p>Presque toutes les surprises avec les générateurs viennent de deux oublis : ne pas itérer, et croire qu'on peut reparcourir. Si votre <code>print</code> affiche <code>&lt;generator object ...&gt;</code>, vous avez oublié la boucle <code>for</code> ou le <code>list()</code>. Si la deuxième itération semble vide, c'est que le générateur était déjà <strong>épuisé</strong>. Gardez ces deux réflexes et la plupart des messages ci-dessous disparaissent.</p>
+<table>
+<thead>
+<tr>
+<th>Erreur</th>
+<th>Ce qui se passe</th>
+<th>Comment corriger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le résultat est <code>&lt;generator object ...&gt;</code> au lieu des valeurs</td>
+<td>Vous avez oublié d'<strong>itérer</strong> sur le générateur</td>
+<td>Utilisez une boucle <code>for</code>, ou <code>list(gen)</code></td>
+</tr>
+<tr>
+<td>Le générateur est <strong>vide</strong> au 2e parcours</td>
+<td>Un générateur s'épuise après un seul parcours</td>
+<td>Recréez le générateur : <code>gen = ma_fonction()</code></td>
+</tr>
+<tr>
+<td><code>StopIteration</code> inattendue</td>
+<td><code>next()</code> appelé après épuisement</td>
+<td>Utilisez une boucle <code>for</code> (elle gère ça automatiquement)</td>
+</tr>
+<tr>
+<td><code>TypeError: 'generator' object is not subscriptable</code></td>
+<td>Tentative d'indexation <code>gen[0]</code></td>
+<td>Convertissez d'abord en liste : <code>list(gen)[0]</code></td>
+</tr>
+<tr>
+<td><code>SyntaxError</code> avec <code>yield</code> dans une lambda</td>
+<td><code>yield</code> n'est pas supporté dans les lambdas</td>
+<td>Utilisez une fonction <code>def</code> classique</td>
+</tr>
+</tbody>
+</table>
+<h2 id="depannage">Dépannage</h2>
+<p>Section intitulée « Dépannage »</p>
+<p>Ces symptômes reviennent régulièrement dès qu'un générateur touche à des fichiers ou à <code>yield from</code>. Le plus insidieux est le fichier « vide » : il vient presque toujours d'une itération tentée <strong>après</strong> la fermeture du bloc <code>with</code>, quand le fichier n'est plus ouvert. Partez de la colonne de gauche, identifiez le symptôme, puis appliquez la solution.</p>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le générateur ne produit aucune valeur</td>
+<td>Oubli d'itérer (boucle <code>for</code> ou <code>next()</code>)</td>
+<td><code>for x in mon_generateur(): ...</code></td>
+</tr>
+<tr>
+<td>Le fichier n'est pas lu</td>
+<td>Le bloc <code>with</code> est fermé avant l'itération</td>
+<td>Itérez <strong>à l'intérieur</strong> du <code>with</code>, pas après</td>
+</tr>
+<tr>
+<td><code>RuntimeError: generator raised StopIteration</code></td>
+<td><code>StopIteration</code> levée dans un <code>yield from</code> (Python 3.7+)</td>
+<td>Utilisez <code>return</code> au lieu de <code>raise StopIteration</code></td>
+</tr>
+<tr>
+<td>Performance plus lente qu'une liste</td>
+<td>Overhead des appels <code>next()</code> sur un petit volume</td>
+<td>Pour les petites données, une liste est plus rapide, c'est normal</td>
+</tr>
+</tbody>
+</table>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ul>
+<li><strong><code>yield</code> met la fonction en pause</strong> et produit une valeur. Au prochain <code>next()</code>, elle reprend exactement là où elle s'était arrêtée, avec toutes ses variables locales conservées.</li>
+<li><strong>Un générateur ne stocke rien en mémoire</strong> : il calcule la prochaine valeur <strong>à la demande</strong>. C'est ce qu'on appelle l'évaluation paresseuse (<em>lazy evaluation</em>).</li>
+<li><strong>Les expressions génératrices</strong> <code>(x for x in ...)</code> sont la version compacte des fonctions génératrices. Elles se chaînent pour former des <strong>pipelines</strong> sans consommer de mémoire.</li>
+<li><strong><code>yield from</code></strong> délègue l'itération à un autre itérable ou générateur, idéal pour les parcours récursifs.</li>
+<li><strong>Un générateur est à usage unique</strong> : après un parcours complet, il est épuisé. Il faut en recréer un.</li>
+<li><strong>En pratique, utilisez la boucle <code>for</code></strong> pour consommer un générateur, elle gère <code>next()</code> et <code>StopIteration</code> automatiquement.</li>
+<li><strong><code>@contextmanager</code> + <code>yield</code></strong> permet de créer des context managers (<code>with</code>) en quelques lignes.</li>
+<li><strong>Textual, asyncio et d'autres frameworks</strong> s'appuient sur <code>yield</code> pour structurer l'exécution.</li>
+</ul>
+<h2 id="faq-generateurs-et-yield">FAQ : générateurs et yield</h2>
+<p>Section intitulée « FAQ : générateurs et yield »</p>
+<p>À quoi sert le mot-clé yield en Python ?</p>
+<p>yield transforme une fonction en générateur : au lieu de renvoyer un résultat unique, la fonction produit des valeurs une par une et se met en pause après chacune. Au next() suivant, elle reprend là où elle s'était arrêtée. Cela permet de traiter de gros volumes sans tout charger en mémoire.</p>
+<p>Quelle différence entre yield et return en Python ?</p>
+<p>return termine la fonction et renvoie un résultat complet, souvent une liste entière en mémoire. yield met la fonction en pause et produit une valeur à la fois, sans rien stocker : la mémoire reste constante quel que soit le nombre d'éléments produits.</p>
+<p>Qu'est-ce qu'un générateur en Python ?</p>
+<p>Un générateur est un objet qui produit des valeurs à la demande, une par une, sans les stocker. On le crée avec une fonction contenant yield ou avec une expression génératrice entre parenthèses. Il occupe une mémoire constante, se parcourt avec une boucle for et s'épuise après un seul passage.</p>
+<p>À quoi sert yield from en Python ?</p>
+<p>yield from délègue la production de valeurs à un autre itérable ou générateur : yield from range(3) produit toutes ses valeurs comme si on les avait produites soi-même. C'est plus lisible qu'une boucle for avec yield, et très utile pour les parcours récursifs.</p>
+<p>Quelle différence entre une liste et une expression génératrice ?</p>
+<p>Une compréhension de liste, entre crochets, construit toute la liste en mémoire. Une expression génératrice, entre parenthèses, produit les valeurs une par une sans les stocker. L'écart mémoire est énorme : environ 8 Mo contre 200 octets pour un million d'éléments.</p>
+<p>Peut-on parcourir un générateur plusieurs fois ?</p>
+<p>Non, un générateur est à usage unique : une fois parcouru entièrement, il est épuisé et un second parcours ne renvoie rien. Pour le relire, il faut en recréer un en rappelant la fonction génératrice. Si plusieurs parcours sont nécessaires, mieux vaut convertir le résultat en liste avec list().</p>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/textual/">Construire une TUI avec Textual</a> : découvrir comment yield structure l'interface dans compose().</li>
+<li><a href="/docs/developper/programmation/python/exceptions/">Gérer les exceptions Python</a> : traiter StopIteration et GeneratorExit correctement.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

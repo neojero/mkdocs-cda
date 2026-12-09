@@ -1,0 +1,3117 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guide complet Ruff : remplacez Flake8, Black, isort et Pylint par un seul outil 100x plus rapide. Installation, configuration, règles, pre-commit et VS Code.">
+      
+      
+        <meta name="author" content="Stéphane Robert">
+      
+      
+        <link rel="canonical" href="https://mydomain.org/mysite/PYTHON/OUTILS/7_ruff/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Ruff : le linter et formateur Python ultra-rapide - CDA - ACD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../asset/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ruff-le-linter-et-formateur-python-ultra-rapide" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="CDA - ACD" class="md-header__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CDA - ACD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ruff : le linter et formateur Python ultra-rapide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CDA - ACD" class="md-nav__button md-logo" aria-label="CDA - ACD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CDA - ACD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Principes/principes_algorithmie_programmation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algo et programmation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Git
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/git-0-base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fondement du versionning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fondement du versionning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Les_fondements_du_versioning/git-4-modele/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le modèle Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Les_fondements_du_versioning/git-5-Installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installer et configurer Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Les_fondements_du_versioning/git-6-aide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Obtenir de l'aide dans Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle de travail quotidien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cycle de travail quotidien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-1-Cr%C3%A9er/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Créer un dépôt Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-2-Enregistrer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enregistrer des modifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-3-gitignore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le fichier .gitignore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-4-Consulter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulter l'historique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-5-Annuler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annuler des modifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-6-Tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tags Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../GIT/Le_cycle_de_travail_quotidien/git-7-AliasGit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alias Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/env_virtuel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement virtuel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de contrôle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/fonction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/tuple/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/dictionnaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/slicing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le slicing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les chaînes de caractères
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les chaînes de caractères
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les String
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/formatage_string/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le formatage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les regex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Travaux pratiques
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Travaux pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/TP/TP_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/date_et_heure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dates et heures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python - compléments aux bases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python - compléments aux bases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les fichiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les fichiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/enonce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/TP/correction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protected] Correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/type_hints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    type Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les exceptions (try...except)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/argument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    les arguments des scripts (argparse)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exécuter des commandes système (subprocess)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manipuler les chemins (pathlib)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/modules_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les modules et packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_JSON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/manip_YAML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_11" id="__nav_5_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les API REST
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les API REST
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BASES%2B/api_request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appeler une API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#le-probleme-trop-doutils-pour-un-code-propre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le problème : trop d'outils pour un code propre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-vous-allez-apprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que vous allez apprendre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-ruff-plutot-que-flake8-black-et-isort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi Ruff plutôt que Flake8, Black et isort ?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pourquoi Ruff plutôt que Flake8, Black et isort ?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-vitesse-un-vrai-changement-au-quotidien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La vitesse : un vrai changement au quotidien
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#un-seul-outil-au-lieu-de-cinq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un seul outil au lieu de cinq
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compatibilite-avec-lexistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibilité avec l'existant
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation-de-ruff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation de Ruff
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installation de Ruff">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verifier-linstallation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier l'installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#utilisation-rapide-vos-premieres-commandes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utilisation rapide : vos premières commandes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Utilisation rapide : vos premières commandes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verifier-le-code-avec-ruff-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier le code avec ruff check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#corriger-automatiquement-avec-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corriger automatiquement avec --fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formater-le-code-avec-ruff-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formater le code avec ruff format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#combiner-linting-et-formatage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combiner linting et formatage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprendre-les-regles-de-ruff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprendre les règles de Ruff
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comprendre les règles de Ruff">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-familles-de-regles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les familles de règles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regles-activees-par-defaut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Règles activées par défaut
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemples-de-regles-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemples de règles utiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configurer-ruff-pour-votre-projet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurer Ruff pour votre projet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configurer Ruff pour votre projet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuration-de-base-recommandee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration de base recommandée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprendre-select-ignore-et-extend-select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprendre select, ignore et extend-select
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ignorer-des-regles-dans-le-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ignorer des règles dans le code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-par-dossier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration par dossier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integrer-ruff-dans-votre-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intégrer Ruff dans votre workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intégrer Ruff dans votre workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vs-code-correction-en-temps-reel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VS Code : correction en temps réel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pre-commit-verification-avant-chaque-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-commit : vérification avant chaque commit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-actions-verification-dans-la-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Actions : vérification dans la CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#migrer-depuis-flake8-black-et-isort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migrer depuis Flake8, Black et isort
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Migrer depuis Flake8, Black et isort">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-ajouter-ruff-en-parallele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Ajouter Ruff en parallèle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-reproduire-votre-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Reproduire votre configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-retirer-les-anciens-outils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Retirer les anciens outils
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resoudre-les-problemes-courants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Résoudre les problèmes courants
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Résoudre les problèmes courants">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ruff-signale-trop-derreurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ruff signale trop d'erreurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conflits-avec-dautres-outils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conflits avec d'autres outils
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-formatter-et-le-linter-ne-sont-pas-daccord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le formatter et le linter ne sont pas d'accord
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#voir-les-regles-disponibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voir les règles disponibles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controle-de-connaissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controle-de-connaissances_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrôle de connaissances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contrôle de connaissances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#informations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>Aller au contenu</p>
+<p>Développement medium</p>
+<h1 id="ruff-le-linter-et-formateur-python-ultra-rapide">Ruff : le linter et formateur Python ultra-rapide</h1>
+<p><img alt="Photo de Stéphane Robert" src="/stephane-robert-avatar.png" /></p>
+<p><a href="/docs/equipe/">Stéphane Robert </a>DevOps Engineer</p>
+<p>Mis à jour le 29 juillet 2026 Publié le 19 janvier 2026</p>
+<p>Glossaire : activé</p>
+<p>65 min de lecture</p>
+<p><img alt="logo ruff" src="/_astro/logo-ruff.tQf8xRf6_1iyq5n.webp" /></p>
+<p><strong><a href="/docs/developper/programmation/python/uv/">Ruff</a> est un linter et un formateur <a href="/docs/developper/programmation/python/">Python</a> écrit en <a href="/docs/developper/programmation/rust/">Rust</a> qui remplace à lui seul Flake8, Black, isort, Pylint et pyupgrade, tout en étant 100 à 200 fois plus rapide.</strong> Ce guide pratique vous montre comment l’<strong>installer</strong>, le <strong>configurer</strong> dans <code>pyproject.toml</code>, choisir les <strong>règles</strong> adaptées, corriger automatiquement avec <strong><code>--fix</code></strong> et l’intégrer à <strong><a href="/docs/developper/autres-outils/ide/visual-studio-code/">VS Code</a></strong>, <strong><a href="/docs/outils/qualite-code/pre-commit/">pre-commit</a></strong> et <strong><a href="/docs/pipeline-cicd/github/">GitHub Actions</a></strong>. Il s’adresse aux développeurs Python <strong>débutants à intermédiaires</strong> qui veulent un code propre sans jongler avec cinq outils et leurs fichiers de configuration. Vous repartez avec une base de configuration prête à l’emploi et un workflow d’<strong>intégration continue</strong> fonctionnel.</p>
+<h2 id="le-probleme-trop-doutils-pour-un-code-propre">Le problème : trop d'outils pour un code propre</h2>
+<p>Section intitulée « Le problème : trop d'outils pour un code propre »</p>
+<p>Si vous travaillez sur un projet Python, vous connaissez probablement cette situation : avant chaque commit, vous devez lancer plusieurs outils pour garantir la qualité du code.</p>
+<ul>
+<li><strong>Flake8</strong> pour détecter les erreurs et violations de style</li>
+<li><strong>Black</strong> pour formater le code automatiquement</li>
+<li><strong>isort</strong> pour trier les imports</li>
+<li><strong>Pylint</strong> pour une analyse plus approfondie</li>
+<li><strong>pyupgrade</strong> pour moderniser la syntaxe</li>
+</ul>
+<p>Résultat : votre hook <strong>pre-commit</strong> prend 15-20 secondes. Sur un gros projet, c'est encore pire. Certains développeurs finissent par désactiver ces vérifications localement et comptent sur la <strong>CI</strong> pour attraper les problèmes, ce qui ralentit tout le monde.</p>
+<p><strong>Ruff résout ce problème</strong> en combinant tous ces outils en un seul, écrit en <strong>Rust</strong>, qui est <strong>100 à 200 fois plus rapide</strong> que Flake8.</p>
+<h2 id="ce-que-vous-allez-apprendre">Ce que vous allez apprendre</h2>
+<p>Section intitulée « Ce que vous allez apprendre »</p>
+<p>Ce guide vous accompagne pour :</p>
+<ol>
+<li><strong>Comprendre pourquoi Ruff change la donne</strong> pour la qualité du code Python</li>
+<li><strong>Installer Ruff</strong> et le configurer pour votre projet</li>
+<li><strong>Choisir les règles</strong> adaptées à vos besoins</li>
+<li><strong>Formater votre code</strong> comme Black, mais instantanément</li>
+<li><strong>Corriger automatiquement</strong> les problèmes détectés</li>
+<li><strong>Intégrer Ruff</strong> dans VS Code, pre-commit et GitHub Actions</li>
+</ol>
+<h2 id="pourquoi-ruff-plutot-que-flake8-black-et-isort">Pourquoi Ruff plutôt que Flake8, Black et isort ?</h2>
+<p>Section intitulée « Pourquoi Ruff plutôt que Flake8, Black et isort ? »</p>
+<p>Avant d'installer Ruff, comprenons ce qui le rend différent.</p>
+<h3 id="la-vitesse-un-vrai-changement-au-quotidien">La vitesse : un vrai changement au quotidien</h3>
+<p>Section intitulée « La vitesse : un vrai changement au quotidien »</p>
+<p>Quand vous lancez Flake8 sur un projet de 100 000 lignes, vous attendez 10 à 20 secondes. Black peut prendre plusieurs minutes sur un gros projet. Ces délais s'accumulent et cassent votre concentration.</p>
+<p>Avec Ruff, la même analyse prend <strong>moins d'une seconde</strong>. Cette différence vient de plusieurs facteurs :</p>
+<ul>
+<li><strong>Code Rust</strong> : pas d'interpréteur Python à démarrer, <strong>exécution native</strong></li>
+<li><strong>Analyse parallèle</strong> : Ruff utilise <strong>tous les cœurs</strong> de votre processeur</li>
+<li><strong>Cache intelligent</strong> : les fichiers non modifiés ne sont pas réanalysés</li>
+</ul>
+<h3 id="un-seul-outil-au-lieu-de-cinq">Un seul outil au lieu de cinq</h3>
+<p>Section intitulée « Un seul outil au lieu de cinq »</p>
+<p>Avant Ruff, maintenir un code Python propre nécessitait plusieurs outils avec chacun sa configuration :</p>
+<ul>
+<li><strong>Flake8</strong> avec son <code>.flake8</code> ou <code>setup.cfg</code></li>
+<li><strong>Black</strong> avec sa section dans <code>pyproject.toml</code></li>
+<li><strong>isort</strong> avec une autre section dans <code>pyproject.toml</code></li>
+<li><strong>Pylint</strong> avec son <code>.pylintrc</code></li>
+</ul>
+<p>Ruff remplace tout ça avec une seule configuration dans <strong><code>pyproject.toml</code></strong>. Plus de conflits entre outils, plus de versions incompatibles, une seule documentation à consulter.</p>
+<h3 id="compatibilite-avec-lexistant">Compatibilité avec l'existant</h3>
+<p>Section intitulée « Compatibilité avec l'existant »</p>
+<p>Ruff est conçu pour être un remplacement transparent. Il comprend les mêmes codes d'erreur que Flake8, il formate comme Black (avec la même longueur de ligne par défaut de 88 caractères), et il trie les imports comme isort.</p>
+<p>Si vous avez des commentaires <code># noqa</code> ou <code># type: ignore</code> dans votre code, Ruff les respecte. La migration est progressive : vous pouvez commencer par remplacer un outil à la fois.</p>
+<h2 id="installation-de-ruff">Installation de Ruff</h2>
+<p>Section intitulée « Installation de Ruff »</p>
+<p>Ruff s'installe de plusieurs façons selon votre environnement.</p>
+<ul>
+<li>pip / uv</li>
+<li>uvx (sans installation)</li>
+<li>Homebrew</li>
+<li>pipx</li>
+</ul>
+<p>La méthode la plus courante. Si vous utilisez uv (recommandé), ajoutez Ruff comme dépendance de développement :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv add --dev ruff
+</span></code></pre></div>
+<p>Avec pip classique :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip install ruff
+</span></code></pre></div>
+<h3 id="verifier-linstallation">Vérifier l'installation</h3>
+<p>Section intitulée « Vérifier l'installation »</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ruff --version
+</span></code></pre></div>
+<p>Vous devriez voir quelque chose comme <code>ruff 0.15.x</code>.</p>
+<h2 id="utilisation-rapide-vos-premieres-commandes">Utilisation rapide : vos premières commandes</h2>
+<p>Section intitulée « Utilisation rapide : vos premières commandes »</p>
+<p>Ruff a deux modes principaux : <strong>linter</strong> (vérification) et <strong>formatter</strong> (formatage). Voyons comment les utiliser.</p>
+<h3 id="verifier-le-code-avec-ruff-check">Vérifier le code avec ruff check</h3>
+<p>Section intitulée « Vérifier le code avec ruff check »</p>
+<p>La commande <strong><code>ruff check</code></strong> analyse votre code et signale les problèmes :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ruff check .
+</span></code></pre></div>
+<p>Le <code>.</code> signifie "analyser tous les fichiers Python du dossier courant et ses sous-dossiers". Vous pouvez aussi cibler un fichier spécifique :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ruff check mon_script.py
+</span></code></pre></div>
+<p>Exemple de sortie :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>src/utils.py:12:5: F841 Local variable `result` is assigned but never used
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>src/api.py:45:1: E302 Expected 2 blank lines, found 1
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>src/api.py:78:80: E501 Line too long (92 &gt; 88)
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Found 3 errors.
+</span></code></pre></div>
+<p>Chaque ligne indique :</p>
+<ul>
+<li>Le fichier et la position (ligne:colonne)</li>
+<li>Le code de la règle (F841, E302, E501)</li>
+<li>Une description du problème</li>
+</ul>
+<h3 id="corriger-automatiquement-avec-fix">Corriger automatiquement avec --fix</h3>
+<p>Section intitulée « Corriger automatiquement avec --fix »</p>
+<p>Beaucoup de problèmes détectés par Ruff peuvent être corrigés automatiquement :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ruff check --fix .
+</span></code></pre></div>
+<p>Ruff modifie vos fichiers pour corriger les problèmes qu'il sait résoudre. Par exemple, il <strong>supprime les imports inutilisés</strong>, <strong>ajoute les lignes vides manquantes</strong>, et <strong>modernise la syntaxe</strong>.</p>
+<h3 id="formater-le-code-avec-ruff-format">Formater le code avec ruff format</h3>
+<p>Section intitulée « Formater le code avec ruff format »</p>
+<p>La commande <strong><code>ruff format</code></strong> reformate votre code comme le ferait Black :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ruff format .
+</span></code></pre></div>
+<p>C'est tout. Ruff ajuste les espaces, les sauts de ligne, les guillemets, et rend votre code conforme aux conventions Python. La différence avec Black ? Ruff format est quasi instantané, même sur un gros projet.</p>
+<p>Pour voir ce qui serait modifié sans appliquer les changements :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ruff format --check .
+</span></code></pre></div>
+<h3 id="combiner-linting-et-formatage">Combiner linting et formatage</h3>
+<p>Section intitulée « Combiner linting et formatage »</p>
+<p>En pratique, vous lancez souvent les deux :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ruff check --fix .
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>ruff format .
+</span></code></pre></div>
+<p>L'ordre est important : corrigez d'abord avec le linter (qui peut ajouter ou supprimer du code), puis formatez (qui ajuste la présentation).</p>
+<h2 id="comprendre-les-regles-de-ruff">Comprendre les règles de Ruff</h2>
+<p>Section intitulée « Comprendre les règles de Ruff »</p>
+<p>Ruff supporte <strong>plus de 800 règles</strong> provenant de différents outils. Chaque règle a un code qui indique son origine et son type.</p>
+<h3 id="les-familles-de-regles">Les familles de règles</h3>
+<p>Section intitulée « Les familles de règles »</p>
+<p>Les règles sont organisées par préfixe. Voici les plus courantes :</p>
+<table>
+<thead>
+<tr>
+<th>Préfixe</th>
+<th>Origine</th>
+<th>Ce qu'elles vérifient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E</strong></td>
+<td>pycodestyle</td>
+<td>Erreurs de style (espaces, indentation)</td>
+</tr>
+<tr>
+<td><strong>W</strong></td>
+<td>pycodestyle</td>
+<td>Avertissements de style</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Pyflakes</td>
+<td>Erreurs logiques (variables non utilisées, imports manquants)</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>isort</td>
+<td>Organisation des imports</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>flake8-bugbear</td>
+<td>Bugs potentiels et mauvaises pratiques</td>
+</tr>
+<tr>
+<td><strong>UP</strong></td>
+<td>pyupgrade</td>
+<td>Syntaxe obsolète à moderniser</td>
+</tr>
+<tr>
+<td><strong>SIM</strong></td>
+<td>flake8-simplify</td>
+<td>Code qui peut être simplifié</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>pydocstyle</td>
+<td>Docstrings manquantes ou mal formatées</td>
+</tr>
+<tr>
+<td><strong>N</strong></td>
+<td>pep8-naming</td>
+<td>Conventions de nommage</td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td>flake8-bandit</td>
+<td>Problèmes de sécurité</td>
+</tr>
+</tbody>
+</table>
+<h3 id="regles-activees-par-defaut">Règles activées par défaut</h3>
+<p>Section intitulée « Règles activées par défaut »</p>
+<p>Par défaut, Ruff active les règles <strong>E</strong> et <strong>F</strong>, les erreurs de style et les erreurs logiques de base. C'est un bon point de départ, mais vous voudrez probablement en ajouter.</p>
+<p>Pour voir quelles règles sont actives sur votre projet :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ruff check --show-settings | grep "select"
+</span></code></pre></div>
+<h3 id="exemples-de-regles-utiles">Exemples de règles utiles</h3>
+<p>Section intitulée « Exemples de règles utiles »</p>
+<p>Voici quelques règles que je recommande d'activer :</p>
+<p><strong>F841</strong>, Variable locale assignée mais jamais utilisée :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a># ❌ Ruff signale cette erreur
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>def calculate():
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    result = 42  # F841: 'result' est assigné mais jamais utilisé
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    return 0
+</span></code></pre></div>
+<p><strong>E501</strong>, Ligne trop longue (plus de 88 caractères par défaut) :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a># ❌ Ligne trop longue
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>message = "Ceci est un message très très très très très très très très très long"
+</span></code></pre></div>
+<p><strong>I001</strong>, Imports mal organisés :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a># ❌ Imports dans le désordre
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>import os
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>from collections import defaultdict
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>import sys  # devrait être avec os
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a># ✅ Après correction automatique
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>import os
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>import sys
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>from collections import defaultdict
+</span></code></pre></div>
+<p><strong>UP</strong>, Syntaxe à moderniser :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a># ❌ Syntaxe Python 2/ancien Python 3
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>"{} {}".format(first, last)
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a># ✅ Après correction (f-string)
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>f"{first} {last}"
+</span></code></pre></div>
+<h2 id="configurer-ruff-pour-votre-projet">Configurer Ruff pour votre projet</h2>
+<p>Section intitulée « Configurer Ruff pour votre projet »</p>
+<p>La configuration de Ruff se fait dans <code>pyproject.toml</code>. C'est là que vous choisissez quelles règles activer et comment Ruff doit se comporter.</p>
+<h3 id="configuration-de-base-recommandee">Configuration de base recommandée</h3>
+<p>Section intitulée « Configuration de base recommandée »</p>
+<p>Voici une configuration de départ équilibrée :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>[tool.ruff]
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a># Version Python cible (pour les règles de modernisation)
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>target-version = "py311"
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a># Longueur de ligne (88 = défaut de Black)
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>line-length = 88
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a># Dossiers à ignorer
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>exclude = [
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>    ".git",
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>    ".venv",
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>    "__pycache__",
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>    "build",
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>    "dist",
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>]
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>[tool.ruff.lint]
+</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a># Règles à activer
+</span><span id="__span-15-19"><a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>select = [
+</span><span id="__span-15-20"><a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>    "E",      # Erreurs de style pycodestyle
+</span><span id="__span-15-21"><a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>    "F",      # Erreurs Pyflakes (variables non utilisées, etc.)
+</span><span id="__span-15-22"><a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>    "I",      # Tri des imports (isort)
+</span><span id="__span-15-23"><a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>    "B",      # Bugs potentiels (flake8-bugbear)
+</span><span id="__span-15-24"><a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a>    "UP",     # Modernisation syntaxe (pyupgrade)
+</span><span id="__span-15-25"><a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a>    "SIM",    # Simplifications possibles
+</span><span id="__span-15-26"><a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a>]
+</span><span id="__span-15-27"><a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a>
+</span><span id="__span-15-28"><a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a># Règles à ignorer
+</span><span id="__span-15-29"><a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a>ignore = [
+</span><span id="__span-15-30"><a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a>    "E501",   # Ligne trop longue (géré par le formatter)
+</span><span id="__span-15-31"><a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a>]
+</span><span id="__span-15-32"><a id="__codelineno-15-32" name="__codelineno-15-32" href="#__codelineno-15-32"></a>
+</span><span id="__span-15-33"><a id="__codelineno-15-33" name="__codelineno-15-33" href="#__codelineno-15-33"></a># Règles que --fix peut corriger automatiquement
+</span><span id="__span-15-34"><a id="__codelineno-15-34" name="__codelineno-15-34" href="#__codelineno-15-34"></a>fixable = ["ALL"]
+</span><span id="__span-15-35"><a id="__codelineno-15-35" name="__codelineno-15-35" href="#__codelineno-15-35"></a>
+</span><span id="__span-15-36"><a id="__codelineno-15-36" name="__codelineno-15-36" href="#__codelineno-15-36"></a>[tool.ruff.format]
+</span><span id="__span-15-37"><a id="__codelineno-15-37" name="__codelineno-15-37" href="#__codelineno-15-37"></a># Style des guillemets (comme Black)
+</span><span id="__span-15-38"><a id="__codelineno-15-38" name="__codelineno-15-38" href="#__codelineno-15-38"></a>quote-style = "double"
+</span><span id="__span-15-39"><a id="__codelineno-15-39" name="__codelineno-15-39" href="#__codelineno-15-39"></a>
+</span><span id="__span-15-40"><a id="__codelineno-15-40" name="__codelineno-15-40" href="#__codelineno-15-40"></a># Indentation (comme Black)
+</span><span id="__span-15-41"><a id="__codelineno-15-41" name="__codelineno-15-41" href="#__codelineno-15-41"></a>indent-style = "space"
+</span></code></pre></div>
+<h3 id="comprendre-select-ignore-et-extend-select">Comprendre select, ignore et extend-select</h3>
+<p>Section intitulée « Comprendre select, ignore et extend-select »</p>
+<p><strong><code>select</code></strong> définit les règles de base. Si vous mettez <code>select = ["E", "F"]</code>, seules ces familles sont actives.</p>
+<p><strong><code>extend-select</code></strong> ajoute des règles <strong>en plus</strong> de celles par défaut ou déjà sélectionnées. Utile pour ajouter progressivement des règles.</p>
+<p><strong><code>ignore</code></strong> désactive des règles spécifiques. Par exemple, <code>ignore = ["E501"]</code> désactive la vérification de longueur de ligne.</p>
+<p>Exemple avec extend-select :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>[tool.ruff.lint]
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a># Garde les règles par défaut (E, F) et ajoute I, B, UP
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>extend-select = ["I", "B", "UP"]
+</span></code></pre></div>
+<h3 id="ignorer-des-regles-dans-le-code">Ignorer des règles dans le code</h3>
+<p>Section intitulée « Ignorer des règles dans le code »</p>
+<p>Parfois, une règle ne s'applique pas à un cas précis. Utilisez <strong><code># noqa</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a># Ignorer une règle sur une ligne
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>long_variable_name = "valeur"  # noqa: E501
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a># Ignorer plusieurs règles
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>import unused_module  # noqa: F401, E501
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a># Ignorer toutes les règles sur une ligne (déconseillé)
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>problematic_line  # noqa
+</span></code></pre></div>
+<p>Pour ignorer une règle sur tout un fichier, ajoutez en haut :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a># ruff: noqa: F401
+</span></code></pre></div>
+<h3 id="configuration-par-dossier">Configuration par dossier</h3>
+<p>Section intitulée « Configuration par dossier »</p>
+<p>Vous pouvez avoir des règles différentes selon les dossiers. Par exemple, être plus strict sur le code source que sur les tests avec <strong><code>per-file-ignores</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>[tool.ruff.lint]
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>select = ["E", "F", "I", "B", "UP"]
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>[tool.ruff.lint.per-file-ignores]
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a># Dans les tests, autoriser les assertions et les imports *
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>"tests/*" = ["S101", "F403"]
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a># Dans les migrations, moins strict
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>"migrations/*" = ["E501"]
+</span></code></pre></div>
+<h2 id="integrer-ruff-dans-votre-workflow">Intégrer Ruff dans votre workflow</h2>
+<p>Section intitulée « Intégrer Ruff dans votre workflow »</p>
+<p>Ruff est plus utile quand il s'exécute automatiquement. Voici comment l'intégrer dans vos outils quotidiens.</p>
+<h3 id="vs-code-correction-en-temps-reel">VS Code : correction en temps réel</h3>
+<p>Section intitulée « VS Code : correction en temps réel »</p>
+<p>L'extension officielle <strong>Ruff pour VS Code</strong> analyse votre code pendant que vous tapez et peut <strong>corriger automatiquement à la sauvegarde</strong>.</p>
+<ol>
+<li><strong>Installer l'extension</strong></li>
+</ol>
+<p>Recherchez "Ruff" dans les extensions VS Code (éditeur : Astral Software) et installez-la.</p>
+<ol>
+<li><strong>Configurer le formatage automatique</strong></li>
+</ol>
+<p>Dans vos paramètres VS Code (<code>.vscode/settings.json</code>) :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>{
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>  "[python]": {
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    "editor.formatOnSave": true,
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    "editor.defaultFormatter": "charliermarsh.ruff",
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    "editor.codeActionsOnSave": {
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>      "source.fixAll.ruff": "explicit",
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>      "source.organizeImports.ruff": "explicit"
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>    }
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>  }
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>}
+</span></code></pre></div>
+<ol>
+<li><strong>Désactiver les autres extensions</strong></li>
+</ol>
+<p>Si vous avez Pylint, Flake8 ou Black installés, désactivez-les pour éviter les conflits et la redondance.</p>
+<p>Avec cette configuration, chaque sauvegarde formate votre code et corrige les imports automatiquement.</p>
+<h3 id="pre-commit-verification-avant-chaque-commit">Pre-commit : vérification avant chaque commit</h3>
+<p>Section intitulée « Pre-commit : vérification avant chaque commit »</p>
+<p><strong>Pre-commit</strong> lance des vérifications avant d'accepter un commit. C'est la dernière ligne de défense avant que du code ne soit versionné.</p>
+<p>Créez ou modifiez <strong><code>.pre-commit-config.yaml</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>repos:
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>  - repo: https://github.com/astral-sh/ruff-pre-commit
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>    rev: v0.15.20  # Utilisez la dernière version
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    hooks:
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>      # Linter avec correction automatique
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>      - id: ruff
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>        args: ["--fix"]
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>      # Formateur
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>      - id: ruff-format
+</span></code></pre></div>
+<p>Installez les hooks :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>pip install pre-commit
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>pre-commit install
+</span></code></pre></div>
+<p>Maintenant, à chaque <code>git commit</code>, Ruff vérifie et formate votre code. Si des fichiers sont modifiés, le commit est annulé, vous devez ajouter les modifications et recommencer.</p>
+<h3 id="github-actions-verification-dans-la-ci">GitHub Actions : vérification dans la CI</h3>
+<p>Section intitulée « GitHub Actions : vérification dans la CI »</p>
+<p>Ajoutez une vérification Ruff à votre <strong>pipeline CI</strong> pour garantir que tout le code mergé respecte les règles.</p>
+<p>Créez <strong><code>.github/workflows/lint.yml</code></strong> :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>name: Lint
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>on:
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>  push:
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>    branches: [main]
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>  pull_request:
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>    branches: [main]
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>jobs:
+</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>  ruff:
+</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>    runs-on: ubuntu-latest
+</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>    steps:
+</span><span id="__span-23-13"><a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a>      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+</span><span id="__span-23-14"><a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a>
+</span><span id="__span-23-15"><a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a>      - name: Install uv
+</span><span id="__span-23-16"><a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a>        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+</span><span id="__span-23-17"><a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a>
+</span><span id="__span-23-18"><a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a>      - name: Run Ruff linter
+</span><span id="__span-23-19"><a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a>        run: uvx ruff check --output-format=github .
+</span><span id="__span-23-20"><a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a>
+</span><span id="__span-23-21"><a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a>      - name: Run Ruff formatter
+</span><span id="__span-23-22"><a id="__codelineno-23-22" name="__codelineno-23-22" href="#__codelineno-23-22"></a>        run: uvx ruff format --check .
+</span></code></pre></div>
+<p>L'option <strong><code>--output-format=github</code></strong> formate les erreurs pour qu'elles apparaissent directement dans l'interface de <strong>pull request</strong>, avec des <strong>annotations</strong> sur les lignes problématiques.</p>
+<h2 id="migrer-depuis-flake8-black-et-isort">Migrer depuis Flake8, Black et isort</h2>
+<p>Section intitulée « Migrer depuis Flake8, Black et isort »</p>
+<p>Si votre projet utilise déjà ces outils, voici comment migrer vers Ruff progressivement.</p>
+<h3 id="etape-1-ajouter-ruff-en-parallele">Étape 1 : Ajouter Ruff en parallèle</h3>
+<p>Section intitulée « Étape 1 : Ajouter Ruff en parallèle »</p>
+<p>Commencez par ajouter Ruff sans retirer les autres outils :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>uv add --dev ruff
+</span></code></pre></div>
+<p>Lancez Ruff et comparez les résultats avec vos outils actuels :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>ruff check .
+</span></code></pre></div>
+<h3 id="etape-2-reproduire-votre-configuration">Étape 2 : Reproduire votre configuration</h3>
+<p>Section intitulée « Étape 2 : Reproduire votre configuration »</p>
+<p>Ruff comprend la plupart des options de Flake8, Black et isort. Voici comment traduire une configuration typique :</p>
+<p><strong>Avant (Flake8 + Black + isort) :</strong></p>
+<p>.flake8</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>[flake8]
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>max-line-length = 88
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>extend-ignore = E203, E501
+</span></code></pre></div>
+<p>pyproject.toml</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>[tool.black]
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>line-length = 88
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>[tool.isort]
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>profile = "black"
+</span></code></pre></div>
+<p><strong>Après (Ruff seul) :</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>[tool.ruff]
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>line-length = 88
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>[tool.ruff.lint]
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>select = ["E", "F", "I"]
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>ignore = ["E203", "E501"]
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>[tool.ruff.lint.isort]
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a># Compatibilité avec le profil "black"
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a>combine-as-imports = true
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a>force-single-line = false
+</span></code></pre></div>
+<h3 id="etape-3-retirer-les-anciens-outils">Étape 3 : Retirer les anciens outils</h3>
+<p>Section intitulée « Étape 3 : Retirer les anciens outils »</p>
+<p>Une fois que Ruff donne des résultats équivalents, retirez les dépendances :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>uv remove flake8 black isort
+</span></code></pre></div>
+<p>Supprimez les fichiers de configuration devenus inutiles (<code>.flake8</code>, etc.) et mettez à jour votre pre-commit et votre CI.</p>
+<h2 id="resoudre-les-problemes-courants">Résoudre les problèmes courants</h2>
+<p>Section intitulée « Résoudre les problèmes courants »</p>
+<h3 id="ruff-signale-trop-derreurs">Ruff signale trop d'erreurs</h3>
+<p>Section intitulée « Ruff signale trop d'erreurs »</p>
+<p>Si vous activez beaucoup de règles d'un coup sur un projet existant, vous pouvez avoir des centaines d'erreurs. Deux approches :</p>
+<p><strong>Corriger progressivement</strong> : Activez les règles une par une, corrigez, puis passez à la suivante.</p>
+<p><strong>Ignorer l'existant</strong> : Utilisez <strong><code>--add-noqa</code></strong> pour ajouter des commentaires <code># noqa</code> partout où il y a une erreur, puis corrigez au fil du temps :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>ruff check --add-noqa .
+</span></code></pre></div>
+<h3 id="conflits-avec-dautres-outils">Conflits avec d'autres outils</h3>
+<p>Section intitulée « Conflits avec d'autres outils »</p>
+<p>Si vous gardez d'autres outils (mypy, pylint en CI), assurez-vous qu'ils ne vérifient pas les mêmes règles. Désactivez dans Ruff ce que vous préférez laisser à un autre outil.</p>
+<h3 id="le-formatter-et-le-linter-ne-sont-pas-daccord">Le formatter et le linter ne sont pas d'accord</h3>
+<p>Section intitulée « Le formatter et le linter ne sont pas d'accord »</p>
+<p>Parfois, <code>ruff check --fix</code> produit du code que <code>ruff format</code> veut modifier, ce qui crée une boucle. Lancez toujours le linter avant le formatter :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>ruff check --fix .
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>ruff format .
+</span></code></pre></div>
+<p>Si le problème persiste, c'est probablement une règle de linting incompatible avec le style du formatter. Désactivez-la.</p>
+<h3 id="voir-les-regles-disponibles">Voir les règles disponibles</h3>
+<p>Section intitulée « Voir les règles disponibles »</p>
+<p>Pour explorer toutes les règles disponibles :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>ruff rule --all | less
+</span></code></pre></div>
+<p>Pour avoir des détails sur une règle spécifique :</p>
+<p>Fenêtre de terminal</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>ruff rule E501
+</span></code></pre></div>
+<h2 id="controle-de-connaissances">Contrôle de connaissances</h2>
+<p>Section intitulée « Contrôle de connaissances »</p>
+<p>Vérifiez que l'essentiel de ce guide est acquis. Les questions portent uniquement sur ce qui vient d'être expliqué ici.</p>
+<h3 id="controle-de-connaissances_1">Contrôle de connaissances</h3>
+<p>Validez vos connaissances avec ce quiz interactif</p>
+<p><strong>6</strong> questions</p>
+<p><strong>6</strong> min.</p>
+<p><strong>70%</strong> requis</p>
+<h4 id="informations">Informations</h4>
+<ul>
+<li>Le chronomètre démarre au clic sur <em>Démarrer</em></li>
+<li>Questions à choix multiples, vrai/faux et réponses courtes</li>
+<li>Vous pouvez naviguer entre les questions</li>
+<li>Les résultats détaillés sont affichés à la fin</li>
+</ul>
+<p>Démarrer le quiz</p>
+<p>Lance le quiz et démarre le chronomètre</p>
+<h2 id="a-retenir">À retenir</h2>
+<p>Section intitulée « À retenir »</p>
+<ol>
+<li><strong>Ruff remplace Flake8, Black, isort, Pylint et pyupgrade</strong> en un seul outil</li>
+<li><strong>100-200x plus rapide</strong> que les outils traditionnels grâce à Rust</li>
+<li><strong><code>ruff check</code></strong> analyse le code, <strong><code>ruff format</code></strong> le formate</li>
+<li><strong><code>--fix</code></strong> corrige automatiquement beaucoup de problèmes</li>
+<li><strong>Configuration dans <code>pyproject.toml</code></strong> avec <code>select</code> et <code>ignore</code></li>
+<li><strong>Intégration VS Code</strong> avec correction à la sauvegarde</li>
+<li><strong>Pre-commit et GitHub Actions</strong> pour automatiser les vérifications</li>
+</ol>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<p>Section intitulée « Pour aller plus loin »</p>
+<ul>
+<li><a href="/docs/developper/programmation/python/tests/">Tester son code Python</a> : Compléter l'analyse statique de Ruff par des tests d'exécution.</li>
+<li><a href="/docs/developper/programmation/python/tests/pytest/">pytest en pratique</a> : Écrire les tests qu'aucun linter ne saura produire à votre place.</li>
+<li><a href="/docs/developper/programmation/python/tests/tox/">tox : tester sur plusieurs versions</a> : Rejouer lint et tests sur chaque version de Python supportée.</li>
+</ul>
+<p>Soutenez-moi !</p>
+<hr />
+<p>Powered by <a href="https://curl.md">curl.md</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/neojero" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
