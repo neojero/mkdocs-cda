@@ -408,7 +408,7 @@ Pool(4)    : 0.103 s
 Ratio : le Pool est x1.8 PLUS LENT
 ```
 
-Le verdict est clair : ici, `multiprocessing` **ralentit** le programme. Chaque entier doit être **sérialisé**, transmis à un worker, puis le résultat renvoyé, pour un calcul qui prend une nanoseconde. La leçon est structurante : ne parallélisez que des tâches dont le **temps de calcul par élément** est nettement supérieur au **coût de transfert**. En pratique, regroupez le travail en **gros lots** (comme les intervalles du benchmark plus haut) plutôt que de soumettre des millions de petits appels.
+Le verdict est clair : ici, `multiprocessing` **ralentit** le programme. Chaque entier doit être **sérialisé**, transmis à un worker, puis le résultat renvoyé, pour un calcul qui prend une nanoseconde. La cours est structurante : ne parallélisez que des tâches dont le **temps de calcul par élément** est nettement supérieur au **coût de transfert**. En pratique, regroupez le travail en **gros lots** (comme les intervalles du benchmark plus haut) plutôt que de soumettre des millions de petits appels.
 
 ## Contrôle de connaissances
 

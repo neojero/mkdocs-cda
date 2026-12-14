@@ -2,7 +2,7 @@
 
 Ce guide vous explique comment Git range vos fichiers et suit leurs changements. Comprendre ce modèle interne rend la plupart de ses messages lisibles et ses erreurs prévisibles. Vous verrez comment Git enregistre vos données sous forme de **snapshots**, comment il nomme chaque version avec un **SHA**, et par quelles **trois zones** passent vos fichiers avant d'entrer dans l'historique.
 
-Aucun prérequis pour lire cette leçon. Pour rejouer `git hash-object`, il suffit d'avoir **Git installé** et un terminal. Les autres sorties (`git status`, `git cat-file`, `git log`) viennent d'un dépôt que vous créerez dans la leçon suivante : ici, lisez-les sans les rejouer.
+Aucun prérequis pour lire cette cours. Pour rejouer `git hash-object`, il suffit d'avoir **Git installé** et un terminal. Les autres sorties (`git status`, `git cat-file`, `git log`) viennent d'un dépôt que vous créerez dans la cours suivante : ici, lisez-les sans les rejouer.
 
 ## Ce que vous allez apprendre
 
@@ -90,7 +90,7 @@ Chaque ligne est un commit : son empreinte abrégée, puis son message. Le commi
 
 ## Les 3 états de Git
 
-Avant d'entrer dans l'historique, **un changement passe par trois zones** : le répertoire de travail, la zone de staging et le dépôt. C'est le concept le plus important de cette leçon, parce que chaque commande de base fait passer un changement d'une zone à l'autre.
+Avant d'entrer dans l'historique, **un changement passe par trois zones** : le répertoire de travail, la zone de staging et le dépôt. C'est le concept le plus important de cette cours, parce que chaque commande de base fait passer un changement d'une zone à l'autre.
 
 Le schéma suit le trajet d'un fichier modifié. Les flèches pleines vont vers l'historique (`git add`, puis `git commit`), les flèches en pointillés reviennent en arrière (`git restore`).
 
@@ -205,7 +205,7 @@ Seules les opérations qui parlent à un **serveur distant** demandent le résea
 
 **Un contenu committé est très difficile à perdre, un contenu jamais committé ne l'est pas.** Git garde la trace des positions successives de `HEAD` dans le **reflog** : même après la suppression d'une branche, ses commits restent récupérables tant qu'ils y figurent, soit 30 jours par défaut pour un commit qui n'est plus rattaché à aucune branche.
 
-La leçon pratique pour un débutant : **committez souvent**. Un commit, même imparfait, se retrouve et se corrige ; un travail resté dans le répertoire de travail n'a **aucune copie** dans Git.
+La cours pratique pour un débutant : **committez souvent**. Un commit, même imparfait, se retrouve et se corrige ; un travail resté dans le répertoire de travail n'a **aucune copie** dans Git.
 
 ## Dépannage : questions fréquentes
 

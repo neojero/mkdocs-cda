@@ -13,7 +13,7 @@ Si vous découvrez Git, voici l'essentiel avant de taper la première commande :
 
 ## Pourquoi apprendre Git ?
 
-Un professionnel **DevOps** écrit du code tous les jours : scripts d'automatisation, fichiers d'**infrastructure as code**, pipelines CI/CD, configurations. **Tout ce code doit être versionné, partagé et traçable.**
+Un **DevOps**, un développeur écrit du code tous les jours : scripts d'automatisation, fichiers d'**infrastructure as code**, pipelines CI/CD, configurations. **Tout ce code doit être versionné, partagé et traçable.**
 
 Git ne sert pas seulement à « sauvegarder du code ». Il sert à **travailler proprement**, **relire les changements avant de les valider**, **tester des idées en branche**, **collaborer sans écraser le travail des autres** et **revenir rapidement à un état stable** après une erreur. Sans Git, les équipes jonglent avec des noms de fichiers (`v1`, `v2-final`, `v2-final-VRAIMENT-final`), n'ont aucune trace de qui a changé quoi, et ne peuvent pas revenir en arrière proprement.
 
@@ -23,15 +23,15 @@ Avec Git, **plusieurs personnes** peuvent travailler en parallèle sur le même 
 
 Voici les cinq commandes du cycle de base. Elles suffisent pour comprendre le rythme quotidien avec Git :
 
-```sh title="Fenêtre de terminal"
-git init                          # Initialiser un dépôt dans le dossier courant
-git status                        # Voir l'état des fichiers
-git add .                         # Ajouter tous les fichiers modifiés au staging
+```sh linenums="1" title="Commandes de base Git"
+git init   # Initialiser un dépôt dans le dossier courant
+git status # Voir l'état des fichiers
+git add .  # Ajouter tous les fichiers modifiés au staging
 git commit -m "feat: premier commit"  # Enregistrer un instantané
-git log --oneline                 # Consulter l'historique
+git log --oneline # Consulter l'historique
 ```
 
-Pour préparer votre poste, la leçon **Installer et configurer Git** couvre l'**installation**, l'**identité**, l'éditeur et les alias. **Le modèle Git : snapshots et 3 états** explique comment Git pense avant la première commande : c'est la clé pour ne jamais être perdu, grâce aux **snapshots** et aux **trois états** d'un fichier.
+Pour préparer votre poste, la cours **Installer et configurer Git** couvre l'**installation**, l'**identité**, l'éditeur et les alias. **Le modèle Git : snapshots et 3 états** explique comment Git pense avant la première commande : c'est la clé pour ne jamais être perdu, grâce aux **snapshots** et aux **trois états** d'un fichier.
 
 ## Choisissez votre parcours
 
@@ -42,10 +42,6 @@ Trois possibilités de parcours sont disponibles selon votre niveau. Chaque guid
 | **Débutant** | Première découverte de Git | Créer un dépôt, versionner du code, consulter l'historique |
 | **Intermédiaire** | Vous utilisez déjà add/commit | Travailler en branche, fusionner, collaborer en équipe |
 | **Avancé** | Vous pratiquez Git au quotidien | Réécrire l'historique, déboguer, automatiser, comprendre les internals |
-
-**Vous débutez complètement ?** Commencez par **Le modèle Git**, puis enchaînez avec **Installer et configurer Git**
-
-**Vous utilisez déjà `add`, `commit` et `push` ?** Sautez directement au parcours intermédiaire.
 
 ## Parcours débutant
 
@@ -80,16 +76,6 @@ Vous utilisez Git au quotidien et souhaitez aller plus loin ? Le parcours avanc�
 Les outils de manipulation (**rebase interactif**, **reset**, staging partiel, **stash**) transforment vos habitudes de commit. Vous produisez un historique **propre** et **lisible** qui facilite les **revues de code** et la recherche de régressions.
 
 Le socle est **Rebase fondamental** : le **principe**, le **rebase interactif** et la **règle d'or** qui dit quand et comment réécrire. **Réécrire l'historique** détaille `amend`, `rebase -i` (squash, fixup, reword) et **`filter-repo`** pour supprimer un **fichier sensible**. **Reset démystifié** explique les **3 arbres** de Git et les modes `--soft`, `--mixed` et `--hard`, et **Cherry-pick** applique un commit d'une autre branche (mécanisme, conflits, options clés). Les commandes puissantes restantes (stash, staging interactif, bisect, submodules, bundling) sont réunies dans **Outils Git avancés**
-
-### Collaboration avancée et plateformes
-
-Ce sous-parcours couvre ce que vous devez maîtriser pour travailler sur des projets partagés, open source ou d'entreprise.
-
-**Pull requests et code review** apprend à créer une **PR structurée**, à conduire une **revue constructive** et à gérer son **cycle de vie**. **Workflows distribués** compare le workflow centralisé, l'integration manager et le dictateur pour collaborer à grande échelle. **Plateformes Git** met en regard GitHub, GitLab, Gitea et Forgejo, en SaaS ou en self-hosted, selon vos contraintes.
-
-### Dépannage, maintenance et projets complexes
-
-Quand quelque chose casse,**Opérations Git** propose des guides de survie classés **par symptôme** : push rejeté, commit mal placé, données perdues. Pour retrouver des commits, des branches ou du travail disparus, **Récupérer des données perdues** utilise **reflog**, `fsck` et `ORIG_HEAD`. Enfin, **Maintenir un projet** couvre l'accueil des contributions, la préparation d'une **release** et la gestion du changelog.
 
 ## Les erreurs fréquentes des débutants
 

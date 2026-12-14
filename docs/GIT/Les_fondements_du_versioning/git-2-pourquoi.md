@@ -1,6 +1,6 @@
 # Pourquoi la gestion de version est vitale
 
-**La gestion de version enregistre chaque état d'un ensemble de fichiers**, avec son **auteur**, sa date et sa raison, et permet d'y revenir à tout moment. Cette leçon s'adresse à tous, y compris à celles et ceux qui ne se voient pas comme développeurs : un **administrateur système** qui maintient des scripts, une équipe d'exploitation qui fait évoluer des configurations. Vous y verrez ce qu'on attend aujourd'hui d'un outil de gestion de version, quel que soit son nom : la **traçabilité**, le retour arrière, le travail à plusieurs sans écrasement, et un historique dont l'altération se voit. Vous saurez aussi ce qu'il ne fait pas, et ce qu'il faut lui ajouter pour qu'il vaille preuve lors d'un audit. L'histoire des outils et le fonctionnement interne de Git ont chacun leur leçon dans ce module, citée à l'endroit où elle sert.
+**La gestion de version enregistre chaque état d'un ensemble de fichiers**, avec son **auteur**, sa date et sa raison, et permet d'y revenir à tout moment. Cette cours s'adresse à tous, y compris à celles et ceux qui ne se voient pas comme développeurs : un **administrateur système** qui maintient des scripts, une équipe d'exploitation qui fait évoluer des configurations. Vous y verrez ce qu'on attend aujourd'hui d'un outil de gestion de version, quel que soit son nom : la **traçabilité**, le retour arrière, le travail à plusieurs sans écrasement, et un historique dont l'altération se voit. Vous saurez aussi ce qu'il ne fait pas, et ce qu'il faut lui ajouter pour qu'il vaille preuve lors d'un audit. L'histoire des outils et le fonctionnement interne de Git ont chacun leur cours dans ce module, citée à l'endroit où elle sert.
 
 ## Ce que vous allez apprendre
 
@@ -35,7 +35,7 @@ Cette logique est le socle des pratiques modernes d'exploitation. L'**infrastruc
 
 ## Que garantit un outil de gestion de version ?
 
-**On attend aujourd'hui d'un outil de gestion de version quatre garanties : traçabilité, réversibilité, travail en parallèle et intégrité de l'historique.** Elles ne sont pas nées ensemble : elles se sont construites **génération après génération**. Les premiers outils, installés sur un seul poste, ne permettaient pas de travailler à plusieurs, et l'**intégrité** vérifiable par empreintes chaînées n'est arrivée qu'avec les outils récents. La leçon Historique du contrôle de version raconte cette construction. Connaître les quatre garanties permet de juger un outil, ou une **façon de s'en servir**, sur ce qui compte vraiment.
+**On attend aujourd'hui d'un outil de gestion de version quatre garanties : traçabilité, réversibilité, travail en parallèle et intégrité de l'historique.** Elles ne sont pas nées ensemble : elles se sont construites **génération après génération**. Les premiers outils, installés sur un seul poste, ne permettaient pas de travailler à plusieurs, et l'**intégrité** vérifiable par empreintes chaînées n'est arrivée qu'avec les outils récents. La cours Historique du contrôle de version raconte cette construction. Connaître les quatre garanties permet de juger un outil, ou une **façon de s'en servir**, sur ce qui compte vraiment.
 
 ### Traçabilité : qui a modifié quoi, quand et pourquoi
 
@@ -43,15 +43,15 @@ Cette logique est le socle des pratiques modernes d'exploitation. L'**infrastruc
 
 ### Réversibilité : revenir à un état connu
 
-**La réversibilité permet de restaurer n'importe quelle révision enregistrée**, un fichier isolé comme le projet entier. Elle ne vaut que pour ce qui a été enregistré : un travail jamais confié à l'outil n'a pas d'historique. D'où la première **bonne habitude** : enregistrer souvent, par petites étapes cohérentes, pour que chaque retour arrière tombe sur un **état stable** et non au milieu d'une modification à moitié faite. Les gestes précis de retour arrière dans Git sont traités dans la leçon Annuler des modifications.
+**La réversibilité permet de restaurer n'importe quelle révision enregistrée**, un fichier isolé comme le projet entier. Elle ne vaut que pour ce qui a été enregistré : un travail jamais confié à l'outil n'a pas d'historique. D'où la première **bonne habitude** : enregistrer souvent, par petites étapes cohérentes, pour que chaque retour arrière tombe sur un **état stable** et non au milieu d'une modification à moitié faite. Les gestes précis de retour arrière dans Git sont traités dans la cours Annuler des modifications.
 
 ### Travail en parallèle : collaborer sans s'écraser
 
-**Plusieurs personnes peuvent modifier les mêmes fichiers en même temps, puis réunir leurs travaux.** L'outil isole chaque travail en cours sur une **branche**, une ligne de développement parallèle, puis le réintègre par une **fusion**. Quand deux modifications touchent les mêmes lignes, il ne choisit pas à votre place : il signale un **conflit** et vous demande de trancher. C'est l'inverse du partage de fichiers classique, où la dernière personne à enregistrer efface silencieusement le travail des autres. Les branches de Git sont présentées dans la leçon Les branches en bref, et les stratégies d'équipe qui les organisent dans Workflows Git.
+**Plusieurs personnes peuvent modifier les mêmes fichiers en même temps, puis réunir leurs travaux.** L'outil isole chaque travail en cours sur une **branche**, une ligne de développement parallèle, puis le réintègre par une **fusion**. Quand deux modifications touchent les mêmes lignes, il ne choisit pas à votre place : il signale un **conflit** et vous demande de trancher. C'est l'inverse du partage de fichiers classique, où la dernière personne à enregistrer efface silencieusement le travail des autres. Les branches de Git sont présentées dans la cours Les branches en bref, et les stratégies d'équipe qui les organisent dans Workflows Git.
 
 ### Intégrité : un historique digne de confiance
 
-**Un historique n'a de valeur que s'il est impossible de le modifier sans que cela se voie.** Les outils récents, Git en tête, identifient chaque révision par une **empreinte cryptographique** calculée sur son contenu et sur l'empreinte de la révision qui la précède : changer une ligne ancienne change toutes les empreintes qui suivent. Le mécanisme exact, à base de **SHA**, est expliqué dans la leçon Le modèle par snapshots.
+**Un historique n'a de valeur que s'il est impossible de le modifier sans que cela se voie.** Les outils récents, Git en tête, identifient chaque révision par une **empreinte cryptographique** calculée sur son contenu et sur l'empreinte de la révision qui la précède : changer une ligne ancienne change toutes les empreintes qui suivent. Le mécanisme exact, à base de **SHA**, est expliqué dans la cours Le modèle par snapshots.
 
 Cette intégrité a une **limite** qu'il faut connaître avant de parler de preuve. L'auteur et la date d'une révision sont simplement **déclarés** par la personne qui l'enregistre, et rien ne l'empêche d'écrire un autre nom. Quelqu'un qui réécrit l'historique puis l'envoie au serveur en écrasant l'ancien (un **push forcé**) obtient un **nouvel historique**, parfaitement cohérent avec lui-même : seules les copies plus anciennes trahissent la différence.
 
@@ -73,7 +73,7 @@ Git ajoute à ce socle des notions qui lui sont propres, comme la **zone d'index
 
 ## Quels outils de gestion de version existe-t-il ?
 
-**Git domine aujourd'hui très largement, mais d'autres outils restent en service dans des contextes précis.** Ils se distinguent d'abord par leur modèle : un outil **centralisé** garde l'historique sur un serveur unique, un outil **distribué** en donne une copie complète à chaque participant. L'évolution de ces modèles, de RCS à Git, et les raisons pour lesquelles Git s'est imposé sont racontées dans la leçon Historique du contrôle de version.
+**Git domine aujourd'hui très largement, mais d'autres outils restent en service dans des contextes précis.** Ils se distinguent d'abord par leur modèle : un outil **centralisé** garde l'historique sur un serveur unique, un outil **distribué** en donne une copie complète à chaque participant. L'évolution de ces modèles, de RCS à Git, et les raisons pour lesquelles Git s'est imposé sont racontées dans la cours Historique du contrôle de version.
 
 Le tableau suivant aide surtout à **reconnaître** un outil le jour où vous le croisez dans un **projet existant**, notamment chez un client ou dans un service qui n'a pas encore **migré**. Ce n'est pas une grille de choix : pour un projet neuf, **Git** est le choix par défaut.
 
@@ -87,7 +87,7 @@ Le tableau suivant aide surtout à **reconnaître** un outil le jour où vous le
 
 ## Quelles pratiques donnent sa valeur à l'historique ?
 
-**Un outil de gestion de version ne garantit rien si on s'en sert mal : c'est la discipline d'équipe qui donne sa valeur à l'historique.** Les pratiques ci-dessous se regroupent en **trois cercles**, du **geste individuel** à la **gouvernance**. Les deux premiers sont détaillés, côté Git, dans des leçons de la formation ; la gouvernance relève des guides de sécurité cités plus haut.
+**Un outil de gestion de version ne garantit rien si on s'en sert mal : c'est la discipline d'équipe qui donne sa valeur à l'historique.** Les pratiques ci-dessous se regroupent en **trois cercles**, du **geste individuel** à la **gouvernance**. Les deux premiers sont détaillés, côté Git, dans des courss de la formation ; la gouvernance relève des guides de sécurité cités plus haut.
 
 ### Au quotidien
 
@@ -95,7 +95,7 @@ Le tableau suivant aide surtout à **reconnaître** un outil le jour où vous le
 
 ### En équipe
 
-**Aucune modification n'arrive sur la ligne principale sans relecture.** La **revue de code**, souvent organisée par une demande de fusion (pull request ou merge request), fait relire chaque changement par un pair avant son intégration. Des **tests automatiques** déclenchés à chaque révision vérifient que rien n'est cassé. Fusionner régulièrement dans la ligne principale limite les **conflits** : plus une branche vit longtemps, plus elle diverge. Ces gestes sont au cœur de la leçon Pull requests et code review.
+**Aucune modification n'arrive sur la ligne principale sans relecture.** La **revue de code**, souvent organisée par une demande de fusion (pull request ou merge request), fait relire chaque changement par un pair avant son intégration. Des **tests automatiques** déclenchés à chaque révision vérifient que rien n'est cassé. Fusionner régulièrement dans la ligne principale limite les **conflits** : plus une branche vit longtemps, plus elle diverge. Ces gestes sont au cœur de la cours Pull requests et code review.
 
 ### Gouvernance et sécurité
 

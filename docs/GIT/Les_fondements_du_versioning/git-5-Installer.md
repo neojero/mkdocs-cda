@@ -16,7 +16,6 @@
 ## Installer Git
 
 - Linux (Debian/Ubuntu)
-- Linux (Fedora/RHEL)
 - macOS
 - Windows
 

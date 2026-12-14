@@ -11,7 +11,7 @@
 
 ## Qu'est-ce que le contrôle de version ?
 
-Le **contrôle de version** (VCS, Version Control System) est un système qui **enregistre les modifications** apportées à un ensemble de fichiers au fil du temps : il permet de revenir à une version précédente, de comparer deux versions, de savoir qui a modifié quoi, et de travailler à plusieurs. Ces garanties ont été détaillées dans la leçon précédente, Pourquoi versionner : celle-ci raconte comment les outils les ont conquises, **génération après génération**.
+Le **contrôle de version** (VCS, Version Control System) est un système qui **enregistre les modifications** apportées à un ensemble de fichiers au fil du temps : il permet de revenir à une version précédente, de comparer deux versions, de savoir qui a modifié quoi, et de travailler à plusieurs. Ces garanties ont été détaillées dans la cours précédente, Pourquoi versionner : celle-ci raconte comment les outils les ont conquises, **génération après génération**.
 
 ## Génération 1 : les VCS locaux
 

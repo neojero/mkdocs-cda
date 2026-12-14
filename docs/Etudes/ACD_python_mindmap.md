@@ -51,7 +51,7 @@ mindmap
       Decorateurs generateurs asynchrone
 ```
 
-![Mindmap](./asset/mindmap_formation_python_admins_systeme.svg)
+![Mindmap](../../asset/mindmap_formation_python_admins_systeme.svg)
 
 ---
 

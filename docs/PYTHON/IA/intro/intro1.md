@@ -29,7 +29,7 @@ Que voulez-vous signaler ?
 
 L’issue s’ouvre déjà remplie avec le titre et l’adresse de cette page.
 
-**Cette section est une formation gratuite à l'IA générative avec Python : 75 leçons réparties en sept modules et trois niveaux, qui mènent d'un premier modèle de langage à une stack d'agents observée et sécurisée.** Elle est écrite avec un angle assumé, celui d'un **ingénieur infrastructure et sécurité** : l'objectif n'est pas d'appeler une API, c'est de **comprendre, servir, sécuriser et exploiter** des applications IA, du modèle de langage jusqu'à la production, en **open source** et **auto-hébergeable**.
+**Cette section est une formation gratuite à l'IA générative avec Python : 75 courss réparties en sept modules et trois niveaux, qui mènent d'un premier modèle de langage à une stack d'agents observée et sécurisée.** Elle est écrite avec un angle assumé, celui d'un **ingénieur infrastructure et sécurité** : l'objectif n'est pas d'appeler une API, c'est de **comprendre, servir, sécuriser et exploiter** des applications IA, du modèle de langage jusqu'à la production, en **open source** et **auto-hébergeable**.
 
 Appeler une API de **LLM** prend cinq minutes. Comprendre pourquoi votre **agent** hallucine, pourquoi votre **RAG** répond à côté ou pourquoi votre serveur d'**inférence** sature, c'est une autre affaire. Cette section vise la seconde compétence, celle qui tient en production, et c'est ce qui explique qu'elle commence par les concepts plutôt que par un premier appel d'API.
 
@@ -37,7 +37,7 @@ Appeler une API de **LLM** prend cinq minutes. Comprendre pourquoi votre **agent
 
 Section intitulée « Par où commencer en IA générative ? »
 
-**Le chemin le plus court va du panorama au premier RAG en quatre étapes, soit environ 1 h 25 de lecture et de manipulation ; la cinquième relève déjà de la mise en production.** Ce n'est pas un raccourci qui remplace les 75 leçons : c'est l'ordre dans lequel les prendre pour obtenir quelque chose qui tourne avant de creuser. Lisez le tableau de haut en bas, chaque ligne suppose la précédente acquise.
+**Le chemin le plus court va du panorama au premier RAG en quatre étapes, soit environ 1 h 25 de lecture et de manipulation ; la cinquième relève déjà de la mise en production.** Ce n'est pas un raccourci qui remplace les 75 courss : c'est l'ordre dans lequel les prendre pour obtenir quelque chose qui tourne avant de creuser. Lisez le tableau de haut en bas, chaque ligne suppose la précédente acquise.
 
 | Étape | Guide | Durée | Ce que vous obtenez |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Le choix de l'étape 5 dépend uniquement du matériel : **vLLM** exige un **GPU
 
 Section intitulée « Que contient la formation ? »
 
-**La formation compte 75 leçons réparties en sept modules, soit environ 44 heures annoncées par le plan de cours.** Le plan de cours, dans la colonne de gauche, en donne la liste complète ; cette page en donne la logique. Elle suit un fil unique : comprendre le modèle, le faire tourner, lui donner vos documents, puis le laisser agir et l'exploiter sans perdre le contrôle.
+**La formation compte 75 courss réparties en sept modules, soit environ 44 heures annoncées par le plan de cours.** Le plan de cours, dans la colonne de gauche, en donne la liste complète ; cette page en donne la logique. Elle suit un fil unique : comprendre le modèle, le faire tourner, lui donner vos documents, puis le laisser agir et l'exploiter sans perdre le contrôle.
 
 | Module | Leçons | Durée annoncée | Ce que vous y faites |
 | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Section intitulée « Niveau 2, construire un RAG »
 
 Un LLM ne connaît que ses données d'entraînement. Le **RAG** (*Retrieval-Augmented Generation*, génération augmentée par la recherche) lui donne accès à **vos** documents. Le module RAG suit la chaîne complète, de l'[introduction au RAG](/docs/developper/programmation/python/rag-introduction/) à [RAG en production](/docs/developper/programmation/python/rag-production/), en passant par l'[extraction de contenu web](/docs/developper/programmation/python/trafilatura/), le [chunking](/docs/developper/programmation/python/rag-chunking/), les [embeddings](/docs/developper/programmation/python/embeddings/) et les bases vectorielles comme [FAISS](/docs/developper/programmation/python/faiss/) ou [Chroma](/docs/developper/programmation/python/chroma/). Un RAG raté vient presque toujours de l'**ingestion** ou du **découpage**, rarement du choix de la base vectorielle.
 
-Le module se termine par la question qui se pose une fois le RAG compris : [faut-il **fine-tuner** le modèle, ou s'en passer](/docs/developper/programmation/python/fine-tuning/) ? La leçon donne l'**arbre de décision** entre **prompt**, **RAG** et fine-tuning.
+Le module se termine par la question qui se pose une fois le RAG compris : [faut-il **fine-tuner** le modèle, ou s'en passer](/docs/developper/programmation/python/fine-tuning/) ? La cours donne l'**arbre de décision** entre **prompt**, **RAG** et fine-tuning.
 
 ### Niveau 3, construire des agents et une stack complète
 
@@ -89,7 +89,7 @@ Section intitulée « Niveau 3, construire des agents et une stack complète »
 
 Un prototype qui marche sur votre poste n'est pas une **application exploitable**. Le module **Agentique** apprend à construire des **agents** ([le parcours agents IA](/docs/developper/programmation/python/agentique/)) et à les relier à des outils par le protocole **MCP** ([comprendre le MCP](/docs/developper/programmation/python/mcp/), [créer un serveur MCP](/docs/developper/programmation/python/mcp-serveur/)), avec une interface [Chainlit](/docs/developper/programmation/python/chainlit/) ou une API exposée par [reShapr](/docs/developper/programmation/python/reshapr/).
 
-Le **fil rouge** assemble ensuite ces briques en une [stack souveraine](/docs/developper/programmation/python/stack-souveraine/) **auto-hébergée**. Le dernier module la rend **exploitable** : [observer un LLM](/docs/developper/programmation/python/observabilite-llm/), [tracer avec **OpenTelemetry GenAI**](/docs/developper/programmation/python/otel-genai/) et [**sécuriser** l'application](/docs/developper/programmation/python/securite-llm/). Rendre vos propres documents citables par les moteurs d'IA relève d'une autre formation : [Écrire pour les IA](/docs/documenter/rediger/ecrire-pour-les-ia/), une leçon facultative de la formation Documenter.
+Le **fil rouge** assemble ensuite ces briques en une [stack souveraine](/docs/developper/programmation/python/stack-souveraine/) **auto-hébergée**. Le dernier module la rend **exploitable** : [observer un LLM](/docs/developper/programmation/python/observabilite-llm/), [tracer avec **OpenTelemetry GenAI**](/docs/developper/programmation/python/otel-genai/) et [**sécuriser** l'application](/docs/developper/programmation/python/securite-llm/). Rendre vos propres documents citables par les moteurs d'IA relève d'une autre formation : [Écrire pour les IA](/docs/documenter/rediger/ecrire-pour-les-ia/), une cours facultative de la formation Documenter.
 
 ## Prérequis
 

@@ -3,6 +3,7 @@ site_url: https://mydomain.org/mysite
 
 nav:
  - Home: index.html
+ - Etudes: ./Etudes/ACD_python_mindmap.md
  - Algo et programmation: ./Principes/principes_algorithmie_programmation.md
  - Git:
     - Introduction: ./GIT/git-0-base.md
@@ -13,7 +14,7 @@ nav:
       - Le modèle Git: ./GIT/Les_fondements_du_versioning/git-4-modele.md
       - Installer et configurer Git: ./GIT/Les_fondements_du_versioning/git-5-Installer.md
       - Obtenir de l'aide dans Git: ./GIT/Les_fondements_du_versioning/git-6-aide.md
-#      - Vocabulaire Git: ./GIT/Les_fondements_du_versioning/git-7-Vocabulaire.md
+      - Vocabulaire Git: ./GIT/Les_fondements_du_versioning/git-7-Vocabulaire.md
     - Cycle de travail quotidien:
       - Créer un dépôt Git: ./GIT/Le_cycle_de_travail_quotidien/git-1-Créer.md
       - Enregistrer des modifications: ./GIT/Le_cycle_de_travail_quotidien/git-2-Enregistrer.md
@@ -31,6 +32,19 @@ nav:
 #      - Branches distantes et tracking: ./GIT/Travailler_en_parallele_branche/git-5-Branches_distantes_et_tracking.md
 #      - Cherry-pick - récupérer un commit précis: ./GIT/Travailler_en_parallele_branche/git-6-Cherry-pick.md
 #      - HEAD détaché - naviguer sans branche: ./GIT/Travailler_en_parallele_branche/git-7-HEAD_detache.md
+    - Exercices:
+      - Installation et configuration: ./GIT/exercices/git_01_installation_config.md
+      - Les 3 états de Git: ./GIT/exercices/git_02_trois_etats_premiers_commits.md
+      - Gitignore: ./GIT/exercices/git_03_gitignore_bonnes_pratiques.md
+      - Gestion du HEAD: ./GIT/exercices/git_03b_head.md
+      - Annuler et Corriger: ./GIT/exercices/git_04_annuler_corriger.md
+      - Les branches: ./GIT/exercices/git_05_branches.md
+      - Dépôt Distant Github: ./GIT/exercices/git_06_depot_distant_github.md
+      - Gestion des conflits: ./GIT/exercices/git_07_conflits.md
+      - Collaboration équipe: ./GIT/exercices/git_08_collaboration_equipe.md
+      - rebase et historique: ./GIT/exercices/git_09_rebase_historique
+      - Stash, tag et Cherrypick: ./GIT/exercices/git_10_stash_tag_cherrypick
+      - TP Projet Equipe: ./GIT/exercices/git_11_TP_projet_equipe
  - Python: 
     - Les bases: ./PYTHON/BASES/bases.md
     - Environnement virtuel: ./PYTHON/BASES/env_virtuel.md
@@ -46,13 +60,29 @@ nav:
         - Les String: ./PYTHON/BASES/string.md
         - Le formatage: ./PYTHON/BASES/formatage_string.md
         - Les regex: ./PYTHON/BASES/regex.md
+    - Les dates et heures: ./PYTHON/BASES/date_et_heure.md    
+    - Les enums: ./PYTHON/BASES/enums.md
     - Travaux pratiques:
+      - Exercices:
+        - Installation: ./PYTHON/BASES/TP/01_installation.md
+        - Environnement et structure de projet: ./PYTHON/BASES/TP/02_venv_structure_projet.md
+        - Typage et Manipulation: ./PYTHON/BASES/TP/03_typage_manipulation.md
+        - Saisie et affichage: ./PYTHON/BASES/TP/04_input_affichage.md
+        - String, formatage et regex: ./PYTHON/BASES/TP/05_strings_formatage_regex.md
+        - Structure de contrôle: ./PYTHON/BASES/TP/06_structures_controle.md
+        - Structure de données: ./PYTHON/BASES/TP/07_strucures_donnees.md
+        - Fonctions: ./PYTHON/BASES/TP/08_fonctions.md
+        - Gestion des erreurs: ./PYTHON/BASES/TP/09_gestion_erreurs.md
+        - Modules et imports: ./PYTHON/BASES/TP/10_modules_imports.md
+        - Les dates: ./PYTHON/BASES/TP/11_dates.md
+        - Fichiers Json: ./PYTHON/BASES/TP/12_fichiers_json.md
+        - Debogage: ./PYTHON/BASES/TP/13_debogage.md
+        - TP Liste de Courses: ./PYTHON/BASES/TP/14_TP_liste_courses.md
       - TP1: ./PYTHON/BASES/TP/TP_1.md
       - TP2: ./PYTHON/BASES/TP/TP_2.md
       - TP3: ./PYTHON/BASES/TP/TP_3.md
-    - Les dates et heures: ./PYTHON/BASES/date_et_heure.md    
-    - Les enums: ./PYTHON/BASES/enums.md
- - Python - compléments aux bases:
+ - + Python +:
+    - Gestion de projet: ./PYTHON/BASE+/gestion_projet.md
     - Les fichiers: 
       - Les fichiers: ./PYTHON/BASES+/fichiers.md
       - Exercice: ./PYTHON/BASES+/TP/enonce.md

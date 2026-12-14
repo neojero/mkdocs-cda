@@ -1,16 +1,16 @@
 # Comprendre Git : les fondements du versioning
 
-**Avant de taper la moindre commande, il faut comprendre comment Git pense.** Git ne stocke pas des différences entre fichiers : il prend des **snapshots** (instantanés) complets de votre projet à chaque commit. Ce module pose ce socle en six leçons : pourquoi versionner, l'histoire du **contrôle de version**, le modèle par snapshots, l'**installation** de Git, l'aide intégrée et le **vocabulaire** que toute la formation emploie ensuite.
+**Avant de taper la moindre commande, il faut comprendre comment Git pense.** Git ne stocke pas des différences entre fichiers : il prend des **snapshots** (instantanés) complets de votre projet à chaque commit. Ce module pose ce socle en six courss : pourquoi versionner, l'histoire du **contrôle de version**, le modèle par snapshots, l'**installation** de Git, l'aide intégrée et le **vocabulaire** que toute la formation emploie ensuite.
 
 ## Ce que vous allez apprendre : le fil du module
 
-Le module avance du **pourquoi** au **comment**, puis aux outils de travail. La première leçon, Pourquoi versionner, ne parle pas encore de Git : elle explique ce qu'un outil de **gestion de version** garantit à une équipe, développeurs comme administrateurs : traçabilité, retour arrière, travail à plusieurs et intégrité de l'historique. Ces garanties sont la grille avec laquelle vous jugerez tout le reste.
+Le module avance du **pourquoi** au **comment**, puis aux outils de travail. La première cours, Pourquoi versionner, ne parle pas encore de Git : elle explique ce qu'un outil de **gestion de version** garantit à une équipe, développeurs comme administrateurs : traçabilité, retour arrière, travail à plusieurs et intégrité de l'historique. Ces garanties sont la grille avec laquelle vous jugerez tout le reste.
 
-La leçon Historique du contrôle de version montre ensuite comment ces garanties ont été conquises, des outils **locaux** comme RCS aux serveurs **centralisés**, puis aux systèmes **distribués** dont Git fait partie. Comprendre d'où vient Git explique pourquoi il fonctionne comme il fonctionne.
+La cours Historique du contrôle de version montre ensuite comment ces garanties ont été conquises, des outils **locaux** comme RCS aux serveurs **centralisés**, puis aux systèmes **distribués** dont Git fait partie. Comprendre d'où vient Git explique pourquoi il fonctionne comme il fonctionne.
 
 Le modèle par snapshots entre alors dans la mécanique : les **trois états** d'un fichier (working directory, staging area, repository), l'**intégrité par SHA** et la différence avec les **systèmes à deltas**. C'est le cœur conceptuel du module.
 
-Les trois dernières leçons équipent votre poste et votre mémoire. Installer et configurer prépare Git avec les bons réglages dès le départ (**identité**, éditeur, alias). Obtenir de l'aide vous apprend à chercher la réponse dans le terminal avec `git help` et les **pages de manuel**. Enfin, le Vocabulaire Git définit une quarantaine de termes, de HEAD au reflog : il sert de **dictionnaire de référence** pour toute la formation, à consulter autant qu'à lire.
+Les trois dernières cours équipent votre poste et votre mémoire. Installer et configurer prépare Git avec les bons réglages dès le départ (**identité**, éditeur, alias). Obtenir de l'aide vous apprend à chercher la réponse dans le terminal avec `git help` et les **pages de manuel**. Enfin, le Vocabulaire Git définit une quarantaine de termes, de HEAD au reflog : il sert de **dictionnaire de référence** pour toute la formation, à consulter autant qu'à lire.
 
 ## Pourquoi commencer par la théorie ?
 

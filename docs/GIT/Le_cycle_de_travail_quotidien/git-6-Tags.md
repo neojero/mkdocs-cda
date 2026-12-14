@@ -36,13 +36,13 @@ git tag -a v1.0.0 -m "Première version stable"
 git show v1.0.0
 
 tag v1.0.0
-Tagger: Stéphane ROBERT <stephane@example.com>
+Tagger: John DOE <John@example.com>
 Date:   Fri Mar 28 14:30:00 2026 +0100
 
 Première version stable
 
 commit 3f7a2b1c8e9d4f5a6b7c8d9e0f1a2b3c4d5e6f7a (HEAD -> main, tag: v1.0.0)
-Author: Stéphane ROBERT <stephane@example.com>
+Author: John DOE <John@example.com>
 Date:   Fri Mar 28 14:30:00 2026 +0100
 
     Ajout de la page de contact

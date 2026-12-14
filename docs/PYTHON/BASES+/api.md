@@ -45,7 +45,7 @@ Beaucoup d'API dites REST n'appliquent pas toutes ces contraintes. La plupart re
 
 Le paramètre `json=` encode le dictionnaire en JSON et ajoute l'en-tête `Content-Type`. 
 
-`requests.get` et `requests.post` sont deux raccourcis d'une même **forme générique**, `requests.request(methode, url, ...)`, où la méthode HTTP est le premier argument (`"GET"`, `"POST"`, `"PATCH"`...). Elle accepte les mêmes paramètres (`params=`, `json=`, `headers=`, `timeout=`) et sert pour les méthodes qui n'ont pas de raccourci écrit dans cette leçon.
+`requests.get` et `requests.post` sont deux raccourcis d'une même **forme générique**, `requests.request(methode, url, ...)`, où la méthode HTTP est le premier argument (`"GET"`, `"POST"`, `"PATCH"`...). Elle accepte les mêmes paramètres (`params=`, `json=`, `headers=`, `timeout=`) et sert pour les méthodes qui n'ont pas de raccourci écrit dans cette cours.
 
 ## Où mettre le jeton d'accès ?
 

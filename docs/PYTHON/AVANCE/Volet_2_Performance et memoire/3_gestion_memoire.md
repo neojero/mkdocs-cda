@@ -236,7 +236,7 @@ Le résultat mesuré confirme un **gain net** sur ce cas concret :
 gain : 27 %
 ```
 
-Le gain global (**27 %** ici) est plus modéré que le gain par objet, car le total inclut aussi la **liste de pointeurs** et les objets entiers `x` et `y`, communs aux deux versions. La leçon reste solide : sur des **classes à empreinte critique** créées en très grand nombre, `__slots__` fait tomber la facture mémoire sans changer la logique. Les [dataclasses](/docs/developper/programmation/python/dataclasses/) acceptent d'ailleurs `slots=True` pour combiner concision et frugalité.
+Le gain global (**27 %** ici) est plus modéré que le gain par objet, car le total inclut aussi la **liste de pointeurs** et les objets entiers `x` et `y`, communs aux deux versions. La cours reste solide : sur des **classes à empreinte critique** créées en très grand nombre, `__slots__` fait tomber la facture mémoire sans changer la logique. Les [dataclasses](/docs/developper/programmation/python/dataclasses/) acceptent d'ailleurs `slots=True` pour combiner concision et frugalité.
 
 ## Éviter les fuites avec les références faibles
 

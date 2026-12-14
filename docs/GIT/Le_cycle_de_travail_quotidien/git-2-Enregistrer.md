@@ -311,7 +311,7 @@ Pour arrêter de suivre un fichier **sans le supprimer** du disque (utile si vou
 git rm --cached fichier-secret.env
 ```
 
-Le fichier reste sur votre **disque** mais Git ne le suit plus. Pensez à l'ajouter au `.gitignore` pour éviter de le ré-indexer. Attention : cette commande ne retire rien des **commits déjà faits**. Un secret committé par erreur reste lisible dans l'historique et doit d'abord être **révoqué**, comme l'explique la leçon [Pourquoi versionner](/docs/developper/version/#que-ne-fait-pas-la-gestion-de-version-).
+Le fichier reste sur votre **disque** mais Git ne le suit plus. Pensez à l'ajouter au `.gitignore` pour éviter de le ré-indexer. Attention : cette commande ne retire rien des **commits déjà faits**. Un secret committé par erreur reste lisible dans l'historique et doit d'abord être **révoqué**, comme l'explique la cours [Pourquoi versionner](/docs/developper/version/#que-ne-fait-pas-la-gestion-de-version-).
 
 ## Configurer le `.gitignore`
 

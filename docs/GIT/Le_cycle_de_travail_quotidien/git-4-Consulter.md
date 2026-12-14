@@ -21,19 +21,19 @@ La commande `git log` affiche la liste des commits, du plus récent au plus anci
 git log
 
 commit 13b51e7deade1974a855d5e205f983356f89150b (HEAD -> main)
-Author: Stéphane ROBERT <stephane@example.com>
+Author: John DOE <John@example.com>
 Date:   Sat Mar 28 14:30:00 2026 +0100
 
     Ajout de la page de contact
 
 commit d756a03e9afeeaa3310f84a7f250597af9059226
-Author: Stéphane ROBERT <stephane@example.com>
+Author: John DOE <John@example.com>
 Date:   Sat Mar 28 10:15:00 2026 +0100
 
     Création de la structure du projet
 
 commit 4e527538b41cf8cba24d115df64d337f82e1f28a
-Author: Stéphane ROBERT <stephane@example.com>
+Author: John DOE <John@example.com>
 Date:   Fri Mar 27 16:00:00 2026 +0100
 
     Initial commit
@@ -84,9 +84,9 @@ Pour un contrôle total sur l'affichage :
 ```sh
 git log --pretty=format:"%h %an %ar %s"
 
-13b51e7 Stéphane ROBERT 2 hours ago Ajout de la page de contact
-d756a03 Stéphane ROBERT 6 hours ago Création de la structure du projet
-4e52753 Stéphane ROBERT 1 day ago Initial commit
+13b51e7 John DOE 2 hours ago Ajout de la page de contact
+d756a03 John DOE 6 hours ago Création de la structure du projet
+4e52753 John DOE 1 day ago Initial commit
 ```
 
 Le tableau ci-dessous liste les substitutions les plus utiles. Une distinction revient sans arrêt et vaut d'être fixée tout de suite : le préfixe `a` désigne l'**auteur**, celui qui a écrit le changement, tandis que le préfixe `c` désigne le **committer**, celui qui a créé l'objet commit. Sur un historique ordinaire les deux sont identiques, mais un `rebase` ou l'application d'un patch envoyé par un tiers les sépare. Si vous cherchez « qui a fait ça », prenez `%an` ; si vous cherchez « quand est-ce arrivé dans cette branche », prenez `%cd`.
@@ -97,8 +97,8 @@ Les principaux placeholders :
 | --- | --- | --- |
 | `%H` | SHA complet | `13b51e7deade...` |
 | `%h` | SHA abrégé | `13b51e7` |
-| `%an` | Nom de l'auteur | `Stéphane ROBERT` |
-| `%ae` | Email de l'auteur | `stephane@example.com` |
+| `%an` | Nom de l'auteur | `John DOE` |
+| `%ae` | Email de l'auteur | `John@example.com` |
 | `%ar` | Date relative | `2 hours ago` |
 | `%ai` | Date ISO (avec fuseau) | `2026-03-28 14:30:00 +0100` |
 | `%s` | Message (première ligne) | `Ajout de la page de contact` |
@@ -145,7 +145,7 @@ git log --oneline -10 # Les 10 derniers, format compact
 Fenêtre de terminal
 
 ```sh
-git log --author="Stéphane"
+git log --author="John"
 ```
 
 Git cherche le pattern dans le nom **et** l'email de l'auteur. Vous pouvez utiliser des expressions régulières :
@@ -194,7 +194,7 @@ Pour trouver le commit qui a **ajouté ou supprimé** un mot dans le code :
 git log -S "function login"
 ```
 
-L'option `-S`, surnommée **pickaxe**, retrouve le moment où une fonction, une variable ou une clé de configuration a été introduite ou retirée. Son critère exact mérite d'être connu : Git ne cherche pas les commits qui *mentionnent* la chaîne, mais ceux où le **nombre d'occurrences a changé**. Un commit qui déplace une ligne sans la modifier n'apparaît donc pas, ce qui est précisément l'intérêt de l'option. La chaîne est traitée littéralement ; pour une expression régulière, utilisez `-G` à la place. La leçon rechercher dans Git développe `-S`, `-G` et `-L`.
+L'option `-S`, surnommée **pickaxe**, retrouve le moment où une fonction, une variable ou une clé de configuration a été introduite ou retirée. Son critère exact mérite d'être connu : Git ne cherche pas les commits qui *mentionnent* la chaîne, mais ceux où le **nombre d'occurrences a changé**. Un commit qui déplace une ligne sans la modifier n'apparaît donc pas, ce qui est précisément l'intérêt de l'option. La chaîne est traitée littéralement ; pour une expression régulière, utilisez `-G` à la place. La cours rechercher dans Git développe `-S`, `-G` et `-L`.
 
 ```sh
 git log -S "API_KEY" --oneline
@@ -218,7 +218,7 @@ Pour voir le contenu détaillé d'un commit spécifique :
 git show 13b51e7
 
 commit 13b51e7deade1974a855d5e205f983356f89150b
-Author: Stéphane ROBERT <stephane@example.com>
+Author: John DOE <John@example.com>
 Date:   Sat Mar 28 14:30:00 2026 +0100
 
     Ajout de la page de contact
@@ -242,7 +242,7 @@ Pour voir les fichiers modifiés et leur nombre de lignes, sans le diff complet 
 git show --stat 13b51e7
 
 commit 13b51e7deade1974a855d5e205f983356f89150b
-Author: Stéphane ROBERT <stephane@example.com>
+Author: John DOE <John@example.com>
 Date:   Sat Mar 28 14:30:00 2026 +0100
 
     Ajout de la page de contact
@@ -262,7 +262,7 @@ Sur l'historique de cette page, `git show --stat HEAD` affiche le commit `13b51e
 git show --stat HEAD~1
 
 commit d756a03e9afeeaa3310f84a7f250597af9059226
-Author: Stéphane ROBERT <stephane@example.com>
+Author: John DOE <John@example.com>
 Date:   Sat Mar 28 10:15:00 2026 +0100
 
     Création de la structure du projet
@@ -283,7 +283,7 @@ d756a03e9afeeaa3310f84a7f250597af9059226
 d756a03 Création de la structure du projet
 ```
 
-Le SHA complet commence par `d756a03` : c'est le commit de la deuxième ligne, donc `HEAD~1` désigne bien le commit d'avant. Pour d'autres façons de désigner un commit (`HEAD^`, plages `A..B`), voyez la leçon [sélection de révisions](/docs/developper/version/git/selection-revision/).
+Le SHA complet commence par `d756a03` : c'est le commit de la deuxième ligne, donc `HEAD~1` désigne bien le commit d'avant. Pour d'autres façons de désigner un commit (`HEAD^`, plages `A..B`), voyez la cours [sélection de révisions](/docs/developper/version/git/selection-revision/).
 
 ## Résumé des commandes
 

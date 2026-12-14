@@ -358,7 +358,7 @@ Autrement dit, quand vous écrivez `@functools.lru_cache` ou `@functools.wraps`,
 
 Section intitulée « Ne plaquez pas les patterns Java sur Python »
 
-La leçon transverse de ce guide tient en une phrase : **un design pattern est une réponse à une contrainte de langage**, pas une vérité universelle. Quand la contrainte disparaît, le patron **disparaît avec elle**. Vouloir reproduire en Python la structure de classes d'un exemple Java aboutit à du code **verbeux**, **plus lent** et paradoxalement **moins lisible** pour un Pythoniste.
+La cours transverse de ce guide tient en une phrase : **un design pattern est une réponse à une contrainte de langage**, pas une vérité universelle. Quand la contrainte disparaît, le patron **disparaît avec elle**. Vouloir reproduire en Python la structure de classes d'un exemple Java aboutit à du code **verbeux**, **plus lent** et paradoxalement **moins lisible** pour un Pythoniste.
 
 Le tableau suivant résume la **traduction pythonique** de chaque patron abordé. La colonne de droite est presque toujours **plus courte** et plus directe.
 

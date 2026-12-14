@@ -279,7 +279,7 @@ Set   (5 executions) : 0.0016 s
 Gain : x3856
 ```
 
-Le gain mesuré est de l'ordre de **plusieurs milliers**, obtenu en changeant **une seule ligne** : le type de la structure de référence. C'est la leçon centrale du profiling. La performance vient rarement de micro-astuces sur la syntaxe, elle vient du **bon algorithme** et de la **bonne structure de données** au bon endroit, désigné par la mesure.
+Le gain mesuré est de l'ordre de **plusieurs milliers**, obtenu en changeant **une seule ligne** : le type de la structure de référence. C'est la cours centrale du profiling. La performance vient rarement de micro-astuces sur la syntaxe, elle vient du **bon algorithme** et de la **bonne structure de données** au bon endroit, désigné par la mesure.
 
 ## tracemalloc : mesurer l'empreinte mémoire
 

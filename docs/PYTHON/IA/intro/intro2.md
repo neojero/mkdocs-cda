@@ -1,6 +1,6 @@
 ---
 title: Parcours Formation Python pour l'IA, Programme et suivi de progression
-description: "Le programme complet de la Formation Python pour l'IA avec suivi de progression : cochez les leçons au fur et à mesure de votre avancée."
+description: "Le programme complet de la Formation Python pour l'IA avec suivi de progression : cochez les courss au fur et à mesure de votre avancée."
 url: https://www.stephane-robert.info/docs/developper/programmation/python/parcours/
 site: Stéphane ROBERT - DevSecOps
 generator: Astro v7.3.5
@@ -45,7 +45,7 @@ Tout déplier Tout replier Réinitialiser
 
      cours Lue À lire
 
-I1## Intégrer un LLM**0** / 25 leçons 0 / 2 modules
+I1## Intégrer un LLM**0** / 25 courss 0 / 2 modules
 
 Vous comprenez ce que fait un modèle de langage, l'appelez depuis Python, le servez vous-même et passez par une passerelle.
 
@@ -205,7 +205,7 @@ Vous comprenez ce que fait un modèle de langage, l'appelez depuis Python, le se
 
 Validation du niveau : aucune épreuve de validation définie pour ce niveau.
 
-I2## Construire un RAG**0** / 15 leçons
+I2## Construire un RAG**0** / 15 courss
 
 Vous préparez un corpus, l'indexez en vecteurs et construisez une recherche augmentée qui répond à partir de vos documents.
 
@@ -301,7 +301,7 @@ Vous préparez un corpus, l'indexez en vecteurs et construisez une recherche aug
 
 Validation du niveau : aucune épreuve de validation définie pour ce niveau.
 
-I3## Construire des agents et une stack complète**0** / 33 leçons 0 / 3 modules
+I3## Construire des agents et une stack complète**0** / 33 courss 0 / 3 modules
 
 Vous construisez et orchestrez des agents, écrivez des serveurs MCP, assemblez une stack souveraine, l'observez et la sécurisez.
 
