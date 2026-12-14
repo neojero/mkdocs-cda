@@ -84,6 +84,7 @@ Stocke un point `(x, y)` et dépaquette-le dans deux variables. Écris la permut
 ### Partie C : Dictionnaires
 
 À partir de `"le chat et le chien et le rat"` :
+
 1. Compte la fréquence de chaque mot dans un dictionnaire (sans `Counter` d'abord, puis avec).
 2. Affiche les mots triés par fréquence décroissante.
 

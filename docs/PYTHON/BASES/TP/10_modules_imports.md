@@ -32,7 +32,7 @@ Si `outils.py` contient des fonctions, un autre fichier du même dossier fait `i
 
 Un dossier contenant des modules (et traditionnellement un `__init__.py`) :
 
-```text
+```sh
 projet/
 ├── main.py
 └── courses/
@@ -64,6 +64,7 @@ Dans un module importé, `__name__` vaut le nom du module. Dans le fichier lanc�
 ### Partie A : Bibliothèque standard
 
 Dans `ex10_stdlib.py`, utilise :
+
 1. `random` : tire 5 nombres entre 1 et 100 et choisis un élément au hasard dans une liste.
 2. `math` : calcule la racine carrée de 144, `pi` arrondi à 3 décimales, et le plafond de 4.2.
 3. `statistics` : moyenne et médiane d'une liste.

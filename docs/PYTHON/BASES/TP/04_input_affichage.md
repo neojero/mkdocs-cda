@@ -21,7 +21,8 @@
 reponse = input("Ton prénom : ")   # reponse est toujours un str
 ```
 
-> **Point clé** : `input()` retourne **toujours** une chaîne, même si l'utilisateur tape `12`. Convertis explicitement (`int(...)`, `float(...)`).
+!!! warning "Point clé"
+    `input()` retourne **toujours** une chaîne, même si l'utilisateur tape `12`. Convertis explicitement (`int(...)`, `float(...)`).
 
 ### `print()`
 
@@ -65,7 +66,9 @@ Crée `ex04_input.py`.
 
 ### Partie D : Observer le piège
 
-Saisis `12` et `5` pour deux variables **sans conversion** et affiche leur « somme ». Que se passe-t-il ? Explique en commentaire.
+1. Saisis `12` et `5` pour deux variables **sans conversion** et affiche leur « somme ». 
+2. Que se passe-t-il ?
+3. Explique en commentaire.
 
 ---
 
@@ -81,8 +84,8 @@ Saisis `12` et `5` pour deux variables **sans conversion** et affiche leur « so
 
 1. **Toujours** un message clair dans `input("...")`.
 2. Convertis la saisie **dès réception**.
-3. Ne fais pas confiance à l'utilisateur : en l'état, une saisie invalide plante le programme (on corrigera à l'exercice 9).
-4. Sépare saisie, calcul et affichage dans ton code.
+3. **Ne fais pas confiance à l'utilisateur** : en l'état, une saisie invalide plante le programme (on corrigera à l'exercice 9).
+4. **Sépare saisie, calcul et affichage dans ton code.**
 
 ---
 

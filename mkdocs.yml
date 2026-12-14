@@ -99,6 +99,9 @@ nav:
     - Les API REST: 
       - Description: ./PYTHON/BASES+/api.md
       - Appeler une API: ./PYTHON/BASES+/api_request.md 
+    - Travaux pratiques:
+      - Exercices:
+        - Enoncés: ./PYTHON/BASES+/EXERCICES/enonces.md
 # - Python - la POO :
 #     - Les dataclasses: ./PYTHON/BASES/dataclasses.md
 #     - La POO: ./PYTHON/POO/2_POO_bases.md

@@ -65,7 +65,8 @@ re.sub(r"\s+", " ", "a   b")      # remplacement
 m = re.search(r"(\w+)@(\w+)", "x@y"); m.group(1)
 ```
 
-> **Toujours utiliser des chaînes brutes `r"..."`** pour les motifs, afin d'éviter les problèmes d'antislash.
+!!! tip "Toujours utiliser des chaînes brutes"
+    `r"..."`** pour les motifs, afin d'éviter les problèmes d'antislash.
 
 ---
 
@@ -76,6 +77,7 @@ Crée `ex05_strings_regex.py`.
 ### Partie A : Manipulation
 
 Avec `texte = "  Python est un langage SIMPLE et puissant  "` :
+
 1. Supprime les espaces en trop et mets le résultat en minuscules.
 2. Compte les mots.
 3. Remplace `simple` par `lisible`.
@@ -89,6 +91,7 @@ Pour la liste `[("Pommes", 3, 1.2), ("Lait", 1, 0.95), ("Pain", 2, 1.1)]`, affic
 ### Partie C : Regex
 
 Écris des motifs pour :
+
 1. Valider un **code postal français** (5 chiffres).
 2. Valider un **email** simple (`nom@domaine.ext`).
 3. Extraire tous les **nombres** de `"3 pommes, 12 oranges et 150 g de sucre"`.

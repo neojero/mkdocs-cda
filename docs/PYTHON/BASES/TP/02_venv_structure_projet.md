@@ -30,7 +30,8 @@ Deux projets peuvent avoir besoin de versions différentes d'une même biblioth�
 | Exporter les paquets | `pip freeze > requirements.txt` | `pip freeze > requirements.txt` |
 | Réinstaller | `pip install -r requirements.txt` | `pip install -r requirements.txt` |
 
-> **Windows** : si PowerShell refuse l'activation (politique d'exécution), utilise `cmd` avec `.venv\Scripts\activate.bat`, ou cherche la commande `Set-ExecutionPolicy` pour l'utilisateur courant.
+!!! info "Windows"
+    Si PowerShell refuse l'activation (politique d'exécution), utilise `cmd` avec `.venv\Scripts\activate.bat`, ou cherche la commande `Set-ExecutionPolicy` pour l'utilisateur courant.
 
 Quand le venv est actif, l'invite affiche `(.venv)` au début de la ligne.
 

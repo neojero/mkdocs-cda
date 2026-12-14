@@ -1,15 +1,12 @@
 # Python pour administrateurs système : exercices et TP récapitulatif
 
-> **Énoncés à distribuer aux apprenants.** Les corrigés sont dans un document séparé réservé au formateur.
 > Environnement de référence : **Windows (PowerShell)**, avec l'équivalent **Linux (bash)** indiqué à chaque fois que la commande diffère.
 > Niveau de difficulté : ★ facile, ★★ intermédiaire, ★★★ exigeant.
-> Statut : **proposition à valider**.
 
 ---
 
 ## 1. Mode d'emploi
 
-- Chaque exercice correspond à un **thème de la carte mentale**. Les thèmes sont regroupés en 7 étapes, la dernière étant le **TP récapitulatif**.
 - Tous les exercices partent de la même situation : vous êtes **administrateur système de la société Acme** et vous automatisez des contrôles sur son parc de serveurs.
 - **Tapez le code vous-même** (pas de copier-coller) et lisez les messages d'erreur : ils sont vos meilleurs indices.
 - **Pas d'IA pour écrire le code** des étapes 1 à 3. Vous pouvez l'utiliser pour faire expliquer un message d'erreur.
@@ -17,6 +14,7 @@
 - Les exercices sont **sans danger** : ils travaillent uniquement dans votre dossier `tp_python` et sur la machine locale.
 
 ### Prérequis
+
 - Python 3.9 ou plus récent installé.
 - Un éditeur de code (par exemple VS Code) et un terminal (PowerShell sous Windows).
 - Git installé (étape 6).
@@ -50,16 +48,16 @@ Le code Python lui-même est identique. Seules les **commandes du terminal** cha
 | Check which Python runs | Get-Command python | which python |
 | Delete it | ***cmd***: rmdir /s .venv - ***PowerShell***: rm -r .venv | rm -r .venv |
 
+!!! infos "Remarques Windows"
+    - Si PowerShell refuse d'activer l'environnement (stratégie d'exécution), tapez d'abord `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`. Ce changement ne vaut que pour la fenêtre en cours. En entreprise, demandez à votre administrateur si une stratégie particulière s'applique.
+    - Avec l'ancienne invite de commandes (`cmd`) : `.venv\Scripts\activate.bat`, `set TP_TOKEN=tp-secret-123`, `echo %ERRORLEVEL%`.
+    - Dans PowerShell, `curl` est un alias d'une autre commande. Utilisez `curl.exe`.
 
-**Remarques Windows**
-- Si PowerShell refuse d'activer l'environnement (stratégie d'exécution), tapez d'abord `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`. Ce changement ne vaut que pour la fenêtre en cours. En entreprise, demandez à votre administrateur si une stratégie particulière s'applique.
-- Avec l'ancienne invite de commandes (`cmd`) : `.venv\Scripts\activate.bat`, `set TP_TOKEN=tp-secret-123`, `echo %ERRORLEVEL%`.
-- Dans PowerShell, `curl` est un alias d'une autre commande. Utilisez `curl.exe`.
+!!! infos "Remarque Linux"
+    - Sur Debian/Ubuntu, il peut manquer le paquet `python3-venv` (`sudo apt install python3-venv`).
 
-**Remarque Linux**
-- Sur Debian/Ubuntu, il peut manquer le paquet `python3-venv` (`sudo apt install python3-venv`).
-
-> **Règle de portabilité** : dans vos scripts, utilisez `pathlib` pour les chemins, `platform.system()` pour détecter le système, et ne codez jamais `C:\...` ou `/var/...` en dur.
+!!! tip "Règle de portabilité"
+    Dans vos scripts, utilisez `pathlib` pour les chemins, `platform.system()` pour détecter le système, et ne codez jamais `C:\...` ou `/var/...` en dur.
 
 ---
 
@@ -95,7 +93,7 @@ srv-bkp01,127.0.0.30,linux,sauvegarde,non
 
 ### 3.3 `data/app.log`
 
-```
+```txt
 2026-11-02 08:15:01 INFO service demarre
 2026-11-02 08:15:07 WARNING disque presque plein sur /data
 2026-11-02 08:17:42 ERROR connexion base de donnees refusee depuis 10.0.0.15
@@ -108,7 +106,8 @@ srv-bkp01,127.0.0.30,linux,sauvegarde,non
 2026-11-02 08:41:15 INFO service demarre
 ```
 
-Format d'une ligne : `date heure NIVEAU message`.
+!!! infos "Format d'une ligne"
+    `date heure NIVEAU message`.
 
 ### 3.4 `data/config.yaml`
 
@@ -124,7 +123,7 @@ api:
 
 ### 3.5 `preparer_logs.py`
 
-Crée cinq faux fichiers `.log` d'âges différents dans `data/logs` (utile à l'exercice E4.2).
+- Crée cinq faux fichiers `.log` d'âges différents dans `data/logs` (utile à l'exercice E4.2).
 
 ```py
 """Crée des fichiers .log d'âges et de tailles variés dans data/logs."""
@@ -144,9 +143,9 @@ print("Jeu de logs prêt :", dossier)
 
 ### 3.6 `api_simulee.py`
 
-Une petite **API de supervision** fictive, qui n'utilise que la bibliothèque standard. Elle écoute uniquement sur votre machine (`127.0.0.1`) et exige un jeton. Elle sert aux étapes 5 et 7.
+- Une petite **API de supervision** fictive, qui n'utilise que la bibliothèque standard. Elle écoute uniquement sur votre machine (`127.0.0.1`) et exige un jeton. Elle sert aux étapes 5 et 7.
 
-```python
+```py
 """Mini API de supervision pour les TP (bibliothèque standard uniquement)."""
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -190,28 +189,31 @@ if __name__ == "__main__":
     HTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
 ```
 
-Pour la lancer, ouvrez un **second terminal** (l'API occupe le premier) :
+!!! tip "Pour la lancer"
+    Ouvrez un **premier terminal** :
 
-| Windows | Linux |
-|---------|-------|
-| `py api_simulee.py` | `python3 api_simulee.py` |
-
-Test rapide :
-
-| Windows (PowerShell) | Linux |
-|----------------------|-------|
-| `curl.exe -H "Authorization: Bearer tp-secret-123" http://127.0.0.1:8000/serveurs` | `curl -H "Authorization: Bearer tp-secret-123" http://127.0.0.1:8000/serveurs` |
-
-Résultat attendu : `["srv-web01", "srv-web02", "srv-db01", "srv-ad01"]`.
+    | Windows | Linux |
+    | ------- | ----- |
+    | `py api_simulee.py` | `python3 api_simulee.py` |
+    
+    Test rapide : Ouvrez un **second terminal** (l'API occupe le premier) :
+    
+    | Windows (PowerShell) | Linux |
+    | -------------------- | ----- |
+    | `curl.exe -H "Authorization: Bearer tp-secret-123" http://127.0.0.1:8000/serveurs` | `curl -H "Authorization: Bearer tp-secret-123" http://127.0.0.1:8000/serveurs` |
+    
+    **Résultat attendu : `["srv-web01", "srv-web02", "srv-db01", "srv-ad01"]`**.
 
 ---
 
 # ÉTAPE 1 : Prise en main
 
 ## E1.1 : Préparer l'espace de travail ★
+
 **Thème** : environnement (`venv`, `pip`)
 
-**À faire**
+### **À faire**
+
 1. Créez le dossier `tp_python` et placez-vous dedans.
 2. Créez un environnement virtuel `.venv` et activez-le (voir tableau section 2). Le terminal doit afficher `(.venv)` au début de la ligne.
 3. Affichez la version de Python utilisée.
@@ -224,9 +226,11 @@ Résultat attendu : `["srv-web01", "srv-web02", "srv-db01", "srv-ad01"]`.
 ---
 
 ## E1.2 : Fiche d'identité du poste ★
+
 **Thème** : syntaxe, variables, types, f-strings
 
-**À faire** : écrivez `exercices/e1_2_fiche_poste.py`.
+### **À faire** : écrivez `exercices/e1_2_fiche_poste.py`.
+
 1. Récupérez avec le module `platform` le nom de la machine (`platform.node()`), le système (`platform.system()`) et sa version (`platform.release()`). Avec `os.cpu_count()`, le nombre de processeurs.
 2. Déclarez `ram_texte = "16"` (une chaîne de caractères). Convertissez-la en entier, puis calculez la RAM en Mo (1 Go = 1024 Mo).
 3. Affichez avec une **f-string** :
@@ -238,7 +242,8 @@ Résultat attendu : `["srv-web01", "srv-web02", "srv-db01", "srv-ad01"]`.
 ## E1.3 : Seuil d'alerte disque ★
 **Thème** : conditions
 
-**À faire** : écrivez `exercices/e1_3_seuil_disque.py`.
+### **À faire** : écrivez `exercices/e1_3_seuil_disque.py`.
+
 1. Partez d'une variable `pct = 82` (pourcentage d'espace utilisé). Affichez :
    - `OK` si moins de 70 ;
    - `AVERTISSEMENT` de 70 à 89 ;
@@ -253,7 +258,8 @@ from pathlib import Path
 racine = Path.home().anchor          # "C:\" sous Windows, "/" sous Linux
 total, utilise, libre = shutil.disk_usage(racine)
 ```
-   Calculez le pourcentage utilisé et affichez par exemple : `C:\ : 54.3 % utilisé -> OK`
+
+- Calculez le pourcentage utilisé et affichez par exemple : `C:\ : 54.3 % utilisé -> OK`
 
 **Linux** : le script est identique, `Path.home().anchor` vaut `/`.
 
@@ -263,7 +269,8 @@ total, utilise, libre = shutil.disk_usage(racine)
 
 **Thème** : boucles (`for`, `while`, `range`)
 
-**À faire** : écrivez `exercices/e1_4_boucles.py`.
+### **À faire** : `exercices/e1_4_boucles.py`.
+
 1. Avec la liste `["srv-web01", "srv-web02", "srv-db01", "srv-ad01"]`, affichez les noms numérotés : `1. srv-web01`, `2. srv-web02`… (indice : `enumerate`).
 2. Avec `range`, affichez les adresses de `192.168.1.10` à `192.168.1.15`.
 3. Simulez le démarrage d'un service : une boucle `while` effectue au plus **5 tentatives** ; le service devient prêt à la **3e**. Affichez `Tentative 1...`, `Tentative 2...`, puis `Service prêt`. Si les 5 tentatives échouent, affichez `Échec`.
@@ -288,7 +295,8 @@ parc = [
 ]
 ```
 
-**À faire** (sans fonction pour l'instant) : `exercices/e2_1_inventaire.py`.
+### **À faire** : (sans fonction pour l'instant) : `exercices/e2_1_inventaire.py`.
+
 1. Affichez le nom de chaque serveur et la valeur de son OS.
 2. Construisez la liste des noms des serveurs **actifs**.
 3. Construisez un dictionnaire qui **compte les serveurs par OS** : `{"windows": 2, "linux": 3}`.
@@ -298,9 +306,11 @@ parc = [
 ---
 
 ## E2.2 : Premières fonctions ★★
+
 **Thème** : fonctions (`def`, `return`, valeurs par défaut, docstring)
 
-**À faire** : créez le fichier **`outils.py`** à la racine du projet (il grandira au fil des exercices).
+### **À faire** : créez le fichier **`outils.py`** à la racine du projet (il grandira au fil des exercices).
+
 1. `statut(pourcentage, avertissement=70, critique=90)` : retourne `"OK"`, `"AVERTISSEMENT"` ou `"CRITIQUE"` (reprise de E1.3).
 2. `compter_par(elements, cle)` : retourne un dictionnaire de comptage (reprise de E2.1, question 3). Elle doit fonctionner pour la clé `"os"` comme pour `"role"`.
 3. `filtrer_actifs(serveurs)` : retourne la liste des serveurs actifs.
@@ -312,6 +322,7 @@ parc = [
 ---
 
 ## E2.3 : Analyser des lignes de log ★★
+
 **Thème** : listes, dictionnaires, fonctions
 
 Voici quelques lignes de log :
@@ -326,31 +337,39 @@ lignes = [
 ]
 ```
 
-**À faire**
+### **À faire**
+
 1. Dans `outils.py`, écrivez `compter_niveaux(lignes)` qui retourne le nombre de lignes par niveau : `{"INFO": 2, "WARNING": 1, "ERROR": 2}`.
-   *Indice* : `ligne.split(maxsplit=3)` découpe en `[date, heure, niveau, message]`.
-2. Ignorez proprement une ligne vide ou mal formée (sans faire planter le programme).
-3. Affichez aussi le **message de la dernière ligne ERROR**.
+
+> *Indice* : `ligne.split(maxsplit=3)` découpe en `[date, heure, niveau, message]`.
+
+1. Ignorez proprement une ligne vide ou mal formée (sans faire planter le programme).
+2. Affichez aussi le **message de la dernière ligne ERROR**.
 
 ---
 
 # ÉTAPE 3 : Fichiers, erreurs, formats de données
 
 ## E3.1 : Lire l'inventaire CSV et écrire un rapport ★★
+
 **Thème** : fichiers (`open`, `pathlib`)
 
-**À faire** : `exercices/e3_1_inventaire_csv.py`. Lancez-le **depuis la racine** `tp_python`.
-1. Lisez `data/inventaire.csv` avec le module `csv` (`csv.DictReader`) en construisant le chemin avec `Path("data") / "inventaire.csv"`.
-2. Gardez uniquement les serveurs dont `actif` vaut `"oui"`.
-3. Écrivez `rapport_inventaire.txt` avec une ligne par serveur actif : `srv-web01 (127.0.0.11)`.
-4. Utilisez `with open(...)` et `encoding="utf-8"` (et `newline=""` à la lecture du CSV).
+### **À faire** : `exercices/e3_1_inventaire_csv.py`.
+
+1. Lancez-le **depuis la racine** `tp_python`.
+2. Lisez `data/inventaire.csv` avec le module `csv` (`csv.DictReader`) en construisant le chemin avec `Path("data") / "inventaire.csv"`.
+3. Gardez uniquement les serveurs dont `actif` vaut `"oui"`.
+4. Écrivez `rapport_inventaire.txt` avec une ligne par serveur actif : `srv-web01 (127.0.0.11)`.
+5. Utilisez `with open(...)` et `encoding="utf-8"` (et `newline=""` à la lecture du CSV).
 
 ---
 
 ## E3.2 : Analyser le vrai fichier de log ★★
+
 **Thème** : fichiers + fonctions
 
-**À faire** : `exercices/e3_2_log.py`.
+### **À faire** : `exercices/e3_2_log.py`.
+
 1. Lisez `data/app.log` ligne par ligne (`Path.read_text(...).splitlines()`).
 2. Réutilisez **votre** fonction `compter_niveaux` de `outils.py`.
 3. Affichez le résultat. Attendu : `{'INFO': 4, 'WARNING': 2, 'ERROR': 3, 'CRITICAL': 1}`.
@@ -358,9 +377,11 @@ lignes = [
 ---
 
 ## E3.3 : Quand ça se passe mal ★★
+
 **Thème** : gestion des erreurs (`try / except`, codes de retour)
 
-**À faire** : `exercices/e3_3_erreurs.py`.
+### **À faire** : `exercices/e3_3_erreurs.py`.
+
 1. Écrivez `lire_lignes(chemin)` qui retourne les lignes d'un fichier **sans** gérer l'erreur.
 2. Dans une fonction `main()`, appelez-la avec `data/absent.log` : attrapez `FileNotFoundError`, affichez un message clair sur la sortie d'erreur (`print(..., file=sys.stderr)`) et **retournez 1**. Sans erreur, retournez 0.
 3. Terminez par `if __name__ == "__main__": sys.exit(main())`.
@@ -372,9 +393,11 @@ lignes = [
 ---
 
 ## E3.4 : Produire du JSON ★★
+
 **Thème** : JSON
 
-**À faire** : `exercices/e3_4_json.py`.
+### **À faire** : `exercices/e3_4_json.py`.
+
 1. Convertissez l'inventaire CSV en fichier `inventaire.json` (`json.dump`, avec `indent=2` et `ensure_ascii=False`).
 2. Relisez ce fichier (`json.load`), passez `srv-bkp01` à `actif = "oui"` puis réécrivez-le.
 3. Produisez `rapport_log.json` contenant le résultat de `compter_niveaux` sur `app.log`.
@@ -384,21 +407,28 @@ lignes = [
 ---
 
 ## E3.5 : Lire une configuration YAML ★★
+
 **Thème** : YAML
 
-**À faire** : `exercices/e3_5_yaml.py`.
-1. Chargez `data/config.yaml` avec `yaml.safe_load`. **N'utilisez jamais `yaml.load`** sur un fichier dont vous n'êtes pas l'auteur.
+### **À faire** : `exercices/e3_5_yaml.py`.
+
+1. Chargez `data/config.yaml` avec `yaml.safe_load`. 
 2. Affichez les seuils du disque, puis testez `statut(75, ...)` avec ces seuils lus dans le fichier (plus de valeurs codées en dur).
 3. Modifiez le seuil critique du disque dans le YAML (par exemple 80) et vérifiez que le résultat change **sans toucher au code**.
+
+!!! warning "Attention"
+    N'utilisez jamais `yaml.load` sur un fichier dont vous n'êtes pas l'auteur.
 
 ---
 
 # ÉTAPE 4 : Interagir avec le système
 
 ## E4.1 : Un vrai outil en ligne de commande ★★
+
 **Thème** : `argparse`, codes de retour
 
-**À faire** : `verif_disque.py`.
+### **À faire** `verif_disque.py`.
+
 1. Le script accepte un argument optionnel `chemin` (par défaut la racine du disque) et deux options `--avertissement` et `--critique` (entiers, défauts 70 et 90).
 2. Il affiche : `C:\ : 54.3 % utilisé -> OK`.
 3. Il retourne **0** (OK), **1** (avertissement), **2** (critique), **3** (chemin introuvable).
@@ -408,11 +438,13 @@ lignes = [
 ---
 
 ## E4.2 : Repérer et nettoyer les vieux logs ★★★
+
 **Thème** : modules, bibliothèque standard (`pathlib`, `time`), sécurité des actions
 
 **Préparation** : lancez `python preparer_logs.py`.
 
-**À faire** : `nettoyage_logs.py`.
+### **À faire** : `nettoyage_logs.py`.
+
 1. Arguments : `dossier`, `--jours` (défaut 30) et l'option `--supprimer` (`action="store_true"`).
 2. Le script parcourt les `*.log` du dossier et affiche pour chacun : nom, taille en Ko et âge en jours.
 3. **Par défaut, il ne supprime rien** : il indique `à supprimer (simulation)` pour les fichiers plus vieux que `--jours`.
@@ -420,14 +452,17 @@ lignes = [
 5. Il affiche en fin l'espace concerné.
 6. Si le dossier n'existe pas, il le dit et retourne un code d'erreur.
 
-> **Bonne pratique à retenir** : tout script qui supprime doit proposer un mode **simulation** (« dry-run ») et l'utiliser par défaut.
+!!! tip "Bonne pratique à retenir"
+    Tout script qui supprime doit proposer un mode **simulation** (« dry-run ») et l'utiliser par défaut.
 
 ---
 
 ## E4.3 : Variables d'environnement ★
+
 **Thème** : `os.environ`
 
-**À faire** : `exercices/e4_3_env.py`.
+### **À faire** : `exercices/e4_3_env.py`.
+
 1. Affichez l'utilisateur courant avec `getpass.getuser()` (fonctionne sous Windows et Linux).
 2. Lisez la variable `TP_ENV` avec `os.environ.get("TP_ENV", "dev")`.
 3. Si elle vaut `prod`, affichez `Attention : mode production`.
@@ -436,9 +471,11 @@ lignes = [
 ---
 
 ## E4.4 : Lancer une commande système ★★★
+
 **Thème** : `subprocess`
 
-**À faire** : `exercices/e4_4_ping.py`.
+### **À faire** : `exercices/e4_4_ping.py`.
+
 1. Écrivez `ping_hote(ip, delai=2)` qui retourne `True` ou `False`.
    - Construisez la commande **sous forme de liste** : `["ping", "-n", "1", "-w", "2000", ip]` sous Windows, `["ping", "-c", "1", "-W", "2", ip]` sous Linux (choix avec `platform.system()`).
    - Utilisez `subprocess.run(commande, check=False, capture_output=True, text=True, errors="replace", timeout=delai + 3)`.
@@ -447,30 +484,36 @@ lignes = [
 2. Testez sur `127.0.0.1` (attendu `True`) puis sur `192.0.2.20` (attendu `False`).
 3. Récupérez le nom de la machine en lançant la commande `hostname` (identique sous Windows et Linux) et affichez-le.
 
-**Questions**
+#### **Questions**
+
 - Pourquoi la commande est-elle une **liste** et pas une chaîne ?
 - Pourquoi ne faut-il pas écrire `shell=True` quand une partie de la commande vient de l'utilisateur ?
 
-> **Piège Windows (à vérifier dans votre environnement)** : dans certains cas, `ping` peut retourner 0 alors que la réponse est « Hôte de destination inaccessible » venant d'un routeur. Si vous l'observez, ajoutez un contrôle : la sortie doit contenir `TTL`.
+!!! warning "Piège Windows"
+    (à vérifier dans votre environnement)** : dans certains cas, `ping` peut retourner 0 alors que la réponse est « Hôte de destination inaccessible » venant d'un routeur. Si vous l'observez, ajoutez un contrôle : la sortie doit contenir `TTL`.
 
 ---
 
 ## E4.5 : Un journal à la place de `print` ★★
+
 **Thème** : `logging`
 
-**À faire** : copiez `e4_4_ping.py` en `e4_5_ping_journal.py`.
+### **À faire** : copiez `e4_4_ping.py` en `e4_5_ping_journal.py`.
+
 1. Configurez `logging.basicConfig` avec le niveau `INFO`, le format `%(asctime)s %(levelname)s %(message)s` et **deux sorties** : le fichier `sante.log` et la console.
 2. Pour chaque ping d'un hôte de l'inventaire, journalisez `INFO` si l'hôte répond, `ERROR` sinon.
 3. Vérifiez le contenu de `sante.log`.
 
-**Question** : citez deux avantages de `logging` sur `print`.
+#### **Question** : citez deux avantages de `logging` sur `print`.
 
 ---
 
 ## E4.6 : Extraire des informations avec une expression régulière ★★★
+
 **Thème** : `re`
 
-**À faire** : `exercices/e4_6_regex.py`.
+### **À faire** : `exercices/e4_6_regex.py`.
+
 1. Dans `data/app.log`, repérez les lignes `connexion ... refusee depuis <adresse IP>`.
 2. Avec `re`, extrayez l'adresse IP (motif : `\d{1,3}(?:\.\d{1,3}){3}`).
 3. Comptez les refus **par adresse IP** (dictionnaire).
@@ -483,9 +526,11 @@ lignes = [
 > Lancez `api_simulee.py` dans un second terminal et définissez la variable `TP_TOKEN` (voir section 2) dans le terminal où vous exécutez vos scripts.
 
 ## E5.1 : Premier appel d'API ★★
+
 **Thème** : `requests`, JSON, secrets
 
-**À faire** : `exercices/e5_1_api.py`.
+### **À faire** : `exercices/e5_1_api.py`.
+
 1. Lisez le jeton dans la variable d'environnement `TP_TOKEN` (jamais dans le code).
 2. Appelez `GET http://127.0.0.1:8000/serveurs` avec l'en-tête `Authorization: Bearer <jeton>` et un **timeout** de 3 secondes.
 3. Affichez le code de statut puis le contenu (`.json()`).
@@ -495,9 +540,11 @@ lignes = [
 ---
 
 ## E5.2 : Superviser plusieurs serveurs sans planter ★★★
+
 **Thème** : `requests`, gestion des erreurs
 
-**À faire** : `exercices/e5_2_supervision.py`.
+### **À faire** : `exercices/e5_2_supervision.py`.
+
 1. Écrivez `lire_serveur(nom, jeton)` : appelle `GET /serveurs/<nom>`, retourne le dictionnaire de mesures, ou `None` en cas de problème.
 2. Gérez séparément :
    - une **erreur HTTP** (401, 404) avec `raise_for_status()` et `requests.HTTPError`, en affichant le code ;
@@ -510,9 +557,11 @@ lignes = [
 # ÉTAPE 6 : Qualité
 
 ## E6.1 : Écrire des tests ★★
+
 **Thème** : tests (`assert`, `pytest`)
 
-**À faire** : `test_outils.py` à la racine, à côté de `outils.py`.
+### **À faire** : `test_outils.py` à la racine, à côté de `outils.py`.
+
 1. Testez `statut` avec `pytest.mark.parametrize` sur les valeurs : 10, 69, 70, 89, 90, 100.
 2. Testez `compter_niveaux` sur une petite liste de lignes écrite dans le test.
 3. Testez `compter_par` sur une **liste vide** (cas limite).
@@ -522,9 +571,11 @@ lignes = [
 ---
 
 ## E6.2 : Faire propre avec un linter ★★
+
 **Thème** : qualité (PEP 8, lint)
 
-**À faire**
+### **À faire**
+
 1. Lancez `python -m ruff check .` sur votre projet.
 2. Corrigez toutes les alertes (imports inutilisés, variables jamais utilisées, f-strings sans variable…).
 3. Si l'outil signale `subprocess.run` sans `check`, ajoutez `check=False` : c'est une manière d'écrire **explicitement** votre intention.
@@ -533,11 +584,14 @@ lignes = [
 ---
 
 ## E6.3 : Versionner avec Git ★★
+
 **Thème** : Git et secrets
 
-**À faire** (les commandes sont identiques sous Windows et Linux)
+### **À faire** (les commandes sont identiques sous Windows et Linux)
+
 1. `git init`, puis créez un fichier `.gitignore` contenant :
-   ```
+
+   ```sh 
    .venv/
    __pycache__/
    .pytest_cache/
@@ -548,6 +602,7 @@ lignes = [
    rapport_*.json
    data/logs/
    ```
+
 2. Faites un premier commit avec un message clair (`git add`, `git commit -m "..."`).
 3. Créez la branche `feature/rapport-json`, ajoutez une modification, commitez, revenez sur `main` et **fusionnez** (`git merge`).
 4. **Contrôle de sécurité** : vérifiez qu'aucun secret n'est dans l'historique : `git log -p -S "tp-secret"`. Rien ne doit apparaître dans **vos** scripts (seul `api_simulee.py` contient légitimement le jeton côté serveur).
@@ -556,9 +611,11 @@ lignes = [
 ---
 
 ## E6.4 : Écrire plus court ★★
+
 **Thème** : compréhensions de listes
 
-**À faire**
+### **À faire**
+
 1. Réécrivez `filtrer_actifs` et la liste des noms actifs de E2.1 avec une **compréhension de liste**.
 2. Construisez avec une **compréhension de dictionnaire** `{nom: ip}` à partir de l'inventaire CSV.
 3. Comparez la lisibilité des deux écritures : dans quels cas la boucle classique reste-t-elle préférable ?
@@ -566,6 +623,7 @@ lignes = [
 ---
 
 ## E6.5 : Auditer un script douteux ★★★
+
 **Thème** : sécurité, qualité, relecture de code (compétence clé face à du code généré par une IA)
 
 Voici un script écrit « à toute vitesse » :
@@ -591,7 +649,8 @@ def verifier(hote):
 verifier(input("hote : "))
 ```
 
-**À faire**
+### **À faire**
+
 1. **Sans exécuter le script**, listez au moins **8 défauts** (sécurité, robustesse, portabilité, lisibilité, qualité).
 2. Classez-les par gravité.
 3. Réécrivez le script corrigé, avec un test `pytest` sur au moins une fonction.
@@ -609,7 +668,7 @@ Chaque matin, l'équipe d'Acme veut savoir en un coup d'œil si les serveurs du 
 Le script doit :
 
 | Réf. | Exigence |
-|------|----------|
+| ---- | -------- |
 | F1 | Lire l'inventaire CSV et ne conserver que les serveurs **actifs** |
 | F2 | Lire les **seuils** et les paramètres de l'API dans `config.yaml` |
 | F3 | Pour chaque serveur : tester le **ping** (Windows et Linux). S'il ne répond pas, statut `INJOIGNABLE` et pas d'appel d'API |
@@ -623,7 +682,7 @@ Le script doit :
 ### Contraintes de qualité
 
 | Réf. | Contrainte |
-|------|------------|
+| ---- | ---------- |
 | Q1 | Aucun secret dans le code ni dans Git |
 | Q2 | Pas de `shell=True`, pas de `except:` nu, **timeout** sur chaque appel réseau |
 | Q3 | Des **fonctions courtes** avec docstring ; un `main()` et `if __name__ == "__main__"` |
@@ -637,7 +696,7 @@ Le script doit :
 
 Console (extrait) :
 
-```
+```sh
 ... INFO srv-web01   OK
 ... INFO srv-web02   CRITIQUE
 ... INFO srv-db01    INJOIGNABLE
@@ -672,7 +731,7 @@ Extrait de `rapport_sante.json` :
 ### Lancer le script
 
 | | Windows (PowerShell) | Linux (bash) |
-|---|----------------------|--------------|
+| -- | -------------------- | ------------ |
 | Définir le jeton | `$env:TP_TOKEN = "tp-secret-123"` | `export TP_TOKEN=tp-secret-123` |
 | Lancer | `py sante_parc.py` | `python3 sante_parc.py` |
 | Code de retour | `echo $LASTEXITCODE` | `echo $?` |
@@ -704,15 +763,5 @@ Extrait de `rapport_sante.json` :
 ---
 
 ## Barème du TP (sur 20, à adapter)
-
-| Critère | Points | Ce qui est regardé |
-|---------|--------|--------------------|
-| Fonctionnement | 5 | F1 à F9, résultat conforme sur la liste de recette |
-| Robustesse | 3 | Erreurs prévues et gérées, messages clairs, codes de sortie |
-| Sécurité | 3 | Pas de secret en dur, pas de `shell=True`, timeouts, entrées vérifiées |
-| Tests | 3 | Pertinence, cas limites, tests qui passent |
-| Qualité du code | 2 | Fonctions courtes, noms clairs, docstrings, `ruff` propre |
-| Git | 2 | Historique lisible, `.gitignore` correct, aucun secret versionné |
-| Documentation | 2 | README exploitable sous Windows et Linux, sources officielles citées |
 
 *Si une IA a été utilisée pour une partie du travail, joindre un court journal : ce qui a été demandé, ce qui a été corrigé, comment le résultat a été vérifié. Un code généré non compris et non testé ne rapporte pas de points.*

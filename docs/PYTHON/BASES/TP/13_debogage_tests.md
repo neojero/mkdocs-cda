@@ -47,7 +47,7 @@ Dans VS Code, un clic dans la marge pose un **point d'arrêt** et F5 lance le d�
 
 ### Tests avec `pytest`
 
-```text
+```sh
 projet/
 ├── src/calculs.py
 └── tests/test_calculs.py

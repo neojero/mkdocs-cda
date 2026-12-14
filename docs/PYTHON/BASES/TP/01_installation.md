@@ -49,19 +49,18 @@ Réalise les étapes dans l'ordre et note les résultats dans un fichier `result
 
 ### Partie A : Installation
 
-**Windows**
+=== "Windows"
+    1. Ouvre PowerShell et teste si Python est déjà présent (voir partie B).
+    2. Sinon, télécharge l'installateur officiel sur https://www.python.org/downloads/ ou utilise winget.
+    3. Lance l'installateur et **coche la case « Add python.exe to PATH »** avant de cliquer sur *Install Now*.
 
-1. Ouvre PowerShell et teste si Python est déjà présent (voir partie B).
-2. Sinon, télécharge l'installateur officiel sur https://www.python.org/downloads/ ou utilise winget.
-3. Lance l'installateur et **coche la case « Add python.exe to PATH »** avant de cliquer sur *Install Now*.
+=== "Linux (Debian / Ubuntu)"
+    1. Python 3 est souvent déjà installé. Vérifie d'abord (partie B).
+    2. Sinon, installe-le avec ton gestionnaire de paquets. Pour Debian/Ubuntu, il te faudra aussi les paquets `python3-pip` et `python3-venv` (utile pour l'exercice 2).
+    3. Si tu es sur une autre distribution (Fedora, Arch...), cherche l'équivalent de la commande d'installation.
 
-**Linux (Debian / Ubuntu)**
-
-1. Python 3 est souvent déjà installé. Vérifie d'abord (partie B).
-2. Sinon, installe-le avec ton gestionnaire de paquets. Pour Debian/Ubuntu, il te faudra aussi les paquets `python3-pip` et `python3-venv` (utile pour l'exercice 2).
-3. Si tu es sur une autre distribution (Fedora, Arch...), cherche l'équivalent de la commande d'installation.
-
-> **Pourquoi cocher PATH sous Windows ?** Le `PATH` est la liste des dossiers où le système cherche les programmes. Sans cette case, la commande `python` sera « introuvable » dans le terminal. C'est l'erreur n°1 des débutants.
+!!! infos "Pourquoi cocher PATH sous Windows ?"
+    Le `PATH` est la liste des dossiers où le système cherche les programmes. Sans cette case, la commande `python` sera « introuvable » dans le terminal. C'est l'erreur n°1 des débutants.
 
 ### Partie B : Vérification
 
@@ -93,7 +92,8 @@ Réalise les étapes dans l'ordre et note les résultats dans un fichier `result
 4. Dans le REPL, vérifie que l'import fonctionne, puis teste la fonction `print` de `rich` avec un texte.
 5. Désinstalle `rich`.
 
-> **Attention** : ici, tu installes globalement. À l'exercice 2, tu apprendras pourquoi c'est généralement une **mauvaise pratique** et comment l'éviter avec `venv`. Ne t'inquiète pas, nous allons voir cela tout de suite après.
+!!! warning "Attention"
+    Ici, tu installes globalement. À l'exercice 2, tu apprendras pourquoi c'est généralement une **mauvaise pratique** et comment l'éviter avec `venv`. Ne t'inquiète pas, nous allons voir cela tout de suite après.
 
 ---
 
