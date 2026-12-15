@@ -35,15 +35,14 @@ C'est la commande la plus rapide. Elle affiche les options directement dans le t
 
 ### Documentation complète avec `git help`
 
-Section intitulée « Documentation complète avec git help »
-
 ```sh
 git help commit
 ```
 
-Cette commande ouvre la **page de manuel** (man page) de `git commit`. C'est la même chose que `man git-commit`. La documentation est exhaustive : chaque option, chaque comportement, des exemples.
+!!! infos "Détails"
+    Cette commande ouvre la **page de manuel** (man page) de `git commit`. C'est la même chose que `man git-commit`. La documentation est exhaustive : chaque option, chaque comportement, des exemples.
 
-Appuyez sur `q` pour quitter le pager.
+    - Appuyez sur `q` pour quitter le pager.
 
 ### Documentation dans le navigateur
 
@@ -51,7 +50,8 @@ Appuyez sur `q` pour quitter le pager.
 git help --web commit
 ```
 
-Ouvre la documentation sur git-scm.com dans votre navigateur. Le format est plus lisible que les pages de manuel, avec une table des matières et des liens internes.
+!!! infos "Détails"
+    Ouvre la documentation sur git-scm.com dans votre navigateur. Le format est plus lisible que les pages de manuel, avec une table des matières et des liens internes.
 
 ## Lister toutes les commandes
 
@@ -61,7 +61,8 @@ Pour voir toutes les commandes Git disponibles :
 git help -a
 ```
 
-Git les organise en catégories : commandes principales, commandes auxiliaires, commandes de bas niveau (plumbing). Vous n'aurez besoin au quotidien que d'une dizaine de commandes principales.
+!!! infos "Détails"
+    Git les organise en catégories : commandes principales, commandes auxiliaires, commandes de bas niveau (plumbing). Vous n'aurez besoin au quotidien que d'une dizaine de commandes principales.
 
 ## Guides thématiques intégrés
 

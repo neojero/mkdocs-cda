@@ -51,7 +51,8 @@ git config --global init.defaultBranch main
 git config --global core.editor "code --wait"     # exemple VS Code
 ```
 
-> L'email doit correspondre à celui de ton compte GitHub / GitLab pour que tes commits te soient attribués.
+!!! warning "Important"
+    L'email doit correspondre à celui de ton compte **GitHub / GitLab** pour que tes commits te soient attribués.
 
 ### Fins de ligne
 

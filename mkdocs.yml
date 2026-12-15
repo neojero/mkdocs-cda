@@ -8,9 +8,7 @@ nav:
  - Git:
     - Introduction: ./GIT/git-0-base.md
     - Fondement du versionning:
-#      - Comprendre Git: ./GIT/Les_fondements_du_versioning/git-1-comprendre.md
-#      - Pourquoi la gestion de version est vitale: ./GIT/Les_fondements_du_versioning/git-2-pourquoi.md
-#      - Historique du contrôle de version: ./GIT/Les_fondements_du_versioning/git-3-Historique.md
+      - Comprendre Git: ./GIT/Les_fondements_du_versioning/git-synthese.md
       - Le modèle Git: ./GIT/Les_fondements_du_versioning/git-4-modele.md
       - Installer et configurer Git: ./GIT/Les_fondements_du_versioning/git-5-Installer.md
       - Obtenir de l'aide dans Git: ./GIT/Les_fondements_du_versioning/git-6-aide.md

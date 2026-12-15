@@ -21,9 +21,11 @@
 
 `HEAD` indique **le commit sur lequel tu travailles**, et sert de **parent** au prochain commit. Dans la plupart des cas, il ne pointe pas directement vers un commit mais vers une **branche**, qui elle pointe vers un commit :
 
-```text
-HEAD ──▶ main ──▶ commit C
-```
+!!! success "Head sur la branche principale"
+    ![Git - Head branche main](../../asset/Git%20with%20D3-1.png)
+
+!!! success "HEAD sur la branche test"
+    ![Git - Head sur branche](../../asset/Explain%20Git%20with%20D3-2.png)
 
 Le fichier `.git/HEAD` contient alors quelque chose comme `ref: refs/heads/main`.
 
@@ -37,9 +39,7 @@ Le fichier `.git/HEAD` contient alors quelque chose comme `ref: refs/heads/main`
 
 ### Références relatives
 
-```text
-A ── B ── C ── D ── E          HEAD = E
-```
+![Référence relatives](../../asset/mermaid-diagram-2026-12-15-073034.png)
 
 | Notation | Désigne |
 |----------|---------|
@@ -48,17 +48,16 @@ A ── B ── C ── D ── E          HEAD = E
 | `HEAD~3` | B |
 | `HEAD^^` | C (parent du parent, équivalent à `HEAD~2`) |
 
-Pour un **commit de fusion** (deux parents) : `HEAD^1` est le parent côté branche courante, `HEAD^2` le parent côté branche fusionnée. Ne confonds pas `~` (remonter en ligne droite) et `^` (choisir un parent).
+!!! warning "Attention"
+    Pour un **commit de fusion** (deux parents) : `HEAD^1` est le parent côté branche courante, `HEAD^2` le parent côté branche fusionnée. Ne confonds pas `~` (remonter en ligne droite) et `^` (choisir un parent).
 
 ### HEAD détaché (*detached HEAD*)
 
 Si tu te places directement sur un **commit** (et non sur une branche), `HEAD` pointe vers ce commit :
 
-```text
-HEAD ──▶ commit C         (aucune branche ne suit HEAD)
-```
+![HEAD détaché](../../asset/detached-head.svg)
 
-Les commits que tu fais alors **n'appartiennent à aucune branche** : si tu changes de branche sans précaution, ils deviennent difficiles à retrouver (jusqu'au nettoyage par Git, `reflog` permet de les récupérer). La sortie propre : créer une branche à cet endroit.
+Un **HEAD détaché** survient ***lorsque HEAD pointe directement vers un commit plutôt que vers une branche***. Normalement, HEAD référence un nom de branche (comme main), et cette branche pointe vers le dernier commit — de sorte que committer fait avancer la branche avec vous. Dans un état de HEAD détaché, cette chaîne est rompue : HEAD est positionné sur un commit spécifique sans qu'aucune branche ne transporte vos nouveaux commits.
 
 ### Références voisines
 
@@ -106,6 +105,7 @@ Dans un dossier neuf `git_exHEAD`, crée un dépôt avec **5 commits** sur `main
 ### Partie D : HEAD qui bouge
 
 À chaque étape, note (ou dessine) où pointent `HEAD`, `main` et `exp` :
+
 1. après un nouveau commit sur `main` ;
 2. après `git switch exp` ;
 3. après un commit sur `exp` ;
@@ -185,4 +185,4 @@ Pars de `main` avec `A ── B ── C` et `HEAD` sur `main`. Dessine HEAD, `m
 
 ---
 
-*Cet exercice complète le parcours : il éclaire le **HEAD détaché** de l'exercice 5, les références relatives de l'exercice 4 (`HEAD~1`) et le `reflog`. Tu peux le faire entre les exercices 3 et 4.*
+*Cet exercice complète le parcours : il éclaire le **HEAD détaché** de l'exercice 5, les références relatives de l'exercice 4 (`HEAD~1`) et le `reflog`.*

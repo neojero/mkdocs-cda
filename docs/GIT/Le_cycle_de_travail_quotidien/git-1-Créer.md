@@ -1,8 +1,8 @@
 # Créer un dépôt Git : git init et git clone
 
-**Ce guide vous montre comment créer votre premier dépôt [Git](/docs/developper/version/git/) ou récupérer un projet existant.** Vous utiliserez `git init` pour démarrer un nouveau projet et `git clone` pour récupérer un projet distant. À la fin, vous comprendrez ce que contient le dossier `.git/` et pourquoi il est essentiel.
+**Ce guide vous montre comment créer votre premier dépôt Git ou récupérer un projet existant.** Vous utiliserez `git init` pour démarrer un nouveau projet et `git clone` pour récupérer un projet distant. À la fin, vous comprendrez ce que contient le dossier `.git/` et pourquoi il est essentiel.
 
-**Prérequis** : [Git installé et configuré](/docs/developper/version/git/installer-configurer-git/) (identité, éditeur).
+**Prérequis** : Git installé et configuré (identité, éditeur).
 
 ## Ce que vous allez apprendre
 
@@ -18,7 +18,7 @@ La commande `git init` transforme un dossier ordinaire en dépôt Git. Elle cré
 
 ### Initialiser un nouveau projet
 
-1. **Créer le dossier et initialiser** :
+#### **Créer le dossier et initialiser**
 
    ```sh
    git init mon-portfolio
@@ -28,13 +28,19 @@ La commande `git init` transforme un dossier ordinaire en dépôt Git. Elle cré
    Initialized empty Git repository in /home/bob/Projets/mon-portfolio/.git/
    ```
 
-2. **Entrer dans le projet** :
+!!! success "Git Bash"
+    Lors de votre installation, Git est accompagné de son propre bash. **Git Bash** est un terminal pour Windows qui permet d'utiliser les commandes Git et des commandes Linux/Unix directement depuis Windows.
+
+    - **Git Bash propose une meilleure lisibilité grâce à la coloration syntaxique et aux couleurs des commandes.**
+    - **Git Bash permet de voir instantanément sur quelle branche Git tu travailles, directement dans ton invite de commande.**
+
+#### **Entrer dans le projet**
 
    ``` sh 
    cd mon-portfolio
    ```
 
-3. **Vérifier que Git est actif** :
+#### **Vérifier que Git est actif**
 
    ```sh
    git status
@@ -48,16 +54,19 @@ La commande `git init` transforme un dossier ordinaire en dépôt Git. Elle cré
    nothing to commit (create/copy files and use "git add" to track)
    ```
 
-Git écrit ses messages dans la langue du système. Les sorties de ce guide sont en anglais (`LANG=C.UTF-8`). Avec `LANG=fr_FR.UTF-8`, Git 2.47.3 traduit `git init` et `git status` (« Dépôt Git vide initialisé », « Sur la branche main »), mais pas `git diff` ni `git log`. Sur un système en français, vous lirez donc d'autres mots pour le même sens.
+!!! infos "Information" 
+    Git écrit ses messages dans la langue du système. Les sorties de ce guide sont en anglais (`LANG=C.UTF-8`). Avec `LANG=fr_FR.UTF-8`, Git 2.47.3 traduit `git init` et `git status` (« Dépôt Git vide initialisé », « Sur la branche main »), mais pas `git diff` ni `git log`. Sur un système en français, vous lirez donc d'autres mots pour le même sens.
 
-Si le dossier existe déjà, vous pouvez initialiser Git à l'intérieur :
+!!! infos "Si le dossier existe déjà"
+    Vous pouvez initialiser Git à l'intérieur :
 
-```sh 
-cd mon-projet-existant
-git init
-```
+    ```sh 
+    cd mon-projet-existant
+    git init
+    ```
 
-Git ne modifie aucun de vos fichiers. Il crée simplement le dossier `.git/` à côté de vos fichiers existants.
+!!!   "Git ne modifie aucun de vos fichiers"
+    Il crée simplement le dossier `.git/` à côté de vos fichiers existants.
 
 ### Créer un `.gitignore` dès le départ
 
@@ -213,7 +222,7 @@ Pour un projet personnel, vous n'aurez pas besoin de créer un dépôt bare : un
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
 | `fatal: not a git repository` | Vous n'êtes pas dans un dossier contenant `.git/` | Naviguez dans le bon dossier avec `cd` ou initialisez avec `git init` |
-| `Permission denied (publickey)` au clone SSH | Clé SSH pas configurée | Suivez la section SSH du [guide d'installation](/docs/developper/version/git/installer-configurer-git/) |
+| `Permission denied (publickey)` au clone SSH | Clé SSH pas configurée | Suivez la section SSH du guide d'installation |
 | Clone HTTPS demande un mot de passe | Token personnel requis | GitHub n'accepte plus le mot de passe du compte pour Git, et GitLab exige un Personal Access Token dès que la double authentification est active |
 | `git init` crée une branche `master` | `init.defaultBranch` pas configuré | `git config --global init.defaultBranch main` |
 | `fatal: destination path ... already exists` | Le dossier cible existe déjà et n'est pas vide | Clonez dans un autre dossier (dernier argument de `git clone`) ou supprimez l'ancien |

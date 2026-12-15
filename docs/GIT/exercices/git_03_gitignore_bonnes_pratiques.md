@@ -25,7 +25,8 @@
 | **Secrets** | `.env`, clés API, mots de passe, clés privées |
 | Données lourdes ou locales | bases locales, journaux, gros binaires |
 
-> Un secret commité reste dans l'historique **même après suppression**. Il faut alors le considérer comme **compromis** et le révoquer.
+!!! warning "Danger"
+    Un secret commité reste dans l'historique **même après suppression**. Il faut alors le considérer comme **compromis** et le révoquer.
 
 ### Syntaxe de `.gitignore`
 
@@ -43,22 +44,24 @@ data/*.json       # fichiers JSON dans data/
 
 ### Un bon message de commit
 
-Format conseillé :
-
-```text
+```text title="Format conseillé"
 Verbe à l'impératif, court (≈ 50 caractères)
 
 Corps optionnel : pourquoi ce changement, pas seulement quoi.
 ```
 
-Exemples : `Ajoute la validation du code postal` · `Corrige le calcul du total TTC`.
-Mauvais exemples : `modif`, `fix`, `ça marche`, `wip`.
+!!! success "Exemples"
+    - `Ajoute la validation du code postal`
+    - `Corrige le calcul du total TTC`.
+    - `feat: ajoute la recherche d'article`
+    - `fix: corrige la division par zéro`
+    - `docs: met à jour le README`
 
-### Conventional Commits (optionnel, très répandu)
-
-`feat: ajoute la recherche d'article` · `fix: corrige la division par zéro` · `docs: met à jour le README`.
-
----
+!!! failure "Mauvais exemples"
+    - `modif`
+    - `fix`
+    - `ça marche`
+    - `wip`
 
 ## 3. Énoncé
 

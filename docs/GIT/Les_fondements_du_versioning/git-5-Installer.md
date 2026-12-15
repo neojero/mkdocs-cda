@@ -69,7 +69,7 @@
 Quelle que soit votre plateforme, vérifiez que Git est correctement installé :
 
 ```sh
-git --version
+>> git --version
 
 git version 2.47.3
 ```
@@ -91,7 +91,7 @@ En pratique, vous utiliserez principalement `--global` pour vos paramètres pers
 Pour afficher toute votre configuration et savoir **d'où vient chaque valeur** :
 
 ```sh
-git config --list --show-origin
+>> git config --list --show-origin
 
 file:/home/bob/.gitconfig       user.name=Stéphane ROBERT
 file:/home/bob/.gitconfig       user.email=stephane@example.com
@@ -133,7 +133,8 @@ La première chose à faire après l'installation est de configurer votre **nom*
    votre@email.com
    ```
 
-`user.name` et `user.email` sont les **deux seuls réglages à poser avant de travailler**. Tout le reste (éditeur, couleurs, alias) est facultatif : si vous manquez de temps, arrêtez-vous là.
+!!! warning "Important" 
+    `user.name` et `user.email` sont les **deux seuls réglages à poser avant de travailler**. Tout le reste (éditeur, couleurs, alias) est facultatif : si vous manquez de temps, arrêtez-vous là.
 
 ## Configurer votre éditeur
 
@@ -142,7 +143,6 @@ Quand Git a besoin que vous écriviez un message (commit, merge, rebase), il ouv
 - VS Code
 - nano
 - vim
-
 
 ```sh
 git config --global core.editor "code --wait"
@@ -164,7 +164,8 @@ Depuis Git 2.28, vous pouvez définir le nom de la branche créée par `git init
 git config --global init.defaultBranch main
 ```
 
-Sans cette configuration, Git crée une branche nommée `master`. Les deux noms sont fonctionnellement identiques, mais `main` est devenu le standard sur GitHub, GitLab et la plupart des projets récents.
+!!! warning "Important"
+    Sans cette configuration, Git crée une branche nommée `master`. Les deux noms sont fonctionnellement identiques, mais `main` est devenu le standard sur GitHub, GitLab et la plupart des projets récents.
 
 ## Créer des alias utiles
 
@@ -196,7 +197,8 @@ git lg
 * 4e52753 Initial commit
 ```
 
-Chaque ligne est un commit : son identifiant abrégé, les noms de branches qui le désignent entre parenthèses, puis son message. Vos identifiants seront différents.
+!!! infos "Détails" 
+    Chaque ligne est un commit : son identifiant abrégé, les noms de branches qui le désignent entre parenthèses, puis son message. Vos identifiants seront différents.
 
 ## Configuration SSH (recommandée)
 

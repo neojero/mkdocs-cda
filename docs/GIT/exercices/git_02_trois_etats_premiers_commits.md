@@ -17,14 +17,7 @@
 
 ### Le modèle à 3 états
 
-```text
- Répertoire de travail      Index (staging)         Dépôt local (.git)
- ┌────────────────────┐     ┌────────────────┐     ┌──────────────────┐
- │ fichiers que tu    │ add │ ce qui sera    │ com │ historique       │
- │ édites             │ ──▶ │ dans le        │ ──▶ │ des commits      │
- │ (modifié)          │     │ prochain commit│ mit │ (validé)         │
- └────────────────────┘     └────────────────┘     └──────────────────┘
-```
+![Git les 3 états](../../asset/git3etats.png)
 
 Un fichier peut être : **non suivi** (*untracked*), **modifié**, **indexé** (*staged*), **validé** (*committed*).
 

@@ -122,6 +122,10 @@ Beaucoup de langages modernes (Python, JavaScript…) en mélangent plusieurs.
 3. **Apprendre en pratiquant** : petits exercices réguliers plutôt que longues sessions rares.
 4. **Lire du code** des autres autant que d'en écrire.
 
+## Sécurité
+
+![failles et attaques](../asset/1796344105370.gif)
+
 ## Feuille de route de progression suggérée
 
 | Étape | Objectif | Activité conseillée |

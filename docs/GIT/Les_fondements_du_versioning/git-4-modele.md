@@ -2,7 +2,8 @@
 
 Ce guide vous explique comment Git range vos fichiers et suit leurs changements. Comprendre ce modèle interne rend la plupart de ses messages lisibles et ses erreurs prévisibles. Vous verrez comment Git enregistre vos données sous forme de **snapshots**, comment il nomme chaque version avec un **SHA**, et par quelles **trois zones** passent vos fichiers avant d'entrer dans l'historique.
 
-Aucun prérequis pour lire cette cours. Pour rejouer `git hash-object`, il suffit d'avoir **Git installé** et un terminal. Les autres sorties (`git status`, `git cat-file`, `git log`) viennent d'un dépôt que vous créerez dans la cours suivante : ici, lisez-les sans les rejouer.
+!!! infos "Aucun prérequis"
+    Pour lire ce cours. Pour rejouer `git hash-object`, il suffit d'avoir **Git installé** et un terminal. Les autres sorties (`git status`, `git cat-file`, `git log`) viennent d'un dépôt que vous créerez dans le cours suivante : ici, lisez-les sans les rejouer.
 
 ## Ce que vous allez apprendre
 

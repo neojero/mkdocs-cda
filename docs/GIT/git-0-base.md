@@ -33,19 +33,7 @@ git log --oneline # Consulter l'historique
 
 Pour préparer votre poste, la cours **Installer et configurer Git** couvre l'**installation**, l'**identité**, l'éditeur et les alias. **Le modèle Git : snapshots et 3 états** explique comment Git pense avant la première commande : c'est la clé pour ne jamais être perdu, grâce aux **snapshots** et aux **trois états** d'un fichier.
 
-## Choisissez votre parcours
-
-Trois possibilités de parcours sont disponibles selon votre niveau. Chaque guide est autonome, mais ils se complètent dans l'ordre proposé.
-
-| Parcours | Pour qui | Ce que vous saurez faire |
-| --- | --- | --- |
-| **Débutant** | Première découverte de Git | Créer un dépôt, versionner du code, consulter l'historique |
-| **Intermédiaire** | Vous utilisez déjà add/commit | Travailler en branche, fusionner, collaborer en équipe |
-| **Avancé** | Vous pratiquez Git au quotidien | Réécrire l'historique, déboguer, automatiser, comprendre les internals |
-
-## Parcours débutant
-
-Commencez ici si vous n'avez jamais utilisé Git ou si vous voulez **consolider vos bases**. Ces guides couvrent tout ce dont vous avez besoin pour utiliser Git **au quotidien** en **solo**.
+## Parcours
 
 1. **Comprendre le modèle Git** : avant de taper des commandes, comprenez comment Git pense (**snapshots**, **3 états**, **SHA**). C'est la clé pour ne jamais être perdu.
 
@@ -54,8 +42,6 @@ Commencez ici si vous n'avez jamais utilisé Git ou si vous voulez **consolider 
 3. **Créer un dépôt, enregistrer des modifications, consulter l'historique** : le **cycle de travail** quotidien, avec `git init`, `add`, `commit` et `log`, en vérifiant l'**état** avec `git status`. **Créer un dépôt Git** (`git init` et **`git clone`**), **Enregistrer des modifications** (le cycle `add` et `commit`, les diffs) et **Consulter l'historique** (`git log` filtré, cherché, formaté).
 
 4. **Annuler des erreurs** : corrigez vos modifications **sans panique** avec **`restore`**, `commit --amend` et **`revert`**, selon que le commit est publié ou non.
-
-## Parcours intermédiaire
 
 Vous maîtrisez add, commit et log ? Passez aux branches et au travail en équipe. C'est ici que Git révèle toute sa puissance.
 
@@ -67,11 +53,7 @@ Vous maîtrisez add, commit et log ? Passez aux branches et au travail en équip
 
 4. **Adopter un workflow** : choisissez la méthode adaptée à votre organisation entre **Feature Branch**, **Gitflow** et **Trunk-Based**. **Workflows Git**
 
-## Parcours avancé
-
 Vous utilisez Git au quotidien et souhaitez aller plus loin ? Le parcours avancé se divise en trois dimensions complémentaires.
-
-### Maîtriser l'historique (technique avancée)
 
 Les outils de manipulation (**rebase interactif**, **reset**, staging partiel, **stash**) transforment vos habitudes de commit. Vous produisez un historique **propre** et **lisible** qui facilite les **revues de code** et la recherche de régressions.
 
