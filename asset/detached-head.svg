@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="1000" height="460" rx="18" fill="#f8fafc"/>
+  <text x="500" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">Attached vs detached HEAD</text>
+
+  <!-- Normal: HEAD -> branch -> commit -->
+  <text x="250" y="100" text-anchor="middle" font-size="17" font-weight="700" fill="#047857">Normal (attached)</text>
+  <rect x="190" y="120" width="120" height="40" rx="9" fill="#0f172a"/>
+  <text x="250" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">HEAD</text>
+  <line x1="250" y1="160" x2="250" y2="196" stroke="#334155" stroke-width="3" marker-end="url(#m)"/>
+  <rect x="185" y="200" width="130" height="40" rx="9" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="250" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">main</text>
+  <line x1="250" y1="240" x2="250" y2="286" stroke="#047857" stroke-width="3" marker-end="url(#m2)"/>
+  <circle cx="250" cy="310" r="24" fill="#047857"/><text x="250" y="316" text-anchor="middle" font-size="14" fill="#ffffff">C</text>
+  <text x="250" y="380" text-anchor="middle" font-size="13" fill="#64748b">New commits move the</text>
+  <text x="250" y="398" text-anchor="middle" font-size="13" fill="#64748b">branch forward with you.</text>
+
+  <!-- divider -->
+  <line x1="500" y1="90" x2="500" y2="410" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Detached: HEAD -> commit directly -->
+  <text x="750" y="100" text-anchor="middle" font-size="17" font-weight="700" fill="#e11d48">Detached</text>
+  <rect x="690" y="120" width="120" height="40" rx="9" fill="#0f172a"/>
+  <text x="750" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">HEAD</text>
+  <line x1="750" y1="160" x2="750" y2="286" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#m3)"/>
+  <circle cx="750" cy="310" r="24" fill="#e11d48"/><text x="750" y="316" text-anchor="middle" font-size="13" fill="#ffffff">a1b2</text>
+  <text x="750" y="380" text-anchor="middle" font-size="13" fill="#64748b">HEAD points at a commit,</text>
+  <text x="750" y="398" text-anchor="middle" font-size="13" fill="#64748b">not a branch. New commits</text>
+  <text x="750" y="416" text-anchor="middle" font-size="13" fill="#64748b">are easy to lose.</text>
+
+  <defs>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#334155"/></marker>
+    <marker id="m2" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#047857"/></marker>
+    <marker id="m3" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+  </defs>
+</svg>
