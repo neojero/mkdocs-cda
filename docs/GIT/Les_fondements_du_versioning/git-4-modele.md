@@ -15,15 +15,26 @@ Ce guide vous explique comment Git range vos fichiers et suit leurs changements.
 
 ## Snapshots vs deltas : deux façons de versionner
 
-Git enregistre à chaque commit l'**état complet de votre projet**. Un commit est un point de sauvegarde, accompagné d'un message qui décrit ce qui a changé. Les anciens systèmes de version centralisés, comme CVS ou Subversion (SVN), font autrement : ils raisonnent en **deltas**, c'est-à-dire la liste des différences d'une version d'un fichier à la suivante.
+Git enregistre à chaque commit l'**état complet de votre projet**.
 
-À chaque commit, Git prend donc une photo complète de tous les fichiers suivis : un **snapshot**. Une photo complète ne veut pas dire une copie complète. **Un fichier inchangé n'est pas dupliqué** : Git réutilise la version déjà enregistrée et s'y réfère.
+- Un commit est un point de sauvegarde, accompagné d'un message qui décrit ce qui a changé. 
+
+> Les anciens systèmes de version centralisés, comme CVS ou Subversion (SVN), font autrement : ils raisonnent en **deltas**, c'est-à-dire la liste des différences d'une version d'un fichier à la suivante.
+
+À chaque commit, Git prend donc une photo complète de tous les fichiers suivis appelée un **snapshot**.
+
+- ***Une photo complète ne veut pas dire une copie complète. Un fichier inchangé n'est pas dupliqué***
+- Git réutilise la version déjà enregistrée et s'y réfère.
 
 **Le modèle et le stockage sur disque sont deux choses distinctes.** Pour gagner de la place, Git range régulièrement ses objets dans des fichiers appelés **packfiles**, où il compresse les versions proches les unes par rapport aux autres, avec des deltas. Cette optimisation reste invisible à l'usage : vous manipulez toujours des snapshots. Vous pouvez retenir simplement que le détail du stockage ne change rien à ce que vous faites.
 
 ### Pourquoi les snapshots sont plus performants
 
-**Le modèle par snapshots rend la plupart des opérations locales et directes.** Chaque commit désigne une **arborescence complète** : pour afficher une version, Git la lit telle quelle, sans rejouer une chaîne de différences. Le tableau compare les deux familles sur ce que vous ferez au quotidien.
+**Le modèle par snapshots rend la plupart des opérations locales et directes.**
+
+- Chaque commit désigne une **arborescence complète** : pour afficher une version, Git la lit telle quelle, sans rejouer une chaîne de différences. 
+
+Le tableau compare les deux familles sur ce que vous ferez au quotidien.
 
 | Ce que vous faites | Deltas centralisés (SVN, CVS) | Snapshots distribués (Git) |
 | --- | --- | --- |
@@ -32,15 +43,24 @@ Git enregistre à chaque commit l'**état complet de votre projet**. Un commit e
 | Committer sans réseau | Impossible : le commit part au serveur | Possible, le commit est local |
 | Vérifier l'intégrité | Sommes de contrôle par fichier | Chaque objet est nommé par son empreinte |
 
-Pour comparer deux versions, `git diff` calcule bien des différences, mais **seulement à la demande** et entre deux snapshots. Il compare les deux arborescences et saute d'un coup tout sous-dossier dont le contenu est identique des deux côtés (Git le reconnaît à son empreinte, expliquée juste après) : seuls les fichiers réellement modifiés sont lus. C'est ce qui garde `git diff` rapide sur un dépôt de milliers de commits.
+Pour comparer deux versions, la commande `git diff` calcule bien des différences, mais **seulement à la demande** et entre deux snapshots. 
+
+- Il compare les deux arborescences et saute d'un coup tout sous-dossier dont le contenu est identique des deux côtés (Git le reconnaît à son empreinte, expliquée juste après) : seuls les fichiers réellement modifiés sont lus. C'est ce qui garde `git diff` rapide sur un dépôt de milliers de commits.
 
 ## Les identifiants SHA : l'empreinte digitale de chaque version
 
-**Chaque objet de Git porte un nom calculé à partir de son contenu : son SHA.** Un commit, un fichier, un dossier : tout objet est identifié par une empreinte (un hash). Dans le format par défaut, **SHA-1**, elle fait **40 caractères hexadécimaux** (des chiffres et les lettres de a à f). Dans le format SHA-256, présenté plus bas, elle en fait 64. Voici l'empreinte complète d'un commit, en SHA-1 :
+**Chaque objet de Git porte un nom calculé à partir de son contenu : son SHA.**
 
-```sh
+- **Un commit, un fichier, un dossier** : tout objet est identifié par une empreinte (un hash). Dans le format par défaut, **SHA-1**, elle fait **40 caractères hexadécimaux** (des chiffres et les lettres de a à f). Dans le format SHA-256, présenté plus bas, elle en fait 64.
+
+```sh title="empreinte complète d'un commit, en SHA-1"
 1e28c5e26a9e43fcd96ed0d8827ef57060d045c2
 ```
+
+| Format | Longueur de l'empreinte | Taille de `.git/refs/heads/<branche>` |
+| --- | --- | --- |
+| SHA-1 (défaut aujourd'hui) | 40 caractères | 41 octets |
+| SHA-256 | 64 caractères | 65 octets |
 
 Ce nom n'est pas tiré au hasard : Git le **calcule à partir du contenu**. La commande `git hash-object` le montre sur un simple texte. Ajoutez un seul caractère, un point, et l'empreinte change entièrement.
 
@@ -52,7 +72,8 @@ echo "Bonjour." | git hash-object --stdin
 e03e829c1d374b5d17b6d194e4cee13b49a88788
 ```
 
-Ces deux empreintes ne ressemblent en rien l'une à l'autre, alors que les deux textes ne diffèrent que d'un point. Chez vous, elles sont identiques à celles-ci (hors d'un dépôt SHA-256) : elles ne dépendent que du texte.
+!!! info "Détails"
+    Ces deux empreintes ne ressemblent en rien l'une à l'autre, alors que les deux textes ne diffèrent que d'un point. Chez vous, elles sont identiques à celles-ci (hors d'un dépôt SHA-256) : elles ne dépendent que du texte.
 
 ### Ce que le SHA garantit
 
@@ -63,31 +84,28 @@ Le SHA n'est pas seulement une étiquette. Il apporte deux garanties qui expliqu
 
 ### SHA-1 aujourd'hui, SHA-256 demain
 
-**SHA-1 est le format par défaut, pas une propriété du modèle.** Le projet Git a déjà prévu d'en changer, et tout ce que vous apprenez ici reste vrai avec un autre algorithme : seule la longueur des empreintes change. Cette section sert de repère et peut se lire en diagonale la première fois. Dans un dépôt, la commande suivante indique le format utilisé :
+**SHA-1 est le format par défaut, pas une propriété du modèle.** Le projet Git a déjà prévu d'en changer, et tout ce que vous apprenez ici reste vrai avec un autre algorithme : seule la longueur des empreintes change. Cette section sert de repère et peut se lire en diagonale la première fois.
 
-```sh
+```sh title="Afficher le format utilisé"
 git rev-parse --show-object-format
 
 sha1
 ```
 
-SHA-256 existe déjà : `git init --object-format=sha256` crée un tel dépôt **depuis Git 2.29**. Ses empreintes font 64 caractères au lieu de 40. Les forges (les plateformes qui hébergent des dépôts) ne savent pas toutes héberger ce format : **réservez-le à l'expérimentation** pour l'instant.
+!!! warning  "Attention SHA-256 existe déjà mais ..."
+    `git init --object-format=sha256` crée un tel dépôt **depuis Git 2.29**. Ses empreintes font 64 caractères au lieu de 40. Les forges (les plateformes qui hébergent des dépôts) ne savent pas toutes héberger ce format : **réservez-le à l'expérimentation** pour l'instant.
 
-| Format | Longueur de l'empreinte | Taille de `.git/refs/heads/<branche>` |
-| --- | --- | --- |
-| SHA-1 (défaut aujourd'hui) | 40 caractères | 41 octets |
-| SHA-256 | 64 caractères | 65 octets |
+Une **branche**, ***c'est-à-dire une ligne de développement nommée***, est un petit fichier qui contient l'empreinte d'un commit, plus un saut de ligne : d'où les 41 octets en SHA-1. Ce chiffre est un détail d'implémentation, pas une propriété des branches. Ce qui ne change pas, c'est qu'une branche est **une référence vers un commit**, et c'est pour cela qu'elle ne coûte presque rien.
 
-Une **branche**, c'est-à-dire une ligne de développement nommée, est un petit fichier qui contient l'empreinte d'un commit, plus un saut de ligne : d'où les 41 octets en SHA-1. Ce chiffre est un détail d'implémentation, pas une propriété des branches. Ce qui ne change pas, c'est qu'une branche est **une référence vers un commit**, et c'est pour cela qu'elle ne coûte presque rien.
+En pratique, vous verrez surtout des **SHA abrégés** :
 
-En pratique, vous verrez surtout des **SHA abrégés**, comme dans la sortie de `git log --oneline` :
-
-```sh
+```sh title="Exemple sortie de git log --oneline"
 b1d8e9c Ajout de la page d'accueil
 1e28c5e Création du fichier README
 ```
 
-Chaque ligne est un commit : son empreinte abrégée, puis son message. Le commit `1e28c5e` est celui dont l'empreinte complète figure plus haut. Git accepte une empreinte abrégée tant qu'elle reste **non ambiguë** dans le dépôt. Il affiche 7 caractères par défaut et en ajoute automatiquement quand le dépôt grossit. Vos identifiants seront différents : chaque dépôt a les siens.
+!!! info "Détails"
+    Chaque ligne est un commit : son empreinte abrégée, puis son message. Le commit `1e28c5e` est celui dont l'empreinte complète figure plus haut. Git accepte une empreinte abrégée tant qu'elle reste **non ambiguë** dans le dépôt. Il affiche 7 caractères par défaut et en ajoute automatiquement quand le dépôt grossit. Vos identifiants seront différents : chaque dépôt a les siens.
 
 ## Les 3 états de Git
 
@@ -105,20 +123,21 @@ Le **Working Directory** est le dossier de votre projet tel que vous le voyez su
 
 La **Staging Area**, aussi appelée **Index**, est la zone où vous préparez votre **prochain commit**. `git add` y copie l'état actuel d'un fichier : le fichier reste dans votre répertoire de travail, et l'index garde la version que vous avez ajoutée.
 
-Ce point explique un piège classique. Si vous modifiez de nouveau un fichier après `git add`, **le prochain commit contiendra la version ajoutée, pas la dernière**. `git status --short` l'affiche avec deux lettres, `MM` : la première décrit l'index, la seconde le répertoire de travail. Ici, `index.html` a une modification indexée puis une autre non indexée, et `style.css` une seule modification, non indexée (la première colonne est vide).
+!!! warning "Piège classique"
+    Si vous modifiez de nouveau un fichier après `git add`, **le prochain commit contiendra la version ajoutée, pas la dernière**. `git status --short` l'affiche avec deux lettres, `MM` : la première décrit l'index, la seconde le répertoire de travail. Ici, `index.html` a une modification indexée puis une autre non indexée, et `style.css` une seule modification, non indexée (la première colonne est vide).
 
-```sh
-MM index.html
- M style.css
-```
+    ```sh
+    MM index.html
+    M style.css
+    ```
 
-L'intérêt de cette zone est de **choisir ce qui entre dans un commit**. Vous avez modifié dix fichiers, mais trois seulement concernent la même fonctionnalité : vous n'indexez que ces trois-là, et le commit qui suit ne portera qu'eux.
+    L'intérêt de cette zone est de **choisir ce qui entre dans un commit**. Vous avez modifié dix fichiers, mais trois seulement concernent la même fonctionnalité : vous n'indexez que ces trois-là, et le commit qui suit ne portera qu'eux.
 
 ### Repository (dépôt)
 
 Le **Repository** est la base de données de Git. Il est stocké dans le dossier `.git/`, à la racine du projet, et contient tous les commits, les branches, les tags (des noms posés sur des commits précis, comme un numéro de version) et la configuration locale du dépôt.
 
-`git commit` y enregistre un nouveau snapshot, construit à partir de l'index. Ce commit est identifié par son SHA et **ne se modifie plus** : « corriger » un commit en crée en réalité un nouveau, avec une autre empreinte.
+- `git commit` y enregistre un nouveau snapshot, construit à partir de l'index. Ce commit est identifié par son SHA et **ne se modifie plus** : « corriger » un commit en crée en réalité un nouveau, avec une autre empreinte.
 
 ### Le cycle complet en pratique
 
@@ -130,29 +149,43 @@ Les trois zones se traversent toujours dans le même ordre, et chaque étape a s
 
 3. **Vous exécutez `git commit`** pour enregistrer le snapshot dans le Repository. Il est **committé**.
 
-Pour savoir où en sont vos fichiers, `git status` décrit chaque zone. Ici, `index.html` a été modifié puis ajouté, et `style.css` modifié sans être ajouté :
+Pour savoir où en sont vos fichiers, `git status` décrit chaque zone. 
 
-```sh
-git status
+!!! info "Détails" 
+    Ici, `index.html` a été modifié puis ajouté, et `style.css` modifié sans être ajouté :
+    
+    ```sh
+    git status
 
-On branch main
-Changes to be committed:
-  (use "git restore --staged <file>..." to unstage)
-  modified:   index.html
+    On branch main
+    Changes to be committed:
+      (use "git restore --staged <file>..." to unstage)
+      modified:   index.html
 
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-  modified:   style.css
-```
+    Changes not staged for commit:
+      (use "git add <file>..." to update what will be committed)
+      (use "git restore <file>..." to discard changes in working directory)
+      modified:   style.css
+    ```
+    
+    - La rubrique `Changes to be committed` liste la **Staging Area** : c'est le contenu du prochain commit. 
+    
+    - La rubrique `Changes not staged for commit` liste ce qui n'existe encore que dans le **répertoire de travail**. Git y rappelle même la commande de chaque passage.
 
-La rubrique `Changes to be committed` liste la **Staging Area** : c'est le contenu du prochain commit. La rubrique `Changes not staged for commit` liste ce qui n'existe encore que dans le **répertoire de travail**. Git y rappelle même la commande de chaque passage.
-
-Dans cet exemple, `index.html` n'a pas été modifié après `git add`, et il n'apparaît donc que dans la première rubrique. Modifié une seconde fois, il figurerait dans les deux, ce que traduit le `MM` de `git status --short`. Vos fichiers seront différents de ceux de cet exemple, et les messages s'afficheront en français si votre système est en français.
+    Dans cet exemple, `index.html` n'a pas été modifié après `git add`, et il n'apparaît donc que dans la première rubrique. Modifié une seconde fois, il figurerait dans les deux, ce que traduit le `MM` de `git status --short`. Vos fichiers seront différents de ceux de cet exemple, et les messages s'afficheront en français si votre système est en français.
 
 ## Anatomie d'un commit
 
-Un commit est un **petit objet texte que vous pouvez lire**. La commande `git cat-file -p` affiche son contenu brut : un lien vers son arborescence, un lien vers son parent, son auteur, son committer et son message. `HEAD` désigne le commit sur lequel vous vous trouvez, le dernier de votre branche.
+Un commit est un **petit objet texte que vous pouvez lire**.
+
+La commande `git cat-file -p` affiche son contenu brut :
+
+- un lien vers son arborescence,
+- un lien vers son parent
+- son auteur,
+- son committer
+- son message.
+- `HEAD` désigne le commit sur lequel vous vous trouvez, le dernier de votre branche.
 
 ```sh
 git cat-file -p HEAD

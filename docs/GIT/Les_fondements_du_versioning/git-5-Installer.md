@@ -68,7 +68,7 @@
 
 Quelle que soit votre plateforme, vérifiez que Git est correctement installé :
 
-```sh
+```sh title="test de la version"
 >> git --version
 
 git version 2.47.3
@@ -90,7 +90,7 @@ En pratique, vous utiliserez principalement `--global` pour vos paramètres pers
 
 Pour afficher toute votre configuration et savoir **d'où vient chaque valeur** :
 
-```sh
+```sh title="Afficher la configuration"
 >> git config --list --show-origin
 
 file:/home/bob/.gitconfig       user.name=Stéphane ROBERT
@@ -111,21 +111,19 @@ La première chose à faire après l'installation est de configurer votre **nom*
 
 1. **Définir votre nom** :
 
-   ```sh
+   ```sh title="Définir votre nom"
    git config --global user.name "Votre Nom"
    ```
 
 2. **Définir votre email** :
 
-   Fenêtre de terminal
-
-   ```sh
+   ```sh title="Définir votre email"
    git config --global user.email "votre@email.com"
    ```
 
 3. **Vérifier la configuration** :
 
-   ```sh
+   ```sh title="Vérification"
    git config user.name
    git config user.email
 
@@ -133,7 +131,7 @@ La première chose à faire après l'installation est de configurer votre **nom*
    votre@email.com
    ```
 
-!!! warning "Important" 
+!!! warning "Important"
     `user.name` et `user.email` sont les **deux seuls réglages à poser avant de travailler**. Tout le reste (éditeur, couleurs, alias) est facultatif : si vous manquez de temps, arrêtez-vous là.
 
 ## Configurer votre éditeur
@@ -150,28 +148,25 @@ git config --global core.editor "code --wait"
 
 L'option `--wait` indique à Git d'attendre que vous fermiez l'onglet dans VS Code avant de continuer.
 
-```sh
-git config --global core.editor
-
-code --wait
-```
-
 ## Configurer la branche par défaut
 
-Depuis Git 2.28, vous pouvez définir le nom de la branche créée par `git init`. La convention moderne est d'utiliser `main` :
+Depuis Git 2.28, vous pouvez définir le nom de la branche créée par `git init`.
 
-```sh
-git config --global init.defaultBranch main
-```
+!!! Success "La Branche main"
+    La convention moderne est d'utiliser `main`
+
+    ```sh
+    git config --global init.defaultBranch main
+    ```
 
 !!! warning "Important"
     Sans cette configuration, Git crée une branche nommée `master`. Les deux noms sont fonctionnellement identiques, mais `main` est devenu le standard sur GitHub, GitLab et la plupart des projets récents.
 
 ## Créer des alias utiles
 
-Les alias permettent de créer des raccourcis pour les commandes que vous utilisez le plus souvent. Voici cinq alias courants :
+Les alias permettent de créer des raccourcis pour les commandes que vous utilisez le plus souvent.
 
-```sh
+```sh title="alias courants"
 git config --global alias.st status
 git config --global alias.co switch
 git config --global alias.ci commit
@@ -181,7 +176,7 @@ git config --global alias.lg "log --oneline --graph --all --decorate"
 
 Avec ces alias, vous pouvez taper :
 
-```sh
+```sh title="exemple"
 git st      # au lieu de git status
 git co main # au lieu de git switch main
 git lg      # log visuel avec branches
@@ -197,7 +192,7 @@ git lg
 * 4e52753 Initial commit
 ```
 
-!!! infos "Détails" 
+!!! infos "Détails"
     Chaque ligne est un commit : son identifiant abrégé, les noms de branches qui le désignent entre parenthèses, puis son message. Vos identifiants seront différents.
 
 ## Configuration SSH (recommandée)

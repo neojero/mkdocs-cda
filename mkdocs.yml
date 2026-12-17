@@ -101,9 +101,9 @@ nav:
     - Travaux pratiques:
       - Exercices:
         - Enoncés: ./PYTHON/BASES+/EXERCICES/enonces.md
- - Python - la POO :
+# - Python - la POO :
 #     - Les dataclasses: ./PYTHON/BASES/dataclasses.md
-     - La POO: ./PYTHON/POO/2_POO_bases.md
+#     - La POO: ./PYTHON/POO/2_POO_bases.md
 #     - La POO avancée: ./PYTHON/POO/3_POO_avance.md
 #     - Les décorateurs: ./PYTHON/POO/4_decorateur.md
 #     - Les générateurs: ./PYTHON/POO/5_generateur.md
