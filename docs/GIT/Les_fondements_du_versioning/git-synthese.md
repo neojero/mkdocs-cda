@@ -2,7 +2,7 @@
 
 ---
 
-## 1. Pourquoi versionner
+## Pourquoi versionner
 
 Un serveur web tombe à 3 h du matin après une modification de `nginx.conf`. Sans gestion de version, l'astreinte trouve `nginx.conf`, `nginx.conf.bak` et `nginx.conf.old2`, sans savoir lequel fonctionnait ni qui a changé quoi. Avec un dépôt, elle compare la version de la veille à celle du jour, repère la ligne fautive et restaure l'état précédent en quelques minutes.
 
@@ -22,7 +22,7 @@ Un serveur web tombe à 3 h du matin après une modification de `nginx.conf`. Sa
 
     **Limite à connaître.** L'auteur et la date d'une révision sont simplement déclarés par celui qui l'enregistre. Pour qu'un historique serve de preuve lors d'un audit, il faut y ajouter des commits signés, une branche principale protégée contre la réécriture et le journal d'audit de la forge (GitHub, GitLab).
 
-## 2. D'où vient Git
+## D'où vient Git
 
 Les outils se classent en trois générations, chacune corrigeant les limites de la précédente.
 
@@ -37,11 +37,11 @@ Les outils se classent en trois générations, chacune corrigeant les limites de
 
 Git est né en 2005 : Linus Torvalds l'a créé pour le noyau Linux après un conflit de licence avec BitKeeper. Ses objectifs : **vitesse**, **intégrité**, **branches simples** et **copie complète de l'historique chez chaque développeur**. Il domine aujourd'hui : 93,9 % des répondants du Stack Overflow Developer Survey 2022 l'utilisent. SVN (5,2 %) et Mercurial (1,1 %) sont devenus marginaux.
 
-## 3. Comment Git pense
+## Comment Git pense
 
 **Git ne stocke pas des différences entre fichiers : il prend un snapshot (instantané) complet du projet à chaque commit.** Les systèmes anciens comme RCS fonctionnent par différences successives. Git photographie l'ensemble.
 
-## 4. Vocabulaire minimal
+## Vocabulaire minimal
 
 | Terme | Ce qu'il désigne |
 | --- | --- |
@@ -54,7 +54,7 @@ Git est né en 2005 : Linus Torvalds l'a créé pour le noyau Linux après un co
 
 ---
 
-## 5. Limites et bonnes pratiques
+## Limites et bonnes pratiques
 
 ### Ce que Git ne fait pas
 

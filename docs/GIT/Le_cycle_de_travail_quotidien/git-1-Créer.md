@@ -54,10 +54,10 @@ La commande `git init` transforme un dossier ordinaire en dépôt Git. Elle cré
    nothing to commit (create/copy files and use "git add" to track)
    ```
 
-!!! infos "Information" 
+!!! info "Information" 
     Git écrit ses messages dans la langue du système. Les sorties de ce guide sont en anglais (`LANG=C.UTF-8`). Avec `LANG=fr_FR.UTF-8`, Git 2.47.3 traduit `git init` et `git status` (« Dépôt Git vide initialisé », « Sur la branche main »), mais pas `git diff` ni `git log`. Sur un système en français, vous lirez donc d'autres mots pour le même sens.
 
-!!! infos "Si le dossier existe déjà"
+!!! info "Si le dossier existe déjà"
     Vous pouvez initialiser Git à l'intérieur :
 
     ```sh 
@@ -65,7 +65,7 @@ La commande `git init` transforme un dossier ordinaire en dépôt Git. Elle cré
     git init
     ```
 
-!!!   "Git ne modifie aucun de vos fichiers"
+!!! info "Git ne modifie aucun de vos fichiers"
     Il crée simplement le dossier `.git/` à côté de vos fichiers existants.
 
 ### Créer un `.gitignore` dès le départ

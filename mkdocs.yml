@@ -15,6 +15,7 @@ nav:
       - Vocabulaire Git: ./GIT/Les_fondements_du_versioning/git-7-Vocabulaire.md
     - Cycle de travail quotidien:
       - Créer un dépôt Git: ./GIT/Le_cycle_de_travail_quotidien/git-1-Créer.md
+      - Synchroniser les dépôts Git: ./GIT/Le_cycle_de_travail_quotidien/git-1-1-Synchroniser.md
       - Enregistrer des modifications: ./GIT/Le_cycle_de_travail_quotidien/git-2-Enregistrer.md
       - Le fichier .gitignore: ./GIT/Le_cycle_de_travail_quotidien/git-3-gitignore.md
       - Consulter l'historique: ./GIT/Le_cycle_de_travail_quotidien/git-4-Consulter.md

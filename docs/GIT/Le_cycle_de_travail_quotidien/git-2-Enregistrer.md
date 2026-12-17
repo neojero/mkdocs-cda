@@ -107,7 +107,7 @@ Pour n'indexer que certaines modifications d'un fichier, utilisez le mode patch 
 git add -p style.css
 ```
 
-Git vous présente chaque bloc de modifications (appelé **[hunk](/docs/developper/version/git/vocabulaire-git/#hunk)**) et vous demande quoi en faire :
+Git vous présente chaque bloc de modifications (appelé **hunk**) et vous demande quoi en faire :
 
 ```sh
 diff --git a/style.css b/style.css
